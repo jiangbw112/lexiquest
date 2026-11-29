@@ -1,5 +1,6 @@
 import { allGradeChapters, glossPairBlocked, spellingSkipIds } from "./chapter-plan";
 import { formatMeaning, sampleWords, wordById, type WordDef } from "./catalog";
+import { packForGrade } from "./content/registry";
 import { hashSeed, shuffle } from "./rng";
 import { maskedSpellingFace } from "./spelling-leak";
 
@@ -39,13 +40,29 @@ export function spellingMarkHint(answer: string): string | null {
 export const MEANING_DISTRACTOR_COUNT = 2;
 export const MEANING_CHOICE_COUNT = MEANING_DISTRACTOR_COUNT + 1;
 
+/** The content pack that owns this word. Grades in one pack share a pack id. */
+function contentPackId(word: WordDef): string | null {
+  return packForGrade(word.grade)?.id ?? null;
+}
+
 /**
- * Same theme and same grade first, then the rest of the theme, then anything else.
+ * A distractor has to come from the question word's own content pack.
+ * Another grade in that pack may still be used. The other pack may not,
+ * even when a headword there has the same English.
+ */
+function sameContentPack(answer: WordDef, candidate: WordDef): boolean {
+  const pack = contentPackId(answer);
+  return pack !== null && pack === contentPackId(candidate);
+}
+
+/**
+ * Same theme and same grade first, then the rest of the theme, then anything else in the same content pack.
  * Exact gloss pairs, pairs that share a sense, and listed near-synonyms are left out, including across grades.
  * A pair whose only rule is that one gloss contains the other stays in the pool.
+ * Words from another pack are not candidates.
  */
 export function pickDistractors(word: WordDef, count: number, seed: number, pool: readonly WordDef[] = sampleWords()): WordDef[] {
-  const others = pool.filter((item) => item.id !== word.id && !glossPairBlocked(word.id, item.id));
+  const others = pool.filter((item) => item.id !== word.id && sameContentPack(word, item) && !glossPairBlocked(word.id, item.id));
   const sameGrade = others.filter((item) => item.theme === word.theme && item.gradeEst === word.gradeEst);
   const sameTheme = others.filter((item) => item.theme === word.theme && item.gradeEst !== word.gradeEst);
   const elsewhere = others.filter((item) => item.theme !== word.theme);
@@ -85,15 +102,17 @@ function optionBlocked(answer: WordDef, candidate: WordDef, chosen: readonly Wor
 }
 
 /**
- * Same-grade words already came first. This adds chapter words, then adjacent grades,
- * and stops at the prescribed count. Words already chosen stay in front.
+ * Same-grade words already came first. This adds chapter words, then adjacent grades
+ * that still belong to the question's content pack, and stops at the prescribed count.
+ * Words already chosen stay in front. A short pack is left short.
  */
 function fillShortDistractors(word: WordDef, chosen: readonly WordDef[], pool: readonly WordDef[], seed: number): WordDef[] {
   const next = [...chosen];
   const home = chapterKey(word.id);
+  const inPack = pool.filter((item) => sameContentPack(word, item));
   const tiers = [
-    home ? pool.filter((item) => chapterKey(item.id) === home) : [],
-    pool.filter((item) => Math.abs(item.gradeEst - word.gradeEst) === 1),
+    home ? inPack.filter((item) => chapterKey(item.id) === home) : [],
+    inPack.filter((item) => Math.abs(item.gradeEst - word.gradeEst) === 1),
   ];
   for (let index = 0; index < tiers.length; index += 1) {
     if (next.length >= MEANING_DISTRACTOR_COUNT) break;
