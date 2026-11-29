@@ -39,6 +39,8 @@ export function examBackground(kind: ExamDef["kind"]): { key: string; url: strin
 }
 
 function gradeNo(grade: GradeBand): number {
+  // Grade 7 reuses the grade 3 exam atlas until it has its own.
+  if (grade === "Y7") return 3;
   return Number(grade.slice(1));
 }
 

@@ -1,8 +1,7 @@
 /**
  * 桌面和这里读同一份内容包。
- * 原来：年级如果出现，会写死在页面里。
- * 现在：启用的内容包给出年级。小学包启用。译林七年级只登记，不启用，没有词表。
- * 为什么：小程序不另做一套年级表。这一轮不装译林词表，页面也不读这份登记。
+ * 启用的内容包给出年级。小学包和译林七年级都启用，读的是同一份 JSON。
+ * 小程序页面仍不调用这份加载器。这里没有把页面接上。
  */
 const elementary = require("../../src/domain/content/elementary-pack.json");
 const yilinGrade7 = require("../../src/domain/content/yilin-grade7-pack.json");

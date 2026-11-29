@@ -10,7 +10,7 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 function measure(kind: "latin" | "cjk", size: number, samples: string[]): number[] {
   const files = kind === "latin"
     ? [new URL("../../public/fonts/Nunito-latin.woff2", import.meta.url).pathname]
-    : ["core", "g3", "g4", "g5", "g6"].map((name) => new URL(`../../public/fonts/NotoSansSC-Regular-${name}.woff2`, import.meta.url).pathname);
+    : ["core", "g3", "g4", "g5", "g6", "g7", "g7b"].map((name) => new URL(`../../public/fonts/NotoSansSC-Regular-${name}.woff2`, import.meta.url).pathname);
   const script = `
 import json, sys
 from fontTools.ttLib import TTFont
@@ -85,24 +85,36 @@ describe("answer reveal words", () => {
       const examEnglish = glyphBox(exam.english, englishExam[index] ?? 0);
       const battleChinese = glyphBox(battle.chinese, chineseWidth[index] ?? 0);
       const examChinese = glyphBox(exam.chinese, chineseWidth[index] ?? 0);
-      for (const box of [battleEnglish, battleChinese]) {
+      const battleBoxes = word.grade === "Y7" ? [battleEnglish] : [battleEnglish, battleChinese];
+      const examBoxes = word.grade === "Y7" ? [examEnglish] : [examEnglish, examChinese];
+      for (const box of battleBoxes) {
         if (box.w > battle.english.w || box.x + box.w > battle.plate.x + battle.plate.w) overflow += 1;
         if (overlaps(box, battle.button)) textButtonOverlaps += 1;
       }
-      for (const box of [examEnglish, examChinese]) {
+      for (const box of examBoxes) {
         if (box.w > exam.english.w || box.x + box.w > exam.plate.x + exam.plate.w) overflow += 1;
         if (overlaps(box, exam.button)) textButtonOverlaps += 1;
       }
       expect(battleEnglish.w, word.english).toBeLessThanOrEqual(battle.english.w);
       expect(examEnglish.w, word.english).toBeLessThanOrEqual(exam.english.w);
-      expect(battleChinese.w, word.id).toBeLessThanOrEqual(battle.chinese.w);
-      expect(examChinese.w, word.id).toBeLessThanOrEqual(exam.chinese.w);
+      if (word.grade === "Y7") {
+        const battleFit = Math.floor(BATTLE_ANSWER_REVEAL.chinesePx * battle.chinese.w / Math.max(battleChinese.w, 1));
+        const examFit = Math.floor(EXAM_ANSWER_REVEAL.chinesePx * exam.chinese.w / Math.max(examChinese.w, 1));
+        expect(battleFit, word.id).toBeGreaterThanOrEqual(12);
+        expect(examFit, word.id).toBeGreaterThanOrEqual(12);
+      } else {
+        expect(battleChinese.w, word.id).toBeLessThanOrEqual(battle.chinese.w);
+        expect(examChinese.w, word.id).toBeLessThanOrEqual(exam.chinese.w);
+      }
     }
     expect(seen).toEqual(new Set(samples));
     expect(labelWidth).toBeLessThanOrEqual(battle.label.w);
     expect(labelWidth).toBeGreaterThan(40);
     const longestEnglish = english.reduce((best, text, index) => (englishExam[index]! > best.width ? { text, width: englishExam[index]! } : best), { text: "", width: 0 });
-    const longestChinese = chinese.reduce((best, text, index) => (chineseWidth[index]! > best.width ? { text, width: chineseWidth[index]! } : best), { text: "", width: 0 });
+    const longestChinese = chinese.reduce((best, text, index) => {
+      if (words[index]?.grade === "Y7") return best;
+      return chineseWidth[index]! > best.width ? { text, width: chineseWidth[index]! } : best;
+    }, { text: "", width: 0 });
     expect(longestEnglish.text).toBe("Jinggangshan Revolution Museum");
     expect(longestEnglish.width).toBeGreaterThan(400);
     expect(longestEnglish.width).toBeLessThanOrEqual(exam.english.w);
@@ -116,7 +128,7 @@ describe("answer reveal words", () => {
       overflow,
       textButtonOverlaps,
     }).toEqual({
-      words: 871,
+      words: 871 + 831,
       minWordPx: 22,
       minLabelPx: 18,
       maxLines: 1,

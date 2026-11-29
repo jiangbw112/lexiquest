@@ -35,6 +35,10 @@ export interface WordDef {
   unitId: string;
   /** True for the Forest Adventure sample. A later file can set this false. */
   sample: boolean;
+  /** Set only when this headword also appears in the 863-word elementary list. */
+  sameFormPep863?: boolean;
+  /** Set only when this headword also appears in the 871-word elementary book. */
+  sameFormPack871?: boolean;
 }
 
 /** One word list. A file may hold every grade, or only one grade. */
@@ -47,12 +51,16 @@ export interface WordFile {
 
 export interface WordFileEntry {
   word: string;
+  /** Card id. When missing, the id is the lowercased English, as in the elementary list. */
+  id?: string;
   meaning_zh: string;
   grade_est: number;
   spelling: string;
   /** Opaque. A non-empty string is shown as written. Null, missing, or "" means no prefix. */
   pos?: unknown;
   senses?: unknown;
+  same_form_pep863?: boolean;
+  same_form_pack871?: boolean;
 }
 
 export interface UnitDef {
@@ -140,7 +148,8 @@ export function readWordFile(file: WordFile, source = "word file"): WordDef[] {
   const sample = file.sample !== false;
   return file.words.map((entry) => {
     const english = typeof entry.word === "string" ? entry.word.trim() : "";
-    const id = english.toLowerCase();
+    const explicit = typeof entry.id === "string" ? entry.id.trim() : "";
+    const id = explicit || english.toLowerCase();
     if (!id || typeof entry.meaning_zh !== "string" || !entry.meaning_zh.trim()) {
       throw new Error(`${source} has a word entry missing word or meaning_zh`);
     }
@@ -162,6 +171,8 @@ export function readWordFile(file: WordFile, source = "word file"): WordDef[] {
       theme,
       unitId: `${grade}-S1-U1`,
       sample,
+      ...(entry.same_form_pep863 === true ? { sameFormPep863: true } : {}),
+      ...(entry.same_form_pack871 === true ? { sameFormPack871: true } : {}),
     };
   });
 }

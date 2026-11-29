@@ -146,8 +146,8 @@ describe("exam crown and badge stay on the boss", () => {
   });
 
   it("keeps every midterm badge and final crown on the boss", () => {
-    expect(exams().filter((exam) => exam.kind === "mid")).toHaveLength(7);
-    expect(exams().filter((exam) => exam.kind === "final")).toHaveLength(8);
+    expect(exams().filter((exam) => exam.kind === "mid")).toHaveLength(9);
+    expect(exams().filter((exam) => exam.kind === "final")).toHaveLength(10);
     const seen = new Set<string>();
 
     for (const exam of exams()) {

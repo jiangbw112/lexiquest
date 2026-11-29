@@ -392,7 +392,7 @@ export const RESULTS_WORD_CHIP = {
   glossRight: 8,
   glossBottom: 10,
   fontSize: 16,
-  minFontSize: 12,
+  minFontSize: 9,
   maxLines: 2,
 } as const;
 

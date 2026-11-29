@@ -6,11 +6,9 @@ import { uiLabel } from "../ui-label";
 
 /**
  * Built-in packs. Add a later pack to this list and set enabled.
- * Elementary is enabled. The Yilin grade 7 file is one year-long scaffold:
- * it is registered, disabled, and has no word list, chapters, exams, or
- * graduation boss. Set its enabled flag when that catalog is supplied.
- * This build does not ship a second word list or a second graduation boss.
- * Tests can install another pack in place of this list.
+ * Elementary and the Yilin grade 7 year are both enabled. Grade 7 has its
+ * own word list, chapters, and exams. It has no graduation boss and it does
+ * not unlock inventor. Tests can install another pack in place of this list.
  */
 const BUILTIN: readonly ContentPack[] = [
   elementaryFile as ContentPack,

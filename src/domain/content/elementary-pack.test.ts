@@ -95,22 +95,24 @@ afterEach(() => {
 
 describe("elementary content pack", () => {
   it("lists grades 3-6, the pep word file, and the lighthouse from the enabled pack", () => {
-    expect(enabledGradeIds()).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(ELEMENTARY_PACK.grades.map((grade) => grade.id)).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(enabledGradeIds()).toEqual(["G3", "G4", "G5", "G6", "Y7"]);
     expect(ELEMENTARY_PACK.wordList).toBe("pep_words_g3-6_v1.2.2_loader.json");
     expect(ELEMENTARY_PACK.grades.map((grade) => grade.chapterCount)).toEqual([8, 8, 9, 6]);
     expect(gradeChapters("G3")).toHaveLength(8);
     expect(gradeChapters("G4")).toHaveLength(8);
     expect(gradeChapters("G5")).toHaveLength(9);
     expect(gradeChapters("G6")).toHaveLength(6);
-    expect(allGradeChapters()).toHaveLength(31);
+    expect(allGradeChapters()).toHaveLength(62);
     expect(visibleChapters(["G3", "G4", "G5", "G6"]).some((chapter) => chapter.id === "forest_adventure")).toBe(false);
     expect(ELEMENTARY_PACK.graduation?.bossId).toBe("grad_primary");
     expect(ELEMENTARY_PACK.graduation?.name).toBe(LIGHTHOUSE);
     expect(ELEMENTARY_PACK.graduation?.chapterCount).toBe(31);
-    expect(examIdList()).toHaveLength(15);
+    const elementaryExams = exams().filter((exam) => exam.grade.startsWith("G"));
+    expect(elementaryExams).toHaveLength(15);
     expect(examIdList()).not.toContain("exam_g6_s2_mid");
-    expect(finalExamIds()).toHaveLength(8);
-    expect(exams().map((exam) => exam.after)).toEqual(QUIZ_AFTER);
+    expect(finalExamIds().filter((id) => !id.startsWith("exam_g7_"))).toHaveLength(8);
+    expect(elementaryExams.map((exam) => exam.after)).toEqual(QUIZ_AFTER);
     expect(examShowsCompass("exam_g6_s2_final")).toBe(true);
     expect(chapterHasQuiz("pep_g3_01")).toBe(false);
     expect(chapterHasQuiz("pep_g3_02")).toBe(true);
@@ -150,16 +152,16 @@ describe("elementary content pack", () => {
 
   it("auto-opens enabled grades and lets a parent narrow or turn a pack off", () => {
     const opened = fresh();
-    expect(opened.selectedGrades).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(opened.selectedGrades).toEqual(["G3", "G4", "G5", "G6", "Y7"]);
     expect(opened.gradeScope).toEqual({ mode: "auto", closedPackIds: [], openGradeIds: [] });
     expect(gradeGate(opened)).toBe("ready");
     const narrowed = setSelectedGrades(opened, ["G5"]);
     expect(narrowed.selectedGrades).toEqual(["G5"]);
-    expect(narrowed.gradeScope).toEqual({ mode: "restricted", closedPackIds: [], openGradeIds: ["G5"] });
+    expect(narrowed.gradeScope).toEqual({ mode: "restricted", closedPackIds: ["yilin-g7"], openGradeIds: ["G5"] });
     expect(gradeGate(narrowed)).toBe("ready");
     const closed = setSelectedGrades(opened, []);
     expect(closed.selectedGrades).toEqual([]);
-    expect(closed.gradeScope).toEqual({ mode: "restricted", closedPackIds: ["elementary"], openGradeIds: [] });
+    expect(closed.gradeScope).toEqual({ mode: "restricted", closedPackIds: ["elementary", "yilin-g7"], openGradeIds: [] });
     expect(gradeGate(closed)).toBe("ask-parent");
     expect(wordsForGrades(closed.selectedGrades)).toEqual([]);
   });

@@ -4,7 +4,7 @@ import { defaultOpenGradeIds } from "../../domain/content/registry";
 import { uiLabel } from "../../domain/ui-label";
 import { needsGradeChoice, setSelectedGrades } from "../../domain/progress";
 import type { GradeBand } from "../../domain/types";
-import { cjkWrap } from "../layout";
+import { cjkWrap, gradeChipRow } from "../layout";
 import { probeEnter, probeNote } from "../probe";
 import { getSave, mutate } from "../session";
 import { FONT, listenKeys } from "../ui";
@@ -104,17 +104,20 @@ export class GradeScene extends Phaser.Scene {
       color: INK,
     });
     this.add.text(180, 248, migrating
-      ? "以前的存档没有年级。先选三到六年级里的一个或几个，再进村子。学堂和对战在选完之前打不开。"
-      : "新的冒险从选年级开始。三到六年级可以多选。选好以后再起名字。", {
+      ? "以前的存档没有年级。先选一个或几个年级，再进村子。学堂和对战在选完之前打不开。"
+      : "新的冒险从选年级开始。年级可以多选。选好以后再起名字。", {
       fontFamily: FONT,
       fontSize: "20px",
       color: INK,
       wordWrap: cjkWrap(900),
     });
     const bands = gradeBands();
+    const chips = gradeChipRow(bands.length, { left: 180, right: 1100, width: 160, gap: 16 });
     bands.forEach((grade, index) => {
+      const chip = chips[index];
+      if (!chip) return;
       const on = this.grades.includes(grade.id);
-      warmChip(this, 280 + index * 210, 360, grade.label, on, () => this.toggle(grade.id), { width: 190 });
+      warmChip(this, chip.x, 360, grade.label, on, () => this.toggle(grade.id), { width: chip.width });
     });
     const keys = bands.map((grade) => grade.id.replace(/\D/g, "")).filter((key) => key.length > 0);
     this.add.text(180, 420, keys.length > 0 ? `键盘 ${keys.join("、")} 切换年级。Enter 确认。` : "Enter 确认。", {

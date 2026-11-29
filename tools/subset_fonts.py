@@ -123,10 +123,10 @@ def main() -> None:
         (noto, core, OUT / "NotoSansSC-Bold-core.woff2", "wght=700", ascii_range, "core"),
         (kuaile, title, OUT / "ZCOOLKuaiLe-ui.woff2", None, ascii_range, "kuaile"),
     ]
-    for grade in (3, 4, 5, 6):
-        text = chars_of(f"charset_g{grade}.txt")
-        jobs.append((noto, text, OUT / f"NotoSansSC-Regular-g{grade}.woff2", "wght=400", "", f"g{grade}"))
-        jobs.append((noto, text, OUT / f"NotoSansSC-Bold-g{grade}.woff2", "wght=700", "", f"g{grade}"))
+    for name in ("g3", "g4", "g5", "g6", "g7", "g7b"):
+        text = chars_of(f"charset_{name}.txt")
+        jobs.append((noto, text, OUT / f"NotoSansSC-Regular-{name}.woff2", "wght=400", "", name))
+        jobs.append((noto, text, OUT / f"NotoSansSC-Bold-{name}.woff2", "wght=700", "", name))
     for src, text, dest, instance, unicodes, bucket in jobs:
         if not text and bucket.startswith("g"):
             fail(f"{bucket} charset is empty")
@@ -139,9 +139,9 @@ def main() -> None:
     css: list[str] = []
     for weight, file_name in (("400", "NotoSansSC-Regular-core.woff2"), ("700", "NotoSansSC-Bold-core.woff2")):
         css.append(face("Noto Sans SC", weight, file_name, css_range(sorted(cmap_of(OUT / file_name)))))
-    for grade in (3, 4, 5, 6):
+    for name in ("g3", "g4", "g5", "g6", "g7", "g7b"):
         for weight, stem in (("400", "Regular"), ("700", "Bold")):
-            file_name = f"NotoSansSC-{stem}-g{grade}.woff2"
+            file_name = f"NotoSansSC-{stem}-{name}.woff2"
             css.append(face("Noto Sans SC", weight, file_name, css_range(sorted(cmap_of(OUT / file_name)))))
     css.append(face("ZCOOL KuaiLe", "400", "ZCOOLKuaiLe-ui.woff2", css_range(sorted(cmap_of(OUT / "ZCOOLKuaiLe-ui.woff2")))))
     css.append(face("Nunito", "200 1000", "Nunito-latin.woff2", css_range(sorted(cmap_of(OUT / "Nunito-latin.woff2")))))

@@ -191,6 +191,7 @@ describe("short choice fill", () => {
     const hash = createHash("sha256");
     let examQuestions = 0;
     for (const exam of exams()) {
+      if (!exam.grade.startsWith("G")) continue;
       let save = fresh([exam.grade]);
       const ids = exam.chapters.flatMap((id) => gradeChapters(exam.grade).find((chapter) => chapter.id === id)?.wordIds ?? []);
       for (const id of ids) save = learnWord(save, id, new Date(1_700_000_000_000));

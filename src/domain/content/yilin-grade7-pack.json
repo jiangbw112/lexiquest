@@ -1,10 +1,10 @@
 {
   "id": "yilin-g7",
   "title": "译林七年级",
-  "enabled": false,
+  "enabled": true,
   "textbookId": null,
-  "wordList": null,
-  "chapterPlan": null,
+  "wordList": "yilin_g7_words_v1.json",
+  "chapterPlan": "yilin_g7_chapters_v1.json",
   "glossPairs": null,
   "sceneSetId": null,
   "grades": [
@@ -13,8 +13,8 @@
       "label": "七年级",
       "shortLabel": "七",
       "selectable": true,
-      "estimate": null,
-      "chapterCount": 0,
+      "estimate": 7,
+      "chapterCount": 31,
       "examSpellingCounter": null,
       "examArt": null
     }
@@ -23,8 +23,105 @@
     "gradesBlockEachOther": false,
     "inGrade": "previous-chapter-cleared"
   },
-  "exams": [],
+  "exams": [
+    {
+      "id": "exam_g7_s1_mid",
+      "kind": "mid",
+      "grade": "Y7",
+      "semester": 1,
+      "chapters": [
+        "yilin_g7_01",
+        "yilin_g7_02",
+        "yilin_g7_03",
+        "yilin_g7_04",
+        "yilin_g7_05",
+        "yilin_g7_06",
+        "yilin_g7_07",
+        "yilin_g7_08"
+      ],
+      "after": "yilin_g7_08",
+      "phases": 2
+    },
+    {
+      "id": "exam_g7_s1_final",
+      "kind": "final",
+      "grade": "Y7",
+      "semester": 1,
+      "chapters": [
+        "yilin_g7_01",
+        "yilin_g7_02",
+        "yilin_g7_03",
+        "yilin_g7_04",
+        "yilin_g7_05",
+        "yilin_g7_06",
+        "yilin_g7_07",
+        "yilin_g7_08",
+        "yilin_g7_09",
+        "yilin_g7_10",
+        "yilin_g7_11",
+        "yilin_g7_12",
+        "yilin_g7_13",
+        "yilin_g7_14",
+        "yilin_g7_15"
+      ],
+      "after": "yilin_g7_15",
+      "phases": 3
+    },
+    {
+      "id": "exam_g7_s2_mid",
+      "kind": "mid",
+      "grade": "Y7",
+      "semester": 2,
+      "chapters": [
+        "yilin_g7_16",
+        "yilin_g7_17",
+        "yilin_g7_18",
+        "yilin_g7_19",
+        "yilin_g7_20",
+        "yilin_g7_21",
+        "yilin_g7_22",
+        "yilin_g7_23"
+      ],
+      "after": "yilin_g7_23",
+      "phases": 2
+    },
+    {
+      "id": "exam_g7_s2_final",
+      "kind": "final",
+      "grade": "Y7",
+      "semester": 2,
+      "chapters": [
+        "yilin_g7_16",
+        "yilin_g7_17",
+        "yilin_g7_18",
+        "yilin_g7_19",
+        "yilin_g7_20",
+        "yilin_g7_21",
+        "yilin_g7_22",
+        "yilin_g7_23",
+        "yilin_g7_24",
+        "yilin_g7_25",
+        "yilin_g7_26",
+        "yilin_g7_27",
+        "yilin_g7_28",
+        "yilin_g7_29",
+        "yilin_g7_30",
+        "yilin_g7_31"
+      ],
+      "after": "yilin_g7_31",
+      "phases": 3
+    }
+  ],
   "graduation": null,
   "classUnlocks": [],
-  "chapterFile": null
+  "chapterFile": {
+    "keepsForestRecord": false,
+    "chaptersInFile": 31,
+    "stageCount": 5,
+    "minStageWords": 3,
+    "stageSwaps": 0,
+    "chapterWords": 831,
+    "migratedForestWords": 0,
+    "spellingExceptions": []
+  }
 }

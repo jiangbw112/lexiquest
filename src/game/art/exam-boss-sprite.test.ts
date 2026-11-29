@@ -146,8 +146,8 @@ describe("exam boss layers share one pivot", () => {
   });
 
   it("keeps every frame of every exam inside the view and off the answer plate", () => {
-    expect(exams().filter((exam) => exam.kind === "mid")).toHaveLength(7);
-    expect(exams().filter((exam) => exam.kind === "final")).toHaveLength(8);
+    expect(exams().filter((exam) => exam.kind === "mid")).toHaveLength(9);
+    expect(exams().filter((exam) => exam.kind === "final")).toHaveLength(10);
     for (const exam of exams()) {
       for (let phase = 1; phase <= exam.phases; phase += 1) {
         for (const pose of POSES) {

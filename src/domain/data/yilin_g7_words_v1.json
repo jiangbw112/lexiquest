@@ -1,0 +1,8246 @@
+{
+  "theme": "译林七年级",
+  "sample": false,
+  "words": [
+    {
+      "id": "y7:each other",
+      "word": "each other",
+      "meaning_zh": "互相",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:glad",
+      "word": "glad",
+      "meaning_zh": "高兴",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:go by",
+      "word": "go by",
+      "meaning_zh": "叫作，被称为",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:greet",
+      "word": "greet",
+      "meaning_zh": "和（某人）打招呼（或问好）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hobby",
+      "word": "hobby",
+      "meaning_zh": "业余爱好",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:introduce",
+      "word": "introduce",
+      "meaning_zh": "介绍",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:same",
+      "word": "same",
+      "meaning_zh": "同一的，相同的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:be full of",
+      "word": "be full of",
+      "meaning_zh": "满是…的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:be good at",
+      "word": "be good at",
+      "meaning_zh": "擅长…",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:be interested in",
+      "word": "be interested in",
+      "meaning_zh": "对…感兴趣",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:be ready to do sth",
+      "word": "be ready to do sth",
+      "meaning_zh": "愿意（或准备好）做某事",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:classmate",
+      "word": "classmate",
+      "meaning_zh": "同班同学",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:energy",
+      "word": "energy",
+      "meaning_zh": "精力，活力",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:friendly",
+      "word": "friendly",
+      "meaning_zh": "友好的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:full",
+      "word": "full",
+      "meaning_zh": "（有）大量的；满的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:grade",
+      "word": "grade",
+      "meaning_zh": "年级；等级",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:interested",
+      "word": "interested",
+      "meaning_zh": "感兴趣的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:other",
+      "word": "other",
+      "meaning_zh": "另外，其他",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron. & adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:polite",
+      "word": "polite",
+      "meaning_zh": "有礼貌的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:ready",
+      "word": "ready",
+      "meaning_zh": "愿意迅速做某事；准备好",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:slim",
+      "word": "slim",
+      "meaning_zh": "苗条的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:smart",
+      "word": "smart",
+      "meaning_zh": "聪明的；智能的衣冠楚楚的，衣着讲究的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj. adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:character",
+      "word": "character",
+      "meaning_zh": "性格",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:looks",
+      "word": "looks",
+      "meaning_zh": "相貌，容貌",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:both",
+      "word": "both",
+      "meaning_zh": "两个都",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron. & det.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:enjoy",
+      "word": "enjoy",
+      "meaning_zh": "享受…的乐趣，欣赏，喜爱",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:only",
+      "word": "only",
+      "meaning_zh": "只有，仅",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:pretty",
+      "word": "pretty",
+      "meaning_zh": "漂亮的，标致的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:shy",
+      "word": "shy",
+      "meaning_zh": "腼腆的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:chess",
+      "word": "chess",
+      "meaning_zh": "国际象棋",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:chinese chess",
+      "word": "Chinese chess",
+      "meaning_zh": "中国象棋",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:good luck",
+      "word": "good luck",
+      "meaning_zh": "祝成功，祝好运",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:luck",
+      "word": "luck",
+      "meaning_zh": "幸运，好运",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:match",
+      "word": "match",
+      "meaning_zh": "比赛般配，相配",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:stay",
+      "word": "stay",
+      "meaning_zh": "保持，继续是停留，逗留",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "linking v. vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:at the weekend",
+      "word": "at the weekend",
+      "meaning_zh": "在周末",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fun",
+      "word": "fun",
+      "meaning_zh": "有趣的，使人快乐的开心，乐趣，好玩的事",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj. n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:make friends with",
+      "word": "make friends with",
+      "meaning_zh": "与…交朋友",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:problem",
+      "word": "problem",
+      "meaning_zh": "数学题；难题，困难",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:weekend",
+      "word": "weekend",
+      "meaning_zh": "周末",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:all kinds of",
+      "word": "all kinds of",
+      "meaning_zh": "各种各样的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fit",
+      "word": "fit",
+      "meaning_zh": "健康的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:jogging",
+      "word": "jogging",
+      "meaning_zh": "慢跑（尤指锻炼）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:painting",
+      "word": "painting",
+      "meaning_zh": "绘画；画作",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:paper-cutting",
+      "word": "paper-cutting",
+      "meaning_zh": "剪纸",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:apart",
+      "word": "apart",
+      "meaning_zh": "分开",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:around",
+      "word": "around",
+      "meaning_zh": "围绕，环绕",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:change",
+      "word": "change",
+      "meaning_zh": "使不同，使变换改变，变化改变，变化",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. vi. n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:come true",
+      "word": "come true",
+      "meaning_zh": "实现，成为现实",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:dream",
+      "word": "dream",
+      "meaning_zh": "梦想；梦",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:endless",
+      "word": "endless",
+      "meaning_zh": "无穷无尽的，不计其数的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fix",
+      "word": "fix",
+      "meaning_zh": "修理；安装",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:life",
+      "word": "life",
+      "meaning_zh": "个人生活；生命",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:museum",
+      "word": "museum",
+      "meaning_zh": "博物馆",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:scientist",
+      "word": "scientist",
+      "meaning_zh": "科学家",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:take ... apart",
+      "word": "take ... apart",
+      "meaning_zh": "拆卸，拆开（机器等）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:thing",
+      "word": "thing",
+      "meaning_zh": "东西；事件",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:true",
+      "word": "true",
+      "meaning_zh": "真正的，实质的；确实的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:paint",
+      "word": "paint",
+      "meaning_zh": "用颜料画在…上刷油漆",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt. vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:club",
+      "word": "club",
+      "meaning_zh": "社团，俱乐部",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:each",
+      "word": "each",
+      "meaning_zh": "每个，各自",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "det., pron. & adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:geography",
+      "word": "geography",
+      "meaning_zh": "地理（学）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:join",
+      "word": "join",
+      "meaning_zh": "加入与…一道去",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi. vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:meeting",
+      "word": "meeting",
+      "meaning_zh": "集合，会面；会议",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:member",
+      "word": "member",
+      "meaning_zh": "成员",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:once",
+      "word": "once",
+      "meaning_zh": "一次",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:p.m.",
+      "word": "p.m.",
+      "meaning_zh": "下午",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "abbr.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:volleyball",
+      "word": "volleyball",
+      "meaning_zh": "排球运动",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:design",
+      "word": "design",
+      "meaning_zh": "设计设计",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:model",
+      "word": "model",
+      "meaning_zh": "模范，典型；模特儿",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:plan",
+      "word": "plan",
+      "meaning_zh": "打算；计划",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:questionnaire",
+      "word": "questionnaire",
+      "meaning_zh": "调查表，问卷",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:role",
+      "word": "role",
+      "meaning_zh": "角色",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:role model",
+      "word": "role model",
+      "meaning_zh": "楷模，行为榜样",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:skill",
+      "word": "skill",
+      "meaning_zh": "技能；技艺",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:sound",
+      "word": "sound",
+      "meaning_zh": "听起来好像",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "linking v.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:artist",
+      "word": "artist",
+      "meaning_zh": "艺术家，（尤指）画家",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:become",
+      "word": "become",
+      "meaning_zh": "成为，开始变得",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "linking v.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:designer",
+      "word": "designer",
+      "meaning_zh": "设计师",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:future",
+      "word": "future",
+      "meaning_zh": "未来",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hope",
+      "word": "hope",
+      "meaning_zh": "希望希望",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi. n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:in the future",
+      "word": "in the future",
+      "meaning_zh": "在未来",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:master",
+      "word": "master",
+      "meaning_zh": "能手；大师；师父",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:work",
+      "word": "work",
+      "meaning_zh": "作品，著作",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:would 'd",
+      "word": "would 'd",
+      "meaning_zh": "想（表示愿意、喜欢、不愿意等）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "modal v.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:would like",
+      "word": "would like",
+      "meaning_zh": "愿意，想要",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:as well",
+      "word": "as well",
+      "meaning_zh": "也",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bright",
+      "word": "bright",
+      "meaning_zh": "明亮的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:building",
+      "word": "building",
+      "meaning_zh": "楼房，建筑物",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:dining",
+      "word": "dining",
+      "meaning_zh": "吃饭",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:dining hall",
+      "word": "dining hall",
+      "meaning_zh": "食堂，餐厅",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:field",
+      "word": "field",
+      "meaning_zh": "运动场",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:gym",
+      "word": "gym",
+      "meaning_zh": "体育馆",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:hall",
+      "word": "hall",
+      "meaning_zh": "大厅，礼堂",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lab",
+      "word": "lab",
+      "meaning_zh": "实验室",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:modern",
+      "word": "modern",
+      "meaning_zh": "现代（化）的，先进的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:part",
+      "word": "part",
+      "meaning_zh": "部分",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:sports field",
+      "word": "sports field",
+      "meaning_zh": "体育场",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:board",
+      "word": "board",
+      "meaning_zh": "布告牌；木板",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:chat",
+      "word": "chat",
+      "meaning_zh": "闲聊",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:everyone",
+      "word": "everyone",
+      "meaning_zh": "所有人，每人，人人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:exciting",
+      "word": "exciting",
+      "meaning_zh": "令人激动的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:gate",
+      "word": "gate",
+      "meaning_zh": "大门",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:like",
+      "word": "like",
+      "meaning_zh": "例如；像",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:more",
+      "word": "more",
+      "meaning_zh": "更多的，更大的更；更多",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "det. & pron. adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:news",
+      "word": "news",
+      "meaning_zh": "新闻；消息",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:noticeboard",
+      "word": "noticeboard",
+      "meaning_zh": "布告板，告示牌",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:perfect",
+      "word": "perfect",
+      "meaning_zh": "完美的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:spend",
+      "word": "spend",
+      "meaning_zh": "度过，花（时间）花（钱）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:take place",
+      "word": "take place",
+      "meaning_zh": "进行，发生",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:trust",
+      "word": "trust",
+      "meaning_zh": "相信",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:really",
+      "word": "really",
+      "meaning_zh": "很，十分；真正地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:soon",
+      "word": "soon",
+      "meaning_zh": "很快，马上",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:teach",
+      "word": "teach",
+      "meaning_zh": "教（课程）讲授",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:team",
+      "word": "team",
+      "meaning_zh": "队；组",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:form teacher",
+      "word": "form teacher",
+      "meaning_zh": "班主任",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:show",
+      "word": "show",
+      "meaning_zh": "演出；展览；节目；音乐会",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:borrow",
+      "word": "borrow",
+      "meaning_zh": "借",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:different",
+      "word": "different",
+      "meaning_zh": "不同的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:fact",
+      "word": "fact",
+      "meaning_zh": "事实",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:grey",
+      "word": "grey",
+      "meaning_zh": "灰色的灰色",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj. n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:in fact",
+      "word": "in fact",
+      "meaning_zh": "确切地说；事实上",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:magazine",
+      "word": "magazine",
+      "meaning_zh": "杂志",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:newspaper",
+      "word": "newspaper",
+      "meaning_zh": "报纸",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:thousand",
+      "word": "thousand",
+      "meaning_zh": "一千",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "num.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:care",
+      "word": "care",
+      "meaning_zh": "关心",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:care about",
+      "word": "care about",
+      "meaning_zh": "关心",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:else",
+      "word": "else",
+      "meaning_zh": "其他的，别的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:event",
+      "word": "event",
+      "meaning_zh": "公开活动；发生的事情",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:large",
+      "word": "large",
+      "meaning_zh": "大的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:quite",
+      "word": "quite",
+      "meaning_zh": "相当；非常",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:special",
+      "word": "special",
+      "meaning_zh": "特殊的，特别的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:together",
+      "word": "together",
+      "meaning_zh": "在一起，共同",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:a little",
+      "word": "a little",
+      "meaning_zh": "一点，少量；少量的，一些",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:a.m.",
+      "word": "a.m.",
+      "meaning_zh": "上午",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "abbr.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:activity",
+      "word": "activity",
+      "meaning_zh": "活动",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:enjoy oneself",
+      "word": "enjoy oneself",
+      "meaning_zh": "玩得痛快，得到乐趣",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:get up",
+      "word": "get up",
+      "meaning_zh": "起床",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:homework",
+      "word": "homework",
+      "meaning_zh": "家庭作业",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:housework",
+      "word": "housework",
+      "meaning_zh": "家务劳动，家务事",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:jog",
+      "word": "jog",
+      "meaning_zh": "慢跑",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:myself",
+      "word": "myself",
+      "meaning_zh": "我自己；亲自",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:on weekdays",
+      "word": "on weekdays",
+      "meaning_zh": "在工作日",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:usually",
+      "word": "usually",
+      "meaning_zh": "通常地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:weekday",
+      "word": "weekday",
+      "meaning_zh": "周工作日",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:amazing",
+      "word": "amazing",
+      "meaning_zh": "令人大为惊奇的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:biology",
+      "word": "biology",
+      "meaning_zh": "生物学",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:field trip",
+      "word": "field trip",
+      "meaning_zh": "野外考察，实地考察",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:first",
+      "word": "first",
+      "meaning_zh": "第一；首先",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "det., ord. num. & adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:language",
+      "word": "language",
+      "meaning_zh": "语言",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:leave",
+      "word": "leave",
+      "meaning_zh": "离开让…留在某处；让…处于（某种状态等）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt. vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:leave for",
+      "word": "leave for",
+      "meaning_zh": "动身去，到…地方去",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:living",
+      "word": "living",
+      "meaning_zh": "活着的，活的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:nature",
+      "word": "nature",
+      "meaning_zh": "大自然；天性",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:pick",
+      "word": "pick",
+      "meaning_zh": "采，摘；挑选",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:practise",
+      "word": "practise",
+      "meaning_zh": "训练，练习",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:start",
+      "word": "start",
+      "meaning_zh": "（从…）开始开始，着手",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:term",
+      "word": "term",
+      "meaning_zh": "学期；期",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:trip",
+      "word": "trip",
+      "meaning_zh": "旅行",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:writer",
+      "word": "writer",
+      "meaning_zh": "作家",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:of course",
+      "word": "of course",
+      "meaning_zh": "当然",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:roller skate",
+      "word": "roller skate",
+      "meaning_zh": "滑旱冰，溜旱冰",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:seldom",
+      "word": "seldom",
+      "meaning_zh": "很少",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tennis",
+      "word": "tennis",
+      "meaning_zh": "网球运动",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:grow",
+      "word": "grow",
+      "meaning_zh": "（使）生长，发育",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tour",
+      "word": "tour",
+      "meaning_zh": "参观；旅行",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:video",
+      "word": "video",
+      "meaning_zh": "视频",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:website",
+      "word": "website",
+      "meaning_zh": "网站",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:area",
+      "word": "area",
+      "meaning_zh": "区域；面积；领域",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:better",
+      "word": "better",
+      "meaning_zh": "更好的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:duty",
+      "word": "duty",
+      "meaning_zh": "职责，任务；责任，义务",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:outside",
+      "word": "outside",
+      "meaning_zh": "在（向）外面",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:peace",
+      "word": "peace",
+      "meaning_zh": "平静；和平",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:quiet",
+      "word": "quiet",
+      "meaning_zh": "宁静，平静",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:take part in",
+      "word": "take part in",
+      "meaning_zh": "参加",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:teamwork",
+      "word": "teamwork",
+      "meaning_zh": "团队合作",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tiring",
+      "word": "tiring",
+      "meaning_zh": "累人的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bin",
+      "word": "bin",
+      "meaning_zh": "垃圾桶",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:empty",
+      "word": "empty",
+      "meaning_zh": "倒空，腾空",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:group",
+      "word": "group",
+      "meaning_zh": "组，群，批",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:something",
+      "word": "something",
+      "meaning_zh": "某事，某物",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:take care of",
+      "word": "take care of",
+      "meaning_zh": "照顾，照料",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:take turns",
+      "word": "take turns",
+      "meaning_zh": "轮流",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:through",
+      "word": "through",
+      "meaning_zh": "以，凭借；通过；穿过",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:turn",
+      "word": "turn",
+      "meaning_zh": "（依次轮到的）机会",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lifestyle",
+      "word": "lifestyle",
+      "meaning_zh": "生活方式",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:beef",
+      "word": "beef",
+      "meaning_zh": "牛肉",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:carrot",
+      "word": "carrot",
+      "meaning_zh": "胡萝卜",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:chocolate",
+      "word": "chocolate",
+      "meaning_zh": "巧克力",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cucumber",
+      "word": "cucumber",
+      "meaning_zh": "黄瓜",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:delicious",
+      "word": "delicious",
+      "meaning_zh": "美味的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:health",
+      "word": "health",
+      "meaning_zh": "健康",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:lemon",
+      "word": "lemon",
+      "meaning_zh": "柠檬",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:pepper",
+      "word": "pepper",
+      "meaning_zh": "甜椒；胡椒粉",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:pork",
+      "word": "pork",
+      "meaning_zh": "猪肉",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:snack",
+      "word": "snack",
+      "meaning_zh": "点心，小吃",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:sweet",
+      "word": "sweet",
+      "meaning_zh": "糖果；甜食甜的；可爱的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:watermelon",
+      "word": "watermelon",
+      "meaning_zh": "西瓜",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:diet",
+      "word": "diet",
+      "meaning_zh": "日常饮食",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:enough",
+      "word": "enough",
+      "meaning_zh": "足够（的）足够地；相当",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "det. & pron. adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:have a sweet tooth",
+      "word": "have a sweet tooth",
+      "meaning_zh": "爱吃甜食",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:homebody",
+      "word": "homebody",
+      "meaning_zh": "喜欢待在家里的人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:important",
+      "word": "important",
+      "meaning_zh": "重要的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:less",
+      "word": "less",
+      "meaning_zh": "较少的，更少的少，较少",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "det. & pron. adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:mutton",
+      "word": "mutton",
+      "meaning_zh": "羊肉",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:need",
+      "word": "need",
+      "meaning_zh": "需要需要的事物；需要",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:pancake",
+      "word": "pancake",
+      "meaning_zh": "烙饼，薄饼",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:stay up",
+      "word": "stay up",
+      "meaning_zh": "熬夜",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:sugar",
+      "word": "sugar",
+      "meaning_zh": "食糖",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tofu",
+      "word": "tofu",
+      "meaning_zh": "豆腐",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tooth",
+      "word": "tooth",
+      "meaning_zh": "牙，齿",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:unhealthy",
+      "word": "unhealthy",
+      "meaning_zh": "不健康的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:without",
+      "word": "without",
+      "meaning_zh": "没有",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bottle",
+      "word": "bottle",
+      "meaning_zh": "一瓶（的量）；瓶子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:bowl",
+      "word": "bowl",
+      "meaning_zh": "一碗（的量）；碗",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:carton",
+      "word": "carton",
+      "meaning_zh": "硬纸盒，塑料盒",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cheese",
+      "word": "cheese",
+      "meaning_zh": "奶酪",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:kilo",
+      "word": "kilo",
+      "meaning_zh": "千克，公斤",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:maybe",
+      "word": "maybe",
+      "meaning_zh": "也许；大概",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:packet",
+      "word": "packet",
+      "meaning_zh": "小袋；小包装纸袋",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:piece",
+      "word": "piece",
+      "meaning_zh": "块，片；（文艺作品等的）一篇（首／幅…等）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:salt",
+      "word": "salt",
+      "meaning_zh": "盐",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:almost",
+      "word": "almost",
+      "meaning_zh": "几乎",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:chip",
+      "word": "chip",
+      "meaning_zh": "炸薯条；炸薯片",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:smartphone",
+      "word": "smartphone",
+      "meaning_zh": "智能手机",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tablet",
+      "word": "tablet",
+      "meaning_zh": "平板电脑",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:than",
+      "word": "than",
+      "meaning_zh": "比",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep. & conj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:meal",
+      "word": "meal",
+      "meaning_zh": "一餐所吃的食物；一顿饭",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:miss",
+      "word": "miss",
+      "meaning_zh": "错过",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:point",
+      "word": "point",
+      "meaning_zh": "得分；要点；观点；地点",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:porridge",
+      "word": "porridge",
+      "meaning_zh": "粥；麦片粥",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:score",
+      "word": "score",
+      "meaning_zh": "分数，成绩；比分",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:whole",
+      "word": "whole",
+      "meaning_zh": "全部的；整个的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:most",
+      "word": "most",
+      "meaning_zh": "大多数，几乎所有最大，最多",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "det. & pron. adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:pie",
+      "word": "pie",
+      "meaning_zh": "馅饼",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:rest",
+      "word": "rest",
+      "meaning_zh": "休息时间剩余部分；其他",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:yogurt",
+      "word": "yogurt",
+      "meaning_zh": "酸奶",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:style",
+      "word": "style",
+      "meaning_zh": "样式；方式，作风",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:blouse",
+      "word": "blouse",
+      "meaning_zh": "女式衬衫",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:calm",
+      "word": "calm",
+      "meaning_zh": "镇静的，沉着的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:jacket",
+      "word": "jacket",
+      "meaning_zh": "夹克衫",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:jeans",
+      "word": "jeans",
+      "meaning_zh": "牛仔裤",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:scarf",
+      "word": "scarf",
+      "meaning_zh": "围巾",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:t-shirt",
+      "word": "T-shirt",
+      "meaning_zh": "T 恤衫",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:tie",
+      "word": "tie",
+      "meaning_zh": "领带",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:advice",
+      "word": "advice",
+      "meaning_zh": "建议",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:casual",
+      "word": "casual",
+      "meaning_zh": "非正式的，随便的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:choose",
+      "word": "choose",
+      "meaning_zh": "选择",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:could",
+      "word": "could",
+      "meaning_zh": "（礼貌地请求或征询许可）能，可以",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "modal v.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:dark",
+      "word": "dark",
+      "meaning_zh": "深色的；黑暗的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:depend",
+      "word": "depend",
+      "meaning_zh": "取决于",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:depend on",
+      "word": "depend on",
+      "meaning_zh": "取决于；依靠",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:example",
+      "word": "example",
+      "meaning_zh": "例子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fashion",
+      "word": "fashion",
+      "meaning_zh": "时装业；流行",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:for example",
+      "word": "for example",
+      "meaning_zh": "例如",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:formal",
+      "word": "formal",
+      "meaning_zh": "适合正式场合的，庄重的；正式的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mix",
+      "word": "mix",
+      "meaning_zh": "混合",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:purple",
+      "word": "purple",
+      "meaning_zh": "紫色紫色的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:similar",
+      "word": "similar",
+      "meaning_zh": "相似的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:skin",
+      "word": "skin",
+      "meaning_zh": "皮肤",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:stand out",
+      "word": "stand out",
+      "meaning_zh": "突出，显眼",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:such as",
+      "word": "such as",
+      "meaning_zh": "例如；诸如…之类",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:suit",
+      "word": "suit",
+      "meaning_zh": "套装，西服",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:suitable",
+      "word": "suitable",
+      "meaning_zh": "合适的，适宜的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:comfortable",
+      "word": "comfortable",
+      "meaning_zh": "舒适的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:date",
+      "word": "date",
+      "meaning_zh": "日期",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:primary",
+      "word": "primary",
+      "meaning_zh": "初等教育的，小学教育的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:belt",
+      "word": "belt",
+      "meaning_zh": "腰带，皮带",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:close-fitting",
+      "word": "close-fitting",
+      "meaning_zh": "紧身的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:country",
+      "word": "country",
+      "meaning_zh": "国家",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:culture",
+      "word": "culture",
+      "meaning_zh": "文化",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:festival",
+      "word": "festival",
+      "meaning_zh": "节日；节",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:history",
+      "word": "history",
+      "meaning_zh": "历史",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:just",
+      "word": "just",
+      "meaning_zh": "仅仅，只不过；正好",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:loose",
+      "word": "loose",
+      "meaning_zh": "宽松的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:popular",
+      "word": "popular",
+      "meaning_zh": "广受欢迎的；流行的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:traditional",
+      "word": "traditional",
+      "meaning_zh": "传统的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:type",
+      "word": "type",
+      "meaning_zh": "类型，种类",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:wedding",
+      "word": "wedding",
+      "meaning_zh": "婚礼",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:agree",
+      "word": "agree",
+      "meaning_zh": "同意",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:be made of",
+      "word": "be made of",
+      "meaning_zh": "由…制成",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cotton",
+      "word": "cotton",
+      "meaning_zh": "棉织物，棉布；棉花",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:feature",
+      "word": "feature",
+      "meaning_zh": "特点，特色",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:feel",
+      "word": "feel",
+      "meaning_zh": "摸起来",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "linking v.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:leather",
+      "word": "leather",
+      "meaning_zh": "皮革",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:material",
+      "word": "material",
+      "meaning_zh": "布料；材料，原料",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:silk",
+      "word": "silk",
+      "meaning_zh": "丝绸",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:smooth",
+      "word": "smooth",
+      "meaning_zh": "光滑的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:soft",
+      "word": "soft",
+      "meaning_zh": "软的，柔软的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:size",
+      "word": "size",
+      "meaning_zh": "尺码；大小",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:wise",
+      "word": "wise",
+      "meaning_zh": "明智的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:a set of",
+      "word": "a set of",
+      "meaning_zh": "一套，一副，一组",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:another",
+      "word": "another",
+      "meaning_zh": "另一，又一",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron. & det.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:baseball",
+      "word": "baseball",
+      "meaning_zh": "棒球运动；棒球",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:colourful",
+      "word": "colourful",
+      "meaning_zh": "五彩缤纷的；丰富多彩的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:dollar",
+      "word": "dollar",
+      "meaning_zh": "元（美国、加拿大、澳大利亚等国的货币单位）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:euro",
+      "word": "euro",
+      "meaning_zh": "欧元（欧盟中某些国家的货币单位）",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:inside",
+      "word": "inside",
+      "meaning_zh": "在（向）…里面",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:key",
+      "word": "key",
+      "meaning_zh": "钥匙",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:player",
+      "word": "player",
+      "meaning_zh": "运动员",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:pound",
+      "word": "pound",
+      "meaning_zh": "英镑（英国货币单位）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:protect",
+      "word": "protect",
+      "meaning_zh": "保护，防护",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:ring",
+      "word": "ring",
+      "meaning_zh": "环状物，圈形的东西",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:rouble",
+      "word": "rouble",
+      "meaning_zh": "卢布（俄罗斯货币单位）",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:russian",
+      "word": "Russian",
+      "meaning_zh": "俄罗斯（人）的，俄语的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:set",
+      "word": "set",
+      "meaning_zh": "一套，一副，一组（类似的东西）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:surprise",
+      "word": "surprise",
+      "meaning_zh": "令人惊奇的事情（或消息等）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:yen",
+      "word": "yen",
+      "meaning_zh": "日元（日本货币单位）",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:yuan",
+      "word": "yuan",
+      "meaning_zh": "元（中国货币单位）",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:account",
+      "word": "account",
+      "meaning_zh": "账户",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bank",
+      "word": "bank",
+      "meaning_zh": "银行",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:budget",
+      "word": "budget",
+      "meaning_zh": "预算",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cost",
+      "word": "cost",
+      "meaning_zh": "需付费，价钱为",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cover",
+      "word": "cover",
+      "meaning_zh": "足以支付，够付；覆盖",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:daily",
+      "word": "daily",
+      "meaning_zh": "每日的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:education",
+      "word": "education",
+      "meaning_zh": "教育",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:expensive",
+      "word": "expensive",
+      "meaning_zh": "昂贵的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:flat",
+      "word": "flat",
+      "meaning_zh": "〈英〉公寓",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:across",
+      "word": "across",
+      "meaning_zh": "在…对面；从…一边到另一边；遍及",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mall",
+      "word": "mall",
+      "meaning_zh": "购物商场",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:manage",
+      "word": "manage",
+      "meaning_zh": "明智地使用管理",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:pay",
+      "word": "pay",
+      "meaning_zh": "付款",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:pay for",
+      "word": "pay for",
+      "meaning_zh": "支付",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:per cent",
+      "word": "per cent",
+      "meaning_zh": "百分之…",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:rainy",
+      "word": "rainy",
+      "meaning_zh": "阴雨的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:save",
+      "word": "save",
+      "meaning_zh": "储蓄；节省",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:matter",
+      "word": "matter",
+      "meaning_zh": "要紧，有重大影响",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:notebook",
+      "word": "notebook",
+      "meaning_zh": "笔记本",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:pocket",
+      "word": "pocket",
+      "meaning_zh": "口袋",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:pocket money",
+      "word": "pocket money",
+      "meaning_zh": "零花钱",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:as",
+      "word": "as",
+      "meaning_zh": "作为，当作正如，如同",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep. conj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:away",
+      "word": "away",
+      "meaning_zh": "（时间或空间上）离开，在（某距离）处；去别处",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bookshop",
+      "word": "bookshop",
+      "meaning_zh": "书店",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:eraser",
+      "word": "eraser",
+      "meaning_zh": "〈美〉橡皮",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:present",
+      "word": "present",
+      "meaning_zh": "礼物",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:strawberry",
+      "word": "strawberry",
+      "meaning_zh": "草莓",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:coin",
+      "word": "coin",
+      "meaning_zh": "硬币",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:deal",
+      "word": "deal",
+      "meaning_zh": "交易",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:online",
+      "word": "online",
+      "meaning_zh": "在线上，在网上线上的，网上的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv. adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:shell",
+      "word": "shell",
+      "meaning_zh": "壳；骨架",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:grandparent",
+      "word": "grandparent",
+      "meaning_zh": "（外）祖父，（外）祖母",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:lucky",
+      "word": "lucky",
+      "meaning_zh": "带来好运的；幸运的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:lucky money",
+      "word": "lucky money",
+      "meaning_zh": "压岁钱",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:red packet",
+      "word": "red packet",
+      "meaning_zh": "红包",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:relative",
+      "word": "relative",
+      "meaning_zh": "亲戚",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:send",
+      "word": "send",
+      "meaning_zh": "发送",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:survey",
+      "word": "survey",
+      "meaning_zh": "民意调查；概述",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:beginning",
+      "word": "beginning",
+      "meaning_zh": "开头，开端",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:habit",
+      "word": "habit",
+      "meaning_zh": "习惯",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:in need",
+      "word": "in need",
+      "meaning_zh": "在贫困中，在困难中",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:celebrate",
+      "word": "celebrate",
+      "meaning_zh": "庆祝颂扬",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt. vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:christmas",
+      "word": "Christmas",
+      "meaning_zh": "圣诞节",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:dish",
+      "word": "dish",
+      "meaning_zh": "一道菜，菜肴",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:dragon",
+      "word": "dragon",
+      "meaning_zh": "龙",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:dragon boat",
+      "word": "dragon boat",
+      "meaning_zh": "龙舟",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:dumpling",
+      "word": "dumpling",
+      "meaning_zh": "汤团，饺子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:haggis",
+      "word": "haggis",
+      "meaning_zh": "哈吉斯（一种苏格兰美食）",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:poem",
+      "word": "poem",
+      "meaning_zh": "诗，韵文",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:poet",
+      "word": "poet",
+      "meaning_zh": "诗人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:race",
+      "word": "race",
+      "meaning_zh": "速度竞赛，赛跑",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:remember",
+      "word": "remember",
+      "meaning_zh": "纪念；记住",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:rice dumpling",
+      "word": "rice dumpling",
+      "meaning_zh": "粽子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:scottish",
+      "word": "Scottish",
+      "meaning_zh": "苏格兰（人）的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:ahead",
+      "word": "ahead",
+      "meaning_zh": "在前面，向前",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:block",
+      "word": "block",
+      "meaning_zh": "街区",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:carry",
+      "word": "carry",
+      "meaning_zh": "拿，提，搬；携带",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:doorstep",
+      "word": "doorstep",
+      "meaning_zh": "门阶",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:gentleman",
+      "word": "gentleman",
+      "meaning_zh": "先生；绅士",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:greek",
+      "word": "Greek",
+      "meaning_zh": "希腊（人）的，希腊语的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hang",
+      "word": "hang",
+      "meaning_zh": "悬挂",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:in the hope of",
+      "word": "in the hope of",
+      "meaning_zh": "希望",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:into",
+      "word": "into",
+      "meaning_zh": "进入，到…里面",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:lady",
+      "word": "lady",
+      "meaning_zh": "女士；淑女",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:midnight",
+      "word": "midnight",
+      "meaning_zh": "午夜",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:onion",
+      "word": "onion",
+      "meaning_zh": "洋葱",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:spread",
+      "word": "spread",
+      "meaning_zh": "使分散传播",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. vi. & vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:strike",
+      "word": "strike",
+      "meaning_zh": "敲，鸣，报时；撞击",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:suitcase",
+      "word": "suitcase",
+      "meaning_zh": "（旅行用的）手提箱",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:symbol",
+      "word": "symbol",
+      "meaning_zh": "象征；符号",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tradition",
+      "word": "tradition",
+      "meaning_zh": "传统",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:traveller",
+      "word": "traveller",
+      "meaning_zh": "旅行者，游客",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:wherever",
+      "word": "wherever",
+      "meaning_zh": "在任何地方",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "conj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lively",
+      "word": "lively",
+      "meaning_zh": "轻快的；生气勃勃的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:violin",
+      "word": "violin",
+      "meaning_zh": "小提琴",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:at the moment",
+      "word": "at the moment",
+      "meaning_zh": "现在，当时",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:moment",
+      "word": "moment",
+      "meaning_zh": "某个时刻；瞬间，片刻",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:spring roll",
+      "word": "spring roll",
+      "meaning_zh": "春卷",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tonight",
+      "word": "tonight",
+      "meaning_zh": "在今晚",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lantern",
+      "word": "lantern",
+      "meaning_zh": "灯笼",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:beauty",
+      "word": "beauty",
+      "meaning_zh": "美；美人",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:climb",
+      "word": "climb",
+      "meaning_zh": "攀登，爬",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:double",
+      "word": "double",
+      "meaning_zh": "双的；两倍的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:elder",
+      "word": "elder",
+      "meaning_zh": "长者，长辈",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:forever",
+      "word": "forever",
+      "meaning_zh": "永远",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mountain",
+      "word": "mountain",
+      "meaning_zh": "高山，山岳",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:natural",
+      "word": "natural",
+      "meaning_zh": "自然的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:respect",
+      "word": "respect",
+      "meaning_zh": "尊敬",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:decorate",
+      "word": "decorate",
+      "meaning_zh": "装饰",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:put up",
+      "word": "put up",
+      "meaning_zh": "张贴，挂起",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:spring festival couplets",
+      "word": "Spring Festival couplets",
+      "meaning_zh": "春联",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:beforehand",
+      "word": "beforehand",
+      "meaning_zh": "事先，预先",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:during",
+      "word": "during",
+      "meaning_zh": "在…期间",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:heart",
+      "word": "heart",
+      "meaning_zh": "内心；心脏",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:last",
+      "word": "last",
+      "meaning_zh": "持续",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:meaning",
+      "word": "meaning",
+      "meaning_zh": "意义，意思",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:prepare",
+      "word": "prepare",
+      "meaning_zh": "预备（饭菜）把…预备好",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:till",
+      "word": "till",
+      "meaning_zh": "到…时，直到…为止",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep. & conj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bedroom",
+      "word": "bedroom",
+      "meaning_zh": "卧室",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:cottage",
+      "word": "cottage",
+      "meaning_zh": "（尤指）村舍，小别墅",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:farmhouse",
+      "word": "farmhouse",
+      "meaning_zh": "农场住宅，农舍",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hundred",
+      "word": "hundred",
+      "meaning_zh": "许多，大量；一百",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "num.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mobile",
+      "word": "mobile",
+      "meaning_zh": "可移动的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mobile home",
+      "word": "mobile home",
+      "meaning_zh": "活动住房",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:own",
+      "word": "own",
+      "meaning_zh": "自己的，本人的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj. & pron.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:relaxing",
+      "word": "relaxing",
+      "meaning_zh": "令人放松的，轻松的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:study",
+      "word": "study",
+      "meaning_zh": "书房",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:town",
+      "word": "town",
+      "meaning_zh": "镇，市镇",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:town house",
+      "word": "town house",
+      "meaning_zh": "联排式住宅",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:west",
+      "word": "west",
+      "meaning_zh": "西部；西方的；向西",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n., adj. & adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:ahlan",
+      "word": "ahlan",
+      "meaning_zh": "你好（阿拉伯语问候语）",
+      "grade_est": 7,
+      "spelling": "none",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:balcony",
+      "word": "balcony",
+      "meaning_zh": "阳台",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:carpet",
+      "word": "carpet",
+      "meaning_zh": "地毯",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:collect",
+      "word": "collect",
+      "meaning_zh": "收集，采集",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hen",
+      "word": "hen",
+      "meaning_zh": "母鸡",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:living room",
+      "word": "living room",
+      "meaning_zh": "客厅，起居室",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:mile",
+      "word": "mile",
+      "meaning_zh": "英里",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:next to",
+      "word": "next to",
+      "meaning_zh": "紧邻，在…近旁",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:relax",
+      "word": "relax",
+      "meaning_zh": "放松，休息",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:south",
+      "word": "south",
+      "meaning_zh": "南部；南方的；向南",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n., adj. & adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:view",
+      "word": "view",
+      "meaning_zh": "风景；看法",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:village",
+      "word": "village",
+      "meaning_zh": "村庄，村镇",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:yard",
+      "word": "yard",
+      "meaning_zh": "院子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bbq",
+      "word": "BBQ",
+      "meaning_zh": "户外烧烤；烤架",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "abbr.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:firework",
+      "word": "firework",
+      "meaning_zh": "烟火，烟花",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:metre",
+      "word": "metre",
+      "meaning_zh": "米",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:million",
+      "word": "million",
+      "meaning_zh": "一百万",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "num.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:number",
+      "word": "number",
+      "meaning_zh": "号码；数字；数量",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:square",
+      "word": "square",
+      "meaning_zh": "平方正方形；广场",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj. n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:square metre",
+      "word": "square metre",
+      "meaning_zh": "平方米",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:zero",
+      "word": "zero",
+      "meaning_zh": "零",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "num.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:calendar",
+      "word": "calendar",
+      "meaning_zh": "历法；日历",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lunar calendar",
+      "word": "lunar calendar",
+      "meaning_zh": "农历，阴历",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bamboo",
+      "word": "bamboo",
+      "meaning_zh": "竹，竹子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:build",
+      "word": "build",
+      "meaning_zh": "建筑，建造",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:dry",
+      "word": "dry",
+      "meaning_zh": "干燥的，干的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:east",
+      "word": "east",
+      "meaning_zh": "东部；东方的；向东",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n., adj. & adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fishing",
+      "word": "fishing",
+      "meaning_zh": "钓鱼，捕鱼业 ( 或活动 )",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:grassland",
+      "word": "grassland",
+      "meaning_zh": "草原，草地，草场",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:ground floor",
+      "word": "ground floor",
+      "meaning_zh": "底层，一楼",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hold",
+      "word": "hold",
+      "meaning_zh": "承受住，坚持住",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hold up",
+      "word": "hold up",
+      "meaning_zh": "支撑得住",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:north",
+      "word": "north",
+      "meaning_zh": "北部；北方的；向北",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n., adj. & adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:ride",
+      "word": "ride",
+      "meaning_zh": "骑；驾驶；搭乘",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:seagrass",
+      "word": "seagrass",
+      "meaning_zh": "海草",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:seaside",
+      "word": "seaside",
+      "meaning_zh": "海边，海滨",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:south-west",
+      "word": "south-west",
+      "meaning_zh": "西南方；西南方的；向西南方",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n., adj. & adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:stone",
+      "word": "stone",
+      "meaning_zh": "石头；石块",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:tent",
+      "word": "tent",
+      "meaning_zh": "帐篷",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:wind",
+      "word": "wind",
+      "meaning_zh": "风，气流",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:wood",
+      "word": "wood",
+      "meaning_zh": "木，木头",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:bathroom",
+      "word": "bathroom",
+      "meaning_zh": "浴室；〈美〉卫生间",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:centre",
+      "word": "centre",
+      "meaning_zh": "（市镇的）中心区；中心",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:sky",
+      "word": "sky",
+      "meaning_zh": "天空",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:smell",
+      "word": "smell",
+      "meaning_zh": "闻，嗅（气味）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:neighbourhood",
+      "word": "neighbourhood",
+      "meaning_zh": "街区；邻近的地方",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:community",
+      "word": "community",
+      "meaning_zh": "社区",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:from time to time",
+      "word": "from time to time",
+      "meaning_zh": "偶尔，不时",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:law",
+      "word": "law",
+      "meaning_zh": "法律，法规；规则",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lawyer",
+      "word": "lawyer",
+      "meaning_zh": "律师",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:neighbour",
+      "word": "neighbour",
+      "meaning_zh": "邻居",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:officer",
+      "word": "officer",
+      "meaning_zh": "高级职员，官员",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:police officer",
+      "word": "police officer",
+      "meaning_zh": "警察，警员",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:police station",
+      "word": "police station",
+      "meaning_zh": "警察局，派出所",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:restaurant",
+      "word": "restaurant",
+      "meaning_zh": "餐厅，餐馆",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:station",
+      "word": "station",
+      "meaning_zh": "站，所，局",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:anyone",
+      "word": "anyone",
+      "meaning_zh": "任何人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:be willing to do sth",
+      "word": "be willing to do sth",
+      "meaning_zh": "乐意做某事",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:broken",
+      "word": "broken",
+      "meaning_zh": "出了毛病的，破损的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:check",
+      "word": "check",
+      "meaning_zh": "检查，核查",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:college",
+      "word": "college",
+      "meaning_zh": "学院；〈美〉大学",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:engineer",
+      "word": "engineer",
+      "meaning_zh": "工程师",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:laptop",
+      "word": "laptop",
+      "meaning_zh": "笔记本电脑",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:repair",
+      "word": "repair",
+      "meaning_zh": "修理",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:someone",
+      "word": "someone",
+      "meaning_zh": "某人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:such",
+      "word": "such",
+      "meaning_zh": "如此；这样的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "det. & pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tidy",
+      "word": "tidy",
+      "meaning_zh": "使整洁，整理",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:volunteer",
+      "word": "volunteer",
+      "meaning_zh": "志愿者自愿做，义务做，无偿做",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. vi. & vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:willing",
+      "word": "willing",
+      "meaning_zh": "愿意，乐意",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:any time",
+      "word": "any time",
+      "meaning_zh": "在任何时候",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bench",
+      "word": "bench",
+      "meaning_zh": "长椅",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:if",
+      "word": "if",
+      "meaning_zh": "如果是否",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "conj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:pick up",
+      "word": "pick up",
+      "meaning_zh": "捡起，拾起",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:rubbish",
+      "word": "rubbish",
+      "meaning_zh": "垃圾，废弃物",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:anything",
+      "word": "anything",
+      "meaning_zh": "任何事物",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:exchange",
+      "word": "exchange",
+      "meaning_zh": "交流",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:exchange student",
+      "word": "exchange student",
+      "meaning_zh": "交换生",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:in a hurry",
+      "word": "in a hurry",
+      "meaning_zh": "匆忙",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:invite",
+      "word": "invite",
+      "meaning_zh": "邀请",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:able",
+      "word": "able",
+      "meaning_zh": "能够",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:below",
+      "word": "below",
+      "meaning_zh": "在（或到）下面在（或到）…下面",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv. prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:deal with",
+      "word": "deal with",
+      "meaning_zh": "处理，应付",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fever",
+      "word": "fever",
+      "meaning_zh": "发烧；狂热",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:fridge",
+      "word": "fridge",
+      "meaning_zh": "冰箱",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:information",
+      "word": "information",
+      "meaning_zh": "信息，消息",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:machine",
+      "word": "machine",
+      "meaning_zh": "机器，机械装置",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:notice",
+      "word": "notice",
+      "meaning_zh": "通知留意",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. vt. & vi. vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:sore",
+      "word": "sore",
+      "meaning_zh": "（发炎）疼痛的，酸痛的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:throat",
+      "word": "throat",
+      "meaning_zh": "咽喉，喉咙",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:trouble",
+      "word": "trouble",
+      "meaning_zh": "问题，困难；麻烦",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:washing machine",
+      "word": "washing machine",
+      "meaning_zh": "洗衣机",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:wonder",
+      "word": "wonder",
+      "meaning_zh": "琢磨，想知道奇迹，奇观；惊奇",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi. n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:post",
+      "word": "post",
+      "meaning_zh": "发布；邮寄",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:raise",
+      "word": "raise",
+      "meaning_zh": "筹募",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:give away",
+      "word": "give away",
+      "meaning_zh": "赠送；分发",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:organize",
+      "word": "organize",
+      "meaning_zh": "组织；安排",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:attract",
+      "word": "attract",
+      "meaning_zh": "招引；吸引",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:kilometre",
+      "word": "kilometre",
+      "meaning_zh": "千米",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:object",
+      "word": "object",
+      "meaning_zh": "物品，东西",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:olympic",
+      "word": "Olympic",
+      "meaning_zh": "奥林匹克运动会的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:past",
+      "word": "past",
+      "meaning_zh": "过去",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:shall",
+      "word": "shall",
+      "meaning_zh": "（表示提出或征求意见）将要，将会",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "modal v.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:ancient",
+      "word": "ancient",
+      "meaning_zh": "古代的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:be well worth",
+      "word": "be well worth",
+      "meaning_zh": "很值得",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:capital",
+      "word": "capital",
+      "meaning_zh": "首都，首府",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:courtyard",
+      "word": "courtyard",
+      "meaning_zh": "庭院，天井",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:emperor",
+      "word": "emperor",
+      "meaning_zh": "皇帝",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:flag",
+      "word": "flag",
+      "meaning_zh": "旗",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:local",
+      "word": "local",
+      "meaning_zh": "当地的，地方的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:national",
+      "word": "national",
+      "meaning_zh": "国家的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:opera",
+      "word": "opera",
+      "meaning_zh": "歌剧",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:palace",
+      "word": "palace",
+      "meaning_zh": "宫殿",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:raising",
+      "word": "raising",
+      "meaning_zh": "升高；增加",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:show sb around",
+      "word": "show sb around",
+      "meaning_zh": "领某人参观",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:side",
+      "word": "side",
+      "meaning_zh": "一侧，一边",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:taste",
+      "word": "taste",
+      "meaning_zh": "体验，尝试；味道有…味道尝，品；吃，喝",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. linking v. vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:theatre",
+      "word": "theatre",
+      "meaning_zh": "戏院，剧场",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:treasure",
+      "word": "treasure",
+      "meaning_zh": "珍宝，珍品；财富",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:visitor",
+      "word": "visitor",
+      "meaning_zh": "游客，来访者",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:worth",
+      "word": "worth",
+      "meaning_zh": "值得，有价值；值…钱",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:form",
+      "word": "form",
+      "meaning_zh": "类型，种类；形式（使）出现，产生",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. vi. & vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:interest",
+      "word": "interest",
+      "meaning_zh": "吸引力，趣味；兴趣",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:place of interest",
+      "word": "place of interest",
+      "meaning_zh": "名胜",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:date from",
+      "word": "date from",
+      "meaning_zh": "追溯到，始于",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:stadium",
+      "word": "stadium",
+      "meaning_zh": "体育场，运动场",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:above",
+      "word": "above",
+      "meaning_zh": "在（或向）…上面在（或向）上面",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep. adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cage",
+      "word": "cage",
+      "meaning_zh": "笼子",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:leaf",
+      "word": "leaf",
+      "meaning_zh": "叶子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:lie",
+      "word": "lie",
+      "meaning_zh": "躺，平卧；位于",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:roof",
+      "word": "roof",
+      "meaning_zh": "屋顶",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:sandwich",
+      "word": "sandwich",
+      "meaning_zh": "三明治",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:shopkeeper",
+      "word": "shopkeeper",
+      "meaning_zh": "店主",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:smile",
+      "word": "smile",
+      "meaning_zh": "微笑微笑着说微笑，笑容",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. vt. n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:wave",
+      "word": "wave",
+      "meaning_zh": "飘动，摇晃",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:golden",
+      "word": "golden",
+      "meaning_zh": "金色的；美好的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:high",
+      "word": "high",
+      "meaning_zh": "有某高度的；高的高",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj. adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:row",
+      "word": "row",
+      "meaning_zh": "划 ( 船 )",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:shape",
+      "word": "shape",
+      "meaning_zh": "形状",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:along",
+      "word": "along",
+      "meaning_zh": "沿着",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:fantastic",
+      "word": "fantastic",
+      "meaning_zh": "极好的，了不起的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fish and chips",
+      "word": "fish and chips",
+      "meaning_zh": "炸鱼薯条",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:recommend",
+      "word": "recommend",
+      "meaning_zh": "推荐；建议",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:sunset",
+      "word": "sunset",
+      "meaning_zh": "日落，傍晚",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:tower",
+      "word": "tower",
+      "meaning_zh": "塔",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:british",
+      "word": "British",
+      "meaning_zh": "英国（人）的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:end",
+      "word": "end",
+      "meaning_zh": "终止，结尾；尽头",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:everything",
+      "word": "everything",
+      "meaning_zh": "一切，每件事",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:seem",
+      "word": "seem",
+      "meaning_zh": "似乎，看起来",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "linking v.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tool",
+      "word": "tool",
+      "meaning_zh": "工具",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:folk",
+      "word": "folk",
+      "meaning_zh": "传统民间的，民俗的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:carve",
+      "word": "carve",
+      "meaning_zh": "雕刻",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:china",
+      "word": "china",
+      "meaning_zh": "瓷器",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:clay",
+      "word": "clay",
+      "meaning_zh": "黏土，陶土",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:craft",
+      "word": "craft",
+      "meaning_zh": "手艺，工艺",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:even",
+      "word": "even",
+      "meaning_zh": "甚至，即使",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:scene",
+      "word": "scene",
+      "meaning_zh": "场面；现场；（戏剧等的）场",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:teapot",
+      "word": "teapot",
+      "meaning_zh": "茶壶",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:woodcarving",
+      "word": "woodcarving",
+      "meaning_zh": "木雕，木雕品",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:add",
+      "word": "add",
+      "meaning_zh": "补充说；添加",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:alive",
+      "word": "alive",
+      "meaning_zh": "活着；有活力",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:couple",
+      "word": "couple",
+      "meaning_zh": "夫妇",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:express",
+      "word": "express",
+      "meaning_zh": "表达，表示",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hand",
+      "word": "hand",
+      "meaning_zh": "交，递，给",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:happiness",
+      "word": "happiness",
+      "meaning_zh": "幸福，快乐",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:knife",
+      "word": "knife",
+      "meaning_zh": "刀",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:landscape",
+      "word": "landscape",
+      "meaning_zh": "景色；风景画",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mean",
+      "word": "mean",
+      "meaning_zh": "表示…的意思；意味着",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:paper-cut",
+      "word": "paper-cut",
+      "meaning_zh": "剪纸（作品）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:practice",
+      "word": "practice",
+      "meaning_zh": "练习，训练",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:quickly",
+      "word": "quickly",
+      "meaning_zh": "迅速地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:scissors",
+      "word": "scissors",
+      "meaning_zh": "剪刀",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:warmth",
+      "word": "warmth",
+      "meaning_zh": "温暖",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:still",
+      "word": "still",
+      "meaning_zh": "还是，仍然",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:chinese knot",
+      "word": "Chinese knot",
+      "meaning_zh": "中国结",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hers",
+      "word": "hers",
+      "meaning_zh": "她的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:his",
+      "word": "his",
+      "meaning_zh": "他的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:mine",
+      "word": "mine",
+      "meaning_zh": "我的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:ours",
+      "word": "ours",
+      "meaning_zh": "我们的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:postcard",
+      "word": "postcard",
+      "meaning_zh": "明信片",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:theirs",
+      "word": "theirs",
+      "meaning_zh": "他们（她们，它们）的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:yours",
+      "word": "yours",
+      "meaning_zh": "你的，您的，你们的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:figure",
+      "word": "figure",
+      "meaning_zh": "（人或动物的）雕像，塑像",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mould",
+      "word": "mould",
+      "meaning_zh": "模具",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:outdoor",
+      "word": "outdoor",
+      "meaning_zh": "室外的，户外的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:simple",
+      "word": "simple",
+      "meaning_zh": "简单的；简朴的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:basic",
+      "word": "basic",
+      "meaning_zh": "基本的；初级的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:craftsperson",
+      "word": "craftsperson",
+      "meaning_zh": "工匠，手艺人",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:creative",
+      "word": "creative",
+      "meaning_zh": "有创造力的；创造性的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cultural",
+      "word": "cultural",
+      "meaning_zh": "文化的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:everyday",
+      "word": "everyday",
+      "meaning_zh": "日常的，每天的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:handicraft",
+      "word": "handicraft",
+      "meaning_zh": "手工艺品；手工艺",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:ordinary",
+      "word": "ordinary",
+      "meaning_zh": "普通的，平常的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:spirit",
+      "word": "spirit",
+      "meaning_zh": "精神",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:value",
+      "word": "value",
+      "meaning_zh": "价值",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:among",
+      "word": "among",
+      "meaning_zh": "在…中，…之一",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:inkstick",
+      "word": "inkstick",
+      "meaning_zh": "墨（条）",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:itself",
+      "word": "itself",
+      "meaning_zh": "它本身",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:largely",
+      "word": "largely",
+      "meaning_zh": "主要地，在很大程度上",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:main",
+      "word": "main",
+      "meaning_zh": "主要的，最重要的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:painter",
+      "word": "painter",
+      "meaning_zh": "画家",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:pine",
+      "word": "pine",
+      "meaning_zh": "松木；松树",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:quality",
+      "word": "quality",
+      "meaning_zh": "品质，质量；人品，素质",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:ant",
+      "word": "ant",
+      "meaning_zh": "蚂蚁",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:awake",
+      "word": "awake",
+      "meaning_zh": "醒着",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bat",
+      "word": "bat",
+      "meaning_zh": "蝙蝠",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:butterfly",
+      "word": "butterfly",
+      "meaning_zh": "蝴蝶",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:gram",
+      "word": "gram",
+      "meaning_zh": "克",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hole",
+      "word": "hole",
+      "meaning_zh": "孔，洞",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:honey",
+      "word": "honey",
+      "meaning_zh": "蜂蜜",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:insect",
+      "word": "insect",
+      "meaning_zh": "昆虫",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lift",
+      "word": "lift",
+      "meaning_zh": "举起",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:snail",
+      "word": "snail",
+      "meaning_zh": "蜗牛",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:times",
+      "word": "times",
+      "meaning_zh": "倍",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:up to",
+      "word": "up to",
+      "meaning_zh": "达到（某数量、程度等）至多有",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:weight",
+      "word": "weight",
+      "meaning_zh": "重量",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:wing",
+      "word": "wing",
+      "meaning_zh": "翅膀，翼",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:worker",
+      "word": "worker",
+      "meaning_zh": "工蜂；工人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bite",
+      "word": "bite",
+      "meaning_zh": "咬",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vi. & vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fight",
+      "word": "fight",
+      "meaning_zh": "打架",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:forget",
+      "word": "forget",
+      "meaning_zh": "忘记做；遗忘",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fur",
+      "word": "fur",
+      "meaning_zh": "动物的）软毛；毛皮",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lonely",
+      "word": "lonely",
+      "meaning_zh": "孤独的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:look after",
+      "word": "look after",
+      "meaning_zh": "照料",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:purr",
+      "word": "purr",
+      "meaning_zh": "（猫）发出呼噜声",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:stick",
+      "word": "stick",
+      "meaning_zh": "枝条",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:trick",
+      "word": "trick",
+      "meaning_zh": "把戏",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:alone",
+      "word": "alone",
+      "meaning_zh": "独自；单独",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv. & adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:parrot",
+      "word": "parrot",
+      "meaning_zh": "鹦鹉",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:corner",
+      "word": "corner",
+      "meaning_zh": "角落，墙角；街角",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:afraid",
+      "word": "afraid",
+      "meaning_zh": "担心；害怕，恐惧",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:goldfish",
+      "word": "goldfish",
+      "meaning_zh": "金鱼",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:touch",
+      "word": "touch",
+      "meaning_zh": "触摸，碰",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:allow",
+      "word": "allow",
+      "meaning_zh": "使可能；允许",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:bone",
+      "word": "bone",
+      "meaning_zh": "骨头",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:echo",
+      "word": "echo",
+      "meaning_zh": "回声",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:giraffe",
+      "word": "giraffe",
+      "meaning_zh": "长颈鹿",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:human",
+      "word": "human",
+      "meaning_zh": "人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:neck",
+      "word": "neck",
+      "meaning_zh": "颈，脖子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:radar",
+      "word": "radar",
+      "meaning_zh": "雷达",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:safely",
+      "word": "safely",
+      "meaning_zh": "安全地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:snake",
+      "word": "snake",
+      "meaning_zh": "蛇",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:tip",
+      "word": "tip",
+      "meaning_zh": "实用的提示",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:care for",
+      "word": "care for",
+      "meaning_zh": "照料",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cheer",
+      "word": "cheer",
+      "meaning_zh": "鼓舞欢呼，加油",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:cheer (sb) up",
+      "word": "cheer (sb) up",
+      "meaning_zh": "（使）变得高兴，振奋起来",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:correct",
+      "word": "correct",
+      "meaning_zh": "正确的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:guinea pig",
+      "word": "guinea pig",
+      "meaning_zh": "天竺鼠",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:hard-working",
+      "word": "hard-working",
+      "meaning_zh": "辛勤的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:relationship",
+      "word": "relationship",
+      "meaning_zh": "关系",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:round",
+      "word": "round",
+      "meaning_zh": "圆形的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:useful",
+      "word": "useful",
+      "meaning_zh": "有用的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:down",
+      "word": "down",
+      "meaning_zh": "沮丧，情绪低落",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:loud",
+      "word": "loud",
+      "meaning_zh": "大声的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:name",
+      "word": "name",
+      "meaning_zh": "命名",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:noise",
+      "word": "noise",
+      "meaning_zh": "声音，噪声",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:desert",
+      "word": "desert",
+      "meaning_zh": "沙漠，荒漠",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:forest",
+      "word": "forest",
+      "meaning_zh": "森林",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:ground",
+      "word": "ground",
+      "meaning_zh": "地面",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:land",
+      "word": "land",
+      "meaning_zh": "陆地；土地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:ocean",
+      "word": "ocean",
+      "meaning_zh": "海洋",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:plain",
+      "word": "plain",
+      "meaning_zh": "平原",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:rise",
+      "word": "rise",
+      "meaning_zh": "发源；上升，提高上升；增强；提高",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:rock",
+      "word": "rock",
+      "meaning_zh": "岩石",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:surface",
+      "word": "surface",
+      "meaning_zh": "地面；表面",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:a few",
+      "word": "a few",
+      "meaning_zh": "有些，几个",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:breathe",
+      "word": "breathe",
+      "meaning_zh": "呼吸",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:conditions",
+      "word": "conditions",
+      "meaning_zh": "环境，条件",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:destroy",
+      "word": "destroy",
+      "meaning_zh": "破坏，摧毁",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:farming",
+      "word": "farming",
+      "meaning_zh": "耕种，务农",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:flood",
+      "word": "flood",
+      "meaning_zh": "（河水等）泛滥，淹没洪水",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:fresh",
+      "word": "fresh",
+      "meaning_zh": "淡的，无盐的；新鲜的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:huge",
+      "word": "huge",
+      "meaning_zh": "巨大的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mostly",
+      "word": "mostly",
+      "meaning_zh": "主要地，通常",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:nobody",
+      "word": "nobody",
+      "meaning_zh": "没有人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:nothing",
+      "word": "nothing",
+      "meaning_zh": "没有什么",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:oxygen",
+      "word": "oxygen",
+      "meaning_zh": "氧，氧气",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:planet",
+      "word": "planet",
+      "meaning_zh": "行星",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:powerful",
+      "word": "powerful",
+      "meaning_zh": "力量大的；有影响力的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:produce",
+      "word": "produce",
+      "meaning_zh": "生产",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:sand",
+      "word": "sand",
+      "meaning_zh": "沙，沙子",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:survive",
+      "word": "survive",
+      "meaning_zh": "生存，存活",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:arctic char",
+      "word": "Arctic char",
+      "meaning_zh": "北极红点鲑",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:northern",
+      "word": "northern",
+      "meaning_zh": "北方的，北部的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:camp",
+      "word": "camp",
+      "meaning_zh": "露营",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:campfire",
+      "word": "campfire",
+      "meaning_zh": "篝火，营火",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:camping",
+      "word": "camping",
+      "meaning_zh": "露营（活动）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:corn",
+      "word": "corn",
+      "meaning_zh": "谷物；〈美〉玉米",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:landform",
+      "word": "landform",
+      "meaning_zh": "地貌，地形",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:north-west",
+      "word": "north-west",
+      "meaning_zh": "西北方的；西北部；向西北",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj., n. & adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:power",
+      "word": "power",
+      "meaning_zh": "力量；电力供应",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:rainforest",
+      "word": "rainforest",
+      "meaning_zh": "（热带）雨林",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:sandstone",
+      "word": "sandstone",
+      "meaning_zh": "砂岩",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:strange",
+      "word": "strange",
+      "meaning_zh": "奇怪的；陌生的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:treat",
+      "word": "treat",
+      "meaning_zh": "乐事，款待",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:unusual",
+      "word": "unusual",
+      "meaning_zh": "不寻常的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:waterfall",
+      "word": "waterfall",
+      "meaning_zh": "瀑布",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:cloud",
+      "word": "cloud",
+      "meaning_zh": "云，云彩",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:sunrise",
+      "word": "sunrise",
+      "meaning_zh": "日出",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:cable car",
+      "word": "cable car",
+      "meaning_zh": "缆车",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:overnight",
+      "word": "overnight",
+      "meaning_zh": "在晚上；一夜之间",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:path",
+      "word": "path",
+      "meaning_zh": "小路，小径",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:several",
+      "word": "several",
+      "meaning_zh": "几个，一些",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "det. & pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:step",
+      "word": "step",
+      "meaning_zh": "台阶，梯级；脚步声；步骤",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:wonderland",
+      "word": "wonderland",
+      "meaning_zh": "非常奇妙的地方；（童话中的）仙境，奇境",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:balance",
+      "word": "balance",
+      "meaning_zh": "平衡能力；平衡",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:break",
+      "word": "break",
+      "meaning_zh": "间断，暂停；休息",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cycling",
+      "word": "cycling",
+      "meaning_zh": "骑自行车运动（或活动）",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:horse riding",
+      "word": "horse riding",
+      "meaning_zh": "骑马",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:might",
+      "word": "might",
+      "meaning_zh": "可能",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "modal v.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:on one's own",
+      "word": "on one's own",
+      "meaning_zh": "独自；独立地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:skating",
+      "word": "skating",
+      "meaning_zh": "滑冰，溜冰",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:skiing",
+      "word": "skiing",
+      "meaning_zh": "滑雪（运动）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:take a break",
+      "word": "take a break",
+      "meaning_zh": "休息一会儿",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:would",
+      "word": "would",
+      "meaning_zh": "将会，就会",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "modal v.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:app",
+      "word": "app",
+      "meaning_zh": "应用软件",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:arrive",
+      "word": "arrive",
+      "meaning_zh": "到达",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:be proud of",
+      "word": "be proud of",
+      "meaning_zh": "为…感到骄傲",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:countryside",
+      "word": "countryside",
+      "meaning_zh": "农村，乡村",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:cycle",
+      "word": "cycle",
+      "meaning_zh": "骑自行车",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:detail",
+      "word": "detail",
+      "meaning_zh": "具体情况；细节",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:enjoyable",
+      "word": "enjoyable",
+      "meaning_zh": "令人愉快的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:experience",
+      "word": "experience",
+      "meaning_zh": "( 一次 ) 经历；经验",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:find out",
+      "word": "find out",
+      "meaning_zh": "查明，弄清（情况）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:follow",
+      "word": "follow",
+      "meaning_zh": "遵循跟随",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. vt. & vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:lost",
+      "word": "lost",
+      "meaning_zh": "迷路的；丢失的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:luckily",
+      "word": "luckily",
+      "meaning_zh": "幸好，幸运地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:none",
+      "word": "none",
+      "meaning_zh": "没有一个",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:proud",
+      "word": "proud",
+      "meaning_zh": "自豪的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:set off",
+      "word": "set off",
+      "meaning_zh": "出发",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:worried",
+      "word": "worried",
+      "meaning_zh": "担心的，发愁的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:hiking",
+      "word": "hiking",
+      "meaning_zh": "远足，徒步旅行",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:later",
+      "word": "later",
+      "meaning_zh": "后来，随后",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:noon",
+      "word": "noon",
+      "meaning_zh": "正午，中午",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:at first",
+      "word": "at first",
+      "meaning_zh": "起初",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:little by little",
+      "word": "little by little",
+      "meaning_zh": "缓慢地，逐渐地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:skate",
+      "word": "skate",
+      "meaning_zh": "（旱）冰鞋",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:because of",
+      "word": "because of",
+      "meaning_zh": "因为",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:campsite",
+      "word": "campsite",
+      "meaning_zh": "野营地",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:childhood",
+      "word": "childhood",
+      "meaning_zh": "童年，幼年",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:picnic",
+      "word": "picnic",
+      "meaning_zh": "野餐",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:relaxed",
+      "word": "relaxed",
+      "meaning_zh": "放松的，冷静的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:while",
+      "word": "while",
+      "meaning_zh": "一段时间，一会儿在…期间，与…同时",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n. conj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:asleep",
+      "word": "asleep",
+      "meaning_zh": "睡着",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:camper",
+      "word": "camper",
+      "meaning_zh": "露营者",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:chance",
+      "word": "chance",
+      "meaning_zh": "机会；可能性",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:ever",
+      "word": "ever",
+      "meaning_zh": "在任何时候；曾经",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:fall",
+      "word": "fall",
+      "meaning_zh": "进入（某状态）落下，掉落；倒下",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:first-time",
+      "word": "first-time",
+      "meaning_zh": "首次的，第一次的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:focus",
+      "word": "focus",
+      "meaning_zh": "集中（注意力、精力等于）聚焦（于）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt. vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:medicine",
+      "word": "medicine",
+      "meaning_zh": "药物；医学",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:mind",
+      "word": "mind",
+      "meaning_zh": "头脑；思考能力；聪明人",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:roll out",
+      "word": "roll out",
+      "meaning_zh": "展开",
+      "grade_est": 7,
+      "spelling": "none",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:safety",
+      "word": "safety",
+      "meaning_zh": "安全，平安；安全处所",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:sleeping bag",
+      "word": "sleeping bag",
+      "meaning_zh": "睡袋",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:binoculars",
+      "word": "binoculars",
+      "meaning_zh": "双筒望远镜",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:birdwatching",
+      "word": "birdwatching",
+      "meaning_zh": "观鸟",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:clearly",
+      "word": "clearly",
+      "meaning_zh": "清楚地；明显地；明白地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:had better",
+      "word": "had better",
+      "meaning_zh": "应该，最好",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:no problem",
+      "word": "no problem",
+      "meaning_zh": "没什么，不客气；没问题",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:thirsty",
+      "word": "thirsty",
+      "meaning_zh": "口渴的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:camera",
+      "word": "camera",
+      "meaning_zh": "照相机",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:narrow",
+      "word": "narrow",
+      "meaning_zh": "狭窄的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:support",
+      "word": "support",
+      "meaning_zh": "帮助；支持；支撑",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:adventure",
+      "word": "adventure",
+      "meaning_zh": "历险，奇遇",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:collection",
+      "word": "collection",
+      "meaning_zh": "作品集；收集物",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fantasy",
+      "word": "fantasy",
+      "meaning_zh": "奇幻小说；幻想，想象",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fisherman",
+      "word": "fisherman",
+      "meaning_zh": "渔民，钓鱼爱好者",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:god",
+      "word": "god",
+      "meaning_zh": "神",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lend",
+      "word": "lend",
+      "meaning_zh": "借给，借出",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:magic",
+      "word": "magic",
+      "meaning_zh": "有魔力的；神奇的魔法；魔术；魔力",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj. n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:magical",
+      "word": "magical",
+      "meaning_zh": "有魔力的；奇妙的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:paintbrush",
+      "word": "paintbrush",
+      "meaning_zh": "画笔",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:partner",
+      "word": "partner",
+      "meaning_zh": "搭档",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:poor",
+      "word": "poor",
+      "meaning_zh": "贫穷的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:herself",
+      "word": "herself",
+      "meaning_zh": "她自己",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "pron.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:hit",
+      "word": "hit",
+      "meaning_zh": "碰撞；击，打；打击",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lock",
+      "word": "lock",
+      "meaning_zh": "锁",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:locked",
+      "word": "locked",
+      "meaning_zh": "锁住的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:low",
+      "word": "low",
+      "meaning_zh": "低的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:pass",
+      "word": "pass",
+      "meaning_zh": "通过；结束；传递",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:pass by",
+      "word": "pass by",
+      "meaning_zh": "经过，通过",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:happen",
+      "word": "happen",
+      "meaning_zh": "发生，出现",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:series",
+      "word": "series",
+      "meaning_zh": "连续剧；（书、文章等的）系列；一系列",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:be born",
+      "word": "be born",
+      "meaning_zh": "出生；出现",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:company",
+      "word": "company",
+      "meaning_zh": "公司",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:die",
+      "word": "die",
+      "meaning_zh": "死，死亡；消失",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:factory",
+      "word": "factory",
+      "meaning_zh": "工厂，制造厂",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:lose",
+      "word": "lose",
+      "meaning_zh": "失去，丧失",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:publish",
+      "word": "publish",
+      "meaning_zh": "出版发表（作品）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fairy",
+      "word": "fairy",
+      "meaning_zh": "小精灵，仙子",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:guide",
+      "word": "guide",
+      "meaning_zh": "指南；导游",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:happily",
+      "word": "happily",
+      "meaning_zh": "高兴地",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:imagined",
+      "word": "imagined",
+      "meaning_zh": "想象的",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:nurse",
+      "word": "nurse",
+      "meaning_zh": "保姆；护士",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:plot",
+      "word": "plot",
+      "meaning_zh": "故事情节",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:real",
+      "word": "real",
+      "meaning_zh": "真实的，实际存在的",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adj.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fill",
+      "word": "fill",
+      "meaning_zh": "（使）充满，填满",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:finally",
+      "word": "finally",
+      "meaning_zh": "最终",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:give up",
+      "word": "give up",
+      "meaning_zh": "放弃",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:goal",
+      "word": "goal",
+      "meaning_zh": "目标",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:in the face of",
+      "word": "in the face of",
+      "meaning_zh": "面对（困难等）",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:peach",
+      "word": "peach",
+      "meaning_zh": "桃，桃子",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:task",
+      "word": "task",
+      "meaning_zh": "任务，工作",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:walking stick",
+      "word": "walking stick",
+      "meaning_zh": "手杖，拐棍",
+      "grade_est": 7,
+      "spelling": "none",
+      "pos": "n.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:decide",
+      "word": "decide",
+      "meaning_zh": "决定",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:enter",
+      "word": "enter",
+      "meaning_zh": "进入",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt. & vi.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:fail",
+      "word": "fail",
+      "meaning_zh": "失败，未能 ( 做到 )；不及格",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vi. & vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:note",
+      "word": "note",
+      "meaning_zh": "便条；笔记；音符",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "n.",
+      "same_form_pep863": true,
+      "same_form_pack871": true
+    },
+    {
+      "id": "y7:reach",
+      "word": "reach",
+      "meaning_zh": "够得着；抵达；实现；达到",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "vt.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:suddenly",
+      "word": "suddenly",
+      "meaning_zh": "突然",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "adv.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:too ... to",
+      "word": "too ... to",
+      "meaning_zh": "太…而不能",
+      "grade_est": 7,
+      "spelling": "basic",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    },
+    {
+      "id": "y7:towards",
+      "word": "towards",
+      "meaning_zh": "向，朝",
+      "grade_est": 7,
+      "spelling": "basic",
+      "pos": "prep.",
+      "same_form_pep863": false,
+      "same_form_pack871": false
+    }
+  ]
+}

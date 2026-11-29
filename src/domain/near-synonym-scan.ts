@@ -158,8 +158,10 @@ function nearBlocked(): Set<string> {
   return blocked;
 }
 
+/** The elementary book only. Grade 7 is a separate list and stays out of these pair counts. */
 function book(): WordDef[] {
-  return [...CATALOG_WORDS, ...chapterExtraWords()];
+  const elementary = new Set(["G3", "G4", "G5", "G6"]);
+  return [...CATALOG_WORDS.filter((word) => elementary.has(word.grade)), ...chapterExtraWords()];
 }
 
 function editDistance(left: string, right: string): number {
