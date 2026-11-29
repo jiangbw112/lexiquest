@@ -1,13 +1,13 @@
 /**
  * 桌面和这里读同一份内容包。
- * 原来：年级如果出现，会写死在页面里。
- * 现在：启用的内容包给出年级。这一份目前只有小学包。
- * 为什么：小程序不另做一套年级表，也不在这里装第二套词表。
+ * 启用的内容包给出年级。小学包和译林七年级都启用，读的是同一份 JSON。
+ * 小程序页面仍不调用这份加载器。这里没有把页面接上。
  */
 const elementary = require("../../src/domain/content/elementary-pack.json");
+const yilinGrade7 = require("../../src/domain/content/yilin-grade7-pack.json");
 
 function enabledPacks(packs) {
-  const list = packs || [elementary];
+  const list = packs || [elementary, yilinGrade7];
   return list.filter((pack) => pack && pack.enabled);
 }
 
@@ -24,4 +24,4 @@ function enabledGrades(packs) {
   return grades;
 }
 
-module.exports = { elementary, enabledPacks, enabledGrades };
+module.exports = { elementary, yilinGrade7, enabledPacks, enabledGrades };

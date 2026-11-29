@@ -51,9 +51,9 @@ describe("player copy glyphs in the committed subsets", () => {
   const bold = cmap(new URL("public/fonts/NotoSansSC-Bold-core.woff2", ROOT).pathname);
   const body = new Set(regular);
   const bodyBold = new Set(bold);
-  for (const grade of [3, 4, 5, 6]) {
-    for (const code of cmap(new URL(`public/fonts/NotoSansSC-Regular-g${grade}.woff2`, ROOT).pathname)) body.add(code);
-    for (const code of cmap(new URL(`public/fonts/NotoSansSC-Bold-g${grade}.woff2`, ROOT).pathname)) bodyBold.add(code);
+  for (const name of ["g3", "g4", "g5", "g6", "g7", "g7b"]) {
+    for (const code of cmap(new URL(`public/fonts/NotoSansSC-Regular-${name}.woff2`, ROOT).pathname)) body.add(code);
+    for (const code of cmap(new URL(`public/fonts/NotoSansSC-Bold-${name}.woff2`, ROOT).pathname)) bodyBold.add(code);
   }
   const title = cmap(new URL("public/fonts/ZCOOLKuaiLe-ui.woff2", ROOT).pathname);
 

@@ -234,7 +234,7 @@ describe("saved progress", () => {
       appearance: DEFAULT_APPEARANCE,
       now: START.getTime(),
     });
-    expect(save.selectedGrades).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(save.selectedGrades).toEqual(["G3", "G4", "G5", "G6", "Y7"]);
     expect(save.gradeScope).toEqual({ mode: "auto", closedPackIds: [], openGradeIds: [] });
     expect(save.gradesConfirmed).toBe(true);
     expect(canConfirmGrades(save.selectedGrades)).toBe(true);
@@ -251,7 +251,7 @@ describe("saved progress", () => {
     const kept = newSave();
     const closed = setSelectedGrades(kept, grades);
     expect(closed.selectedGrades).toEqual([]);
-    expect(closed.gradeScope).toEqual({ mode: "restricted", closedPackIds: ["elementary"], openGradeIds: [] });
+    expect(closed.gradeScope).toEqual({ mode: "restricted", closedPackIds: ["elementary", "yilin-g7"], openGradeIds: [] });
     expect(kept.selectedGrades).toEqual(["G3"]);
   });
 
@@ -279,7 +279,7 @@ describe("saved progress", () => {
     delete raw.gradesConfirmed;
     delete raw.gradeScope;
     const migrated = deserialize(JSON.stringify(raw));
-    expect(migrated?.selectedGrades).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(migrated?.selectedGrades).toEqual(["G3", "G4", "G5", "G6", "Y7"]);
     expect(migrated?.gradesConfirmed).toBe(true);
     expect(migrated?.gradeScope?.mode).toBe("auto");
     expect(gradeGate(migrated!)).toBe("ready");
@@ -308,7 +308,7 @@ describe("saved progress", () => {
       now: START.getTime(),
     });
     expect(fresh.gradesConfirmed).toBe(true);
-    expect(fresh.selectedGrades).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(fresh.selectedGrades).toEqual(["G3", "G4", "G5", "G6", "Y7"]);
     expect(gradeGate(fresh)).toBe("ready");
   });
 

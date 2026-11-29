@@ -35,6 +35,7 @@ import {
   deliverExamPointer,
   examById,
   examEnemyName,
+  inventorFinalExamIds,
   examIntroParts,
   examShakenLine,
   examNodeStatus,
@@ -122,8 +123,8 @@ function learnedExam(examId: string) {
 }
 
 describe("exam bosses", () => {
-  it("lists fifteen exams and leaves out the grade-6 semester-2 midterm", () => {
-    expect(examIdList()).toHaveLength(15);
+  it("lists fifteen elementary exams and leaves out the grade-6 semester-2 midterm", () => {
+    expect(examIdList().filter((id) => !id.startsWith("exam_g7_"))).toHaveLength(15);
     expect(examIdList()).not.toContain("exam_g6_s2_mid");
     expect(examById("exam_g6_s2_final")?.phases).toBe(3);
     expect(examById("exam_g3_s1_mid")?.phases).toBe(2);
@@ -606,8 +607,9 @@ describe("exam bosses", () => {
   });
 
   it("unlocks inventor from any whitelist final and backfills without a receipt", () => {
-    const finals = examIdList().filter((id) => id.endsWith("_final"));
+    const finals = [...inventorFinalExamIds()];
     expect(finals).toHaveLength(8);
+    expect(isClassSelectable("inventor", { examProgress: { exam_g7_s2_final: { cleared: true } } })).toBe(false);
     for (const id of finals) {
       expect(isClassSelectable("inventor", { examProgress: { [id]: { cleared: true } } })).toBe(true);
     }

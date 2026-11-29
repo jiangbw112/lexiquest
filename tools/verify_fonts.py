@@ -52,10 +52,10 @@ def main() -> None:
     check(OUT / "NotoSansSC-Regular-core.woff2", core, "core", BUDGETS["coreBytes"])
     check(OUT / "NotoSansSC-Bold-core.woff2", core, "core", BUDGETS["coreBytes"])
     check(OUT / "ZCOOLKuaiLe-ui.woff2", chars_of("charset_kuaile.txt"), "kuaile", BUDGETS["kuaileBytes"])
-    for grade in (3, 4, 5, 6):
-        text = chars_of(f"charset_g{grade}.txt")
-        check(OUT / f"NotoSansSC-Regular-g{grade}.woff2", text, f"g{grade}", BUDGETS["gradeBytes"])
-        check(OUT / f"NotoSansSC-Bold-g{grade}.woff2", text, f"g{grade}", BUDGETS["gradeBytes"])
+    for name in ("g3", "g4", "g5", "g6", "g7", "g7b"):
+        text = chars_of(f"charset_{name}.txt")
+        check(OUT / f"NotoSansSC-Regular-{name}.woff2", text, name, BUDGETS["gradeBytes"])
+        check(OUT / f"NotoSansSC-Bold-{name}.woff2", text, name, BUDGETS["gradeBytes"])
     nunito = OUT / "Nunito-latin.woff2"
     if not nunito.is_file():
         fail("missing Nunito-latin.woff2")

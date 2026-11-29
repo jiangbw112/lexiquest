@@ -4,7 +4,7 @@
  */
 import { classById } from "./classes";
 import { examAnswerSpelling, sessionFromSchedule, type ExamSchedule, type ExamSession } from "./exam-questions";
-import { examById, finalExamIds, hasClearedAnyFinal, type ExamDef } from "./exams";
+import { examById, hasClearedAnyFinal, inventorFinalExamIds, type ExamDef } from "./exams";
 import { levelFromXp, noteBattleAnswer } from "./progress";
 import { configuredPartIds, grantTitleParts, levelSourceKeysUpTo } from "./titles";
 import type { ExamProgressEntry, FirstClearProof, SaveData } from "./types";
@@ -215,7 +215,7 @@ export function backfillInventorRecord(save: SaveData): SaveData {
 }
 
 function earliestFinal(save: SaveData): { id: string; clearedAt?: number } | null {
-  const finals = finalExamIds();
+  const finals = [...inventorFinalExamIds()];
   const found = finals.filter((id) => save.examProgress?.[id]?.cleared === true);
   if (found.length === 0) return null;
   const dated = found
@@ -298,6 +298,7 @@ export function settleExamAttempt(
   const afterLevel = levelFromXp(xp).level;
   const clearing = input.phaseNo === exam.phases && prior?.cleared !== true;
   const wasFinal = hasClearedAnyFinal(save);
+  const opensInventor = exam.kind === "final" && inventorFinalExamIds().includes(exam.id);
   let next = writeEntry({ ...save, xp }, exam, prior, {
     session,
     phaseLosses: { ...(prior?.phaseLosses ?? {}), [String(input.phaseNo)]: 0 },
@@ -333,7 +334,7 @@ export function settleExamAttempt(
     }
   }
   let inventorFresh = false;
-  if (clearing && exam.kind === "final" && !wasFinal) {
+  if (clearing && opensInventor && !wasFinal) {
     inventorFresh = true;
     next = {
       ...next,

@@ -841,6 +841,23 @@ export function learnGradeChipRow(labels: readonly string[], measure: (label: st
   });
 }
 
+/** Grade chips for the first-pick screen and the parent page. Extra grades shrink onto the same row. */
+export function gradeChipRow(count: number, bounds: { left: number; right: number; width: number; gap: number }): { x: number; width: number }[] {
+  if (count <= 0) return [];
+  const room = Math.max(1, bounds.right - bounds.left);
+  const natural = count * bounds.width + (count - 1) * bounds.gap;
+  const scale = natural > room ? room / natural : 1;
+  const width = bounds.width * scale;
+  const gap = bounds.gap * scale;
+  const row = count * width + (count - 1) * gap;
+  let cursor = bounds.left + (room - row) / 2;
+  return Array.from({ length: count }, () => {
+    const x = cursor + width / 2;
+    cursor += width + gap;
+    return { x, width };
+  });
+}
+
 export function pinFormPlacement(
   canvas: { left: number; top: number; width: number },
   pin: Pick<ParentGateBox, "x" | "y" | "w">,

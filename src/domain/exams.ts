@@ -1,6 +1,7 @@
 /**
  * Midterm and final exams come from enabled content packs.
  * The elementary pack has fifteen ids and no grade-6 semester-2 midterm.
+ * Grade 7 adds four exams. They do not count toward inventor.
  * Positions are that pack's table, not a runtime half-count.
  */
 import { enabledContentPacks, gradeLabel } from "./content/registry";
@@ -54,6 +55,19 @@ export function examIdList(): readonly string[] {
 
 export function finalExamIds(): readonly string[] {
   return exams().filter((exam) => exam.kind === "final").map((exam) => exam.id);
+}
+
+/** Finals that open inventor. A pack counts only when it lists that class unlock. */
+export function inventorFinalExamIds(): readonly string[] {
+  const ids: string[] = [];
+  for (const pack of enabledContentPacks()) {
+    const opens = pack.classUnlocks.some((item) => item.classId === "inventor" && item.requires === "any-final-exam-boss");
+    if (!opens) continue;
+    for (const exam of pack.exams) {
+      if (exam.kind === "final") ids.push(exam.id);
+    }
+  }
+  return ids;
 }
 
 export const EXAM_ATTACK = 4;
@@ -139,7 +153,7 @@ export function examNodeStatus(save: SaveData, exam: ExamDef): ExamNodeStatus {
 }
 
 export function hasClearedAnyFinal(save: { examProgress?: Record<string, { cleared?: boolean } | undefined> } | null | undefined): boolean {
-  return finalExamIds().some((id) => save?.examProgress?.[id]?.cleared === true);
+  return inventorFinalExamIds().some((id) => save?.examProgress?.[id]?.cleared === true);
 }
 
 export function examIntroParts(open: boolean): { hud: boolean; phase: boolean; question: boolean; answers: boolean } {

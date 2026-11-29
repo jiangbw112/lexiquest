@@ -52,7 +52,7 @@ describe("one clear check", () => {
     expect(graduationBossReady(forest)).toBe(false);
 
     const chapters = allGradeChapters();
-    expect(chapters).toHaveLength(31);
+    expect(chapters).toHaveLength(62);
     const progress = Object.fromEntries(chapters.map((chapter) => [chapter.id, { cleared: true, stageWins: { "1": 1 } }]));
     expect(graduationBossReady({ ...save, chapterProgress: progress })).toBe(true);
     const first = chapters[0]!;

@@ -80,8 +80,12 @@ export function isChapterBossId(id: string | undefined): id is string {
   return Boolean(id && BOSS_IDS.has(id));
 }
 
+/** Grade 7 reuses the school boss sprite until it has its own art. */
+const YILIN_ART_CHAPTER = "pep_g3_06";
+
 export function chapterBossId(chapterId: string): string {
-  const id = CHAPTER_BOSS_ID[chapterId];
+  const mapped = CHAPTER_BOSS_ID[chapterId] ? chapterId : chapterId.startsWith("yilin_g7_") ? YILIN_ART_CHAPTER : chapterId;
+  const id = CHAPTER_BOSS_ID[mapped];
   if (!id) throw new Error(`No boss for ${chapterId}`);
   return id;
 }

@@ -1,7 +1,8 @@
 import { isChapterExtra, wordById } from "./catalog";
 import { chapterBossDisplayName, chapterBossId } from "./chapter-bosses";
 import { chapterMinion } from "./chapter-scenes";
-import { ELEMENTARY_PACK, enabledContentPacks, enabledGradeIds } from "./content/registry";
+import { ELEMENTARY_PACK, YILIN_GRADE7_PACK, enabledContentPacks, enabledGradeIds } from "./content/registry";
+import yilinChapterFile from "./chapters/yilin_g7_chapters_v1.json";
 import { PROVISIONAL } from "./provisional";
 import { badgeTone } from "./review";
 import { FOREST_CHAPTER_ID, isCleared } from "./clearance";
@@ -19,10 +20,12 @@ import {
 import type { ClassId, GradeBand, SaveData } from "./types";
 
 /**
- * Grade chapters come from chapters/chapters_v0.2.json. The file still starts with the
- * forest record so old ids keep resolving. That record is not a battle chapter.
+ * Elementary chapters come from chapters/chapters_v0.2.json. The file still starts
+ * with the forest record so old ids keep resolving. That record is not a battle chapter.
  * Stage words are stages[].word_refs. Boss unlock uses that chapter's word_count.
  * Beijing opera and Mount Taishan stay spellable even though the file lists them.
+ * Grade 7 chapters are appended from their own file. Their five stages are an even
+ * split of the official word order, so the existing battle machine can play them.
  */
 const ELEMENTARY_FILE = ELEMENTARY_PACK.chapterFile;
 if (!ELEMENTARY_FILE) throw new Error("elementary pack is missing its chapter file rules");
@@ -225,10 +228,110 @@ function loadPlan(file: ChapterFile[], gloss: GlossFile): LoadedPlan {
   return { chapters, skip, blocked: loadGloss(gloss), status: "v0.2" };
 }
 
+interface YilinChapterFile {
+  chapters: {
+    chapter_id: string;
+    grade: string;
+    semester: number;
+    index: number;
+    name_zh: string;
+    word_refs: string[];
+    no_spelling_word_refs?: string[];
+  }[];
+}
+
+/** Earlier stages take the remainder so a 22-word chapter is 5,5,4,4,4. */
+function evenStageSizes(count: number, stages: number): number[] {
+  const base = Math.floor(count / stages);
+  const extra = count % stages;
+  return Array.from({ length: stages }, (_, index) => base + (index < extra ? 1 : 0));
+}
+
+function loadYilinChapters(plan: LoadedPlan): LoadedPlan {
+  const rules = YILIN_GRADE7_PACK.chapterFile;
+  const file = yilinChapterFile as YilinChapterFile;
+  if (!rules || !Array.isArray(file.chapters)) throw new Error("yilin grade 7 chapter file is missing");
+  if (file.chapters.length !== rules.chaptersInFile) throw new Error(`yilin chapters ${file.chapters.length}`);
+  const seen = new Set(plan.chapters.map((chapter) => chapter.id));
+  const wordSeen = new Set<string>();
+  const chapters: PlayChapter[] = [];
+  const skip: string[] = [];
+  for (const source of file.chapters) {
+    if (source.grade !== "Y7") throw new Error(`yilin chapter grade ${source.grade}`);
+    if (!/^yilin_g7_\d{2}$/.test(source.chapter_id) || seen.has(source.chapter_id)) {
+      throw new Error(`yilin chapter id ${source.chapter_id}`);
+    }
+    const index = chapters.length + 1;
+    if (source.index !== index) throw new Error(`yilin chapter ${source.chapter_id} index ${source.index}`);
+    if (source.semester !== (index <= 15 ? 1 : 2)) throw new Error(`yilin chapter ${source.chapter_id} semester`);
+    if (!source.name_zh?.trim() || /^unit\b/i.test(source.name_zh)) throw new Error(`yilin chapter name ${source.chapter_id}`);
+    if (!Array.isArray(source.word_refs) || source.word_refs.length < 22 || source.word_refs.length > 32) {
+      throw new Error(`yilin chapter ${source.chapter_id} word count ${source.word_refs?.length}`);
+    }
+    const sizes = evenStageSizes(source.word_refs.length, rules.stageCount);
+    if (sizes.some((size) => size < rules.minStageWords)) throw new Error(`yilin chapter ${source.chapter_id} stage size`);
+    const stages: ForestStage[] = [];
+    let cursor = 0;
+    for (let stageIndex = 0; stageIndex < sizes.length; stageIndex += 1) {
+      const boss = stageIndex === sizes.length - 1;
+      const wordIds: string[] = [];
+      for (const id of source.word_refs.slice(cursor, cursor + sizes[stageIndex]!)) {
+        if (wordSeen.has(id)) throw new Error(`yilin word ${id} is repeated`);
+        const word = wordById(id);
+        if (!word || word.grade !== "Y7") throw new Error(`yilin word ${id} is not a Y7 catalog word`);
+        wordSeen.add(id);
+        wordIds.push(id);
+      }
+      cursor += sizes[stageIndex]!;
+      const stageId = stageIndex + 1;
+      stages.push({
+        id: stageId,
+        name_zh: boss ? source.name_zh : `第${stageId}关`,
+        goal_zh: "",
+        type: boss ? "boss" : "exploration",
+        new_words: wordIds,
+        learn_before_fight: boss,
+        unlock: boss
+          ? { stages_cleared: [1, 2, 3, 4], all_words_learned: true }
+          : stageIndex === 0
+            ? null
+            : { after_stage: stageIndex },
+      });
+    }
+    if (cursor !== source.word_refs.length) throw new Error(`yilin chapter ${source.chapter_id} stage split`);
+    const listed = source.no_spelling_word_refs ?? [];
+    const noneIds = source.word_refs.filter((id) => wordById(id)?.spelling === "none");
+    if (listed.length !== noneIds.length || listed.some((id, at) => id !== noneIds[at])) {
+      throw new Error(`yilin chapter ${source.chapter_id} spelling skip list`);
+    }
+    for (const id of listed) skip.push(id);
+    seen.add(source.chapter_id);
+    chapters.push({
+      id: source.chapter_id,
+      name: source.name_zh,
+      bossName: source.name_zh,
+      grade: "Y7",
+      index,
+      stages,
+      wordIds: [...source.word_refs],
+    });
+  }
+  if (wordSeen.size !== rules.chapterWords) throw new Error(`yilin chapter words ${wordSeen.size}`);
+  if (rules.stageSwaps !== 0 || rules.migratedForestWords !== 0 || rules.spellingExceptions.length !== 0 || rules.keepsForestRecord) {
+    throw new Error("yilin chapter file rules");
+  }
+  return {
+    chapters: [...plan.chapters, ...chapters],
+    skip: [...plan.skip, ...skip],
+    blocked: plan.blocked,
+    status: plan.status,
+  };
+}
+
 let LOADED: LoadedPlan | null = null;
 
 export function installChapterPlan(chapters: unknown, gloss: unknown): void {
-  LOADED = loadPlan(chapters as ChapterFile[], gloss as GlossFile);
+  LOADED = loadYilinChapters(loadPlan(chapters as ChapterFile[], gloss as GlossFile));
 }
 
 export async function ensureChapterPlan(): Promise<void> {
@@ -507,7 +610,7 @@ export function battleWordIds(save: SaveData): string[] {
  * Words whose chapter is already open. The forest contributes only the words
  * that count for the selected grades, plus every forest extra. A meaning
  * question prefers this list's same grade. When that grade is short it may
- * show another word from the same chapter, then an adjacent grade.
+ * show another word from the same chapter, then an adjacent grade in the same content pack.
  * A distractor is display-only: it is not learned and it does not create a card.
  */
 export function unlockedWordIds(save: SaveData): string[] {

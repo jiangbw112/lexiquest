@@ -16,7 +16,7 @@ import { PROVISIONAL } from "../../domain/provisional";
 import type { GoalPreset, GradeBand } from "../../domain/types";
 import { isDesktopShell, shellCopy } from "../../domain/host-copy";
 import { clearAllProfiles, deleteActiveProfile, getSave, mutate, saveCacheNotice } from "../session";
-import { PARENT_GATE_BACK, STRUGGLE_LIST, cjkWrap, parentGateLayout, pinFormPlacement, struggleWindow } from "../layout";
+import { PARENT_GATE_BACK, STRUGGLE_LIST, cjkWrap, gradeChipRow, parentGateLayout, pinFormPlacement, struggleWindow } from "../layout";
 import { clearPinErrorText } from "../pin-error";
 import { probeEnter, probeNote } from "../probe";
 import { paintShellDom } from "../shell-dom";
@@ -398,9 +398,13 @@ export class GuideScene extends Phaser.Scene {
       color: MUTED,
       wordWrap: cjkWrap(1000),
     });
-    gradeBands().forEach((grade, index) => {
+    const bands = gradeBands();
+    const chips = gradeChipRow(bands.length, { left: 150, right: 1000, width: 156, gap: 12 });
+    bands.forEach((grade, index) => {
+      const chip = chips[index];
+      if (!chip) return;
       const on = selected.includes(grade.id);
-      warmChip(this, 230 + index * 200, 230, grade.label, on, () => this.toggleGrade(grade.id), { width: 180 });
+      warmChip(this, chip.x, 230, grade.label, on, () => this.toggleGrade(grade.id), { width: chip.width });
     });
     probeNote("grades:save:open");
     warmButton(this, 1100, 230, "保存年级", () => this.saveGrades(), { width: 160 });

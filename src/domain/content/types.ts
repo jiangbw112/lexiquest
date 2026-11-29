@@ -1,7 +1,8 @@
 /**
  * A content pack is the source of grades, textbook words, chapter packing,
  * exams, and the graduation boss. The software does not keep its own grade list.
- * A later pack can be enabled on its own. This build ships no second pack.
+ * A later pack can be enabled on its own. yilin-grade7-pack.json is the
+ * grade 7 year. It has its own word list and no graduation boss.
  */
 export interface PackExamArt {
   badgeHex: string;

@@ -31,7 +31,7 @@ function seedThatDraws(answer: WordDef, partnerId: string): number {
 }
 
 function examPools(): Array<{ id: string; pool: WordDef[] }> {
-  return exams().map((exam) => {
+  return exams().filter((exam) => exam.grade.startsWith("G")).map((exam) => {
     const ids: string[] = [];
     const seen = new Set<string>();
     for (const chapterId of exam.chapters) {
@@ -163,7 +163,7 @@ describe("near synonym distractors", () => {
   }, 15000);
 
   it("keeps exam prompts and answers, and still draws two distractors", () => {
-    expect(exams()).toHaveLength(15);
+    expect(exams().filter((exam) => exam.grade.startsWith("G"))).toHaveLength(15);
     const pools = examPools();
     expect(pools.reduce((sum, exam) => sum + exam.pool.length, 0)).toBe(EXAM_POOL_WORDS);
     const beforeBlock = (a: string, b: string) => baselineBlocked().has(pairKey(a, b));

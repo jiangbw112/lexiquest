@@ -5,10 +5,11 @@ import { DEFAULT_APPEARANCE } from "./appearance";
 import { formatMeaning, wordById, type WordDef } from "./catalog";
 import { allGradeChapters, battleWordIds, glossPairBlocked, gradeChapters, unlockedWordIds, visibleChapters } from "./chapter-plan";
 import { answerQuestion, startBattle, takeAction } from "./battle";
-import { examCardPool } from "./exam-questions";
+import { packForGrade } from "./content/registry";
+import { examCardPool, pickExamQuestion, type ExamSchedule, type ExamWord } from "./exam-questions";
 import { exams } from "./exams";
 import { createSave, gradeIsOpen, learnWord, setSelectedGrades } from "./progress";
-import { MEANING_CHOICE_COUNT, quizForWord } from "./questions";
+import { MEANING_CHOICE_COUNT, MEANING_DISTRACTOR_COUNT, pickDistractors, quizForWord } from "./questions";
 import { starterSkillId } from "./skills";
 import type { SaveData } from "./types";
 
@@ -191,6 +192,7 @@ describe("short choice fill", () => {
     const hash = createHash("sha256");
     let examQuestions = 0;
     for (const exam of exams()) {
+      if (!exam.grade.startsWith("G")) continue;
       let save = fresh([exam.grade]);
       const ids = exam.chapters.flatMap((id) => gradeChapters(exam.grade).find((chapter) => chapter.id === id)?.wordIds ?? []);
       for (const id of ids) save = learnWord(save, id, new Date(1_700_000_000_000));
@@ -212,4 +214,183 @@ describe("short choice fill", () => {
     const single = quizForWord(next!.id, 1, "zh-to-en", [next!]);
     expect(single.choices.map((choice) => choice.id)).toEqual([next!.id]);
   });
+
+  it("keeps a short grade 6 question inside the elementary pack", () => {
+    const grade6 = shortPackCase("G6", "G5", "Y7");
+    expect(grade6.answer.gradeEst).toBe(6);
+    expect(grade6.neighbor.gradeEst).toBe(5);
+    expect(grade6.outsiders.every((word) => word.grade === "Y7" && word.gradeEst === 7)).toBe(true);
+    const pool = [grade6.answer, grade6.neighbor, ...grade6.outsiders];
+    for (const seed of [1, 4, 11]) {
+      for (const direction of ["zh-to-en", "en-to-zh", "listen-to-zh"] as const) {
+        const quiz = quizForWord(grade6.answer.id, seed, direction, pool);
+        expect(quiz.choices.map((choice) => choice.id).sort()).toEqual([grade6.answer.id, grade6.neighbor.id].sort());
+        expect(quiz.choices.every((choice) => packId(wordById(choice.id)!) === "elementary")).toBe(true);
+      }
+    }
+    const picked = pickDistractors(grade6.answer, MEANING_DISTRACTOR_COUNT, 1, pool);
+    expect(picked.map((word) => word.id)).toEqual([grade6.neighbor.id]);
+  });
+
+  it("keeps a short grade 7 question inside the Yilin pack, including its own same-form word", () => {
+    const twin = wordById("y7:energy");
+    const elementaryTwin = wordById("energy");
+    expect(twin?.sameFormPep863).toBe(true);
+    expect(elementaryTwin?.grade).toBe("G6");
+    expect(elementaryTwin?.gradeEst).toBe(6);
+    expect(twin && elementaryTwin && twin.id !== elementaryTwin.id).toBe(true);
+    const grade7 = wordsIn("Y7");
+    const grade6 = wordsIn("G6").filter((word) => word.gradeEst === 6);
+    const answer = grade7.find((word) => (
+      word.id !== twin!.id
+      && !optionClash(word, twin!)
+      && grade6.filter((item) => !optionClash(word, item) && !optionClash(twin!, item)).length >= 2
+    ));
+    expect(answer).toBeTruthy();
+    const fillers = grade6.filter((item) => !optionClash(answer!, item) && !optionClash(twin!, item)).slice(0, 6);
+    expect(fillers.length).toBeGreaterThanOrEqual(2);
+    const pool = [answer!, twin!, elementaryTwin!, ...fillers];
+    for (const seed of [1, 4, 11]) {
+      for (const direction of ["zh-to-en", "en-to-zh", "listen-to-zh"] as const) {
+        const quiz = quizForWord(answer!.id, seed, direction, pool);
+        expect(quiz.choices.map((choice) => choice.id).sort()).toEqual([answer!.id, twin!.id].sort());
+        expect(quiz.choices.every((choice) => packId(wordById(choice.id)!) === "yilin-g7")).toBe(true);
+        expect(quiz.choices.map((choice) => choice.id)).not.toContain(elementaryTwin!.id);
+      }
+    }
+    const starter = starterSkillId("warrior");
+    const poolIds = pool.map((word) => word.id);
+    let state = startBattle({
+      encounterId: "inkling",
+      classId: "warrior",
+      learnedIds: [answer!.id],
+      equippedSkillIds: [starter],
+      skillLevels: { [starter]: 1 },
+      seed: 2,
+      spellingCap: null,
+      allowedWordIds: [answer!.id],
+      distractorIds: poolIds,
+      enemy: { name: "墨团", maxHp: 99999, attack: 0, sprite: "inkling" },
+    });
+    const acted = takeAction(state, { type: "attack" });
+    expect(acted.ok).toBe(true);
+    state = acted.state;
+    const battleQuestion = state.question;
+    expect(battleQuestion?.kind).not.toBe("spelling");
+    if (!battleQuestion || battleQuestion.kind === "spelling") throw new Error("expected a choice question");
+    expect(battleQuestion.choices.map((choice) => choice.id).sort()).toEqual([answer!.id, twin!.id].sort());
+    expect(battleQuestion.choices.every((choice) => packId(wordById(choice.id)!) === "yilin-g7")).toBe(true);
+
+    const asked = pickExamQuestion(shortSchedule([
+      examWord(answer!.id, false),
+      examWord(twin!.id, true),
+      ...fillers.map((word) => examWord(word.id, true)),
+      examWord(elementaryTwin!.id, true),
+    ]), 2);
+    expect(asked?.kind).not.toBe("spelling");
+    if (!asked || asked.kind === "spelling") throw new Error("expected a choice question");
+    expect(asked.wordId).toBe(answer!.id);
+    expect(asked.choices.map((choice) => choice.id).sort()).toEqual([answer!.id, twin!.id].sort());
+    expect(asked.choices.every((choice) => packId(wordById(choice.id)!) === "yilin-g7")).toBe(true);
+  });
+
+  it("does not fill a short grade 6 battle or exam from the grade 7 pack", () => {
+    const grade6 = shortPackCase("G6", "G5", "Y7");
+    const starter = starterSkillId("warrior");
+    const ids = [grade6.answer.id, grade6.neighbor.id, ...grade6.outsiders.map((word) => word.id)];
+    let state = startBattle({
+      encounterId: "inkling",
+      classId: "warrior",
+      learnedIds: [grade6.answer.id],
+      equippedSkillIds: [starter],
+      skillLevels: { [starter]: 1 },
+      seed: 1,
+      spellingCap: null,
+      allowedWordIds: [grade6.answer.id],
+      distractorIds: ids,
+      enemy: { name: "墨团", maxHp: 99999, attack: 0, sprite: "inkling" },
+    });
+    const acted = takeAction(state, { type: "attack" });
+    expect(acted.ok).toBe(true);
+    state = acted.state;
+    const battleQuestion = state.question;
+    expect(battleQuestion?.kind).not.toBe("spelling");
+    if (!battleQuestion || battleQuestion.kind === "spelling") throw new Error("expected a choice question");
+    expect(battleQuestion.wordId).toBe(grade6.answer.id);
+    expect(battleQuestion.choices.map((choice) => choice.id).sort()).toEqual([grade6.answer.id, grade6.neighbor.id].sort());
+    expect(battleQuestion.choices.every((choice) => packId(wordById(choice.id)!) === "elementary")).toBe(true);
+
+    const asked = pickExamQuestion(shortSchedule([
+      examWord(grade6.answer.id, false),
+      examWord(grade6.neighbor.id, true),
+      ...grade6.outsiders.map((word) => examWord(word.id, true)),
+    ]), 1);
+    expect(asked?.kind).not.toBe("spelling");
+    if (!asked || asked.kind === "spelling") throw new Error("expected a choice question");
+    expect(asked.wordId).toBe(grade6.answer.id);
+    expect(asked.choices.map((choice) => choice.id).sort()).toEqual([grade6.answer.id, grade6.neighbor.id].sort());
+    expect(asked.choices.every((choice) => packId(wordById(choice.id)!) === "elementary")).toBe(true);
+  });
 });
+
+function packId(word: WordDef): string {
+  const pack = packForGrade(word.grade);
+  if (!pack) throw new Error(word.id);
+  return pack.id;
+}
+
+function optionClash(a: WordDef, b: WordDef): boolean {
+  const key = (word: WordDef) => word.english.trim().toLowerCase().replace(/\s+/g, " ");
+  return a.id === b.id || glossPairBlocked(a.id, b.id) || key(a) === key(b) || a.chinese.trim() === b.chinese.trim() || formatMeaning(a) === formatMeaning(b);
+}
+
+function wordsIn(grade: string): WordDef[] {
+  const seen = new Set<string>();
+  const words: WordDef[] = [];
+  for (const chapter of gradeChapters(grade)) {
+    for (const id of chapter.wordIds) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const word = wordById(id);
+      if (!word) throw new Error(id);
+      words.push(word);
+    }
+  }
+  return words;
+}
+
+/** One answer, one in-pack neighbor of the next grade down, and words from another pack. */
+function shortPackCase(answerGrade: string, neighborGrade: string, outsideGrade: string): { answer: WordDef; neighbor: WordDef; outsiders: WordDef[] } {
+  const answers = wordsIn(answerGrade).filter((word) => word.grade === answerGrade);
+  const neighbors = wordsIn(neighborGrade).filter((word) => word.grade === neighborGrade);
+  const outsiders = wordsIn(outsideGrade).filter((word) => word.grade === outsideGrade);
+  for (const answer of answers) {
+    const neighbor = neighbors.find((item) => Math.abs(item.gradeEst - answer.gradeEst) === 1 && !optionClash(answer, item));
+    if (!neighbor) continue;
+    const foreign = outsiders.filter((item) => Math.abs(item.gradeEst - answer.gradeEst) === 1 && !optionClash(answer, item) && !optionClash(neighbor, item));
+    if (foreign.length < 2) continue;
+    return { answer, neighbor, outsiders: foreign.slice(0, 6) };
+  }
+  throw new Error(`no short ${answerGrade} case beside ${outsideGrade}`);
+}
+
+function examWord(id: string, mastered: boolean): ExamWord {
+  return { id, mastered, learnedToday: false, due: false, canSpell: false, badgeLit: false };
+}
+
+function shortSchedule(words: ExamWord[]): ExamSchedule {
+  return {
+    words,
+    phaseQuestions: 0,
+    phaseSpelling: 0,
+    phaseWords: [],
+    committedQuestions: 0,
+    committedSpelling: 0,
+    sessionAsks: {},
+    sessionIndex: 0,
+    fightShare: 0.5,
+    fightSpellingMax: 12,
+    relief: false,
+    phaseSpellingMax: 4,
+  };
+}

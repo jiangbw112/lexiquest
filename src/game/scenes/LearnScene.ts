@@ -86,6 +86,8 @@ export class LearnScene extends Phaser.Scene {
   private practiceChapterId: string | null = null;
   private chapterDoneHint: string | null = null;
   private chapterDoneTimer = 0;
+  private chapterPage = 0;
+  private resetChapterPage = true;
 
   constructor() {
     super("learn");
@@ -385,6 +387,7 @@ export class LearnScene extends Phaser.Scene {
     this.phase = "study";
     this.picking = true;
     this.draft = initialLearnDraft(save);
+    this.resetChapterPage = true;
     this.armChapterHint(hint);
     this.draw();
   }
@@ -659,12 +662,14 @@ export class LearnScene extends Phaser.Scene {
 
   private openPicker(save: NonNullable<ReturnType<typeof getSave>>): void {
     this.draft = initialLearnDraft(save);
+    this.resetChapterPage = true;
     this.picking = true;
     this.draw();
   }
 
   private cancelPick(save: NonNullable<ReturnType<typeof getSave>>): void {
     this.draft = initialLearnDraft(save);
+    this.resetChapterPage = true;
     this.picking = assessLearnSelection(save).status !== "ready";
     this.draw();
   }
@@ -728,6 +733,7 @@ export class LearnScene extends Phaser.Scene {
       if (!chip) return;
       warmChip(this, chip.x, LEARN_CHIP_ROW.y, chipLabels[index] ?? "", this.draft.grade === grade, () => {
         this.draft = changeLearnDraftGrade(this.draft, grade);
+        this.resetChapterPage = true;
         this.draw();
       }, { width: chip.width });
     });
@@ -743,7 +749,16 @@ export class LearnScene extends Phaser.Scene {
         color: MUTED,
       }).setOrigin(0.5);
     }
-    chapters.forEach((chapter, index) => {
+    const pageSize = 10;
+    const pages = Math.max(1, Math.ceil(chapters.length / pageSize));
+    if (this.resetChapterPage) {
+      const selected = chapters.findIndex((chapter) => chapter.id === this.draft.chapterId);
+      this.chapterPage = selected >= 0 ? Math.floor(selected / pageSize) : 0;
+      this.resetChapterPage = false;
+    }
+    if (this.chapterPage >= pages) this.chapterPage = 0;
+    const shown = chapters.slice(this.chapterPage * pageSize, this.chapterPage * pageSize + pageSize);
+    shown.forEach((chapter, index) => {
       const column = index % 2;
       const row = Math.floor(index / 2);
       const x = column === 0 ? 460 : 820;
@@ -760,6 +775,21 @@ export class LearnScene extends Phaser.Scene {
         tone: this.draft.chapterId === chapter.id ? "primary" : "secondary",
       });
     });
+    if (pages > 1) {
+      this.add.text(1110, 270, `第 ${this.chapterPage + 1} / ${pages} 页`, {
+        fontFamily: FONT,
+        fontSize: "18px",
+        color: MUTED,
+      }).setOrigin(0.5);
+      warmButton(this, 1040, 730, "上一页", () => {
+        this.chapterPage -= 1;
+        this.draw();
+      }, { width: 120, tone: "secondary", disabled: this.chapterPage <= 0 });
+      warmButton(this, 1170, 730, "下一页", () => {
+        this.chapterPage += 1;
+        this.draw();
+      }, { width: 120, tone: "secondary", disabled: this.chapterPage >= pages - 1 });
+    }
     const canConfirm = Boolean(picked);
     warmButton(this, 500, 730, "确认", () => this.confirmPick(save), { width: 200, disabled: !canConfirm });
     warmButton(this, 780, 730, "取消", () => this.cancelPick(save), { width: 200, tone: "secondary" });

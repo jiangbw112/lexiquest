@@ -40,12 +40,17 @@ export function paintAnswerReveal(
     color: INK,
     wordWrap: cjkWrap(layout.english.w),
   }).setOrigin(0, 0));
-  keep(scene.add.text(layout.chinese.x, layout.chinese.y, reveal.chinese, {
+  const chinese = scene.add.text(layout.chinese.x, layout.chinese.y, reveal.chinese, {
     fontFamily: FONT_BODY,
     fontSize: `${options.spec.chinesePx}px`,
     color: INK,
-    wordWrap: cjkWrap(layout.chinese.w),
-  }).setOrigin(0, 0));
+  }).setOrigin(0, 0);
+  let chinesePx = options.spec.chinesePx;
+  while (chinesePx > 12 && chinese.width > layout.chinese.w) {
+    chinesePx -= 1;
+    chinese.setFontSize(`${chinesePx}px`);
+  }
+  keep(chinese);
   keep(warmButton(
     scene,
     layout.button.x + layout.button.w / 2,
