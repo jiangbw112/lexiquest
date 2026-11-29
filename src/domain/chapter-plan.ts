@@ -1,6 +1,7 @@
 import { isChapterExtra, wordById } from "./catalog";
 import { chapterBossDisplayName, chapterBossId } from "./chapter-bosses";
 import { chapterMinion } from "./chapter-scenes";
+import { ELEMENTARY_PACK, enabledContentPacks, enabledGradeIds } from "./content/registry";
 import { PROVISIONAL } from "./provisional";
 import { badgeTone } from "./review";
 import { FOREST_CHAPTER_ID, isCleared } from "./clearance";
@@ -23,10 +24,13 @@ import type { ClassId, GradeBand, SaveData } from "./types";
  * Stage words are stages[].word_refs. Boss unlock uses that chapter's word_count.
  * Beijing opera and Mount Taishan stay spellable even though the file lists them.
  */
-export const MIN_STAGE_WORDS = 3;
+const ELEMENTARY_FILE = ELEMENTARY_PACK.chapterFile;
+if (!ELEMENTARY_FILE) throw new Error("elementary pack is missing its chapter file rules");
+
+export const MIN_STAGE_WORDS = ELEMENTARY_FILE.minStageWords;
 
 /** Removed from the file's no-spelling list at load. The JSON bytes stay as shipped. */
-export const SPELLING_EXCEPTIONS = ["beijing opera", "mount taishan"] as const;
+export const SPELLING_EXCEPTIONS = ELEMENTARY_FILE.spellingExceptions;
 
 export interface PlayChapter {
   id: string;
@@ -45,7 +49,9 @@ export interface ChapterEncounter {
   boss: boolean;
 }
 
-const GRADE_ORDER: GradeBand[] = ["G3", "G4", "G5", "G6"];
+function elementaryGrade(value: string): boolean {
+  return ELEMENTARY_PACK.grades.some((grade) => grade.id === value);
+}
 
 interface StageFile {
   id: number;
@@ -89,10 +95,6 @@ interface LoadedPlan {
   status: string;
 }
 
-function isGrade(value: string): value is GradeBand {
-  return GRADE_ORDER.includes(value as GradeBand);
-}
-
 function pairKey(a: string, b: string): string {
   return a < b ? `${a}|${b}` : `${b}|${a}`;
 }
@@ -125,9 +127,11 @@ function loadGloss(file: GlossFile): Set<string> {
 }
 
 function loadPlan(file: ChapterFile[], gloss: GlossFile): LoadedPlan {
-  if (!Array.isArray(file) || file.length !== 32) throw new Error("chapter file needs 32 chapters");
+  const rules = ELEMENTARY_FILE;
+  if (!rules) throw new Error("elementary pack is missing its chapter file rules");
+  if (!Array.isArray(file) || file.length !== rules.chaptersInFile) throw new Error(`chapter file needs ${rules.chaptersInFile} chapters`);
   const forestEntry = file[0];
-  if (forestEntry?.chapter_id !== FOREST_CHAPTER.chapter_id || forestEntry.grade !== null) {
+  if (rules.keepsForestRecord && (forestEntry?.chapter_id !== FOREST_CHAPTER.chapter_id || forestEntry.grade !== null)) {
     throw new Error("chapter file must keep the forest as the first chapter");
   }
   const forest = new Set(chapterWordIds());
@@ -139,10 +143,12 @@ function loadPlan(file: ChapterFile[], gloss: GlossFile): LoadedPlan {
   let swaps = 0;
   for (const source of file.slice(1)) {
     const grade = source.grade ?? "";
-    if (!isGrade(grade)) throw new Error(`chapter grade ${String(source.grade)}`);
+    if (!elementaryGrade(grade)) throw new Error(`chapter grade ${String(source.grade)}`);
     if (!/^[a-z0-9_-]+$/.test(source.chapter_id)) throw new Error(`chapter id ${source.chapter_id}`);
     if (!source.name_zh?.trim() || !source.boss_name_zh?.trim()) throw new Error(`chapter name ${source.chapter_id}`);
-    if (!Array.isArray(source.stages) || source.stages.length !== 5) throw new Error(`chapter ${source.chapter_id} needs 5 stages`);
+    if (!Array.isArray(source.stages) || source.stages.length !== rules.stageCount) {
+      throw new Error(`chapter ${source.chapter_id} needs ${rules.stageCount} stages`);
+    }
     const index = (perGrade.get(grade) ?? 0) + 1;
     perGrade.set(grade, index);
     if (source.chapter_index_in_grade !== index) throw new Error(`chapter ${source.chapter_id} index ${source.chapter_index_in_grade}`);
@@ -202,14 +208,13 @@ function loadPlan(file: ChapterFile[], gloss: GlossFile): LoadedPlan {
       wordIds,
     });
   }
-  if (swaps !== 8) throw new Error(`chapter file has ${swaps} stage swaps`);
-  for (const grade of GRADE_ORDER) {
-    const count = perGrade.get(grade) ?? 0;
-    const expected = grade === "G5" ? 9 : grade === "G6" ? 6 : 8;
-    if (count !== expected) throw new Error(`${grade} has ${count} chapters`);
+  if (swaps !== rules.stageSwaps) throw new Error(`chapter file has ${swaps} stage swaps`);
+  for (const grade of ELEMENTARY_PACK.grades) {
+    const count = perGrade.get(grade.id) ?? 0;
+    if (count !== grade.chapterCount) throw new Error(`${grade.id} has ${count} chapters`);
   }
-  if (seen.size !== 871) throw new Error(`chapter words ${seen.size}`);
-  if (migrated !== 28) throw new Error(`migrated forest words ${migrated}`);
+  if (seen.size !== rules.chapterWords) throw new Error(`chapter words ${seen.size}`);
+  if (migrated !== rules.migratedForestWords) throw new Error(`migrated forest words ${migrated}`);
   for (const id of SPELLING_EXCEPTIONS) {
     if (!rawSkip.includes(id)) throw new Error(`spelling exception ${id} is missing from the chapter file`);
   }
@@ -228,9 +233,14 @@ export function installChapterPlan(chapters: unknown, gloss: unknown): void {
 
 export async function ensureChapterPlan(): Promise<void> {
   if (LOADED) return;
+  const pack = enabledContentPacks().find((item) => item.chapterPlan && item.glossPairs);
+  if (!pack?.chapterPlan || !pack.glossPairs) {
+    LOADED = { chapters: [], skip: [], blocked: new Set(), status: "empty" };
+    return;
+  }
   const [chapters, gloss] = await Promise.all([
-    fetch(new URL("./chapters/chapters_v0.2.json", import.meta.url)).then(readChapterJson),
-    fetch(new URL("./chapters/gloss_overlap_pairs_v0.2.json", import.meta.url)).then(readChapterJson),
+    fetch(new URL(`./chapters/${pack.chapterPlan}`, import.meta.url)).then(readChapterJson),
+    fetch(new URL(`./chapters/${pack.glossPairs}`, import.meta.url)).then(readChapterJson),
   ]);
   installChapterPlan(chapters, gloss);
 }
@@ -275,11 +285,11 @@ export function forestPlayChapter(): PlayChapter {
   };
 }
 
-/** Selected grades from G3 to G6, each grade in file order. The forest record is not listed. */
+/** Selected grades in enabled-pack order. The forest record is not listed. */
 export function visibleChapters(grades: readonly string[] | undefined): PlayChapter[] {
   const selected = new Set(grades ?? []);
   const chapters: PlayChapter[] = [];
-  for (const grade of GRADE_ORDER) {
+  for (const grade of enabledGradeIds()) {
     if (selected.has(grade)) chapters.push(...gradeChapters(grade));
   }
   return chapters;
@@ -290,13 +300,21 @@ export function independentForestId(chapterId: string | undefined): boolean {
 }
 
 export function allGradeChapters(): PlayChapter[] {
-  return GRADE_ORDER.flatMap((grade) => gradeChapters(grade));
+  return enabledGradeIds().flatMap((grade) => gradeChapters(grade));
 }
 
-/** The primary-school boss opens only after every grade chapter is cleared. Forest wins do not count. */
+/**
+ * A pack's graduation boss opens only after every chapter in that pack is cleared.
+ * Forest wins do not count. A pack with no graduation boss does not open one.
+ */
 export function graduationBossReady(save: SaveData): boolean {
-  const chapters = allGradeChapters();
-  return chapters.length === 31 && chapters.every((chapter) => isCleared(save, { kind: "chapter", chapterId: chapter.id }));
+  const graduating = enabledContentPacks().filter((pack) => pack.graduation?.requires === "all-pack-chapters");
+  if (graduating.length === 0) return false;
+  return graduating.every((pack) => {
+    const chapters = pack.grades.flatMap((grade) => gradeChapters(grade.id));
+    const expected = pack.graduation?.chapterCount ?? -1;
+    return chapters.length === expected && chapters.every((chapter) => isCleared(save, { kind: "chapter", chapterId: chapter.id }));
+  });
 }
 
 export function isChapterCleared(save: SaveData, chapter: PlayChapter): boolean {
@@ -344,7 +362,7 @@ export function activeChapter(save: SaveData): PlayChapter {
   if (open) return open;
   const any = list.find((chapter) => usableChapter(save, chapter, list));
   if (any) return any;
-  return list[0] ?? allGradeChapters()[0]!;
+  return list[0] ?? allGradeChapters()[0] ?? forestPlayChapter();
 }
 
 export function findPlayChapter(save: SaveData, chapterId?: string): PlayChapter {

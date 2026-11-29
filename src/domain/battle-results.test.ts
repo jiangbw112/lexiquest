@@ -44,7 +44,7 @@ import { chapterBossReady, forestPlayChapter, gradeChapters, type PlayChapter } 
 import { chapterWordsRemaining } from "./learn-batch";
 import { deviceTimeZone, localDayKey } from "./local-day";
 import { mapPanel } from "./map-panel";
-import { applyBattleOutcome, createSave, levelFromXp } from "./progress";
+import { applyBattleOutcome, createSave, levelFromXp, setSelectedGrades } from "./progress";
 import { deserialize, serialize } from "./storage";
 import { bossReady, requiredWordIds, stageById, stageCleared, stageEncounterId, stageWordsStillToLearn, wordsUntilBoss } from "./stages";
 import type { GradeBand, SaveData } from "./types";
@@ -314,7 +314,7 @@ describe("battle results stars and words", () => {
 
   it("BR-A15 shows the practice note on a cleared stage once today's quota is full", () => {
     const day = localDayKey(new Date(), deviceTimeZone());
-    const save = { ...fresh(), stageWins: { "1": 1 }, replayWinsByDay: { [day]: 3 }, bestStars: { "1": 2 as const } };
+    const save = { ...setSelectedGrades(fresh(), []), stageWins: { "1": 1 }, replayWinsByDay: { [day]: 3 }, bestStars: { "1": 2 as const } };
     const panel = mapPanel(save, stageById(1)!, "cleared");
     expect(panel.note).toBe(MAP_PRACTICE_NOTE);
     expect(panel.bestStars).toBe(2);

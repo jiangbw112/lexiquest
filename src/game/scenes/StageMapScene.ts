@@ -15,7 +15,7 @@ import {
   openAcademyForStage,
   selectBattleGrade,
 } from "../../domain/chapter-route";
-import { GRADE_BANDS } from "../../domain/catalog";
+import { gradeBands } from "../../domain/catalog";
 import { battleClearLine } from "../../domain/learn-progress";
 import { mapPanel } from "../../domain/map-panel";
 import { examNodeStatus, examsOnChapter } from "../../domain/exams";
@@ -580,7 +580,7 @@ export class StageMapScene extends Phaser.Scene {
     warmPanel(this, 640, 400, 920, 420);
     this.add.text(640, 250, BATTLE_PICK_GRADE, { fontFamily: FONT, fontSize: "28px", color: INK }).setOrigin(0.5);
     entry.grades.forEach((grade, index) => {
-      const label = GRADE_BANDS.find((item) => item.id === grade)?.label ?? grade;
+      const label = gradeBands().find((item) => item.id === grade)?.label ?? grade;
       const x = 640 - ((entry.grades.length - 1) * 180) / 2 + index * 180;
       warmChip(this, x, 360, label, false, () => {
         mutate((current) => selectBattleGrade(current, grade));

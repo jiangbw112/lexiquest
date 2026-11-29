@@ -175,11 +175,13 @@ describe("saved progress", () => {
     const legacy = JSON.parse(serialize(save)) as {
       chapterCleared?: boolean;
       selectedGrades?: string[];
+      gradeScope?: unknown;
       stageWins?: unknown;
       titles?: unknown;
     };
     delete legacy.chapterCleared;
     delete legacy.selectedGrades;
+    delete legacy.gradeScope;
     delete legacy.stageWins;
     delete legacy.titles;
     const restored = deserialize(JSON.stringify(legacy));
@@ -225,18 +227,20 @@ describe("saved progress", () => {
     expect(again.titles).toEqual(cleared.titles);
   });
 
-  it("starts a new save with nothing selected", () => {
+  it("opens every grade in the enabled pack on a new save", () => {
     const save = createSave({
       name: "小林",
       classId: "warrior",
       appearance: DEFAULT_APPEARANCE,
       now: START.getTime(),
     });
-    expect(save.selectedGrades).toEqual([]);
-    expect(canConfirmGrades(save.selectedGrades)).toBe(false);
+    expect(save.selectedGrades).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(save.gradeScope).toEqual({ mode: "auto", closedPackIds: [], openGradeIds: [] });
+    expect(save.gradesConfirmed).toBe(true);
+    expect(canConfirmGrades(save.selectedGrades)).toBe(true);
   });
 
-  it("leaves an empty selection when every grade is unchecked", () => {
+  it("lets a draft clear every grade, and a parent save can turn the pack off", () => {
     let grades = toggleGradeChoice([], "G3");
     grades = toggleGradeChoice(grades, "G5");
     expect(grades).toEqual(["G3", "G5"]);
@@ -245,7 +249,9 @@ describe("saved progress", () => {
     expect(grades).toEqual([]);
     expect(canConfirmGrades(grades)).toBe(false);
     const kept = newSave();
-    expect(setSelectedGrades(kept, grades)).toBe(kept);
+    const closed = setSelectedGrades(kept, grades);
+    expect(closed.selectedGrades).toEqual([]);
+    expect(closed.gradeScope).toEqual({ mode: "restricted", closedPackIds: ["elementary"], openGradeIds: [] });
     expect(kept.selectedGrades).toEqual(["G3"]);
   });
 
@@ -258,30 +264,35 @@ describe("saved progress", () => {
     expect(picker).toContain("disabled: !ready");
     expect(picker).not.toContain('["G3"]');
     const parent = readFileSync(new URL("./../game/scenes/GuideScene.ts", import.meta.url), "utf8");
-    expect(parent).toContain("GRADE_REQUIRED_NOTICE");
-    expect(parent).toContain("disabled: !canSave");
-    expect(parent).toContain("grades:save:blocked");
+    expect(parent).toContain("grades:save:open");
+    expect(parent).toContain("保存年级");
+    expect(parent).not.toContain("grades:save:blocked");
     expect(parent).not.toContain('["G3"]');
     expect(parent).not.toContain("留下三年级");
   });
 
-  it("leaves an older save with no grade unchosen, so learning stays closed until one is picked", () => {
+  it("opens an older unconfirmed save and keeps a parent-closed save shut", () => {
     const current = newSave();
     expect(current.gradesConfirmed).toBe(true);
-    const raw = JSON.parse(serialize(current)) as { selectedGrades?: string[]; gradesConfirmed?: boolean };
+    const raw = JSON.parse(serialize(current)) as { selectedGrades?: string[]; gradesConfirmed?: boolean; gradeScope?: unknown };
     delete raw.selectedGrades;
     delete raw.gradesConfirmed;
+    delete raw.gradeScope;
     const migrated = deserialize(JSON.stringify(raw));
-    expect(migrated?.selectedGrades).toEqual([]);
-    expect(migrated?.gradesConfirmed).toBe(false);
-    expect(gradeGate(migrated!)).toBe("migrate");
-    expect(needsGradeChoice(migrated!)).toBe(true);
-    expect(learnWord(migrated!, "tree", START)).toBe(migrated);
+    expect(migrated?.selectedGrades).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(migrated?.gradesConfirmed).toBe(true);
+    expect(migrated?.gradeScope?.mode).toBe("auto");
+    expect(gradeGate(migrated!)).toBe("ready");
+    expect(needsGradeChoice(migrated!)).toBe(false);
+    expect(learnWord(migrated!, "tree", START).wordCards.tree).toBeTruthy();
     const kept = setSelectedGrades(current, []);
-    expect(kept).toBe(current);
-    expect(kept.selectedGrades).toEqual(["G3"]);
-    expect(gradeGate(kept)).toBe("ready");
-    const alreadyEmpty = deserialize(JSON.stringify({ ...JSON.parse(serialize(current)), selectedGrades: [], gradesConfirmed: true }));
+    expect(kept.selectedGrades).toEqual([]);
+    expect(gradeGate(kept)).toBe("ask-parent");
+    const closedPayload = JSON.parse(serialize(current)) as { selectedGrades?: string[]; gradesConfirmed?: boolean; gradeScope?: unknown };
+    closedPayload.selectedGrades = [];
+    closedPayload.gradesConfirmed = true;
+    delete closedPayload.gradeScope;
+    const alreadyEmpty = deserialize(JSON.stringify(closedPayload));
     expect(alreadyEmpty?.selectedGrades).toEqual([]);
     expect(gradeGate(alreadyEmpty!)).toBe("ask-parent");
     const picked = setSelectedGrades(migrated!, ["G5", "G3"]);
@@ -296,8 +307,9 @@ describe("saved progress", () => {
       appearance: DEFAULT_APPEARANCE,
       now: START.getTime(),
     });
-    expect(fresh.gradesConfirmed).toBe(false);
-    expect(gradeGate(fresh)).toBe("migrate");
+    expect(fresh.gradesConfirmed).toBe(true);
+    expect(fresh.selectedGrades).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(gradeGate(fresh)).toBe("ready");
   });
 
   it("filters new learning to the selected grades and keeps a card that was already collected", () => {
@@ -319,8 +331,9 @@ describe("saved progress", () => {
       classId: "warrior",
       appearance: DEFAULT_APPEARANCE,
       now: START.getTime(),
+      grades: [],
     });
-    expect(setSelectedGrades(save, [])).toBe(save);
+    expect(setSelectedGrades(save, []).selectedGrades).toEqual([]);
     expect(save.selectedGrades).toEqual(["G3", "G6"]);
     expect(needsGradeChoice(empty)).toBe(true);
     expect(learnWord(empty, "explore", START)).toBe(empty);

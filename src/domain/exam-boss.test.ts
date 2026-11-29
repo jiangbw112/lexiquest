@@ -29,7 +29,7 @@ import {
 } from "./exam-settlement";
 import {
   EXAM_BOSS_SCALE,
-  EXAM_ID_LIST,
+  examIdList,
   EXAM_SHAKEN_AFTER,
   battleEnemyName,
   deliverExamPointer,
@@ -123,8 +123,8 @@ function learnedExam(examId: string) {
 
 describe("exam bosses", () => {
   it("lists fifteen exams and leaves out the grade-6 semester-2 midterm", () => {
-    expect(EXAM_ID_LIST).toHaveLength(15);
-    expect(EXAM_ID_LIST).not.toContain("exam_g6_s2_mid");
+    expect(examIdList()).toHaveLength(15);
+    expect(examIdList()).not.toContain("exam_g6_s2_mid");
     expect(examById("exam_g6_s2_final")?.phases).toBe(3);
     expect(examById("exam_g3_s1_mid")?.phases).toBe(2);
   });
@@ -210,7 +210,7 @@ describe("exam bosses", () => {
     let save = fresh();
     save = learnWord(save, "next", new Date(YESTERDAY));
     save = learnWord(save, "cleaned", new Date(YESTERDAY));
-    const held = EXAM_ID_LIST.flatMap((id) => {
+    const held = examIdList().flatMap((id) => {
       const exam = examById(id);
       if (!exam) return [];
       return examCardPool(save, exam, new Date(NOW), gradeIsOpen)
@@ -606,7 +606,7 @@ describe("exam bosses", () => {
   });
 
   it("unlocks inventor from any whitelist final and backfills without a receipt", () => {
-    const finals = EXAM_ID_LIST.filter((id) => id.endsWith("_final"));
+    const finals = examIdList().filter((id) => id.endsWith("_final"));
     expect(finals).toHaveLength(8);
     for (const id of finals) {
       expect(isClassSelectable("inventor", { examProgress: { [id]: { cleared: true } } })).toBe(true);

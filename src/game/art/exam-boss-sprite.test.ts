@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import "./phaser-headless";
 import type Phaser from "phaser";
-import { EXAM_BOSS_SCALE, EXAM_BOSS_X, EXAM_BOSS_Y, EXAMS } from "../../domain/exams";
+import { EXAM_BOSS_SCALE, EXAM_BOSS_X, EXAM_BOSS_Y, exams } from "../../domain/exams";
 import { EXAM_ANSWER_REVEAL, answerRevealLayout, type ScreenBox } from "../answer-reveal-layout";
 import { EXAM_STRIKE_BUTTON } from "../battle-hud";
 import { examAtlases, examLayers, examPhaseFxKey, type ExamPose } from "./exam-art";
@@ -102,7 +102,7 @@ describe("exam boss layers share one pivot", () => {
       });
     });
     const seen = new Set<string>();
-    for (const exam of EXAMS) {
+    for (const exam of exams()) {
       for (const file of examAtlases(exam)) {
         if (seen.has(file.key) || scene.textures.exists(file.key)) continue;
         seen.add(file.key);
@@ -146,9 +146,9 @@ describe("exam boss layers share one pivot", () => {
   });
 
   it("keeps every frame of every exam inside the view and off the answer plate", () => {
-    expect(EXAMS.filter((exam) => exam.kind === "mid")).toHaveLength(7);
-    expect(EXAMS.filter((exam) => exam.kind === "final")).toHaveLength(8);
-    for (const exam of EXAMS) {
+    expect(exams().filter((exam) => exam.kind === "mid")).toHaveLength(7);
+    expect(exams().filter((exam) => exam.kind === "final")).toHaveLength(8);
+    for (const exam of exams()) {
       for (let phase = 1; phase <= exam.phases; phase += 1) {
         for (const pose of POSES) {
           const label = `${exam.id} phase ${phase} ${pose}`;

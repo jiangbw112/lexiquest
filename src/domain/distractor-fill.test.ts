@@ -6,7 +6,7 @@ import { formatMeaning, wordById, type WordDef } from "./catalog";
 import { allGradeChapters, battleWordIds, glossPairBlocked, gradeChapters, unlockedWordIds, visibleChapters } from "./chapter-plan";
 import { answerQuestion, startBattle, takeAction } from "./battle";
 import { examCardPool } from "./exam-questions";
-import { EXAMS } from "./exams";
+import { exams } from "./exams";
 import { createSave, gradeIsOpen, learnWord, setSelectedGrades } from "./progress";
 import { MEANING_CHOICE_COUNT, quizForWord } from "./questions";
 import { starterSkillId } from "./skills";
@@ -190,7 +190,7 @@ describe("short choice fill", () => {
   it("leaves exam choice lists and a one-card exam question unchanged", () => {
     const hash = createHash("sha256");
     let examQuestions = 0;
-    for (const exam of EXAMS) {
+    for (const exam of exams()) {
       let save = fresh([exam.grade]);
       const ids = exam.chapters.flatMap((id) => gradeChapters(exam.grade).find((chapter) => chapter.id === id)?.wordIds ?? []);
       for (const id of ids) save = learnWord(save, id, new Date(1_700_000_000_000));

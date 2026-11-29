@@ -1,6 +1,7 @@
 import { Rating, type Grade } from "ts-fsrs";
 import { isMastered } from "./cards";
-import { formatMeaning, GRADE_BANDS, normalizeGrades, wordById, wordsForGrades } from "./catalog";
+import { formatMeaning, normalizeGrades, wordById, wordsForGrades } from "./catalog";
+import { gradeLabel } from "./content/registry";
 import { FOREST_CHAPTER_ID, isCleared } from "./clearance";
 import { activeChapter, scopeBadgeCount, spellingSkipIds } from "./chapter-plan";
 import { studyBanner } from "./study-copy";
@@ -581,7 +582,7 @@ export function parentView(
     return typeof at === "number" && week.includes(localDayKey(new Date(at), timeZone));
   }).length;
   const gradesLabel = normalizeGrades(save.selectedGrades)
-    .map((id) => GRADE_BANDS.find((band) => band.id === id)?.label ?? id)
+    .map((id) => gradeLabel(id))
     .join("、");
   const allStruggle = struggleWords(save, now, Number.MAX_SAFE_INTEGER, timeZone);
   const struggle = allStruggle.slice(0, struggleLimit);

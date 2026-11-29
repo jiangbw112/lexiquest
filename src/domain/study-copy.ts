@@ -1,20 +1,20 @@
-import { GRADE_BANDS, isChapterExtra, normalizeGrades, wordById } from "./catalog";
+import { isChapterExtra, normalizeGrades, wordById } from "./catalog";
 import { activeChapter, isChapterCleared, isChapterUnlocked, type PlayChapter } from "./chapter-plan";
+import { enabledGradeIds, gradeLabel as packGradeLabel, gradeShortLabel } from "./content/registry";
 import { FOREST_CHAPTER, forestStudyWordIds, gradeForestStudyWordIds } from "./stages";
 import type { GradeBand, SaveData } from "./types";
 
-const GRADE_ORDER: readonly GradeBand[] = ["G3", "G4", "G5", "G6"];
-const GRADE_SHORT: Record<GradeBand, string> = { G3: "三", G4: "四", G5: "五", G6: "六" };
-
 /** 「四年级」 for one grade, 「四、六年级」 when several are selected. */
 export function selectedGradesLabel(grades: readonly GradeBand[]): string {
-  const ordered = GRADE_ORDER.filter((grade) => grades.includes(grade));
+  const ordered = enabledGradeIds().filter((grade) => grades.includes(grade));
   if (ordered.length === 0) return "";
-  return `${ordered.map((grade) => GRADE_SHORT[grade]).join("、")}年级`;
+  const shorts = ordered.map((grade) => gradeShortLabel(grade));
+  if (shorts.length > 0 && shorts.every((label) => label.length === 1)) return `${shorts.join("、")}年级`;
+  return ordered.map((grade) => packGradeLabel(grade)).join("、");
 }
 
 export function gradeLabel(grade: GradeBand): string {
-  return GRADE_BANDS.find((band) => band.id === grade)?.label ?? grade;
+  return packGradeLabel(grade);
 }
 
 /** Forest screens count the shared boss list. A later chapter counts its own words. */
@@ -61,7 +61,7 @@ function studyEncouragement(save: SaveData, chapter: PlayChapter, ids: readonly 
     return `还有 ${missing.length} 个没在学堂学过。对战里要先打完上一章。`;
   }
   let line = `还有 ${missing.length} 个没在学堂学过`;
-  const formalGrades = GRADE_ORDER.filter((grade) =>
+  const formalGrades = enabledGradeIds().filter((grade) =>
     missing.some((id) => !isChapterExtra(id) && wordById(id)?.grade === grade),
   );
   const selected = normalizeGrades(save.selectedGrades);
@@ -147,7 +147,7 @@ export function hostGrade(save: SaveData): GradeBand {
   const selected = normalizeGrades(save.selectedGrades);
   const current = save.learnSelection?.grade;
   if (current && current !== "mixed" && selected.includes(current)) return current;
-  return selected[0] ?? "G3";
+  return selected[0] ?? enabledGradeIds()[0] ?? "";
 }
 
 export interface GradePractice {
@@ -181,7 +181,7 @@ export function gradePracticeEntries(save: SaveData, missing: readonly NamedWord
     const grade = selected.includes(hostGrade(save)) ? hostGrade(save) : selected[0];
     if (grade) take(grade).push(...extras);
   }
-  const grades = GRADE_ORDER.filter((grade) => (buckets.get(grade)?.length ?? 0) > 0);
+  const grades = enabledGradeIds().filter((grade) => (buckets.get(grade)?.length ?? 0) > 0);
   return grades.map((grade) => {
     const words = buckets.get(grade) ?? [];
     return {

@@ -4,6 +4,7 @@
  * Level numbers use the same 40 XP step as progress.XP_PER_LEVEL.
  */
 import { isCleared } from "./clearance";
+import { ELEMENTARY_PACK } from "./content/registry";
 import catalogFile from "./title-parts.json";
 import type {
   SaveData,
@@ -51,7 +52,8 @@ interface CatalogFile {
   };
 }
 
-export const GRADUATION_BOSS_ID = "grad_primary";
+if (!ELEMENTARY_PACK.graduation) throw new Error("elementary pack has no graduation boss");
+export const GRADUATION_BOSS_ID = ELEMENTARY_PACK.graduation.bossId;
 
 export function finalExamIds(): readonly string[] {
   return catalog.finals.map((row) => row.examId);

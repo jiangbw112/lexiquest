@@ -19,6 +19,7 @@ import {
 import { classById } from "./classes";
 import { isClassSelectable } from "./class-unlock";
 import { isChapterExtra, normalizeGrades, sampleWords, wordById, wordsForGrades } from "./catalog";
+import { autoGradeScope, resolveOpenGradeIds, scopeForGradeIds } from "./content/registry";
 import { compareRounds, type DuelAnswer } from "./duel";
 import { deviceTimeZone, localDayKey } from "./local-day";
 import { ensureDailyGoal, noteDueReview, noteLearned, notePracticeAnswer } from "./parent";
@@ -108,7 +109,8 @@ export function createSave(input: {
   const name = sanitizeName(input.name);
   if (!name) throw new Error("Name must be 1–12 characters");
   const starter = starterSkillId(input.classId);
-  const selectedGrades = normalizeGrades(input.grades);
+  const gradeScope = input.grades === undefined ? autoGradeScope() : scopeForGradeIds(input.grades);
+  const selectedGrades = resolveOpenGradeIds(gradeScope);
   const profileId = createProfileId();
   const titleState = createTitleState(profileId, input.now);
   const save: SaveData = {
@@ -148,7 +150,8 @@ export function createSave(input: {
     masteryMilestonesClaimed: [],
     clearRewardClaimed: false,
     selectedGrades,
-    gradesConfirmed: selectedGrades.length > 0,
+    gradeScope,
+    gradesConfirmed: true,
     clockOffsetMs: 0,
     rewardQueue: [],
     bestStars: {},
@@ -416,11 +419,20 @@ export function selectionBattleNotice(sampleCount: number, minimum = PROVISIONAL
   return `所选年级里只有 ${sampleCount} 个词，还不够对战（至少 ${minimum} 个）。请再选一个年级。已经收下的词卡和复习都还在。`;
 }
 
-/** Writes a non-empty grade list. An empty list is not a save: the previous grades stay. */
+function sameIds(left: readonly string[], right: readonly string[]): boolean {
+  return left.length === right.length && left.every((id, index) => id === right[index]);
+}
+
+/** Writes the parent's open grades. An empty list turns the enabled packs off and is saved. */
 export function setSelectedGrades(save: SaveData, grades: readonly string[]): SaveData {
-  const selectedGrades = normalizeGrades(grades);
-  if (selectedGrades.length === 0) return save;
-  return { ...save, selectedGrades, gradesConfirmed: true };
+  const gradeScope = scopeForGradeIds(grades);
+  const selectedGrades = resolveOpenGradeIds(gradeScope);
+  const previous = save.gradeScope;
+  const sameScope = previous?.mode === gradeScope.mode
+    && sameIds(previous.closedPackIds, gradeScope.closedPackIds)
+    && sameIds(previous.openGradeIds, gradeScope.openGradeIds);
+  if (sameScope && sameIds(save.selectedGrades, selectedGrades) && save.gradesConfirmed) return save;
+  return { ...save, selectedGrades, gradeScope, gradesConfirmed: true };
 }
 
 /** True whenever no grade is selected. Learning and battle stay closed. */
@@ -431,14 +443,15 @@ export function needsGradeChoice(save: Pick<SaveData, "selectedGrades">): boolea
 export type GradeGate = "ready" | "migrate" | "ask-parent";
 
 /**
- * ready: at least one grade.
- * migrate: an older save that never stored a grade. That page may write the first choice.
- * ask-parent: the save is already empty and grades were confirmed. The child cannot write a
- * new choice there. The parent page cannot create this state; it refuses to store an empty list.
+ * ready: at least one grade is open, or auto found nothing to open.
+ * migrate: an older object that never stored a grade and was not loaded through the migrator.
+ * ask-parent: the parent turned the open packs off. The child page does not write grades.
  */
-export function gradeGate(save: Pick<SaveData, "selectedGrades" | "gradesConfirmed">): GradeGate {
+export function gradeGate(save: Pick<SaveData, "selectedGrades" | "gradesConfirmed" | "gradeScope">): GradeGate {
   if (save.selectedGrades.length > 0) return "ready";
-  return save.gradesConfirmed ? "ask-parent" : "migrate";
+  if (save.gradeScope?.mode === "auto") return "ready";
+  if (save.gradeScope?.mode === "restricted" || save.gradesConfirmed) return "ask-parent";
+  return "migrate";
 }
 
 /** Village header. Same sentences as the map and the parent page, for this screen's chapter. */
