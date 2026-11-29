@@ -1,19 +1,26 @@
 import elementaryFile from "./elementary-pack.json";
+import yilinGrade7File from "./yilin-grade7-pack.json";
 import type { ContentPack, PackExamArt } from "./types";
 import type { GradeScope } from "../types";
 import { uiLabel } from "../ui-label";
 
 /**
  * Built-in packs. Add a later pack to this list and set enabled.
- * This build ships the elementary pack only. It does not ship a second
- * word list or a second graduation boss. Tests can install another pack
- * in place of this list to prove elementary is not required.
+ * Elementary is enabled. The Yilin grade 7 file is one year-long scaffold:
+ * it is registered, disabled, and has no word list, chapters, exams, or
+ * graduation boss. Set its enabled flag when that catalog is supplied.
+ * This build does not ship a second word list or a second graduation boss.
+ * Tests can install another pack in place of this list.
  */
-const BUILTIN: readonly ContentPack[] = [elementaryFile as ContentPack];
+const BUILTIN: readonly ContentPack[] = [
+  elementaryFile as ContentPack,
+  yilinGrade7File as ContentPack,
+];
 
 let packs: readonly ContentPack[] = BUILTIN;
 
 export const ELEMENTARY_PACK: ContentPack = BUILTIN[0]!;
+export const YILIN_GRADE7_PACK: ContentPack = BUILTIN[1]!;
 
 export function installedContentPacks(): readonly ContentPack[] {
   return packs;

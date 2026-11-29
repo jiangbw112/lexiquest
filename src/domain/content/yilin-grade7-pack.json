@@ -1,0 +1,30 @@
+{
+  "id": "yilin-g7",
+  "title": "译林七年级",
+  "enabled": false,
+  "textbookId": null,
+  "wordList": null,
+  "chapterPlan": null,
+  "glossPairs": null,
+  "sceneSetId": null,
+  "grades": [
+    {
+      "id": "Y7",
+      "label": "七年级",
+      "shortLabel": "七",
+      "selectable": true,
+      "estimate": null,
+      "chapterCount": 0,
+      "examSpellingCounter": null,
+      "examArt": null
+    }
+  ],
+  "unlock": {
+    "gradesBlockEachOther": false,
+    "inGrade": "previous-chapter-cleared"
+  },
+  "exams": [],
+  "graduation": null,
+  "classUnlocks": [],
+  "chapterFile": null
+}
