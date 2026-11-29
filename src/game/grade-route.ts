@@ -7,8 +7,8 @@ interface SceneHost {
 
 /**
  * Empty grades close learn and battle.
- * An unconfirmed empty save opens the grade picker. A confirmed empty save asks the parent
- * instead, and that page does not write grades. The parent page does not create either state.
+ * Auto-open leaves grades ready. A parent who turned every pack off is sent to the page
+ * that asks them to open one. That page does not write grades.
  */
 export function redirectUngraded(host: SceneHost, save: SaveData): boolean {
   const gate = gradeGate(save);

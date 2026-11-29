@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import "./art/phaser-headless";
 import type Phaser from "phaser";
 import { CHAPTER_BOSS_DISPLAY_HEIGHT } from "../domain/chapter-bosses";
-import { EXAM_BOSS_SCALE, EXAM_BOSS_X, EXAM_BOSS_Y, EXAMS, examById } from "../domain/exams";
+import { EXAM_BOSS_SCALE, EXAM_BOSS_X, EXAM_BOSS_Y, exams, examById } from "../domain/exams";
 import { ExamBossSprite } from "./art/exam-boss-sprite";
 import { BATTLE_CARD_H, BATTLE_CARD_W } from "../domain/battle-card-layout";
 import { CLASS_SIDE_ORIGIN } from "./art/class-atlas";
@@ -274,7 +274,7 @@ describe("answer reveal plate", () => {
     let midNaive = Number.POSITIVE_INFINITY;
     let cloakTop = Number.POSITIVE_INFINITY;
     let coverTop = Number.POSITIVE_INFINITY;
-    for (const exam of EXAMS) {
+    for (const exam of exams()) {
       const files = new Map(examAtlases(exam).map((file) => [file.key, join(ROOT, "public", file.dataUrl.replace(/^\//, ""))]));
       for (let phase = 1; phase <= exam.phases; phase += 1) {
         for (const pose of POSES) {

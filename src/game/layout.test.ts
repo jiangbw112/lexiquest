@@ -325,7 +325,7 @@ describe("study card and option alignment", () => {
 });
 
 describe("grade gate routing", () => {
-  it("keeps a saved grade when the parent draft is empty, and opens the picker only for an already-empty save", () => {
+  it("opens a new save and sends a parent-closed pack to the parent page", () => {
     const save = createSave({
       name: "小林",
       classId: "warrior",
@@ -333,7 +333,8 @@ describe("grade gate routing", () => {
       now: START.getTime(),
       grades: ["G3"],
     });
-    expect(setSelectedGrades(save, [])).toBe(save);
+    expect(setSelectedGrades(save, []).selectedGrades).toEqual([]);
+    expect(save.selectedGrades).toEqual(["G3"]);
     expect(gradeGate(save)).toBe("ready");
     const starts: unknown[] = [];
     const host = { scene: { start: (...args: unknown[]) => { starts.push(args); } } };
@@ -345,18 +346,18 @@ describe("grade gate routing", () => {
       appearance: DEFAULT_APPEARANCE,
       now: START.getTime(),
     });
-    expect(redirectUngraded(host, fresh)).toBe(true);
-    const confirmedEmpty = { ...fresh, gradesConfirmed: true };
+    expect(fresh.selectedGrades).toEqual(["G3", "G4", "G5", "G6"]);
+    expect(redirectUngraded(host, fresh)).toBe(false);
+    const confirmedEmpty = setSelectedGrades(fresh, []);
     expect(gradeGate(confirmedEmpty)).toBe("ask-parent");
     expect(redirectUngraded(host, confirmedEmpty)).toBe(true);
     expect(starts).toEqual([
-      ["grades", { mode: "migrate" }],
       ["grades", { mode: "ask-parent" }],
     ]);
     const parent = readFileSync(new URL("./scenes/GuideScene.ts", import.meta.url), "utf8");
     expect(parent).toContain("保存年级");
-    expect(parent).toContain("disabled: !canSave");
-    expect(parent).toContain("GRADE_REQUIRED_NOTICE");
+    expect(parent).toContain("grades:save:open");
+    expect(parent).not.toContain("disabled: !canSave");
     expect(parent).toContain("STRUGGLE_LIST.buttonCenter");
     const scene = readFileSync(new URL("./scenes/GradeScene.ts", import.meta.url), "utf8");
     expect(scene).toContain("ask-parent");

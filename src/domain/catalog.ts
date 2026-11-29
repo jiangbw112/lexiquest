@@ -1,9 +1,18 @@
 import type { GradeBand, Semester } from "./types";
-import { uiLabel } from "./ui-label";
+import {
+  declaredWordLists,
+  enabledGradeIds,
+  gradeBands,
+  gradeIdForEstimate,
+  scopeForGradeIds,
+  resolveOpenGradeIds,
+} from "./content/registry";
 import forestChapterFile from "./chapters/chapter_forest_v1.1.json";
 
 export type SpellingLevel = "basic" | "advanced" | "none";
-export type GradeEstimate = 3 | 4 | 5 | 6;
+export type GradeEstimate = number;
+
+export { gradeBands };
 
 export interface WordSense {
   chinese: string;
@@ -56,20 +65,7 @@ export interface UnitDef {
   wordIds: string[];
 }
 
-export const GRADE_BANDS: { id: GradeBand; label: string }[] = [
-  { id: "G3", label: uiLabel("三年级") },
-  { id: "G4", label: uiLabel("四年级") },
-  { id: "G5", label: uiLabel("五年级") },
-  { id: "G6", label: uiLabel("六年级") },
-];
-
 export const SAMPLE_THEME = "Forest Adventure" as const;
-
-const GRADE_OF: Record<GradeEstimate, GradeBand> = { 3: "G3", 4: "G4", 5: "G5", 6: "G6" };
-
-function isGrade(value: number): value is GradeEstimate {
-  return value === 3 || value === 4 || value === 5 || value === 6;
-}
 
 function isSpelling(value: string): value is SpellingLevel {
   return value === "basic" || value === "advanced" || value === "none";
@@ -148,12 +144,12 @@ export function readWordFile(file: WordFile, source = "word file"): WordDef[] {
     if (!id || typeof entry.meaning_zh !== "string" || !entry.meaning_zh.trim()) {
       throw new Error(`${source} has a word entry missing word or meaning_zh`);
     }
-    if (!isGrade(entry.grade_est) || !isSpelling(entry.spelling)) {
+    const grade = gradeIdForEstimate(entry.grade_est);
+    if (!grade || !isSpelling(entry.spelling)) {
       throw new Error(`${source} word ${id} has a bad grade or spelling`);
     }
     const pos = readPos(entry.pos, source, id);
     const senses = readSenses(entry.senses, source, id);
-    const grade = GRADE_OF[entry.grade_est];
     return {
       id,
       english,
@@ -211,6 +207,8 @@ const loadedFiles = (import.meta as unknown as WordGlob).glob("./data/**/*.json"
 const wordFiles: Record<string, WordFile> = {};
 for (const [path, file] of Object.entries(loadedFiles)) {
   if (!isWordFile(file)) throw new Error(`${path} needs a words array`);
+  const base = path.split("/").pop() ?? path;
+  if (!declaredWordLists().has(base)) throw new Error(`${path} is not declared by a content pack`);
   wordFiles[path] = file;
 }
 
@@ -278,7 +276,7 @@ export function continuationWordIds(grade: GradeBand): string[] {
 }
 
 export function listUnits(): UnitDef[] {
-  const grades: GradeBand[] = ["G3", "G4", "G5", "G6"];
+  const grades: GradeBand[] = enabledGradeIds();
   const semesters: Semester[] = [1, 2];
   const units: UnitDef[] = [];
   for (const grade of grades) {
@@ -336,7 +334,7 @@ export function forestLearnUnits(): UnitDef[] {
     ids.push(word.id);
     groups.set(word.grade, ids);
   }
-  return GRADE_BANDS.flatMap((grade, index) => {
+  return gradeBands().flatMap((grade, index) => {
     const wordIds = groups.get(grade.id) ?? [];
     if (wordIds.length === 0) return [];
     return [{
@@ -355,25 +353,22 @@ export function catalogWords(): WordDef[] {
   return CATALOG_WORDS;
 }
 
-const GRADE_ORDER: GradeBand[] = ["G3", "G4", "G5", "G6"];
-
-/** Shown on the grade picker, and on 给家长, while the selection is empty. */
+/** Shown on the grade picker while the draft is empty. The parent page can save an empty pack. */
 export const GRADE_REQUIRED_NOTICE = "至少选一个年级";
 
 /**
- * Keeps known grades, in order. An empty or missing choice stays empty.
- * The player has to pick at least one before learning or battle. Grade 3 is not filled in.
+ * Keeps selectable grades from enabled packs, in pack order.
+ * An empty or missing choice stays empty. It does not fill grade 3 back in.
  */
 export function normalizeGrades(input: readonly string[] | undefined): GradeBand[] {
-  const picked = new Set(input ?? []);
-  return GRADE_ORDER.filter((grade) => picked.has(grade));
+  return resolveOpenGradeIds(scopeForGradeIds(input ?? []));
 }
 
-/** Adds or removes one grade. Clearing the last grade stays empty. */
+/** Adds or removes one selectable grade. Clearing the last grade stays empty. */
 export function toggleGradeChoice(current: readonly string[] | undefined, grade: string): GradeBand[] {
   const selected = normalizeGrades(current);
-  if (!GRADE_ORDER.includes(grade as GradeBand)) return selected;
-  const next = selected.includes(grade as GradeBand)
+  if (!enabledGradeIds().includes(grade)) return selected;
+  const next = selected.includes(grade)
     ? selected.filter((item) => item !== grade)
     : [...selected, grade];
   return normalizeGrades(next);

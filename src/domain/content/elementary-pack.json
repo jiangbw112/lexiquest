@@ -1,0 +1,92 @@
+{
+  "id": "elementary",
+  "title": "小学",
+  "enabled": true,
+  "textbookId": "pep",
+  "wordList": "pep_words_g3-6_v1.2.2_loader.json",
+  "chapterPlan": "chapters_v0.2.json",
+  "glossPairs": "gloss_overlap_pairs_v0.2.json",
+  "sceneSetId": "elementary-pep-v1",
+  "grades": [
+    {
+      "id": "G3",
+      "label": "三年级",
+      "shortLabel": "三",
+      "selectable": true,
+      "estimate": 3,
+      "chapterCount": 8,
+      "examSpellingCounter": 2,
+      "examArt": { "badgeHex": "EBC873", "cloakHex": "379786" }
+    },
+    {
+      "id": "G4",
+      "label": "四年级",
+      "shortLabel": "四",
+      "selectable": true,
+      "estimate": 4,
+      "chapterCount": 8,
+      "examSpellingCounter": 2,
+      "examArt": { "badgeHex": "EBC873", "cloakHex": "21786D" }
+    },
+    {
+      "id": "G5",
+      "label": "五年级",
+      "shortLabel": "五",
+      "selectable": true,
+      "estimate": 5,
+      "chapterCount": 9,
+      "examSpellingCounter": null,
+      "examArt": { "badgeHex": "EECF83", "cloakHex": "379786" }
+    },
+    {
+      "id": "G6",
+      "label": "六年级",
+      "shortLabel": "六",
+      "selectable": true,
+      "estimate": 6,
+      "chapterCount": 6,
+      "examSpellingCounter": null,
+      "examArt": { "badgeHex": "EAC670", "cloakHex": "316E60" }
+    }
+  ],
+  "unlock": {
+    "gradesBlockEachOther": false,
+    "inGrade": "previous-chapter-cleared"
+  },
+  "exams": [
+    { "id": "exam_g3_s1_mid", "kind": "mid", "grade": "G3", "semester": 1, "chapters": ["pep_g3_01", "pep_g3_02"], "after": "pep_g3_02", "phases": 2 },
+    { "id": "exam_g3_s1_final", "kind": "final", "grade": "G3", "semester": 1, "chapters": ["pep_g3_01", "pep_g3_02", "pep_g3_03", "pep_g3_04"], "after": "pep_g3_04", "phases": 3 },
+    { "id": "exam_g3_s2_mid", "kind": "mid", "grade": "G3", "semester": 2, "chapters": ["pep_g3_05", "pep_g3_06"], "after": "pep_g3_06", "phases": 2 },
+    { "id": "exam_g3_s2_final", "kind": "final", "grade": "G3", "semester": 2, "chapters": ["pep_g3_05", "pep_g3_06", "pep_g3_07", "pep_g3_08"], "after": "pep_g3_08", "phases": 3 },
+    { "id": "exam_g4_s1_mid", "kind": "mid", "grade": "G4", "semester": 1, "chapters": ["pep_g4_01", "pep_g4_02"], "after": "pep_g4_02", "phases": 2 },
+    { "id": "exam_g4_s1_final", "kind": "final", "grade": "G4", "semester": 1, "chapters": ["pep_g4_01", "pep_g4_02", "pep_g4_03", "pep_g4_04"], "after": "pep_g4_04", "phases": 3 },
+    { "id": "exam_g4_s2_mid", "kind": "mid", "grade": "G4", "semester": 2, "chapters": ["pep_g4_05", "pep_g4_06"], "after": "pep_g4_06", "phases": 2 },
+    { "id": "exam_g4_s2_final", "kind": "final", "grade": "G4", "semester": 2, "chapters": ["pep_g4_05", "pep_g4_06", "pep_g4_07", "pep_g4_08"], "after": "pep_g4_08", "phases": 3 },
+    { "id": "exam_g5_s1_mid", "kind": "mid", "grade": "G5", "semester": 1, "chapters": ["pep_g5_01", "pep_g5_02"], "after": "pep_g5_02", "phases": 2 },
+    { "id": "exam_g5_s1_final", "kind": "final", "grade": "G5", "semester": 1, "chapters": ["pep_g5_01", "pep_g5_02", "pep_g5_03", "pep_g5_04"], "after": "pep_g5_04", "phases": 3 },
+    { "id": "exam_g5_s2_mid", "kind": "mid", "grade": "G5", "semester": 2, "chapters": ["pep_g5_05", "pep_g5_06", "pep_g5_07"], "after": "pep_g5_07", "phases": 2 },
+    { "id": "exam_g5_s2_final", "kind": "final", "grade": "G5", "semester": 2, "chapters": ["pep_g5_05", "pep_g5_06", "pep_g5_07", "pep_g5_08", "pep_g5_09"], "after": "pep_g5_09", "phases": 3 },
+    { "id": "exam_g6_s1_mid", "kind": "mid", "grade": "G6", "semester": 1, "chapters": ["pep_g6_01", "pep_g6_02"], "after": "pep_g6_02", "phases": 2 },
+    { "id": "exam_g6_s1_final", "kind": "final", "grade": "G6", "semester": 1, "chapters": ["pep_g6_01", "pep_g6_02", "pep_g6_03", "pep_g6_04"], "after": "pep_g6_04", "phases": 3 },
+    { "id": "exam_g6_s2_final", "kind": "final", "grade": "G6", "semester": 2, "chapters": ["pep_g6_05", "pep_g6_06"], "after": "pep_g6_06", "phases": 3, "showsCompass": true }
+  ],
+  "graduation": {
+    "bossId": "grad_primary",
+    "name": "小学毕业灯塔",
+    "requires": "all-pack-chapters",
+    "chapterCount": 31
+  },
+  "classUnlocks": [
+    { "classId": "inventor", "requires": "any-final-exam-boss" }
+  ],
+  "chapterFile": {
+    "keepsForestRecord": true,
+    "chaptersInFile": 32,
+    "stageCount": 5,
+    "minStageWords": 3,
+    "stageSwaps": 8,
+    "chapterWords": 871,
+    "migratedForestWords": 28,
+    "spellingExceptions": ["beijing opera", "mount taishan"]
+  }
+}

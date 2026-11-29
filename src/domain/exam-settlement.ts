@@ -4,7 +4,7 @@
  */
 import { classById } from "./classes";
 import { examAnswerSpelling, sessionFromSchedule, type ExamSchedule, type ExamSession } from "./exam-questions";
-import { examById, FINAL_EXAM_IDS, hasClearedAnyFinal, type ExamDef } from "./exams";
+import { examById, finalExamIds, hasClearedAnyFinal, type ExamDef } from "./exams";
 import { levelFromXp, noteBattleAnswer } from "./progress";
 import { configuredPartIds, grantTitleParts, levelSourceKeysUpTo } from "./titles";
 import type { ExamProgressEntry, FirstClearProof, SaveData } from "./types";
@@ -215,13 +215,14 @@ export function backfillInventorRecord(save: SaveData): SaveData {
 }
 
 function earliestFinal(save: SaveData): { id: string; clearedAt?: number } | null {
-  const found = FINAL_EXAM_IDS.filter((id) => save.examProgress?.[id]?.cleared === true);
+  const finals = finalExamIds();
+  const found = finals.filter((id) => save.examProgress?.[id]?.cleared === true);
   if (found.length === 0) return null;
   const dated = found
     .map((id) => ({ id, clearedAt: save.examProgress?.[id]?.clearedAt }))
     .filter((item): item is { id: string; clearedAt: number } => typeof item.clearedAt === "number" && Number.isFinite(item.clearedAt));
   if (dated.length === 0) return { id: found[0]! };
-  dated.sort((a, b) => a.clearedAt - b.clearedAt || FINAL_EXAM_IDS.indexOf(a.id) - FINAL_EXAM_IDS.indexOf(b.id));
+  dated.sort((a, b) => a.clearedAt - b.clearedAt || finals.indexOf(a.id) - finals.indexOf(b.id));
   return dated[0]!;
 }
 

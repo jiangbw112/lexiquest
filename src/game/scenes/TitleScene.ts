@@ -79,7 +79,7 @@ export class TitleScene extends Phaser.Scene {
       }).setOrigin(0.5);
       return;
     }
-    this.scene.start("grades", { mode: "new" });
+    this.scene.start("create");
   }
 
   private go(hasSave: boolean): void {
@@ -87,7 +87,7 @@ export class TitleScene extends Phaser.Scene {
     if (hasSave && save && redirectUngraded(this, save)) {
       return;
     }
-    this.scene.start(hasSave ? "overworld" : "grades", hasSave ? undefined : { mode: "new" });
+    this.scene.start(hasSave ? "overworld" : "create");
   }
 
   private measureFps(): void {

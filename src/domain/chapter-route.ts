@@ -1,4 +1,5 @@
-import { GRADE_BANDS, normalizeGrades } from "./catalog";
+import { normalizeGrades } from "./catalog";
+import { enabledGradeIds, gradeLabel } from "./content/registry";
 import {
   forestPlayChapter,
   gradeChapters,
@@ -55,11 +56,9 @@ export type BattleReturn =
   | { kind: "pick-grade"; grades: GradeBand[] }
   | { kind: "blocked"; reason: "no-grade" | "no-chapter"; message: string };
 
-const GRADE_ORDER: readonly GradeBand[] = ["G3", "G4", "G5", "G6"];
-
 function chapterById(chapterId: string): PlayChapter | undefined {
   if (chapterId === FOREST_CHAPTER.chapter_id) return forestPlayChapter();
-  for (const grade of GRADE_ORDER) {
+  for (const grade of enabledGradeIds()) {
     const found = gradeChapters(grade).find((chapter) => chapter.id === chapterId);
     if (found) return found;
   }
@@ -68,13 +67,13 @@ function chapterById(chapterId: string): PlayChapter | undefined {
 
 export function learnGradeLabel(grade: LearnGrade): string {
   if (grade === "mixed") return "森林";
-  return GRADE_BANDS.find((item) => item.id === grade)?.label ?? "";
+  return gradeLabel(grade);
 }
 
-/** Selected grades for the forest lesson, in band order, joined with 、. */
+/** Selected grades for the forest lesson, in pack order, joined with 、. */
 export function forestGradeLabel(save: SaveData): string {
   return normalizeGrades(save.selectedGrades)
-    .map((id) => GRADE_BANDS.find((band) => band.id === id)?.label ?? "")
+    .map((id) => gradeLabel(id))
     .filter((label) => label.length > 0)
     .join("、");
 }

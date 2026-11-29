@@ -25,7 +25,7 @@ describe("PEP grades 3–6 v1.2.2 library", () => {
     expect(new Set(CATALOG_WORDS.map((word) => word.id)).size).toBe(863);
     expect(CATALOG_WORDS.every((word) => word.sample === false && word.theme === "PEP Grades 3-6")).toBe(true);
     const spelling = { basic: 0, advanced: 0, none: 0 };
-    const grades = { 3: 0, 4: 0, 5: 0, 6: 0 };
+    const grades: Record<number, number> = { 3: 0, 4: 0, 5: 0, 6: 0 };
     for (const word of CATALOG_WORDS) {
       spelling[word.spelling] += 1;
       grades[word.gradeEst] += 1;

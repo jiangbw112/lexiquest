@@ -18,7 +18,8 @@ import {
   legalLearnChapters,
   type LearnDraft,
 } from "../../domain/chapter-route";
-import { GRADE_BANDS, posGloss, wordById, type WordDef } from "../../domain/catalog";
+import { gradeBands, posGloss, wordById, type WordDef } from "../../domain/catalog";
+import { isKnownGradeId } from "../../domain/content/registry";
 import {
   LEARN_BACK_VILLAGE,
   LEARN_GO_MAP,
@@ -95,7 +96,7 @@ export class LearnScene extends Phaser.Scene {
     this.practiceWordIds = Array.isArray(data.practiceWordIds)
       ? data.practiceWordIds.filter((id) => typeof id === "string" && id.length > 0)
       : null;
-    this.practiceGrade = data.practiceGrade === "G3" || data.practiceGrade === "G4" || data.practiceGrade === "G5" || data.practiceGrade === "G6"
+    this.practiceGrade = typeof data.practiceGrade === "string" && isKnownGradeId(data.practiceGrade)
       ? data.practiceGrade
       : null;
     this.practiceChapterId = typeof data.practiceChapterId === "string" ? data.practiceChapterId : null;
@@ -561,7 +562,7 @@ export class LearnScene extends Phaser.Scene {
       if (goalNote) probeNote("learn:goal-open");
       this.meaningRow(640, studyRowY(this.missed), word.english, word.pos, word.chinese, STUDY_CARD.englishSize);
       const gloss = posGloss(word.pos);
-      const gradeLabel = GRADE_BANDS.find((grade) => grade.id === word.grade)?.label ?? String(word.grade);
+      const gradeLabel = gradeBands().find((grade) => grade.id === word.grade)?.label ?? String(word.grade);
       const spellingLine = spellingChildLabel(word.spelling, this.badgeLit(word.id));
       const meta = [gloss, gradeLabel, spellingLine].filter(Boolean).join(" · ");
       this.add.text(640, 430, meta, { fontFamily: FONT, fontSize: "18px", color: MUTED }).setOrigin(0.5);
