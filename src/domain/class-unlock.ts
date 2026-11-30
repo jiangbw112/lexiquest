@@ -1,4 +1,5 @@
 import { CLASS_IDS } from "./classes";
+import { inventorUnlockConfigured } from "./content/registry";
 import { isCleared, type ClearSave } from "./clearance";
 import { hasClearedAnyFinal } from "./exams";
 import { finalExamIds } from "./titles";
@@ -46,6 +47,7 @@ export function inventorEarnedByClear(save: ClassUnlockSave | null | undefined):
 export function isClassSelectable(id: ClassId, save: ClassUnlockSave | null | undefined): boolean {
   if (id !== "inventor") return true;
   if (!INVENTOR_UNLOCK_ENABLED) return false;
+  if (!inventorUnlockConfigured()) return false;
   return hasClearedAnyFinal(save);
 }
 

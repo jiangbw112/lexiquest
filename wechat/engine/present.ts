@@ -1,5 +1,5 @@
 import { wordsForResults } from "../../src/domain/battle-results";
-import { CATALOG_WORDS, GRADE_BANDS, posGloss, wordById } from "../../src/domain/catalog";
+import { CATALOG_WORDS, gradeBands, posGloss, wordById } from "../../src/domain/catalog";
 import { assessLearnSelection } from "../../src/domain/chapter-route";
 import { chapterWordsRemaining, learnRemainingLine } from "../../src/domain/learn-batch";
 import { studyNow } from "../../src/domain/progress";
@@ -59,6 +59,29 @@ function hideLogo(node: GameNode): void {
   if (list) for (const child of list) hideLogo(child);
 }
 
+function labelOf(node: GameNode): string {
+  const own = (node as GameNode & { text?: string }).text ?? "";
+  const nested = ((node as GameNode & { list?: GameNode[] }).list ?? []).map(labelOf);
+  return [own, ...nested].filter(Boolean).join(" ");
+}
+
+/**
+ * 原来：新的冒险直接 scene.start("create")，年级用内容包的默认全开。
+ * 现在：微信这条按钮改去年级页，并且带上空的 grades，选好了保持禁用。
+ * 为什么：小程序验收仍是先选年级再起名字。空数组不会被 normalize 成全部年级。
+ */
+function routeNewAdventure(scene: PadScene): void {
+  const start = scene.scene?.start;
+  if (typeof start !== "function") return;
+  for (const node of scene.children.list) {
+    if (!labelOf(node).includes("新的冒险")) continue;
+    node.off("pointerup");
+    node.on("pointerup", () => {
+      start("grades", { grades: [] });
+    });
+  }
+}
+
 function presentTitle(scene: PadScene): void {
   for (const node of scene.children.list) hideLogo(node);
   const host = scene as PadScene & { textures?: { exists: (key: string) => boolean }; load?: { image: (key: string, url: string) => void; start: () => void; totalToLoad: number } };
@@ -78,6 +101,7 @@ function presentTitle(scene: PadScene): void {
   });
   brand.setOrigin(0, 0);
   brand.name = "brand";
+  routeNewAdventure(scene);
   const sub = scene.add.text(640, 72, "LexiQuest", {
     fontFamily: "WenQuanYi Micro Hei, sans-serif",
     fontSize: "16px",
@@ -299,7 +323,7 @@ function presentSpellBook(scene: PadScene, live: LearnLive): void {
   label("learn:spell-gloss", word.chinese);
   if (word.pos) label("learn:spell-pos", word.pos);
   const lit = badgeTone(save.wordCards[word.id], save.memory[word.id], studyNow(save)) === "bright";
-  const grade = GRADE_BANDS.find((item) => item.id === word.grade)?.label ?? "";
+  const grade = gradeBands().find((item) => item.id === word.grade)?.label ?? "";
   const meta = [posGloss(word.pos), grade, spellingChildLabel(word.spelling, lit)].filter((part): part is string => Boolean(part)).join(" · ");
   if (meta) label("learn:spell-meta", meta);
   const assessed = assessLearnSelection(save);
@@ -745,6 +769,16 @@ function ensureAtlas(scene: PadScene, key: string, image: string, data: string):
   if (host.load.totalToLoad > 0) host.load.start();
 }
 
+function showResultButtons(scene: PadScene): void {
+  const visit = (node: GameNode) => {
+    const label = labelOf(node);
+    if (node.inputEnabled && /继续|再试一次|回地图|看结局|去学堂/.test(label)) node.visible = true;
+    const list = (node as GameNode & { list?: GameNode[] }).list;
+    if (list) for (const child of list) visit(child);
+  };
+  for (const node of scene.children.list) visit(node);
+}
+
 export function presentWechat(scene: PadScene): void {
   ensureAtlas(scene, "atlas_ui_core", "assets/warm/atlas/atlas_ui_core.png", "assets/warm/atlas/atlas_ui_core.json");
   ensureAtlas(scene, "atlas_battle", "assets/warm/atlas/atlas_battle.png", "assets/warm/atlas/atlas_battle.json");
@@ -753,7 +787,10 @@ export function presentWechat(scene: PadScene): void {
   if (scene.key === "stages") presentStages(scene);
   if (scene.key === "exam-battle") presentExam(scene);
   if (scene.key === "create") presentCreate(scene);
-  if (scene.key === "battle-results") presentResults(scene);
+  if (scene.key === "battle-results") {
+    showResultButtons(scene);
+    presentResults(scene);
+  }
   if (scene.key !== "guide") return;
   wrapDraw(scene, () => {
     if (sceneTexts(scene).some((item) => item.includes("学习进度"))) return;

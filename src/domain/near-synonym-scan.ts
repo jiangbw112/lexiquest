@@ -1,4 +1,5 @@
 import { DEFAULT_APPEARANCE } from "./appearance";
+import { ELEMENTARY_PACK } from "./content/registry";
 import { CATALOG_WORDS, chapterExtraWords, wordById, type WordDef } from "./catalog";
 import { battleWordIds, gradeChapters, unlockedWordIds, visibleChapters } from "./chapter-plan";
 import glossFile from "./chapters/gloss_overlap_pairs_v0.2.json";
@@ -18,7 +19,7 @@ import type { GradeBand, SaveData } from "./types";
  * A partner counts when some shuffle can place it in the two distractor slots.
  */
 
-const GRADES: GradeBand[] = ["G3", "G4", "G5", "G6"];
+const GRADES: GradeBand[] = ELEMENTARY_PACK.grades.filter((grade) => grade.selectable).map((grade) => grade.id);
 const PARTICLE = new Set(["的", "地", "得", "着"]);
 /** One-character substitutions that keep the gloss as the same meaning. */
 const SYNONYM_SWAPS: ReadonlyArray<readonly [string, string]> = [
@@ -157,8 +158,10 @@ function nearBlocked(): Set<string> {
   return blocked;
 }
 
+/** The elementary book only. Grade 7 is a separate list and stays out of these pair counts. */
 function book(): WordDef[] {
-  return [...CATALOG_WORDS, ...chapterExtraWords()];
+  const elementary = new Set(["G3", "G4", "G5", "G6"]);
+  return [...CATALOG_WORDS.filter((word) => elementary.has(word.grade)), ...chapterExtraWords()];
 }
 
 function editDistance(left: string, right: string): number {

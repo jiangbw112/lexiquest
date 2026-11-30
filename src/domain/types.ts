@@ -1,4 +1,18 @@
-export type GradeBand = "G3" | "G4" | "G5" | "G6";
+/**
+ * Grade id supplied by an enabled content pack.
+ * The elementary pack uses G3, G4, G5, and G6. A later pack can use other ids.
+ */
+export type GradeBand = string;
+
+/**
+ * How this save chooses grades from the packs that are enabled.
+ * auto opens every selectable grade. restricted is a parent's narrower scope.
+ */
+export interface GradeScope {
+  mode: "auto" | "restricted";
+  closedPackIds: string[];
+  openGradeIds: string[];
+}
 export type Semester = 1 | 2;
 
 export type ClassId =
@@ -315,11 +329,20 @@ export interface SaveData {
   equippedTitleId: string | null;
   masteryMilestonesClaimed: string[];
   clearRewardClaimed: boolean;
-  /** Grades the child is studying. Empty until they pick at least one. Missing older saves stay empty. */
+  /**
+   * Grades open for this child, in pack order.
+   * A new save opens every selectable grade in enabled packs.
+   * A parent restriction may leave this empty. Cards from a closed grade stay.
+   */
   selectedGrades: GradeBand[];
   /**
-   * True after a non-empty grade choice has been written.
-   * Older saves omit it. An empty list is not written by the parent page.
+   * Absent on older files until load fills it.
+   * auto follows enabled packs. restricted is the parent's narrower list.
+   */
+  gradeScope?: GradeScope;
+  /**
+   * True after auto-open or a parent choice has been stored.
+   * Older saves omit it. Load treats a missing empty list as auto.
    */
   gradesConfirmed: boolean;
   clockOffsetMs: number;

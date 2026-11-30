@@ -58,4 +58,5 @@ console.log(`public fonts ${fonts.length}`);
 for (const file of fonts) console.log(file);
 console.log("font load: not called. wx.loadFontFace needs https or data, TTF/WOFF preferred.");
 console.log("source: Node. Not WeChat.");
-if (report.catalog !== 863 || packedAudio.length !== 0 || fonts.some((file) => file.endsWith(".ttf"))) process.exit(1);
+const catalogExpect = require("../pages/game/catalog-expect.json");
+if (report.catalog !== catalogExpect.count || packedAudio.length !== 0 || fonts.some((file) => file.endsWith(".ttf"))) process.exit(1);

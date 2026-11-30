@@ -73,10 +73,19 @@ function sceneFile(group: SceneGroupId, kind: "map" | "battle", night: boolean):
   return kind === "map" ? "bg_map.webp" : "bg_battle.webp";
 }
 
+/** Grade 7 reuses the school scene until it has its own art. The map itself stays elementary. */
+const YILIN_ART_CHAPTER = "pep_g3_06";
+
+function artChapter(chapterId: string, known: Record<string, string>): string {
+  if (known[chapterId]) return chapterId;
+  if (chapterId.startsWith("yilin_g7_")) return YILIN_ART_CHAPTER;
+  return chapterId;
+}
+
 /** The background pair for one chapter. Forest keeps the existing warm keys. */
 export function chapterBackdrop(chapterId: string): ChapterBackdrop {
   if (chapterId === FOREST_CHAPTER.chapter_id) return FOREST_BACKDROP;
-  const group = CHAPTER_SCENE_GROUP[chapterId];
+  const group = CHAPTER_SCENE_GROUP[artChapter(chapterId, CHAPTER_SCENE_GROUP)];
   if (!group) throw new Error(`No scene group for ${chapterId}`);
   const night = (JOURNEY_NIGHT_CHAPTERS as readonly string[]).includes(chapterId);
   const variant = group === "journey" ? (night ? "night" : "day") : "";
@@ -181,7 +190,7 @@ const FOREST_MINION: ChapterMinion = {
 /** The minion for one chapter. Forest keeps inkling on the warm atlas. */
 export function chapterMinion(chapterId: string): ChapterMinion {
   if (chapterId === FOREST_CHAPTER.chapter_id) return FOREST_MINION;
-  const id = CHAPTER_MINION_ID[chapterId];
+  const id = CHAPTER_MINION_ID[artChapter(chapterId, CHAPTER_MINION_ID)];
   const atlas = id ? MINION_ATLAS[id] : undefined;
   if (!id || !atlas) throw new Error(`No minion for ${chapterId}`);
   const name = MINION_NAME[id];

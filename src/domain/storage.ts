@@ -9,7 +9,7 @@
 import { isAppearance } from "./appearance";
 import { backfillInventorRecord, migrateExamRewards } from "./exam-settlement";
 import { migrateTitleSave } from "./titles";
-import { normalizeGrades } from "./catalog";
+import { isKnownGradeId, migrateGradeScope, resolveOpenGradeIds } from "./content/registry";
 import { CLASS_IDS } from "./classes";
 import { resolvedClassId } from "./class-unlock";
 import { withParentDefaults } from "./parent";
@@ -70,10 +70,8 @@ function parkLockedInventorDeck(save: SaveData, rawClassId: unknown): void {
   save.equippedSkillIds = deck.length > 0 ? [...deck] : [starterSkillId("warrior")];
 }
 
-const GRADE_BANDS: readonly GradeBand[] = ["G3", "G4", "G5", "G6"];
-
 function readGradeBand(value: unknown): GradeBand | undefined {
-  return GRADE_BANDS.find((grade) => grade === value);
+  return typeof value === "string" && isKnownGradeId(value) ? value : undefined;
 }
 
 function readChapterKey(value: unknown): string | undefined {
@@ -93,8 +91,9 @@ function readLearnSelection(value: unknown): SaveData["learnSelection"] {
 function readBattleChapterByGrade(value: unknown): SaveData["battleChapterByGrade"] {
   if (!isRecord(value)) return undefined;
   const chapters: Partial<Record<GradeBand, string>> = {};
-  for (const grade of GRADE_BANDS) {
-    const chapterId = readChapterKey(value[grade]);
+  for (const [grade, raw] of Object.entries(value)) {
+    if (!isKnownGradeId(grade)) continue;
+    const chapterId = readChapterKey(raw);
     if (chapterId) chapters[grade] = chapterId;
   }
   return chapters;
@@ -146,9 +145,12 @@ export function deserialize(raw: string): SaveData | null {
     save.titles = Array.isArray(value.titles) ? value.titles.filter((item): item is string => typeof item === "string") : [];
     const grades = Array.isArray(value.selectedGrades)
       ? value.selectedGrades.filter((grade): grade is string => typeof grade === "string")
-      : undefined;
-    save.selectedGrades = normalizeGrades(grades);
-    save.gradesConfirmed = typeof value.gradesConfirmed === "boolean" ? value.gradesConfirmed : save.selectedGrades.length > 0;
+      : [];
+    const confirmed = typeof value.gradesConfirmed === "boolean" ? value.gradesConfirmed : grades.length > 0;
+    const gradeScope = migrateGradeScope(value.gradeScope, grades, confirmed);
+    save.gradeScope = gradeScope;
+    save.selectedGrades = resolveOpenGradeIds(gradeScope);
+    save.gradesConfirmed = true;
     const titled = migrateTitleSave(save, Date.now());
     return settleWardrobeWear(withParentDefaults(backfillInventorRecord(migrateExamRewards(titled, Date.now()))));
   } catch {

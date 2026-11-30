@@ -1,0 +1,52 @@
+W1 gates after merge origin/main and rebuild lib
+date: 2026-11-30
+branch: wechat/w1-merge-main
+start: c1b16643460cf7bf073132a69c78e0363930b2d3
+origin/main: 83810053889552c9eed08f3119b358ab9a19fa41
+host: Linux 6.12.113+
+node: v22.23.4
+source: Node on this Linux VM, plus Chrome adapter replays for rollout/closeout. Not WeChat DevTools, not a simulator, not a phone.
+
+G1.2 build-lib exit 0
+G1.3 check-catalog exit 0
+CATALOG_WORDS.length 1694
+expect count 1694
+live sha256 7883549fb0b5ffe14f0d784d4ff7e416bea455230bb2bb642c126cab1ecea4d1
+expect sha256 7883549fb0b5ffe14f0d784d4ff7e416bea455230bb2bb642c126cab1ecea4d1
+catalog expect matches
+old catalog count was 863. The rebuilt domain catalog is 1694. The expect file stores the sorted ids so a later drift prints added and missing heads.
+
+G1.4 p05-check exit 0
+checks 453
+old checks 453
+checks stayed 453 because p05-check does not assert CATALOG_WORDS.length. The catalog gate is check-catalog.cjs.
+
+G1.5 scene-smoke 18/18 exit 0
+G1.6 check-engine exit 0
+check-engine: cache fields, 9 slices, origin hit, stable depth
+check-page-chain exit 0
+G1.7 check-shim-surface missing: [] exit 0
+whitelist setAppearance,setDirection,setInterval,setItem,setResult,setScroll,setTimeScale,setTimeout
+G1.8 size-report exit 0
+importable before merge 20669951
+importable after merge and lib rebuild 20982986
+20MB vendor line 20971520 OVER_20MB_WARN
+30MB personal line 31457280 within personal line
+packed mp3 0
+art-index images still reported by size-report; see w14-w1-size.json
+
+Also run, all exit 0:
+check-rollout-r12
+check-closeout-r13
+replay-academy-v05
+replay-academy-spell-help (spell help states matched idle-0, pressed-0, idle-1, disabled-all)
+
+Chrome closeout and rollout rewrote historical wechat/evidence/w8-* files during the run. Those files were restored from HEAD. This run's logs are the w14-w1-* files. PNG frames from the Chrome adapter are in the agent artifacts directory, labeled Chrome adapter, not DevTools and not a phone.
+
+WeChat layout notes that stayed on the wechat side:
+- 「重新开始」 routes to grades with an empty grade selection, because main's createAnother() now skips the grade picker.
+- grade chips follow gradeBands(), including 七年级.
+- stage HUD keeps 「第 N / M 章」 and the exam buttons visible.
+- learn picker hit height and gap are at least 44 and 8 view pixels.
+- battle-results continue button is shown by the phone presenter. The click lock in src stays.
+- a blocked exam paints its notice instead of an empty frame.

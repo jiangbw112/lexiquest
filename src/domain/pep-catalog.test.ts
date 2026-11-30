@@ -21,12 +21,13 @@ const EXTRAS = ["bridge", "brave", "path", "treasure", "journey", "discover", "a
 
 describe("PEP grades 3–6 v1.2.2 library", () => {
   it("loads 863 words with unique ids and the delivered grade and spelling counts", () => {
-    expect(CATALOG_WORDS).toHaveLength(863);
-    expect(new Set(CATALOG_WORDS.map((word) => word.id)).size).toBe(863);
-    expect(CATALOG_WORDS.every((word) => word.sample === false && word.theme === "PEP Grades 3-6")).toBe(true);
+    const pep = CATALOG_WORDS.filter((word) => word.theme === "PEP Grades 3-6");
+    expect(pep).toHaveLength(863);
+    expect(new Set(pep.map((word) => word.id)).size).toBe(863);
+    expect(pep.every((word) => word.sample === false && word.theme === "PEP Grades 3-6")).toBe(true);
     const spelling = { basic: 0, advanced: 0, none: 0 };
-    const grades = { 3: 0, 4: 0, 5: 0, 6: 0 };
-    for (const word of CATALOG_WORDS) {
+    const grades: Record<number, number> = { 3: 0, 4: 0, 5: 0, 6: 0 };
+    for (const word of pep) {
       spelling[word.spelling] += 1;
       grades[word.gradeEst] += 1;
       expect(word).not.toHaveProperty("notes");
@@ -36,7 +37,7 @@ describe("PEP grades 3–6 v1.2.2 library", () => {
     expect(spelling).toEqual({ basic: 386, advanced: 453, none: 24 });
     expect(grades).toEqual(GRADE_COUNTS);
     for (const word of ["t-shirt", "hard-working", "ping-pong", "ice-skate", "o'clock", "camp", "camping"]) {
-      expect(CATALOG_WORDS.some((item) => item.id === word)).toBe(true);
+      expect(pep.some((item) => item.id === word)).toBe(true);
     }
     expect(wordById("camp")?.spelling).toBe("basic");
     expect(wordById("camping")?.spelling).toBe("basic");
@@ -155,9 +156,10 @@ describe("PEP grades 3–6 v1.2.2 library", () => {
   });
 
   it("keeps pos as an opaque string, including null, modal v., and a dual form", () => {
-    expect(CATALOG_WORDS.filter((word) => word.pos === undefined)).toHaveLength(19);
-    expect(CATALOG_WORDS.filter((word) => word.pos === "modal v.").map((word) => word.id).sort()).toEqual(["can", "could", "must", "should"]);
-    expect(CATALOG_WORDS.filter((word) => word.pos?.includes("/"))).toHaveLength(13);
+    const pep = CATALOG_WORDS.filter((word) => word.theme === "PEP Grades 3-6");
+    expect(pep.filter((word) => word.pos === undefined)).toHaveLength(19);
+    expect(pep.filter((word) => word.pos === "modal v.").map((word) => word.id).sort()).toEqual(["can", "could", "must", "should"]);
+    expect(pep.filter((word) => word.pos?.includes("/"))).toHaveLength(13);
     expect(wordById("tree")).toMatchObject({ pos: "n.", chinese: "树" });
     expect(wordById("can")).toMatchObject({ pos: "modal v.", chinese: "能；会" });
     expect(formatMeaning(wordById("can")!)).toBe("modal v. 能；会");

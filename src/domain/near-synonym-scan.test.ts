@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { CATALOG_WORDS, chapterExtraWords, wordById, type WordDef } from "./catalog";
 import { glossPairBlocked, gradeChapters } from "./chapter-plan";
 import glossFile from "./chapters/gloss_overlap_pairs_v0.2.json";
-import { EXAMS } from "./exams";
+import { exams } from "./exams";
 import { baselineBlocked, pairsToBlock, scanNearSynonyms } from "./near-synonym-scan";
 import { pickDistractors } from "./questions";
 import { shuffle } from "./rng";
@@ -31,7 +31,7 @@ function seedThatDraws(answer: WordDef, partnerId: string): number {
 }
 
 function examPools(): Array<{ id: string; pool: WordDef[] }> {
-  return EXAMS.map((exam) => {
+  return exams().filter((exam) => exam.grade.startsWith("G")).map((exam) => {
     const ids: string[] = [];
     const seen = new Set<string>();
     for (const chapterId of exam.chapters) {
@@ -163,7 +163,7 @@ describe("near synonym distractors", () => {
   }, 15000);
 
   it("keeps exam prompts and answers, and still draws two distractors", () => {
-    expect(EXAMS).toHaveLength(15);
+    expect(exams().filter((exam) => exam.grade.startsWith("G"))).toHaveLength(15);
     const pools = examPools();
     expect(pools.reduce((sum, exam) => sum + exam.pool.length, 0)).toBe(EXAM_POOL_WORDS);
     const beforeBlock = (a: string, b: string) => baselineBlocked().has(pairKey(a, b));

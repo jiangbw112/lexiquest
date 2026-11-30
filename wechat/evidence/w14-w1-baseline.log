@@ -1,0 +1,75 @@
+W1.1 baseline before merge origin/main
+date: 2026-11-30
+branch: wechat/w1-merge-main
+start: c1b16643460cf7bf073132a69c78e0363930b2d3 wechat: reveal one spelling letter when 求助 is released
+origin/main: 83810053889552c9eed08f3119b358ab9a19fa41
+origin/main parents: 8fd08d71f3ba22a9093b3363d1a13c6ead591c93 69fbb786cb9328df3433171a38768399b43430b0
+host: Linux 6.12.113+ x86_64
+node: v22.23.4
+npm: 10.9.9
+p05-check exit 0
+p05 tail:
+safeArea right<=bottom kept right 300 bottom 390 swapped false
+debug win 844x390 dpr 3 backing 2532x1170 scale 0.4875 off 110,0 safe 0,0,844,390 frames play=btn_up reset=mark safeArea ok rect 0,0 point none
+size-report exit 0
+size-report:
+main bytes 1318991 files 24
+packages/art-ui bytes 1507484 files 22
+packages/art-world bytes 375151 files 13
+packages/fonts bytes 999991 files 16
+packages/art-extra-01 bytes 586757 files 8
+packages/art-extra-02 bytes 724247 files 10
+packages/art-extra-03 bytes 965367 files 10
+packages/art-extra-04 bytes 1044681 files 11
+packages/art-extra-05 bytes 986602 files 13
+packages/art-extra-06 bytes 976499 files 15
+packages/art-extra-07 bytes 951145 files 16
+packages/art-extra-08 bytes 907135 files 17
+packages/art-extra-09 bytes 1031599 files 19
+packages/art-extra-10 bytes 967891 files 21
+packages/art-extra-11 bytes 1088457 files 22
+packages/art-extra-12 bytes 1027441 files 24
+packages/art-extra-13 bytes 1136895 files 26
+packages/art-extra-14 bytes 928953 files 32
+packages/art-extra-15 bytes 1264443 files 53
+packages/art-extra-16 bytes 416011 files 43
+packages/art-json bytes 1464211 files 257
+importable bytes 20669951 files 672
+packed images 304 bytes 16880031
+packed fonts 12 bytes 999596
+packed mp3 0
+public bytes 33613886 excluded from the mini program
+public images 297 bytes 31515282
+art-index images 303
+required-but-not-packed images 0 bytes 0
+wrote evidence/w14-size-before.json
+budget running main 1318991
+budget running packages/art-ui cumulative 2826475
+budget running packages/art-world cumulative 3201626
+budget running packages/fonts cumulative 4201617
+budget running packages/art-extra-01 cumulative 4788374
+budget running packages/art-extra-02 cumulative 5512621
+budget running packages/art-extra-03 cumulative 6477988
+budget running packages/art-extra-04 cumulative 7522669
+budget running packages/art-extra-05 cumulative 8509271
+budget running packages/art-extra-06 cumulative 9485770
+budget running packages/art-extra-07 cumulative 10436915
+budget running packages/art-extra-08 cumulative 11344050
+budget running packages/art-extra-09 cumulative 12375649
+budget running packages/art-extra-10 cumulative 13343540
+budget running packages/art-extra-11 cumulative 14431997
+budget running packages/art-extra-12 cumulative 15459438
+budget running packages/art-extra-13 cumulative 16596333
+budget running packages/art-extra-14 cumulative 17525286
+budget running packages/art-extra-15 cumulative 18789729
+budget running packages/art-extra-16 cumulative 19205740
+budget running packages/art-json cumulative 20669951
+public word mp3 0
+source: filesystem after project.config.json packOptions.ignore, split by app.json subpackage roots.
+https://developers.weixin.qq.com/miniprogram/dev/framework/subpackages
+limits used here: each package 2MB, all packages 20MB for 服务商代开发. The ordinary all-package limit is 30MB.
+IDE upload size is 未验证. A git archive is not this package.
+main and each subpackage are within 2MB, and the importable total is within 20MB. IDE package size is 未验证.
+lib copies: /tmp/domain.cjs.before.js /tmp/game.cjs.before.js
+domain bytes 251571 game bytes 809419
+source: Node on this Linux VM. Not WeChat DevTools, not a simulator, not a phone.

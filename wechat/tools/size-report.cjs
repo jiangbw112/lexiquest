@@ -9,7 +9,11 @@ const path = require("path");
 
 const root = path.join(__dirname, "..");
 const mainLimit = 2 * 1024 * 1024;
-const totalLimit = 20 * 1024 * 1024;
+// 服务商代开发的分包合计上限是 20MB。个人主体现行上限是 30MB。
+// 本项目按个人主体判定是否通过，但两条线都打印，不能只留一个数字。
+const vendorLimit = 20 * 1024 * 1024;
+const personalLimit = 30 * 1024 * 1024;
+const totalLimit = personalLimit;
 const app = JSON.parse(fs.readFileSync(path.join(root, "app.json"), "utf8"));
 const subRoots = (app.subpackages || []).map((item) => item.root);
 
@@ -89,22 +93,27 @@ let running = sum(main);
 console.log(`budget running main ${running}`);
 for (const sub of subRoots) {
   running += sum(subs[sub]);
-  console.log(`budget running ${sub} cumulative ${running}${running > totalLimit ? " OVER_20MB" : ""}`);
+  const mark = running > personalLimit ? " OVER_30MB" : running > vendorLimit ? " OVER_20MB_WARN" : "";
+  console.log(`budget running ${sub} cumulative ${running}${mark}`);
 }
 console.log(`public word mp3 ${publicAudio.length}`);
 console.log("source: filesystem after project.config.json packOptions.ignore, split by app.json subpackage roots.");
 console.log("https://developers.weixin.qq.com/miniprogram/dev/framework/subpackages");
-console.log("limits used here: each package 2MB, all packages 20MB for 服务商代开发. The ordinary all-package limit is 30MB.");
+console.log(`20MB vendor line ${vendorLimit}`);
+console.log(`30MB personal line ${personalLimit}`);
+console.log(`current importable ${sum(kept)}`);
+console.log("limits used here: each package 2MB. 服务商代开发 all-packages 20MB is a warning line. This personal-subject project passes or fails on 30MB.");
 console.log("IDE upload size is 未验证. A git archive is not this package.");
 
 const failures = [];
 if (sum(main) > mainLimit) failures.push(`main ${sum(main)} exceeds ${mainLimit}`);
 for (const sub of subRoots) if (sum(subs[sub]) > mainLimit) failures.push(`${sub} ${sum(subs[sub])} exceeds ${mainLimit}`);
-if (sum(kept) > totalLimit) failures.push(`importable ${sum(kept)} exceeds ${totalLimit}`);
+if (sum(kept) > vendorLimit) console.log(`WARN importable ${sum(kept)} is over the 20MB 服务商代开发 line ${vendorLimit}`);
+if (sum(kept) > personalLimit) failures.push(`importable ${sum(kept)} exceeds personal 30MB ${personalLimit}`);
 if (packedAudio.length !== 0) failures.push("word mp3 appeared without a source");
 if (failures.length) {
   for (const failure of failures) console.log(`FAIL ${failure}`);
   process.exit(2);
 }
-console.log("main and each subpackage are within 2MB, and the importable total is within 20MB. IDE package size is 未验证.");
+console.log("main and each subpackage are within 2MB, and the importable total is within the 30MB personal-subject line. The 20MB vendor line is printed above. IDE package size is 未验证.");
 process.exit(0);

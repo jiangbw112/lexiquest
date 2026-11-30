@@ -3,6 +3,7 @@
  * Compass files are queued only for exam_g6_s2_final.
  */
 import type Phaser from "phaser";
+import { gradeExamArt } from "../../domain/content/registry";
 import { examShowsCompass, type ExamDef } from "../../domain/exams";
 import type { GradeBand } from "../../domain/types";
 
@@ -38,19 +39,17 @@ export function examBackground(kind: ExamDef["kind"]): { key: string; url: strin
 }
 
 function gradeNo(grade: GradeBand): number {
+  // Grade 7 reuses the grade 3 exam atlas until it has its own.
+  if (grade === "Y7") return 3;
   return Number(grade.slice(1));
 }
 
 function badgeHex(grade: GradeBand): string {
-  if (grade === "G5") return "EECF83";
-  if (grade === "G6") return "EAC670";
-  return "EBC873";
+  return gradeExamArt(grade).badgeHex;
 }
 
 function cloakHex(grade: GradeBand): string {
-  if (grade === "G4") return "21786D";
-  if (grade === "G6") return "316E60";
-  return "379786";
+  return gradeExamArt(grade).cloakHex;
 }
 
 function atlas(dir: string, name: string): ExamAtlas {

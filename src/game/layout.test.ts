@@ -9,7 +9,7 @@ import { CATALOG_WORDS, formatMeaning, wordById } from "../domain/catalog";
 import { reviewDeskLayout } from "./dev-mode";
 import { REVIEW_DESK_LIMIT } from "../domain/review";
 import { shellCopy } from "../domain/host-copy";
-import { COLLECTION_CARD, FITTED_LINE_GAP, GAME_H, GAME_W, LEARN_CHIP_ROW, LEARN_DAY_METER, LEARN_TITLE_PLANK, OPTION_BADGE_CENTER, PARENT_GATE_BACK, PARENT_GATE_SIDE_BY_SIDE_MIN, RESULTS_WORD_CHIP, REVIEW_DESK, REVIEW_ROW, SAFE, STUDY_CARD, STRUGGLE_LIST, WARDROBE_TITLE_Y, cjkTextWidth, cjkWrap, fitTextBox, fittedBlockHeight, fittedLineBoxes, learnGradeChipRow, learnTitleScale, mapHeaderFits, mapLockedBossButtons, meaningScale, optionTextBounds, parentGateLayout, parentProgressFits, pinFormPlacement, resultsGlossBox, reviewEnglishBox, reviewMeaningBox, reviewRowSlice, reviewRowTextY, reviewTextRight, rewardDialogChrome, spotInsidePanel, struggleButtonTop, struggleWindow, studyHintStackGap, studyNoticeGap, studyReviewHintGap, wrapCjkText, type FittedText, type ParentGateLayout, type TextBox } from "./layout";
+import { COLLECTION_CARD, FITTED_LINE_GAP, GAME_H, GAME_W, LEARN_CHIP_ROW, LEARN_DAY_METER, LEARN_TITLE_PLANK, OPTION_BADGE_CENTER, PARENT_GATE_BACK, PARENT_GATE_SIDE_BY_SIDE_MIN, RESULTS_WORD_CHIP, REVIEW_DESK, REVIEW_ROW, SAFE, STUDY_CARD, STRUGGLE_LIST, WARDROBE_TITLE_Y, cjkTextWidth, cjkWrap, fitTextBox, fittedBlockHeight, fittedLineBoxes, gradeChipRow, learnGradeChipRow, learnTitleScale, mapHeaderFits, mapLockedBossButtons, meaningScale, optionTextBounds, parentGateLayout, parentProgressFits, pinFormPlacement, resultsGlossBox, reviewEnglishBox, reviewMeaningBox, reviewRowSlice, reviewRowTextY, reviewTextRight, rewardDialogChrome, spotInsidePanel, struggleButtonTop, struggleWindow, studyHintStackGap, studyNoticeGap, studyReviewHintGap, wrapCjkText, type FittedText, type ParentGateLayout, type TextBox } from "./layout";
 
 const START = new Date("2026-03-01T02:00:00Z");
 
@@ -190,10 +190,10 @@ describe("study card and option alignment", () => {
     const longestMeaning = byWidth((word) => formatMeaning(word), REVIEW_ROW.fontSize);
     const longestEnglish = byWidth((word) => word.english, REVIEW_ROW.fontSize);
     const longestGloss = byWidth((word) => word.chinese, RESULTS_WORD_CHIP.fontSize);
-    expect(longestMeaning[0]?.id).toBe("took");
+    expect(longestMeaning[0]?.id).toBe("y7:taste");
     expect(longestEnglish[0]?.id).toBe("jinggangshan revolution museum");
     expect(longestEnglish[1]?.id).toBe("hong kong-zhuhai-macao bridge");
-    expect(longestGloss[0]?.id).toBe("took");
+    expect(longestGloss[0]?.id).toBe("y7:away");
     const glossBox = resultsGlossBox();
     expect(glossBox.maxWidth).toBe(RESULTS_WORD_CHIP.width - RESULTS_WORD_CHIP.glossX - RESULTS_WORD_CHIP.glossRight);
     expect(glossBox.maxWidth).toBeLessThanOrEqual(156);
@@ -325,7 +325,7 @@ describe("study card and option alignment", () => {
 });
 
 describe("grade gate routing", () => {
-  it("keeps a saved grade when the parent draft is empty, and opens the picker only for an already-empty save", () => {
+  it("opens a new save and sends a parent-closed pack to the parent page", () => {
     const save = createSave({
       name: "小林",
       classId: "warrior",
@@ -333,7 +333,8 @@ describe("grade gate routing", () => {
       now: START.getTime(),
       grades: ["G3"],
     });
-    expect(setSelectedGrades(save, [])).toBe(save);
+    expect(setSelectedGrades(save, []).selectedGrades).toEqual([]);
+    expect(save.selectedGrades).toEqual(["G3"]);
     expect(gradeGate(save)).toBe("ready");
     const starts: unknown[] = [];
     const host = { scene: { start: (...args: unknown[]) => { starts.push(args); } } };
@@ -345,18 +346,18 @@ describe("grade gate routing", () => {
       appearance: DEFAULT_APPEARANCE,
       now: START.getTime(),
     });
-    expect(redirectUngraded(host, fresh)).toBe(true);
-    const confirmedEmpty = { ...fresh, gradesConfirmed: true };
+    expect(fresh.selectedGrades).toEqual(["G3", "G4", "G5", "G6", "Y7"]);
+    expect(redirectUngraded(host, fresh)).toBe(false);
+    const confirmedEmpty = setSelectedGrades(fresh, []);
     expect(gradeGate(confirmedEmpty)).toBe("ask-parent");
     expect(redirectUngraded(host, confirmedEmpty)).toBe(true);
     expect(starts).toEqual([
-      ["grades", { mode: "migrate" }],
       ["grades", { mode: "ask-parent" }],
     ]);
     const parent = readFileSync(new URL("./scenes/GuideScene.ts", import.meta.url), "utf8");
     expect(parent).toContain("保存年级");
-    expect(parent).toContain("disabled: !canSave");
-    expect(parent).toContain("GRADE_REQUIRED_NOTICE");
+    expect(parent).toContain("grades:save:open");
+    expect(parent).not.toContain("disabled: !canSave");
     expect(parent).toContain("STRUGGLE_LIST.buttonCenter");
     const scene = readFileSync(new URL("./scenes/GradeScene.ts", import.meta.url), "utf8");
     expect(scene).toContain("ask-parent");
@@ -640,6 +641,35 @@ describe("academy title and grade chips", () => {
     expect(learn).toContain("learnGradeChipRow");
     expect(learn).toContain("LEARN_TITLE_PLANK");
     expect(learn).toContain("warmTitlePlank");
+    const five = learnGradeChipRow(["三年级", "四年级", "五年级", "六年级", `${String.fromCodePoint(0x4e03)}年级`], (label) => cjkTextWidth(label, LEARN_CHIP_ROW.fontSize));
+    expect(five).toHaveLength(5);
+    for (const chip of five) {
+      expect(chip.x - chip.width / 2).toBeGreaterThanOrEqual(SAFE.x);
+      expect(chip.x + chip.width / 2).toBeLessThanOrEqual(SAFE.x + SAFE.width);
+    }
+    const picker = learn.slice(learn.indexOf("private drawPicker"), learn.indexOf("private meaningRow"));
+    expect(picker).toContain("pageSize = 10");
+    expect(picker).toContain("上一页");
+  });
+
+  it("keeps five grade chips inside the first-pick panel and clear of the parent save button", () => {
+    const first = gradeChipRow(5, { left: 180, right: 1100, width: 160, gap: 16 });
+    const parent = gradeChipRow(5, { left: 150, right: 1000, width: 156, gap: 12 });
+    expect(first).toHaveLength(5);
+    expect(parent).toHaveLength(5);
+    for (const chip of first) {
+      expect(chip.x - chip.width / 2).toBeGreaterThanOrEqual(180);
+      expect(chip.x + chip.width / 2).toBeLessThanOrEqual(1100);
+    }
+    for (const chip of parent) {
+      expect(chip.x - chip.width / 2).toBeGreaterThanOrEqual(150);
+      expect(chip.x + chip.width / 2).toBeLessThanOrEqual(1000);
+    }
+    const grade = readFileSync(new URL("./scenes/GradeScene.ts", import.meta.url), "utf8");
+    const guide = readFileSync(new URL("./scenes/GuideScene.ts", import.meta.url), "utf8");
+    expect(grade).toContain("gradeChipRow");
+    expect(guide).toContain("gradeChipRow");
+    expect(grade).not.toContain("三到六年级");
   });
 });
 

@@ -103,7 +103,7 @@ export class ProfilesScene extends Phaser.Scene {
       this.draw();
       return;
     }
-    this.scene.start("grades", { mode: "new" });
+    this.scene.start("create");
   }
 
   private readFile(): void {

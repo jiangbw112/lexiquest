@@ -3,9 +3,10 @@
  * There is no character password and no account sync. The parent PIN stays
  * on its own keys and is not stored in a character.
  */
+import { gradeLabel } from "./content/registry";
 import { sha256Hex } from "./sha256";
 import { SAVE_KEY, deserialize, serialize } from "./storage";
-import type { GoalPreset, GradeBand, SaveData } from "./types";
+import type { GoalPreset, SaveData } from "./types";
 
 export const ROSTER_KEY = "lexiquest.profiles.v1";
 export const PROFILE_KEY_PREFIX = "lexiquest.profile.v1.";
@@ -59,12 +60,6 @@ export type EnsureProfiles =
   | { ok: false; reason: "roster" | "corrupt-legacy" | "write" | "full" | "collision" };
 
 const SLOT_ID = /^[a-z0-9_]{8,48}$/;
-const GRADE_LABEL: Record<GradeBand, string> = {
-  G3: "三年级",
-  G4: "四年级",
-  G5: "五年级",
-  G6: "六年级",
-};
 const PRESET_LABEL: Record<GoalPreset, string> = {
   easy: "轻松",
   normal: "标准",
@@ -237,7 +232,7 @@ export function profileCards(store: ByteStore): ProfileCard[] {
         profileId: null,
       };
     }
-    const grades = save.selectedGrades.map((grade) => GRADE_LABEL[grade]).filter(Boolean).join("、");
+    const grades = save.selectedGrades.map((grade) => gradeLabel(grade)).filter((label) => label.length > 0).join("、");
     return {
       slotId: slot.id,
       readable: true,

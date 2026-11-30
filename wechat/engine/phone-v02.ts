@@ -1008,22 +1008,25 @@ function layoutLearn(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   if (confirm) place(confirm, s.box(604, 308, 180, 48), 18);
   if (cancel) place(cancel, s.box(480, 308, 112, 48), 16);
   const region = s.box(56, 72, 732, 220);
+  const backBottom = back ? back.y + back.h : 0;
   let x = region.x;
-  let y = region.y;
+  let y = Math.max(region.y, backBottom + 8);
+  const buttonH = Math.max(44, s.box(0, 0, 0, 44).h);
+  const buttonGap = Math.max(8, 8 * s.sx);
   const buttons = ctx.units.filter((unit) => unit.interactive && !unit.onPaper && unit.text.trim());
   for (const button of buttons) {
-    const width = Math.max(s.box(0, 0, 108, 0).w, Math.min(region.w, textWidth(ctx, button.text, 16) + 32 * s.sx));
+    const width = Math.max(44, s.box(0, 0, 108, 0).w, Math.min(region.w, textWidth(ctx, button.text, 16) + 32 * s.sx));
     if (x > region.x && x + width > region.x + region.w) {
       x = region.x;
-      y += s.box(0, 0, 0, 52).h;
+      y += buttonH + buttonGap;
     }
-    place(button, { x, y, w: width, h: s.box(0, 0, 0, 44).h }, 16);
-    x += width + 8 * s.sx;
+    place(button, { x, y, w: width, h: buttonH }, 16);
+    x += width + buttonGap;
   }
-  let noteY = y + s.box(0, 0, 0, 52).h;
+  let noteY = y + buttonH + 8;
   for (const unit of ctx.units.filter((item) => !item.onPaper && !item.interactive && item.text.trim())) {
     ink(unit);
-    noteY = write(ctx, unit, region.x, noteY, region.w, 14) + 4 * s.sy;
+    noteY = write(ctx, unit, region.x, noteY, region.w, 14) + Math.max(8, 8 * s.sy);
   }
   return { hero: null, skipMasks: true, chrome };
 }
@@ -1039,10 +1042,12 @@ function layoutGrades(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     place(title, s.box(168, 18, 180, 32), 20);
   }
   chrome.push({ frame: "panel_wood", box: s.box(160, 14, 180, 44) });
-  const grades = ["三年级", "四年级", "五年级", "六年级"].map((label) => ctx.units.find((unit) => unit.interactive && unit.text === label));
+  // Enabled packs can add a grade. Place every chip, not a fixed four.
+  const grades = ctx.units.filter((unit) => unit.interactive && unit.text.endsWith("年级"));
+  const chipW = 108;
+  const chipGap = 8;
   grades.forEach((chip, index) => {
-    if (!chip) return;
-    place(chip, s.box(150 + index * 132, 140, 120, 52), 18);
+    place(chip, s.box(56 + index * (chipW + chipGap), 148, chipW, 48), 16);
   });
   if (go) place(go, s.box(250, 248, 240, 52), 16);
   const back2 = ctx.units.find((unit) => unit.interactive && unit.text === "返回" && unit !== back);
@@ -1467,9 +1472,19 @@ function layoutStagesHud(ctx: PhoneContext, chrome: PhoneChrome[], banner: Phone
     }
   } else {
     if (detail) hide(detail);
-    if (index) hide(index);
     if (wins) hide(wins);
+    if (index) {
+      castLine(index, index.text, HUD_BODY, 14, "500", HUD_MUTED);
+      seatLine(ctx, index, detailX, s.box(0, 44, 0, 0).y, 14, detailMax);
+    }
   }
+  const exams = ctx.units.filter((unit) => unit.interactive && (unit.text === "期中挑战" || unit.text === "期末大挑战"));
+  exams.forEach((unit, examIndex) => {
+    const box = s.box(560, 248 - examIndex * 56, 160, 48);
+    face(unit, HUD_TITLE, HUD_INK, "");
+    place(unit, box, 16, true);
+    chrome.push({ frame: "btn_primary_normal", box });
+  });
   placeStageNodes(ctx, s, open);
   for (const unit of texts) {
     if (unit.onPaper || !unit.text.trim()) continue;
@@ -2269,6 +2284,22 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
     placeBoss(ctx, s.box(600, 36, 170, 220));
     const portraits = placeExamAvatar(ctx, s, true);
     return { hero: placeHero(ctx, s.box(180, 220, 0, 0).x, s.box(0, 220, 0, 0).y, 130 * s.sy), skipMasks: true, chrome, portraits, skipSheets: portraits.map((item) => item.node) };
+  }
+  const attackEarly = ctx.units.find((unit) => unit.interactive && unit.text === "攻击");
+  const promptEarly = ctx.units.find((unit) => !unit.interactive && (unit.text.includes("意思") || unit.text.includes("？") || unit.text.includes("怎么说") || unit.text.includes("?")));
+  const blocked = ctx.units.find((unit) => !unit.interactive && /守护者|没有可用|先打败/.test(unit.text));
+  if (!attackEarly && !promptEarly && blocked) {
+    chrome.push({ frame: "panel_parchment", box: s.box(80, 80, 680, 180) });
+    ink(blocked);
+    write(ctx, blocked, s.box(110, 0, 0, 0).x, s.box(0, 120, 0, 0).y, s.box(0, 0, 620, 0).w, 18);
+    const back = ctx.units.find((unit) => unit.interactive && /回地图|返回/.test(unit.text));
+    if (back) {
+      const box = s.box(332, 200, 180, 48);
+      place(back, box, 16, true);
+      chrome.push({ frame: "btn_secondary_normal", box });
+    }
+    for (const unit of ctx.units) if (!unit.onPaper) hide(unit);
+    return { hero: null, skipMasks: true, chrome };
   }
   for (const unit of ctx.units) {
     if (!unit.interactive && /准备好了|最近学过|这次练习/.test(unit.text)) hide(unit);

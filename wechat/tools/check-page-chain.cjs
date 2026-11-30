@@ -50,8 +50,10 @@ const views = [
   { w: 1024, h: 768 },
 ];
 const view = { ...views[0], route: "practice" };
+const catalogExpect = require("../pages/game/catalog-expect.json");
 const port = attach(canvas, view);
-assert.strictEqual(port.catalog, 863);
+assert.strictEqual(port.catalog, catalogExpect.count);
+assert.strictEqual(port.runtime.failures.some((item) => String(item).startsWith("catalog drift:")), false);
 assert.strictEqual(port.screenFontPx(18), 16);
 assert.ok(port.copy.includes("微信"));
 assert.ok(!port.copy.includes("浏览器"));
@@ -75,13 +77,13 @@ console.log(`battle texts ${battle.texts.length} hits ${battle.hits.length} font
 
 for (let step = 0; step < 40 && port.runtime.active().key === "battle"; step += 1) {
   let acted = false;
-  for (const label of ["1 攻击", "再试一次", "回关卡", "看结局"]) {
+  for (const label of ["攻击", "1 攻击", "再试一次", "回关卡", "看结局"]) {
     if (pressLabel(port, view, label)) acted = true;
   }
   if (!acted) {
     const hit = port.paint(ctx, view).hits.at(-1);
-    assert.ok(hit, "a question choice is on screen");
-    port.press(hit.x + 4, hit.y + 4, view);
+    // The last answer plays a short lunge with no choice. Stepping through it still reaches results.
+    if (hit) port.press(hit.x + 4, hit.y + 4, view);
   }
   port.step(700);
 }

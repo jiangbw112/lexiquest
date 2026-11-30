@@ -71,5 +71,6 @@ fs.writeFileSync(path.join(__dirname, "..", "evidence", "w7-scene-smoke.json"), 
   source: "Node. Not WeChat DevTools, not a simulator, not a phone.",
   rows,
 }, null, 2));
-console.log(`scene-smoke ${rows.filter((row) => row.ok).length}/${rows.length}`);
-process.exit(0);
+const passed = rows.filter((row) => row.ok).length;
+console.log(`scene-smoke ${passed}/${rows.length}`);
+process.exit(passed === rows.length ? 0 : 1);

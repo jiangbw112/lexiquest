@@ -37,9 +37,11 @@ function box(view) {
 }
 
 function attach(canvas, view) {
+  const catalogExpect = require("./catalog-expect.json");
   const catalog = domain.CATALOG_WORDS.length;
-  if (catalog !== 863) throw new Error(`catalog ${catalog}`);
+  const catalogDrift = catalog === catalogExpect.count ? "" : `catalog drift: ${catalog} != ${catalogExpect.count}`;
   const early = [];
+  if (catalogDrift) early.push(catalogDrift);
   globalThis.__LEXI_SPEECH_GAP__ = (reason) => early.push(reason);
   const runtime = game.createGame(canvas, box(view));
   globalThis.__LEXI_SPEECH_GAP__ = (reason) => runtime.failures.push(reason);

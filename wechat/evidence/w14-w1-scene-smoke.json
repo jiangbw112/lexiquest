@@ -1,0 +1,132 @@
+{
+  "source": "Node. Not WeChat DevTools, not a simulator, not a phone.",
+  "rows": [
+    {
+      "key": "boot",
+      "ok": true,
+      "nodes": 0,
+      "failures": 19,
+      "payload": "none"
+    },
+    {
+      "key": "profiles",
+      "ok": true,
+      "nodes": 6,
+      "failures": 25,
+      "payload": "none"
+    },
+    {
+      "key": "title",
+      "ok": true,
+      "nodes": 9,
+      "failures": 39,
+      "payload": "none"
+    },
+    {
+      "key": "grades",
+      "ok": true,
+      "nodes": 15,
+      "failures": 46,
+      "payload": "none"
+    },
+    {
+      "key": "create",
+      "ok": true,
+      "nodes": 50,
+      "failures": 54,
+      "payload": "none"
+    },
+    {
+      "key": "overworld",
+      "ok": true,
+      "nodes": 0,
+      "failures": 73,
+      "payload": "none"
+    },
+    {
+      "key": "learn",
+      "ok": true,
+      "nodes": 5,
+      "failures": 84,
+      "payload": "none"
+    },
+    {
+      "key": "stages",
+      "ok": true,
+      "nodes": 1,
+      "failures": 101,
+      "payload": "none"
+    },
+    {
+      "key": "battle",
+      "ok": true,
+      "nodes": 0,
+      "failures": 147,
+      "payload": "none"
+    },
+    {
+      "key": "exam-battle",
+      "ok": true,
+      "nodes": 0,
+      "failures": 171,
+      "payload": "none"
+    },
+    {
+      "key": "battle-results",
+      "ok": true,
+      "nodes": 21,
+      "failures": 225,
+      "payload": "node fixture, not a played battle",
+      "withoutPayload": "Cannot read properties of undefined (reading 'won')"
+    },
+    {
+      "key": "collection",
+      "ok": true,
+      "nodes": 0,
+      "failures": 235,
+      "payload": "none"
+    },
+    {
+      "key": "review",
+      "ok": true,
+      "nodes": 0,
+      "failures": 247,
+      "payload": "none"
+    },
+    {
+      "key": "skills",
+      "ok": true,
+      "nodes": 0,
+      "failures": 265,
+      "payload": "none"
+    },
+    {
+      "key": "wardrobe",
+      "ok": true,
+      "nodes": 0,
+      "failures": 292,
+      "payload": "none"
+    },
+    {
+      "key": "ending",
+      "ok": true,
+      "nodes": 0,
+      "failures": 318,
+      "payload": "none"
+    },
+    {
+      "key": "duel",
+      "ok": true,
+      "nodes": 0,
+      "failures": 328,
+      "payload": "none"
+    },
+    {
+      "key": "guide",
+      "ok": true,
+      "nodes": 5,
+      "failures": 335,
+      "payload": "none"
+    }
+  ]
+}

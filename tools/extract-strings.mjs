@@ -144,27 +144,23 @@ for (const rel of sources.wordlists) {
   takeMeanings(file, list.words ?? []);
 }
 
-const grades = { 3: new Map(), 4: new Map(), 5: new Map(), 6: new Map() };
+const grades = { 3: new Map(), 4: new Map(), 5: new Map(), 6: new Map(), 7: new Map() };
 const covered = new Set(core.keys());
+function claim(grade, ch, where) {
+  if (covered.has(ch)) return;
+  const list = grades[grade].get(ch) ?? [];
+  if (list.length < 4) list.push(where);
+  grades[grade].set(ch, list);
+  covered.add(ch);
+}
 for (const grade of [3, 4, 5, 6]) {
   for (const item of meanings) {
     if (item.grade !== grade) continue;
-    for (const ch of Array.from(item.text)) {
-      if (covered.has(ch)) continue;
-      const list = grades[grade].get(ch) ?? [];
-      if (list.length < 4) list.push(item.file);
-      grades[grade].set(ch, list);
-      covered.add(ch);
-    }
-  }
-}
-for (const item of meanings) {
-  for (const ch of Array.from(item.text)) {
-    if (!covered.has(ch)) fail(`meaning glyph ${ch} U+${ch.codePointAt(0).toString(16)} from ${item.file} is in neither core nor a grade chunk`);
+    for (const ch of Array.from(item.text)) claim(grade, ch, item.file);
   }
 }
 
-const gradeNumber = { G3: 3, G4: 4, G5: 5, G6: 6 };
+const gradeNumber = { G3: 3, G4: 4, G5: 5, G6: 6, Y7: 7 };
 for (const { rel, item } of laterChapterNames) {
   if (typeof item.boss_name_zh === "string") add(kuaile, item.boss_name_zh, `${rel}:boss_name_zh`);
   const grade = gradeNumber[item.grade] ?? null;
@@ -184,9 +180,28 @@ for (const { rel, item } of laterChapterNames) {
     }
   }
 }
+for (const item of meanings) {
+  if (item.grade !== 7) continue;
+  for (const ch of Array.from(item.text)) claim(7, ch, item.file);
+}
+for (const item of meanings) {
+  for (const ch of Array.from(item.text)) {
+    if (!covered.has(ch)) fail(`meaning glyph ${ch} U+${ch.codePointAt(0).toString(16)} from ${item.file} is in neither core nor a grade chunk`);
+  }
+}
 
 function textOf(map) {
   return Array.from(map.keys()).sort((a, b) => a.codePointAt(0) - b.codePointAt(0)).join("\n") + "\n";
+}
+
+/** Grade 7 is split so each lazy file stays inside the grade byte budget. */
+function splitMap(map) {
+  const chars = Array.from(map.keys()).sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
+  const mid = Math.ceil(chars.length / 2);
+  return [
+    new Map(chars.slice(0, mid).map((ch) => [ch, map.get(ch)])),
+    new Map(chars.slice(mid).map((ch) => [ch, map.get(ch)])),
+  ];
 }
 
 function plain(map) {
@@ -203,6 +218,8 @@ const written = {
   "charset_g4.txt": textOf(grades[4]),
   "charset_g5.txt": textOf(grades[5]),
   "charset_g6.txt": textOf(grades[6]),
+  "charset_g7.txt": textOf(splitMap(grades[7])[0]),
+  "charset_g7b.txt": textOf(splitMap(grades[7])[1]),
 };
 const outDir = check ? mkdtempSync(path.join(tmpdir(), "lexi-charset-")) : path.join(root, "build/fonts");
 mkdirSync(outDir, { recursive: true });
@@ -215,8 +232,11 @@ if (!check) {
     g4: plain(grades[4]),
     g5: plain(grades[5]),
     g6: plain(grades[6]),
+    g7: plain(splitMap(grades[7])[0]),
+    g7b: plain(splitMap(grades[7])[1]),
   }));
-  console.log(`charsets core=${core.size} kuaile=${kuaile.size} g3=${grades[3].size} g4=${grades[4].size} g5=${grades[5].size} g6=${grades[6].size}`);
+  const [g7, g7b] = splitMap(grades[7]);
+  console.log(`charsets core=${core.size} kuaile=${kuaile.size} g3=${grades[3].size} g4=${grades[4].size} g5=${grades[5].size} g6=${grades[6].size} g7=${g7.size} g7b=${g7b.size}`);
 } else {
   for (const name of Object.keys(written)) {
     const committed = readFileSync(path.join(root, "build/fonts", name), "utf8").replace(/\r\n/g, "\n");

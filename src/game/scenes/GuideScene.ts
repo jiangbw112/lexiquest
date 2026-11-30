@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { GRADE_BANDS, GRADE_REQUIRED_NOTICE, canConfirmGrades, normalizeGrades, toggleGradeChoice } from "../../domain/catalog";
+import { gradeBands, normalizeGrades, toggleGradeChoice } from "../../domain/catalog";
 import { uiLabel } from "../../domain/ui-label";
 import { ensureDailyGoal, parentView, setGoalPreset } from "../../domain/parent";
 import {
@@ -16,14 +16,14 @@ import { PROVISIONAL } from "../../domain/provisional";
 import type { GoalPreset, GradeBand } from "../../domain/types";
 import { isDesktopShell, shellCopy } from "../../domain/host-copy";
 import { clearAllProfiles, deleteActiveProfile, getSave, mutate, saveCacheNotice } from "../session";
-import { PARENT_GATE_BACK, STRUGGLE_LIST, cjkWrap, parentGateLayout, pinFormPlacement, struggleWindow } from "../layout";
+import { PARENT_GATE_BACK, STRUGGLE_LIST, cjkWrap, gradeChipRow, parentGateLayout, pinFormPlacement, struggleWindow } from "../layout";
 import { clearPinErrorText } from "../pin-error";
 import { probeEnter, probeNote } from "../probe";
 import { paintShellDom } from "../shell-dom";
 import { FONT } from "../ui";
 import { warmButton, warmChip, warmPanel, warmTab } from "../warm/kit";
 import { queueWarm, warmBackground } from "../warm/load";
-import { ERR_TEXT, FONT_TITLE, INK, MUTED } from "../warm/theme";
+import { FONT_TITLE, INK, MUTED } from "../warm/theme";
 
 type GuideTab = "progress" | "notes";
 
@@ -209,10 +209,8 @@ export class GuideScene extends Phaser.Scene {
     const turningOff = this.gradeDraft.includes(grade);
     const learned = turningOff ? learnedCountInGrade(save, grade) : 0;
     this.gradeDraft = toggleGradeChoice(this.gradeDraft, grade);
-    if (this.gradeDraft.length === 0) {
-      this.notice = GRADE_REQUIRED_NOTICE;
-    } else if (turningOff && learned > 0) {
-      const label = GRADE_BANDS.find((item) => item.id === grade)?.label ?? grade;
+    if (turningOff && learned > 0) {
+      const label = gradeBands().find((item) => item.id === grade)?.label ?? grade;
       this.notice = gradePauseNotice(label, learned);
     } else {
       this.notice = "";
@@ -222,19 +220,13 @@ export class GuideScene extends Phaser.Scene {
   }
 
   private saveGrades(): void {
-    if (!canConfirmGrades(this.gradeDraft)) {
-      this.notice = GRADE_REQUIRED_NOTICE;
-      probeNote("grades:save:blocked");
-      this.draw();
-      return;
-    }
     const next = [...this.gradeDraft];
     const before = normalizeGrades(getSave()?.selectedGrades);
     mutate((currentSave) => applyIfParentUnlocked(this.pinSession.unlocked, currentSave, (save) => setSelectedGrades(save, next)));
     const removed = before.find((grade) => !next.includes(grade));
     const learned = removed && getSave() ? learnedCountInGrade(getSave()!, removed) : 0;
     if (removed && learned > 0) {
-      const label = GRADE_BANDS.find((item) => item.id === removed)?.label ?? removed;
+      const label = gradeBands().find((item) => item.id === removed)?.label ?? removed;
       this.notice = gradePauseNotice(label, learned);
     } else {
       this.notice = "";
@@ -399,22 +391,23 @@ export class GuideScene extends Phaser.Scene {
       "课本里的词可以去学堂学。电脑会读出单词。",
     ];
     const selected = this.gradeDraft;
-    const canSave = canConfirmGrades(selected);
-    const notice = this.notice || (canSave
-      ? "学习年级可以多选。取消某个年级后，已学词卡还在册子里，战斗和到期复习会暂停，重新勾选就恢复。"
-      : GRADE_REQUIRED_NOTICE);
+    const notice = this.notice || "学习年级可以多选。取消某个年级后，已学词卡还在册子里，战斗和到期复习会暂停，重新勾选就恢复。";
     this.add.text(140, 150, notice, {
       fontFamily: FONT,
       fontSize: "16px",
-      color: !canSave || this.notice === GRADE_REQUIRED_NOTICE ? ERR_TEXT : MUTED,
+      color: MUTED,
       wordWrap: cjkWrap(1000),
     });
-    GRADE_BANDS.forEach((grade, index) => {
+    const bands = gradeBands();
+    const chips = gradeChipRow(bands.length, { left: 150, right: 1000, width: 156, gap: 12 });
+    bands.forEach((grade, index) => {
+      const chip = chips[index];
+      if (!chip) return;
       const on = selected.includes(grade.id);
-      warmChip(this, 230 + index * 200, 230, grade.label, on, () => this.toggleGrade(grade.id), { width: 180 });
+      warmChip(this, chip.x, 230, grade.label, on, () => this.toggleGrade(grade.id), { width: chip.width });
     });
-    probeNote(`grades:save:${canSave ? "open" : "blocked"}`);
-    warmButton(this, 1100, 230, "保存年级", () => this.saveGrades(), { width: 160, disabled: !canSave });
+    probeNote("grades:save:open");
+    warmButton(this, 1100, 230, "保存年级", () => this.saveGrades(), { width: 160 });
     warmButton(
       this,
       900,

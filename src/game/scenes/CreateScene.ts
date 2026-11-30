@@ -1,5 +1,6 @@
 import Phaser from "phaser";
-import { GRADE_BANDS, normalizeGrades } from "../../domain/catalog";
+import { gradeBands, normalizeGrades } from "../../domain/catalog";
+import { defaultOpenGradeIds } from "../../domain/content/registry";
 import { CLASSES } from "../../domain/classes";
 import { classPrimaryStroke, LOCKED_CARD_STROKE, starterCardLine } from "../../domain/class-picker";
 import {
@@ -43,16 +44,12 @@ export class CreateScene extends Phaser.Scene {
   }
 
   init(data: { grades?: readonly string[] } = {}): void {
-    this.grades = normalizeGrades(data.grades);
+    this.grades = Array.isArray(data.grades) ? normalizeGrades(data.grades) : defaultOpenGradeIds();
     this.classId = "warrior";
     this.lockTip = null;
   }
 
   create(): void {
-    if (this.grades.length === 0) {
-      this.scene.start("grades", { mode: "new" });
-      return;
-    }
     probeEnter("create");
     this.draw();
     probeNote(`grades:${this.grades.join(",")}`);
@@ -214,7 +211,7 @@ export class CreateScene extends Phaser.Scene {
       const zone = this.add.zone(cx, 132, 196, 220).setInteractive({ useHandCursor: true });
       zone.on("pointerdown", () => this.pick(def.id));
     });
-    const chosen = this.grades.map((id) => GRADE_BANDS.find((grade) => grade.id === id)?.label ?? id).join("、");
+    const chosen = this.grades.map((id) => gradeBands().find((grade) => grade.id === id)?.label ?? id).join("、");
     this.add.text(160, 320, "选一个职业", { fontFamily: FONT, fontSize: "32px", color: INK });
     this.add.text(160, 368, "按 1 到 6，或点一张卡片。名字在右边输入。", {
       fontFamily: FONT,
@@ -229,6 +226,6 @@ export class CreateScene extends Phaser.Scene {
       color: MUTED,
       wordWrap: cjkWrap(280),
     });
-    warmButton(this, 250, 640, "重选年级", () => this.leave("grades"), { width: 180, tone: "secondary" });
+    warmButton(this, 250, 640, "重选年级", () => this.scene.start("grades", { mode: "new", grades: this.grades }), { width: 180, tone: "secondary" });
   }
 }
