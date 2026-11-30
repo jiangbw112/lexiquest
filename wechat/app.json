@@ -149,6 +149,7 @@
       "network": "all",
       "packages": [
         "art-ui",
+        "art-world",
         "fonts"
       ]
     }

@@ -35,6 +35,7 @@ const {
 // DevTools 报 "module 'assets/atlas/skeleton-atlas.json.js' is not defined"，页面加载即失败。
 // 现在：改 require 同内容的 .js 模块。
 const atlas = require("../../assets/atlas/skeleton-atlas.js");
+const { firstSubpackageLine, pointInStatusBand, retrySubpackageOnce } = require("./subpackage-band.js");
 
 const ATLAS_SRC = "/assets/atlas/skeleton-atlas.png";
 const AUDIO_SRC = "/assets/audio/tap.wav";
@@ -121,9 +122,21 @@ Page({
 
   onShow() {
     this._hidden = false;
+    this.noteSubpackage();
     // _background.replay 保持 false。回来只重绘，不因为记录过“曾经在播”而 play。
     if (!this._alive || !this._canvas) return;
     this.measureAndLayout();
+  },
+
+  noteSubpackage() {
+    this._subLine = firstSubpackageLine();
+  },
+
+  retryStatusBand(point) {
+    if (!point || !this._subLine) return false;
+    if (!pointInStatusBand(this.gameView(), this._safeUsed, point.x, point.y)) return false;
+    if (!this._subRetry) this._subRetry = { used: false };
+    return retrySubpackageOnce(this._subRetry);
   },
 
   onUnload() {
@@ -462,6 +475,13 @@ Page({
     if (!this._alive) return;
     if (this._port) {
       const point = this.portPoint(type, event);
+      this.noteSubpackage();
+      if (point && this._subLine && pointInStatusBand(this.gameView(), this._safeUsed, point.x, point.y)) {
+        if (type === "end") this.retryStatusBand(point);
+        this.noteSubpackage();
+        this.draw();
+        return;
+      }
       if (type === "start" && point && this._port.holdHelp) {
         this._helpHold = Boolean(this._port.holdHelp(point.x, point.y, this.gameView()));
       } else if ((type === "cancel" || (type === "end" && !point)) && this._helpHold) {
@@ -630,6 +650,7 @@ Page({
     ctx.fillStyle = "#143d2c";
     ctx.fillRect(0, 0, this._viewW, this._viewH);
     if (this._port) {
+      this.noteSubpackage();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this._port.paint(ctx, this.gameView());
       const failures = this._port.runtime && this._port.runtime.failures;
@@ -695,7 +716,7 @@ Page({
   //       canvas node / context 缺失不走这里。需要复核，它不是 canvas 绘制。
   //       失败行和调试行从 safe.left+12、safe.top+8 起画，骨架标题在这条带下面。
   paintStatus(ctx, dpr) {
-    const failure = joinFailureLine(this._failures && this._failures.atlas, this._failures && this._failures.audio);
+    const failure = this._subLine || joinFailureLine(this._failures && this._failures.atlas, this._failures && this._failures.audio);
     const debug = showsDebugLine(this.readEnvVersion());
     if (!failure && !debug) return;
     const safe = this._safeUsed || { left: 0, top: 0, right: 0, bottom: 0 };

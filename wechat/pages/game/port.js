@@ -8,6 +8,9 @@ const domain = require("../../lib/domain.cjs.js");
 const game = require("../../lib/game.cjs.js");
 const { readAsset } = require("../../platform/read-asset.js");
 const packedImages = require("../../packages/art-index.js");
+const assetPlan = require("../../packages/asset-plan.js");
+const MAX_DECODED = 140;
+const DECODE_LIMIT = 4;
 
 if (typeof globalThis.__LEXI_READ_ASSET__ !== "function") {
   globalThis.__LEXI_READ_ASSET__ = (url) => readAsset(url);
@@ -53,6 +56,119 @@ function attach(canvas, view) {
   });
   let practice = null;
   let route = "boot";
+  let decodeCanvas = null;
+  let decodeNotice = false;
+  let decoding = 0;
+  let sceneKey = "";
+  let sceneReady = true;
+  const inflight = new Map();
+  const decodeQueue = [];
+
+  function bitmapTable() {
+    return globalThis.__LEXI_IMAGE_BITMAPS__ || (globalThis.__LEXI_IMAGE_BITMAPS__ = {});
+  }
+
+  function canDecode() {
+    return Boolean(decodeCanvas && typeof decodeCanvas.createImage === "function");
+  }
+
+  function pumpDecode() {
+    while (decoding < DECODE_LIMIT && decodeQueue.length) decodeQueue.shift()();
+  }
+
+  function evict(keep) {
+    const images = bitmapTable();
+    const keys = Object.keys(images);
+    if (keys.length <= MAX_DECODED) return;
+    for (const url of keys) {
+      if (Object.keys(images).length <= MAX_DECODED) break;
+      if (keep.has(url)) continue;
+      const image = images[url];
+      if (image) image.src = "";
+      delete images[url];
+    }
+  }
+
+  function decodeUrl(url, keep) {
+    const images = bitmapTable();
+    if (images[url]) return Promise.resolve(true);
+    if (inflight.has(url)) return inflight.get(url);
+    const task = new Promise((resolve) => {
+      decodeQueue.push(() => {
+        decoding += 1;
+        const image = decodeCanvas.createImage();
+        const finish = (ok) => {
+          decoding -= 1;
+          inflight.delete(url);
+          pumpDecode();
+          resolve(ok);
+        };
+        image.onload = () => {
+          images[url] = image;
+          evict(keep);
+          finish(true);
+        };
+        image.onerror = () => {
+          runtime.failures.push(`image decode failed: ${url}`);
+          finish(false);
+        };
+        image.src = `/${packedImages[url] || url}`;
+      });
+      pumpDecode();
+    });
+    inflight.set(url, task);
+    return task;
+  }
+
+  function ensureAssets(urls) {
+    const list = [];
+    for (const url of urls || []) {
+      if (url && packedImages[url] && !list.includes(url)) list.push(url);
+    }
+    if (!canDecode()) {
+      if (!decodeNotice) {
+        decodeNotice = true;
+        runtime.failures.push("canvas.createImage is not available; packed images were not decoded in this runtime");
+      }
+      return { ready: true, count: list.length, pending: Promise.resolve([]) };
+    }
+    const keep = new Set(list);
+    const pending = list.map((url) => decodeUrl(url, keep));
+    const ready = list.every((url) => bitmapTable()[url]);
+    return { ready, count: list.length, pending: Promise.all(pending).then(() => evict(keep)) };
+  }
+
+  function packagesFor(urls) {
+    const names = [];
+    for (const url of urls || []) {
+      const packed = packedImages[url];
+      if (!packed) continue;
+      const parts = String(packed).split("/");
+      const name = parts[0] === "packages" ? parts[1] : "";
+      if (name && !names.includes(name)) names.push(name);
+    }
+    return names;
+  }
+
+  function syncScene() {
+    const scene = runtime.active();
+    const key = scene && scene.key ? scene.key : "";
+    if (!key || key === sceneKey) return;
+    sceneKey = key;
+    const urls = assetPlan.byScene && assetPlan.byScene[key] ? assetPlan.byScene[key] : [];
+    if (!canDecode()) {
+      sceneReady = true;
+      return;
+    }
+    const job = ensureAssets(urls);
+    sceneReady = job.ready;
+    const token = key;
+    job.pending.then(() => {
+      if (sceneKey === token) sceneReady = true;
+    });
+    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+    if (typeof ensure === "function") ensure(packagesFor(urls));
+  }
   if (view && view.route === "practice") {
     practice = game.openPractice(view.now);
     route = "learn";
@@ -74,22 +190,18 @@ function attach(canvas, view) {
     },
     packedImages: () => packedImages,
     armImages(canvas) {
+      decodeCanvas = canvas;
       if (!canvas || typeof canvas.createImage !== "function") {
-        runtime.failures.push("canvas.createImage is not available; packed images were not decoded in this runtime");
+        if (!decodeNotice) {
+          decodeNotice = true;
+          runtime.failures.push("canvas.createImage is not available; packed images were not decoded in this runtime");
+        }
         return 0;
       }
-      const table = globalThis.__LEXI_IMAGE_BITMAPS__ || (globalThis.__LEXI_IMAGE_BITMAPS__ = {});
-      let started = 0;
-      for (const url of Object.keys(packedImages)) {
-        const image = canvas.createImage();
-        image.onload = () => {
-          table[url] = image;
-        };
-        image.onerror = () => runtime.failures.push(`image decode failed: ${packedImages[url]}`);
-        image.src = `/${packedImages[url]}`;
-        started += 1;
-      }
-      return started;
+      return ensureAssets(assetPlan.base || []).count;
+    },
+    ensureAssets(urls) {
+      return ensureAssets(urls);
     },
     start(key, data) {
       return runtime.start(key, data);
@@ -99,7 +211,20 @@ function attach(canvas, view) {
       if (scene && typeof scene.update === "function") scene.update(0, delta);
     },
     paint(ctx, next) {
-      return game.paintFrame(runtime.active(), ctx, box(next || view));
+      syncScene();
+      const frame = box(next || view);
+      if (canDecode() && !sceneReady) {
+        if (ctx && ctx.fillRect && ctx.fillText) {
+          ctx.fillStyle = "#143d2c";
+          ctx.fillRect(0, 0, frame.w, frame.h);
+          ctx.fillStyle = "#fff6e4";
+          ctx.font = "16px sans-serif";
+          ctx.textBaseline = "top";
+          ctx.fillText("载入中", 24, 48);
+        }
+        return { hits: [], texts: [{ text: "载入中", x: 24, y: 48 }], minFont: 16, minHit: 0, minGap: null };
+      }
+      return game.paintFrame(runtime.active(), ctx, frame);
     },
     press(x, y, next) {
       return game.pressFrame(runtime.active(), box(next || view), x, y);

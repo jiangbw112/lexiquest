@@ -1,5 +1,4 @@
 module.exports = {
-  "assets/warm/backgrounds/bg_map_forest_2x.webp": "packages/art-ui/backgrounds__bg_map_forest_2x.webp",
   "assets/warm/backgrounds/bg_village_2x.webp": "packages/art-ui/backgrounds__bg_village_2x.webp",
   "assets/warm/atlas/atlas_skills.png": "packages/art-ui/atlas__atlas_skills.webp",
   "assets/warm/atlas/atlas_fx_projectiles.png": "packages/art-ui/atlas__atlas_fx_projectiles.png",
@@ -10,7 +9,6 @@ module.exports = {
   "assets/warm/atlas/atlas_battle.png": "packages/art-ui/atlas__atlas_battle.webp",
   "assets/warm/backgrounds/bg_ending_2x.webp": "packages/art-ui/backgrounds__bg_ending_2x.webp",
   "assets/warm/backgrounds/bg_home_2x.webp": "packages/art-world/backgrounds__bg_home_2x.webp",
-  "assets/warm/backgrounds/bg_forest_battle_2x.webp": "packages/art-world/backgrounds__bg_forest_battle_2x.webp",
   "assets/warm/backgrounds/bg_room_2x.webp": "packages/art-world/backgrounds__bg_room_2x.webp",
   "assets/warm/atlas/atlas_wardrobe.png": "packages/art-ui/atlas__atlas_wardrobe.webp",
   "assets/warm/logo/logo_title_2x.webp": "packages/art-world/logo__logo_title_2x.webp",

@@ -369,3 +369,17 @@
 
 `game.cjs.js` 现在是 742,950 字节，SHA256 `d1643ee2ce97335b6e875bf26f44138a5a327dd8d25613d100a0b5c34d7414a9`。复习一次点击、字形缓存、裁剪、字体加载、p05、网页构建这一轮没有重跑，不把旧日志写成新的通过。`src`、`desktop`、根 `package.json`、CI、main、PR #51、PR #52、森林章节没有改。`?p06` 和 P0.6.1 工装没有改字节。没有建 PR，没有合入，没有打 tag，没有发布。词音仍是 0/863，没有生成或购买。
 
+
+## W1–W4 施工记录（2026-11-30）
+
+起点 `c1b16643460cf7bf073132a69c78e0363930b2d3`。工作分支 `wechat/w1-merge-main`。`origin/main` 是 `83810053889552c9eed08f3119b358ab9a19fa41`。本机是 Linux，没有微信开发者工具，没有 say / afconvert，没有云环境。证据来源是 Node，或 Chrome 适配器重放 paintFrame。不是开发者工具，不是模拟器，不是真机。
+
+| 项 | 状态 | 证据 | 说明 |
+|---|---|---|---|
+| W1 合并与 lib | 完成 | `evidence/w14-w1-gates.log` | 一个合并提交。CATALOG_WORDS 1694。p05 checks 453 → 453，因为 p05 不检查词表长度。 |
+| W2 开发者工具 | 未验证（工具侧） | 无 | 本机没有 `/Applications/wechatwebdevtools.app`。没有登录，没有截图，没有 verify 提交。 |
+| W3 词音 | 未完成 | `evidence/w14-w3-word-audio.log`，`evidence/w14-w3-make-audio.log` | 阻塞：缺云环境。清单是空的，覆盖 0/1694。解析器三条分支在 Node 假 wx 上各走了一次。没有生成 m4a，没有发明 fileID。 |
+| W4 分包和图片 | 未验证（工具侧） | `evidence/w14-w4-asset-plan.log`，`evidence/w14-w4-subpackage.log` | 启动包是 art-ui、art-world、fonts。启动解码 16。Node 证明了分包并发 3、失败重试一次、载入中和淘汰。开发者工具截图、首帧毫秒、场景往返没有跑。 |
+| 死资源 | 完成 | `evidence/w14-w4-unmapped.json` | 删了 3 个未映射且路径含 forest 的文件，406822 字节。另外 8 个 forest 文件仍被角色外观加载，留着。其余 110 条 unmapped 只列清单。 |
+
+本轮无真机证据，P0.6 门禁结论不变。
