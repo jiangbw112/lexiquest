@@ -1,0 +1,247 @@
+command: node wechat/tools/plan-assets.mjs
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:35Z
+----- output -----
+scene boot active boot images 11
+scene profiles active profiles images 4
+scene title active title images 8
+scene grades active grades images 5
+scene create active create images 5
+scene overworld active profiles images 8
+scene learn active profiles images 5
+scene stages active profiles images 8
+scene battle active profiles images 21
+scene exam-battle active profiles images 10
+scene battle-results active battle-results images 16
+scene collection active profiles images 5
+scene review active profiles images 6
+scene skills active profiles images 9
+scene wardrobe active profiles images 13
+scene ending active profiles images 12
+scene duel active profiles images 5
+scene guide active guide images 4
+scene boot active boot images 11
+scene title active title images 8
+scene grades active grades images 5
+scene create active create images 5
+scene learn active learn images 3
+scene battle active battle images 15
+scene stages active stages images 6
+scene overworld active overworld images 7
+scene exam-battle active exam-battle images 13
+chapters 62
+scene battle active battle images 15
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active battle images 15
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active battle images 15
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active battle images 15
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active stages images 19
+scene battle active stages images 22
+scene stages active stages images 6
+scene battle active battle images 15
+scene wardrobe active wardrobe images 11
+scene battle active battle images 15
+scene wardrobe active wardrobe images 11
+scene battle active battle images 15
+scene wardrobe active wardrobe images 11
+scene battle active battle images 15
+scene wardrobe active wardrobe images 11
+base 16
+union 191
+art-index 301
+unmapped 110
+forest files 8
+mapped 36236 packages/art-extra-09/assets__chapter__forest__v0.1__atlas__char_cos_forestLeafCape_e@2x.webp
+mapped 21240 packages/art-extra-14/assets__chapter__forest__v0.1__atlas__char_cos_forestWreath_e@2x.webp
+mapped 4778 packages/art-extra-16/assets__chapter__forest__v0.1__atlas__char_cos_acornPin_e@2x.webp
+mapped 1464 packages/art-extra-16/assets__chapter__forest__v0.1__atlas__ui_title_forest@2x.webp
+mapped 7462 packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_acornPin_e@2x.json
+mapped 7675 packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_forestLeafCape_e@2x.json
+mapped 7586 packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_forestWreath_e@2x.json
+mapped 818 packages/art-json/assets__chapter__forest__v0.1__atlas__ui_title_forest@2x.json
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:36Z
+----- compare generated files to pre-run copies; restore either way -----
+unchanged wechat/packages/asset-plan.js
+unchanged wechat/packages/art-index.js
+unchanged wechat/packages/art-json-index.js
+unchanged wechat/evidence/w14-w4-unmapped.json

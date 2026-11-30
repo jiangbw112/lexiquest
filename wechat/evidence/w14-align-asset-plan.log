@@ -1,0 +1,11 @@
+command: node wechat/tools/check-asset-plan.cjs
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:34Z
+----- output -----
+asset plan base 16 union 191 art-index 301 unmapped 110 forest files 8
+source: Node filesystem. Not WeChat DevTools, not a phone.
+lazy armImages 16 concurrency 4 decoded 140
+check-asset-plan: plan files exist, base is within 30, lazy decode evicts
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:34Z

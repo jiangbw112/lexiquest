@@ -1,0 +1,67 @@
+command: node wechat/tools/size-report.cjs w14-align-size.json
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:35Z
+----- output -----
+main bytes 1705095 files 30
+packages/art-ui bytes 1178338 files 21
+packages/art-world bytes 304151 files 12
+packages/fonts bytes 999991 files 16
+packages/art-extra-01 bytes 586757 files 8
+packages/art-extra-02 bytes 724247 files 10
+packages/art-extra-03 bytes 965367 files 10
+packages/art-extra-04 bytes 1044681 files 11
+packages/art-extra-05 bytes 986602 files 13
+packages/art-extra-06 bytes 976499 files 15
+packages/art-extra-07 bytes 951145 files 16
+packages/art-extra-08 bytes 907135 files 17
+packages/art-extra-09 bytes 1031599 files 19
+packages/art-extra-10 bytes 967891 files 21
+packages/art-extra-11 bytes 1088457 files 22
+packages/art-extra-12 bytes 1027441 files 24
+packages/art-extra-13 bytes 1136895 files 26
+packages/art-extra-14 bytes 928953 files 32
+packages/art-extra-15 bytes 1264443 files 53
+packages/art-extra-16 bytes 416011 files 43
+packages/art-json bytes 1457535 files 256
+importable bytes 20649233 files 675
+packed images 302 bytes 16479885
+packed fonts 12 bytes 999596
+packed mp3 0
+public bytes 33728430 excluded from the mini program
+public images 297 bytes 31515282
+art-index images 301
+required-but-not-packed images 2 bytes 400146
+wrote evidence/w14-align-size.json
+budget running main 1705095
+budget running packages/art-ui cumulative 2883433
+budget running packages/art-world cumulative 3187584
+budget running packages/fonts cumulative 4187575
+budget running packages/art-extra-01 cumulative 4774332
+budget running packages/art-extra-02 cumulative 5498579
+budget running packages/art-extra-03 cumulative 6463946
+budget running packages/art-extra-04 cumulative 7508627
+budget running packages/art-extra-05 cumulative 8495229
+budget running packages/art-extra-06 cumulative 9471728
+budget running packages/art-extra-07 cumulative 10422873
+budget running packages/art-extra-08 cumulative 11330008
+budget running packages/art-extra-09 cumulative 12361607
+budget running packages/art-extra-10 cumulative 13329498
+budget running packages/art-extra-11 cumulative 14417955
+budget running packages/art-extra-12 cumulative 15445396
+budget running packages/art-extra-13 cumulative 16582291
+budget running packages/art-extra-14 cumulative 17511244
+budget running packages/art-extra-15 cumulative 18775687
+budget running packages/art-extra-16 cumulative 19191698
+budget running packages/art-json cumulative 20649233
+public word mp3 0
+source: filesystem after project.config.json packOptions.ignore, split by app.json subpackage roots.
+https://developers.weixin.qq.com/miniprogram/dev/framework/subpackages
+20MB vendor line 20971520
+30MB personal line 31457280
+current importable 20649233
+limits used here: each package 2MB. 服务商代开发 all-packages 20MB is a warning line. This personal-subject project passes or fails on 30MB.
+IDE upload size is 未验证. A git archive is not this package.
+main and each subpackage are within 2MB, and the importable total is within the 30MB personal-subject line. The 20MB vendor line is printed above. IDE package size is 未验证.
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:35Z

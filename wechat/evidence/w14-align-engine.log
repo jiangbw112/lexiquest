@@ -1,0 +1,9 @@
+command: node wechat/tools/check-engine.cjs
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:35Z
+----- output -----
+check-engine: cache fields, 9 slices, origin hit, stable depth
+source: Node. Not WeChat.
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:35Z

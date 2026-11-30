@@ -1,0 +1,9 @@
+command: command -v say; command -v afconvert; command -v afinfo
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:38Z
+----- output -----
+say: MISSING
+afconvert: MISSING
+afinfo: MISSING
+make-word-audio.mjs was not run. It rewrites wechat/evidence/w14-word-ids.json before invoking say.
+----- exit 1 -----

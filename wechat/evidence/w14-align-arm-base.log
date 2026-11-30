@@ -1,0 +1,11 @@
+command: node -e const plan=require("./wechat/packages/asset-plan.js"); console.log("base", plan.base.length); console.log("byScene", Object.keys(plan.byScene).length); const union=new Set([...(plan.base||[])]); for (const list of Object.values(plan.byScene||{})) for (const url of list) union.add(url); console.log("union", union.size); console.log("source: Node require of wechat/packages/asset-plan.js. Not WeChat DevTools, not a phone.");
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:35Z
+----- output -----
+base 16
+byScene 18
+union 191
+source: Node require of wechat/packages/asset-plan.js. Not WeChat DevTools, not a phone.
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:35Z

@@ -1,0 +1,26 @@
+command: node wechat/tools/scene-smoke.cjs
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:35Z
+----- output -----
+OK boot nodes 0
+OK profiles nodes 6
+OK title nodes 9
+OK grades nodes 15
+OK create nodes 50
+OK overworld nodes 0
+OK learn nodes 5
+OK stages nodes 1
+OK battle nodes 0
+OK exam-battle nodes 0
+OK battle-results nodes 21 with a loss fixture; without payload: Cannot read properties of undefined (reading 'won')
+OK collection nodes 0
+OK review nodes 0
+OK skills nodes 0
+OK wardrobe nodes 0
+OK ending nodes 0
+OK duel nodes 0
+OK guide nodes 5
+scene-smoke 18/18
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:35Z

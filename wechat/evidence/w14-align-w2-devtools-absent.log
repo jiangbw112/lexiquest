@@ -1,0 +1,8 @@
+command: test WeChat DevTools CLI
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:38Z
+----- output -----
+os: Linux
+devtools cli MISSING: /Applications/wechatwebdevtools.app/Contents/MacOS/cli
+W2, DevTools screenshots, real-device checks, and cli preview/upload were not run.
+----- exit 0 -----
