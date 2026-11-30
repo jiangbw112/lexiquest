@@ -17,7 +17,8 @@ globalThis.__LEXI_WORD_ID__ = (english) => {
   const word = domain.CATALOG_WORDS.find((item) => item.english === english);
   return word ? word.id : "";
 };
-globalThis.__LEXI_HAS_WORD_AUDIO__ = () => false;
+const wordAudio = require("../../assets/audio/words/index.js");
+globalThis.__LEXI_HAS_WORD_AUDIO__ = (id) => Object.prototype.hasOwnProperty.call(wordAudio, id);
 const NATIVE_FIELDS = ["name-form", "hero-name", "name-error", "spell-form", "spell-input", "spell-give-up", "spell-replay", "pin-form", "pin-input", "pin-confirm", "pin-answer", "pin-error", "pin-title", "pin-forgot-button", "pin-submit", "profile-import"];
 for (const id of NATIVE_FIELDS) game.bindField(id);
 

@@ -1,0 +1,6 @@
+word audio coverage 0/1694
+manifest: wechat/assets/audio/words/index.js
+source: Node. Not WeChat DevTools, not a phone. No fileID was invented.
+tts resolver: local, cloud, missing each hit once
+source: Node fake wx. Not WeChat DevTools, not a phone.
+check-word-audio: manifest keys and resolver branches ok
