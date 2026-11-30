@@ -1,0 +1,6784 @@
+{
+  "source": "CATALOG_WORDS from wechat/lib/domain.cjs.js. Node. Not WeChat DevTools.",
+  "count": 1694,
+  "generatedAt": "2026-11-30T05:42:04.037Z",
+  "note": "ids only. This file is not audio.",
+  "words": [
+    {
+      "id": "about",
+      "english": "about"
+    },
+    {
+      "id": "after",
+      "english": "after"
+    },
+    {
+      "id": "air",
+      "english": "air"
+    },
+    {
+      "id": "all",
+      "english": "all"
+    },
+    {
+      "id": "also",
+      "english": "also"
+    },
+    {
+      "id": "animal",
+      "english": "animal"
+    },
+    {
+      "id": "apple",
+      "english": "apple"
+    },
+    {
+      "id": "arm",
+      "english": "arm"
+    },
+    {
+      "id": "at",
+      "english": "at"
+    },
+    {
+      "id": "aunt",
+      "english": "aunt"
+    },
+    {
+      "id": "baby",
+      "english": "baby"
+    },
+    {
+      "id": "back",
+      "english": "back"
+    },
+    {
+      "id": "bag",
+      "english": "bag"
+    },
+    {
+      "id": "ball",
+      "english": "ball"
+    },
+    {
+      "id": "banana",
+      "english": "banana"
+    },
+    {
+      "id": "bear",
+      "english": "bear"
+    },
+    {
+      "id": "big",
+      "english": "big"
+    },
+    {
+      "id": "bird",
+      "english": "bird"
+    },
+    {
+      "id": "black",
+      "english": "black"
+    },
+    {
+      "id": "blue",
+      "english": "blue"
+    },
+    {
+      "id": "boat",
+      "english": "boat"
+    },
+    {
+      "id": "body",
+      "english": "body"
+    },
+    {
+      "id": "book",
+      "english": "book"
+    },
+    {
+      "id": "box",
+      "english": "box"
+    },
+    {
+      "id": "boy",
+      "english": "boy"
+    },
+    {
+      "id": "bread",
+      "english": "bread"
+    },
+    {
+      "id": "breakfast",
+      "english": "breakfast"
+    },
+    {
+      "id": "brother",
+      "english": "brother"
+    },
+    {
+      "id": "brown",
+      "english": "brown"
+    },
+    {
+      "id": "cake",
+      "english": "cake"
+    },
+    {
+      "id": "can",
+      "english": "can"
+    },
+    {
+      "id": "canada",
+      "english": "Canada"
+    },
+    {
+      "id": "candy",
+      "english": "candy"
+    },
+    {
+      "id": "cap",
+      "english": "cap"
+    },
+    {
+      "id": "car",
+      "english": "car"
+    },
+    {
+      "id": "card",
+      "english": "card"
+    },
+    {
+      "id": "cat",
+      "english": "cat"
+    },
+    {
+      "id": "china",
+      "english": "China"
+    },
+    {
+      "id": "class",
+      "english": "class"
+    },
+    {
+      "id": "classmate",
+      "english": "classmate"
+    },
+    {
+      "id": "colour",
+      "english": "colour"
+    },
+    {
+      "id": "colourful",
+      "english": "colourful"
+    },
+    {
+      "id": "computer",
+      "english": "computer"
+    },
+    {
+      "id": "cool",
+      "english": "cool"
+    },
+    {
+      "id": "cousin",
+      "english": "cousin"
+    },
+    {
+      "id": "cut",
+      "english": "cut"
+    },
+    {
+      "id": "cute",
+      "english": "cute"
+    },
+    {
+      "id": "dad",
+      "english": "dad"
+    },
+    {
+      "id": "dance",
+      "english": "dance"
+    },
+    {
+      "id": "dog",
+      "english": "dog"
+    },
+    {
+      "id": "doll",
+      "english": "doll"
+    },
+    {
+      "id": "draw",
+      "english": "draw"
+    },
+    {
+      "id": "duck",
+      "english": "duck"
+    },
+    {
+      "id": "ear",
+      "english": "ear"
+    },
+    {
+      "id": "eat",
+      "english": "eat"
+    },
+    {
+      "id": "egg",
+      "english": "egg"
+    },
+    {
+      "id": "eight",
+      "english": "eight"
+    },
+    {
+      "id": "eighteen",
+      "english": "eighteen"
+    },
+    {
+      "id": "elephant",
+      "english": "elephant"
+    },
+    {
+      "id": "eleven",
+      "english": "eleven"
+    },
+    {
+      "id": "english",
+      "english": "English"
+    },
+    {
+      "id": "eraser",
+      "english": "eraser"
+    },
+    {
+      "id": "eye",
+      "english": "eye"
+    },
+    {
+      "id": "face",
+      "english": "face"
+    },
+    {
+      "id": "family",
+      "english": "family"
+    },
+    {
+      "id": "farm",
+      "english": "farm"
+    },
+    {
+      "id": "fast",
+      "english": "fast"
+    },
+    {
+      "id": "fat",
+      "english": "fat"
+    },
+    {
+      "id": "father",
+      "english": "father"
+    },
+    {
+      "id": "fifteen",
+      "english": "fifteen"
+    },
+    {
+      "id": "find",
+      "english": "find"
+    },
+    {
+      "id": "fish",
+      "english": "fish"
+    },
+    {
+      "id": "five",
+      "english": "five"
+    },
+    {
+      "id": "flower",
+      "english": "flower"
+    },
+    {
+      "id": "four",
+      "english": "four"
+    },
+    {
+      "id": "fourteen",
+      "english": "fourteen"
+    },
+    {
+      "id": "fox",
+      "english": "fox"
+    },
+    {
+      "id": "friend",
+      "english": "friend"
+    },
+    {
+      "id": "from",
+      "english": "from"
+    },
+    {
+      "id": "fruit",
+      "english": "fruit"
+    },
+    {
+      "id": "garden",
+      "english": "garden"
+    },
+    {
+      "id": "get",
+      "english": "get"
+    },
+    {
+      "id": "gift",
+      "english": "gift"
+    },
+    {
+      "id": "giraffe",
+      "english": "giraffe"
+    },
+    {
+      "id": "girl",
+      "english": "girl"
+    },
+    {
+      "id": "give",
+      "english": "give"
+    },
+    {
+      "id": "go",
+      "english": "go"
+    },
+    {
+      "id": "good",
+      "english": "good"
+    },
+    {
+      "id": "goodbye",
+      "english": "goodbye"
+    },
+    {
+      "id": "grandfather",
+      "english": "grandfather"
+    },
+    {
+      "id": "grandma",
+      "english": "grandma"
+    },
+    {
+      "id": "grandmother",
+      "english": "grandmother"
+    },
+    {
+      "id": "grandpa",
+      "english": "grandpa"
+    },
+    {
+      "id": "grape",
+      "english": "grape"
+    },
+    {
+      "id": "grass",
+      "english": "grass"
+    },
+    {
+      "id": "green",
+      "english": "green"
+    },
+    {
+      "id": "hand",
+      "english": "hand"
+    },
+    {
+      "id": "has",
+      "english": "has"
+    },
+    {
+      "id": "have",
+      "english": "have"
+    },
+    {
+      "id": "he",
+      "english": "he"
+    },
+    {
+      "id": "healthy",
+      "english": "healthy"
+    },
+    {
+      "id": "hear",
+      "english": "hear"
+    },
+    {
+      "id": "hello",
+      "english": "hello"
+    },
+    {
+      "id": "help",
+      "english": "help"
+    },
+    {
+      "id": "her",
+      "english": "her"
+    },
+    {
+      "id": "hi",
+      "english": "hi"
+    },
+    {
+      "id": "home",
+      "english": "home"
+    },
+    {
+      "id": "in",
+      "english": "in"
+    },
+    {
+      "id": "in class",
+      "english": "in class"
+    },
+    {
+      "id": "juice",
+      "english": "juice"
+    },
+    {
+      "id": "keep",
+      "english": "keep"
+    },
+    {
+      "id": "learn",
+      "english": "learn"
+    },
+    {
+      "id": "leg",
+      "english": "leg"
+    },
+    {
+      "id": "like",
+      "english": "like"
+    },
+    {
+      "id": "lion",
+      "english": "lion"
+    },
+    {
+      "id": "listen",
+      "english": "listen"
+    },
+    {
+      "id": "long",
+      "english": "long"
+    },
+    {
+      "id": "love",
+      "english": "love"
+    },
+    {
+      "id": "make",
+      "english": "make"
+    },
+    {
+      "id": "man",
+      "english": "man"
+    },
+    {
+      "id": "map",
+      "english": "map"
+    },
+    {
+      "id": "me",
+      "english": "me"
+    },
+    {
+      "id": "meat",
+      "english": "meat"
+    },
+    {
+      "id": "milk",
+      "english": "milk"
+    },
+    {
+      "id": "miss",
+      "english": "Miss"
+    },
+    {
+      "id": "monkey",
+      "english": "monkey"
+    },
+    {
+      "id": "mother",
+      "english": "mother"
+    },
+    {
+      "id": "mouth",
+      "english": "mouth"
+    },
+    {
+      "id": "mr",
+      "english": "Mr"
+    },
+    {
+      "id": "much",
+      "english": "much"
+    },
+    {
+      "id": "mum",
+      "english": "mum"
+    },
+    {
+      "id": "name",
+      "english": "name"
+    },
+    {
+      "id": "need",
+      "english": "need"
+    },
+    {
+      "id": "neighbour",
+      "english": "neighbour"
+    },
+    {
+      "id": "new",
+      "english": "new"
+    },
+    {
+      "id": "nice",
+      "english": "nice"
+    },
+    {
+      "id": "nine",
+      "english": "nine"
+    },
+    {
+      "id": "nineteen",
+      "english": "nineteen"
+    },
+    {
+      "id": "noodle",
+      "english": "noodle"
+    },
+    {
+      "id": "nose",
+      "english": "nose"
+    },
+    {
+      "id": "o'clock",
+      "english": "o'clock"
+    },
+    {
+      "id": "old",
+      "english": "old"
+    },
+    {
+      "id": "on",
+      "english": "on"
+    },
+    {
+      "id": "one",
+      "english": "one"
+    },
+    {
+      "id": "or",
+      "english": "or"
+    },
+    {
+      "id": "orange",
+      "english": "orange"
+    },
+    {
+      "id": "panda",
+      "english": "panda"
+    },
+    {
+      "id": "paper",
+      "english": "paper"
+    },
+    {
+      "id": "pay",
+      "english": "pay"
+    },
+    {
+      "id": "pen",
+      "english": "pen"
+    },
+    {
+      "id": "pencil",
+      "english": "pencil"
+    },
+    {
+      "id": "pet",
+      "english": "pet"
+    },
+    {
+      "id": "picture",
+      "english": "picture"
+    },
+    {
+      "id": "piggy bank",
+      "english": "piggy bank"
+    },
+    {
+      "id": "pink",
+      "english": "pink"
+    },
+    {
+      "id": "plant",
+      "english": "plant"
+    },
+    {
+      "id": "plate",
+      "english": "plate"
+    },
+    {
+      "id": "purple",
+      "english": "purple"
+    },
+    {
+      "id": "put",
+      "english": "put"
+    },
+    {
+      "id": "rabbit",
+      "english": "rabbit"
+    },
+    {
+      "id": "red",
+      "english": "red"
+    },
+    {
+      "id": "red panda",
+      "english": "red panda"
+    },
+    {
+      "id": "rice",
+      "english": "rice"
+    },
+    {
+      "id": "right",
+      "english": "right"
+    },
+    {
+      "id": "ruler",
+      "english": "ruler"
+    },
+    {
+      "id": "say",
+      "english": "say"
+    },
+    {
+      "id": "school",
+      "english": "school"
+    },
+    {
+      "id": "sea",
+      "english": "sea"
+    },
+    {
+      "id": "see",
+      "english": "see"
+    },
+    {
+      "id": "seven",
+      "english": "seven"
+    },
+    {
+      "id": "seventeen",
+      "english": "seventeen"
+    },
+    {
+      "id": "share",
+      "english": "share"
+    },
+    {
+      "id": "she",
+      "english": "she"
+    },
+    {
+      "id": "shelf",
+      "english": "shelf"
+    },
+    {
+      "id": "short",
+      "english": "short"
+    },
+    {
+      "id": "sing",
+      "english": "sing"
+    },
+    {
+      "id": "sister",
+      "english": "sister"
+    },
+    {
+      "id": "six",
+      "english": "six"
+    },
+    {
+      "id": "sixteen",
+      "english": "sixteen"
+    },
+    {
+      "id": "slow",
+      "english": "slow"
+    },
+    {
+      "id": "small",
+      "english": "small"
+    },
+    {
+      "id": "smell",
+      "english": "smell"
+    },
+    {
+      "id": "smile",
+      "english": "smile"
+    },
+    {
+      "id": "so",
+      "english": "so"
+    },
+    {
+      "id": "some",
+      "english": "some"
+    },
+    {
+      "id": "song",
+      "english": "song"
+    },
+    {
+      "id": "soup",
+      "english": "soup"
+    },
+    {
+      "id": "still",
+      "english": "still"
+    },
+    {
+      "id": "student",
+      "english": "student"
+    },
+    {
+      "id": "sun",
+      "english": "sun"
+    },
+    {
+      "id": "tail",
+      "english": "tail"
+    },
+    {
+      "id": "talk",
+      "english": "talk"
+    },
+    {
+      "id": "tall",
+      "english": "tall"
+    },
+    {
+      "id": "taste",
+      "english": "taste"
+    },
+    {
+      "id": "teacher",
+      "english": "teacher"
+    },
+    {
+      "id": "ten",
+      "english": "ten"
+    },
+    {
+      "id": "them",
+      "english": "them"
+    },
+    {
+      "id": "these",
+      "english": "these"
+    },
+    {
+      "id": "thin",
+      "english": "thin"
+    },
+    {
+      "id": "thirteen",
+      "english": "thirteen"
+    },
+    {
+      "id": "three",
+      "english": "three"
+    },
+    {
+      "id": "tiger",
+      "english": "tiger"
+    },
+    {
+      "id": "time",
+      "english": "time"
+    },
+    {
+      "id": "today",
+      "english": "today"
+    },
+    {
+      "id": "tongue",
+      "english": "tongue"
+    },
+    {
+      "id": "touch",
+      "english": "touch"
+    },
+    {
+      "id": "toy",
+      "english": "toy"
+    },
+    {
+      "id": "tree",
+      "english": "tree"
+    },
+    {
+      "id": "twelve",
+      "english": "twelve"
+    },
+    {
+      "id": "twenty",
+      "english": "twenty"
+    },
+    {
+      "id": "two",
+      "english": "two"
+    },
+    {
+      "id": "uk",
+      "english": "UK"
+    },
+    {
+      "id": "uncle",
+      "english": "uncle"
+    },
+    {
+      "id": "under",
+      "english": "under"
+    },
+    {
+      "id": "us",
+      "english": "us"
+    },
+    {
+      "id": "usa",
+      "english": "USA"
+    },
+    {
+      "id": "vegetable",
+      "english": "vegetable"
+    },
+    {
+      "id": "very",
+      "english": "very"
+    },
+    {
+      "id": "water",
+      "english": "water"
+    },
+    {
+      "id": "where",
+      "english": "where"
+    },
+    {
+      "id": "white",
+      "english": "white"
+    },
+    {
+      "id": "who",
+      "english": "who"
+    },
+    {
+      "id": "woman",
+      "english": "woman"
+    },
+    {
+      "id": "wood",
+      "english": "wood"
+    },
+    {
+      "id": "year",
+      "english": "year"
+    },
+    {
+      "id": "yellow",
+      "english": "yellow"
+    },
+    {
+      "id": "yummy",
+      "english": "yummy"
+    },
+    {
+      "id": "zoo",
+      "english": "zoo"
+    },
+    {
+      "id": "a box of",
+      "english": "a box of"
+    },
+    {
+      "id": "a lot of",
+      "english": "a lot of"
+    },
+    {
+      "id": "afternoon",
+      "english": "afternoon"
+    },
+    {
+      "id": "always",
+      "english": "always"
+    },
+    {
+      "id": "any",
+      "english": "any"
+    },
+    {
+      "id": "art",
+      "english": "art"
+    },
+    {
+      "id": "autumn",
+      "english": "autumn"
+    },
+    {
+      "id": "bad",
+      "english": "bad"
+    },
+    {
+      "id": "basketball",
+      "english": "basketball"
+    },
+    {
+      "id": "bathroom",
+      "english": "bathroom"
+    },
+    {
+      "id": "beautiful",
+      "english": "beautiful"
+    },
+    {
+      "id": "bedroom",
+      "english": "bedroom"
+    },
+    {
+      "id": "bee",
+      "english": "bee"
+    },
+    {
+      "id": "best",
+      "english": "best"
+    },
+    {
+      "id": "blackboard",
+      "english": "blackboard"
+    },
+    {
+      "id": "bowl",
+      "english": "bowl"
+    },
+    {
+      "id": "bus stop",
+      "english": "bus stop"
+    },
+    {
+      "id": "busy",
+      "english": "busy"
+    },
+    {
+      "id": "buy",
+      "english": "buy"
+    },
+    {
+      "id": "carrot",
+      "english": "carrot"
+    },
+    {
+      "id": "chair",
+      "english": "chair"
+    },
+    {
+      "id": "cheap",
+      "english": "cheap"
+    },
+    {
+      "id": "chicken",
+      "english": "chicken"
+    },
+    {
+      "id": "child",
+      "english": "child"
+    },
+    {
+      "id": "chinese",
+      "english": "Chinese"
+    },
+    {
+      "id": "chopstick",
+      "english": "chopstick"
+    },
+    {
+      "id": "chore",
+      "english": "chore"
+    },
+    {
+      "id": "classroom",
+      "english": "classroom"
+    },
+    {
+      "id": "clean",
+      "english": "clean"
+    },
+    {
+      "id": "cleaner",
+      "english": "cleaner"
+    },
+    {
+      "id": "clear the table",
+      "english": "clear the table"
+    },
+    {
+      "id": "clock",
+      "english": "clock"
+    },
+    {
+      "id": "closed",
+      "english": "closed"
+    },
+    {
+      "id": "clothes",
+      "english": "clothes"
+    },
+    {
+      "id": "cloudy",
+      "english": "cloudy"
+    },
+    {
+      "id": "coat",
+      "english": "coat"
+    },
+    {
+      "id": "cold",
+      "english": "cold"
+    },
+    {
+      "id": "community",
+      "english": "community"
+    },
+    {
+      "id": "cook",
+      "english": "cook"
+    },
+    {
+      "id": "cow",
+      "english": "cow"
+    },
+    {
+      "id": "dear",
+      "english": "dear"
+    },
+    {
+      "id": "delicious",
+      "english": "delicious"
+    },
+    {
+      "id": "delivery worker",
+      "english": "delivery worker"
+    },
+    {
+      "id": "desk",
+      "english": "desk"
+    },
+    {
+      "id": "dinner",
+      "english": "dinner"
+    },
+    {
+      "id": "doctor",
+      "english": "doctor"
+    },
+    {
+      "id": "door",
+      "english": "door"
+    },
+    {
+      "id": "dress",
+      "english": "dress"
+    },
+    {
+      "id": "driver",
+      "english": "driver"
+    },
+    {
+      "id": "everyone",
+      "english": "everyone"
+    },
+    {
+      "id": "expensive",
+      "english": "expensive"
+    },
+    {
+      "id": "factory worker",
+      "english": "factory worker"
+    },
+    {
+      "id": "fall",
+      "english": "fall"
+    },
+    {
+      "id": "fan",
+      "english": "fan"
+    },
+    {
+      "id": "farmer",
+      "english": "farmer"
+    },
+    {
+      "id": "favourite",
+      "english": "favourite"
+    },
+    {
+      "id": "feed",
+      "english": "feed"
+    },
+    {
+      "id": "feel",
+      "english": "feel"
+    },
+    {
+      "id": "film",
+      "english": "film"
+    },
+    {
+      "id": "firefighter",
+      "english": "firefighter"
+    },
+    {
+      "id": "first",
+      "english": "first"
+    },
+    {
+      "id": "floor",
+      "english": "floor"
+    },
+    {
+      "id": "fly",
+      "english": "fly"
+    },
+    {
+      "id": "follow",
+      "english": "follow"
+    },
+    {
+      "id": "food",
+      "english": "food"
+    },
+    {
+      "id": "football",
+      "english": "football"
+    },
+    {
+      "id": "fork",
+      "english": "fork"
+    },
+    {
+      "id": "free",
+      "english": "free"
+    },
+    {
+      "id": "fun",
+      "english": "fun"
+    },
+    {
+      "id": "game",
+      "english": "game"
+    },
+    {
+      "id": "get together",
+      "english": "get together"
+    },
+    {
+      "id": "get up",
+      "english": "get up"
+    },
+    {
+      "id": "glove",
+      "english": "glove"
+    },
+    {
+      "id": "go home",
+      "english": "go home"
+    },
+    {
+      "id": "go to bed",
+      "english": "go to bed"
+    },
+    {
+      "id": "go to school",
+      "english": "go to school"
+    },
+    {
+      "id": "green bean",
+      "english": "green bean"
+    },
+    {
+      "id": "hair",
+      "english": "hair"
+    },
+    {
+      "id": "hand out",
+      "english": "hand out"
+    },
+    {
+      "id": "hard",
+      "english": "hard"
+    },
+    {
+      "id": "hat",
+      "english": "hat"
+    },
+    {
+      "id": "helpful",
+      "english": "helpful"
+    },
+    {
+      "id": "herself",
+      "english": "herself"
+    },
+    {
+      "id": "his",
+      "english": "his"
+    },
+    {
+      "id": "homework",
+      "english": "homework"
+    },
+    {
+      "id": "horse",
+      "english": "horse"
+    },
+    {
+      "id": "hospital",
+      "english": "hospital"
+    },
+    {
+      "id": "hot",
+      "english": "hot"
+    },
+    {
+      "id": "hurry up",
+      "english": "hurry up"
+    },
+    {
+      "id": "idea",
+      "english": "idea"
+    },
+    {
+      "id": "important",
+      "english": "important"
+    },
+    {
+      "id": "jacket",
+      "english": "jacket"
+    },
+    {
+      "id": "job",
+      "english": "job"
+    },
+    {
+      "id": "just",
+      "english": "just"
+    },
+    {
+      "id": "kid",
+      "english": "kid"
+    },
+    {
+      "id": "kind",
+      "english": "kind"
+    },
+    {
+      "id": "kitchen",
+      "english": "kitchen"
+    },
+    {
+      "id": "kite",
+      "english": "kite"
+    },
+    {
+      "id": "knife",
+      "english": "knife"
+    },
+    {
+      "id": "large",
+      "english": "large"
+    },
+    {
+      "id": "late",
+      "english": "late"
+    },
+    {
+      "id": "leaf",
+      "english": "leaf"
+    },
+    {
+      "id": "library",
+      "english": "library"
+    },
+    {
+      "id": "light",
+      "english": "light"
+    },
+    {
+      "id": "list",
+      "english": "list"
+    },
+    {
+      "id": "living room",
+      "english": "living room"
+    },
+    {
+      "id": "look after",
+      "english": "look after"
+    },
+    {
+      "id": "loud",
+      "english": "loud"
+    },
+    {
+      "id": "lunch",
+      "english": "lunch"
+    },
+    {
+      "id": "make the bed",
+      "english": "make the bed"
+    },
+    {
+      "id": "maths",
+      "english": "maths"
+    },
+    {
+      "id": "mine",
+      "english": "mine"
+    },
+    {
+      "id": "minute",
+      "english": "minute"
+    },
+    {
+      "id": "mouse",
+      "english": "mouse"
+    },
+    {
+      "id": "ms",
+      "english": "Ms"
+    },
+    {
+      "id": "music",
+      "english": "music"
+    },
+    {
+      "id": "newspaper",
+      "english": "newspaper"
+    },
+    {
+      "id": "now",
+      "english": "now"
+    },
+    {
+      "id": "nurse",
+      "english": "nurse"
+    },
+    {
+      "id": "office worker",
+      "english": "office worker"
+    },
+    {
+      "id": "over",
+      "english": "over"
+    },
+    {
+      "id": "pair",
+      "english": "pair"
+    },
+    {
+      "id": "park",
+      "english": "park"
+    },
+    {
+      "id": "pass",
+      "english": "pass"
+    },
+    {
+      "id": "pe",
+      "english": "PE"
+    },
+    {
+      "id": "people",
+      "english": "people"
+    },
+    {
+      "id": "photo",
+      "english": "photo"
+    },
+    {
+      "id": "pick",
+      "english": "pick"
+    },
+    {
+      "id": "pig",
+      "english": "pig"
+    },
+    {
+      "id": "place",
+      "english": "place"
+    },
+    {
+      "id": "play",
+      "english": "play"
+    },
+    {
+      "id": "playground",
+      "english": "playground"
+    },
+    {
+      "id": "police officer",
+      "english": "police officer"
+    },
+    {
+      "id": "potato",
+      "english": "potato"
+    },
+    {
+      "id": "quiet",
+      "english": "quiet"
+    },
+    {
+      "id": "rain",
+      "english": "rain"
+    },
+    {
+      "id": "rainy",
+      "english": "rainy"
+    },
+    {
+      "id": "read",
+      "english": "read"
+    },
+    {
+      "id": "ready",
+      "english": "ready"
+    },
+    {
+      "id": "room",
+      "english": "room"
+    },
+    {
+      "id": "rule",
+      "english": "rule"
+    },
+    {
+      "id": "run",
+      "english": "run"
+    },
+    {
+      "id": "safe",
+      "english": "safe"
+    },
+    {
+      "id": "salad",
+      "english": "salad"
+    },
+    {
+      "id": "season",
+      "english": "season"
+    },
+    {
+      "id": "set the table",
+      "english": "set the table"
+    },
+    {
+      "id": "sheep",
+      "english": "sheep"
+    },
+    {
+      "id": "shirt",
+      "english": "shirt"
+    },
+    {
+      "id": "shoe",
+      "english": "shoe"
+    },
+    {
+      "id": "shop",
+      "english": "shop"
+    },
+    {
+      "id": "shorts",
+      "english": "shorts"
+    },
+    {
+      "id": "size",
+      "english": "size"
+    },
+    {
+      "id": "skirt",
+      "english": "skirt"
+    },
+    {
+      "id": "sleep",
+      "english": "sleep"
+    },
+    {
+      "id": "snow",
+      "english": "snow"
+    },
+    {
+      "id": "snowman",
+      "english": "snowman"
+    },
+    {
+      "id": "snowy",
+      "english": "snowy"
+    },
+    {
+      "id": "sock",
+      "english": "sock"
+    },
+    {
+      "id": "sorry",
+      "english": "sorry"
+    },
+    {
+      "id": "speak",
+      "english": "speak"
+    },
+    {
+      "id": "spoon",
+      "english": "spoon"
+    },
+    {
+      "id": "sport",
+      "english": "sport"
+    },
+    {
+      "id": "spring",
+      "english": "spring"
+    },
+    {
+      "id": "story",
+      "english": "story"
+    },
+    {
+      "id": "strong",
+      "english": "strong"
+    },
+    {
+      "id": "study",
+      "english": "study"
+    },
+    {
+      "id": "summer",
+      "english": "summer"
+    },
+    {
+      "id": "sunglasses",
+      "english": "sunglasses"
+    },
+    {
+      "id": "sunny",
+      "english": "sunny"
+    },
+    {
+      "id": "supermarket",
+      "english": "supermarket"
+    },
+    {
+      "id": "sweater",
+      "english": "sweater"
+    },
+    {
+      "id": "sweep",
+      "english": "sweep"
+    },
+    {
+      "id": "swim",
+      "english": "swim"
+    },
+    {
+      "id": "sydney",
+      "english": "Sydney"
+    },
+    {
+      "id": "t-shirt",
+      "english": "T-shirt"
+    },
+    {
+      "id": "take",
+      "english": "take"
+    },
+    {
+      "id": "tell",
+      "english": "tell"
+    },
+    {
+      "id": "their",
+      "english": "their"
+    },
+    {
+      "id": "then",
+      "english": "then"
+    },
+    {
+      "id": "there",
+      "english": "there"
+    },
+    {
+      "id": "think",
+      "english": "think"
+    },
+    {
+      "id": "those",
+      "english": "those"
+    },
+    {
+      "id": "tidy",
+      "english": "tidy"
+    },
+    {
+      "id": "tired",
+      "english": "tired"
+    },
+    {
+      "id": "together",
+      "english": "together"
+    },
+    {
+      "id": "toilet",
+      "english": "toilet"
+    },
+    {
+      "id": "tomato",
+      "english": "tomato"
+    },
+    {
+      "id": "tomorrow",
+      "english": "tomorrow"
+    },
+    {
+      "id": "trousers",
+      "english": "trousers"
+    },
+    {
+      "id": "try on",
+      "english": "try on"
+    },
+    {
+      "id": "turn off",
+      "english": "turn off"
+    },
+    {
+      "id": "tv",
+      "english": "TV"
+    },
+    {
+      "id": "understand",
+      "english": "understand"
+    },
+    {
+      "id": "walk",
+      "english": "walk"
+    },
+    {
+      "id": "wall",
+      "english": "wall"
+    },
+    {
+      "id": "want",
+      "english": "want"
+    },
+    {
+      "id": "warm",
+      "english": "warm"
+    },
+    {
+      "id": "wash",
+      "english": "wash"
+    },
+    {
+      "id": "waste",
+      "english": "waste"
+    },
+    {
+      "id": "watch",
+      "english": "watch"
+    },
+    {
+      "id": "wear",
+      "english": "wear"
+    },
+    {
+      "id": "weather",
+      "english": "weather"
+    },
+    {
+      "id": "week",
+      "english": "week"
+    },
+    {
+      "id": "wet",
+      "english": "wet"
+    },
+    {
+      "id": "when",
+      "english": "when"
+    },
+    {
+      "id": "which",
+      "english": "which"
+    },
+    {
+      "id": "whose",
+      "english": "whose"
+    },
+    {
+      "id": "why",
+      "english": "why"
+    },
+    {
+      "id": "window",
+      "english": "window"
+    },
+    {
+      "id": "windy",
+      "english": "windy"
+    },
+    {
+      "id": "winter",
+      "english": "winter"
+    },
+    {
+      "id": "word",
+      "english": "word"
+    },
+    {
+      "id": "work",
+      "english": "work"
+    },
+    {
+      "id": "workbook",
+      "english": "workbook"
+    },
+    {
+      "id": "afraid",
+      "english": "afraid"
+    },
+    {
+      "id": "ago",
+      "english": "ago"
+    },
+    {
+      "id": "agree",
+      "english": "agree"
+    },
+    {
+      "id": "along",
+      "english": "along"
+    },
+    {
+      "id": "angry",
+      "english": "angry"
+    },
+    {
+      "id": "answer",
+      "english": "answer"
+    },
+    {
+      "id": "app",
+      "english": "app"
+    },
+    {
+      "id": "april",
+      "english": "April"
+    },
+    {
+      "id": "artist",
+      "english": "artist"
+    },
+    {
+      "id": "ask",
+      "english": "ask"
+    },
+    {
+      "id": "august",
+      "english": "August"
+    },
+    {
+      "id": "australia",
+      "english": "Australia"
+    },
+    {
+      "id": "beach",
+      "english": "beach"
+    },
+    {
+      "id": "because",
+      "english": "because"
+    },
+    {
+      "id": "beef",
+      "english": "beef"
+    },
+    {
+      "id": "before",
+      "english": "before"
+    },
+    {
+      "id": "behind",
+      "english": "behind"
+    },
+    {
+      "id": "beijing opera",
+      "english": "Beijing opera"
+    },
+    {
+      "id": "beside",
+      "english": "beside"
+    },
+    {
+      "id": "between",
+      "english": "between"
+    },
+    {
+      "id": "bike",
+      "english": "bike"
+    },
+    {
+      "id": "blog",
+      "english": "blog"
+    },
+    {
+      "id": "borrow",
+      "english": "borrow"
+    },
+    {
+      "id": "both",
+      "english": "both"
+    },
+    {
+      "id": "bring",
+      "english": "bring"
+    },
+    {
+      "id": "britain",
+      "english": "Britain"
+    },
+    {
+      "id": "brush",
+      "english": "brush"
+    },
+    {
+      "id": "building",
+      "english": "building"
+    },
+    {
+      "id": "cairo",
+      "english": "Cairo"
+    },
+    {
+      "id": "camel",
+      "english": "camel"
+    },
+    {
+      "id": "carry",
+      "english": "carry"
+    },
+    {
+      "id": "catch",
+      "english": "catch"
+    },
+    {
+      "id": "celebrate",
+      "english": "celebrate"
+    },
+    {
+      "id": "centre",
+      "english": "centre"
+    },
+    {
+      "id": "check",
+      "english": "check"
+    },
+    {
+      "id": "chess",
+      "english": "chess"
+    },
+    {
+      "id": "christmas",
+      "english": "Christmas"
+    },
+    {
+      "id": "cinema",
+      "english": "cinema"
+    },
+    {
+      "id": "city",
+      "english": "city"
+    },
+    {
+      "id": "clever",
+      "english": "clever"
+    },
+    {
+      "id": "close",
+      "english": "close"
+    },
+    {
+      "id": "coconut",
+      "english": "coconut"
+    },
+    {
+      "id": "common",
+      "english": "common"
+    },
+    {
+      "id": "confucius",
+      "english": "Confucius"
+    },
+    {
+      "id": "could",
+      "english": "could"
+    },
+    {
+      "id": "country",
+      "english": "country"
+    },
+    {
+      "id": "cpc founding day",
+      "english": "CPC Founding Day"
+    },
+    {
+      "id": "culture",
+      "english": "culture"
+    },
+    {
+      "id": "cup",
+      "english": "cup"
+    },
+    {
+      "id": "dangerous",
+      "english": "dangerous"
+    },
+    {
+      "id": "december",
+      "english": "December"
+    },
+    {
+      "id": "desert",
+      "english": "desert"
+    },
+    {
+      "id": "different",
+      "english": "different"
+    },
+    {
+      "id": "direct",
+      "english": "direct"
+    },
+    {
+      "id": "dragon boat festival",
+      "english": "Dragon Boat Festival"
+    },
+    {
+      "id": "dumpling",
+      "english": "dumpling"
+    },
+    {
+      "id": "early",
+      "english": "early"
+    },
+    {
+      "id": "easy",
+      "english": "easy"
+    },
+    {
+      "id": "else",
+      "english": "else"
+    },
+    {
+      "id": "enough",
+      "english": "enough"
+    },
+    {
+      "id": "environment",
+      "english": "environment"
+    },
+    {
+      "id": "even",
+      "english": "even"
+    },
+    {
+      "id": "evening",
+      "english": "evening"
+    },
+    {
+      "id": "everyday",
+      "english": "everyday"
+    },
+    {
+      "id": "excited",
+      "english": "excited"
+    },
+    {
+      "id": "exercise",
+      "english": "exercise"
+    },
+    {
+      "id": "explore",
+      "english": "explore"
+    },
+    {
+      "id": "famous",
+      "english": "famous"
+    },
+    {
+      "id": "far",
+      "english": "far"
+    },
+    {
+      "id": "february",
+      "english": "February"
+    },
+    {
+      "id": "feel like",
+      "english": "feel like"
+    },
+    {
+      "id": "finally",
+      "english": "finally"
+    },
+    {
+      "id": "fine",
+      "english": "fine"
+    },
+    {
+      "id": "finish",
+      "english": "finish"
+    },
+    {
+      "id": "fire",
+      "english": "fire"
+    },
+    {
+      "id": "flash",
+      "english": "flash"
+    },
+    {
+      "id": "flood",
+      "english": "flood"
+    },
+    {
+      "id": "flu",
+      "english": "flu"
+    },
+    {
+      "id": "fog",
+      "english": "fog"
+    },
+    {
+      "id": "foot",
+      "english": "foot"
+    },
+    {
+      "id": "foreign",
+      "english": "foreign"
+    },
+    {
+      "id": "forest",
+      "english": "forest"
+    },
+    {
+      "id": "friday",
+      "english": "Friday"
+    },
+    {
+      "id": "front",
+      "english": "front"
+    },
+    {
+      "id": "go hiking",
+      "english": "go hiking"
+    },
+    {
+      "id": "grandparent",
+      "english": "grandparent"
+    },
+    {
+      "id": "grassland",
+      "english": "grassland"
+    },
+    {
+      "id": "guard",
+      "english": "guard"
+    },
+    {
+      "id": "habit",
+      "english": "habit"
+    },
+    {
+      "id": "hamburger",
+      "english": "hamburger"
+    },
+    {
+      "id": "hard-working",
+      "english": "hard-working"
+    },
+    {
+      "id": "hawaii",
+      "english": "Hawaii"
+    },
+    {
+      "id": "health",
+      "english": "health"
+    },
+    {
+      "id": "heavy",
+      "english": "heavy"
+    },
+    {
+      "id": "high",
+      "english": "high"
+    },
+    {
+      "id": "hill",
+      "english": "hill"
+    },
+    {
+      "id": "him",
+      "english": "him"
+    },
+    {
+      "id": "history",
+      "english": "history"
+    },
+    {
+      "id": "holiday",
+      "english": "holiday"
+    },
+    {
+      "id": "hometown",
+      "english": "hometown"
+    },
+    {
+      "id": "hot pot",
+      "english": "hot pot"
+    },
+    {
+      "id": "hotel",
+      "english": "hotel"
+    },
+    {
+      "id": "hour",
+      "english": "hour"
+    },
+    {
+      "id": "house",
+      "english": "house"
+    },
+    {
+      "id": "hungry",
+      "english": "hungry"
+    },
+    {
+      "id": "hurt",
+      "english": "hurt"
+    },
+    {
+      "id": "ice",
+      "english": "ice"
+    },
+    {
+      "id": "ice cream",
+      "english": "ice cream"
+    },
+    {
+      "id": "if",
+      "english": "if"
+    },
+    {
+      "id": "india",
+      "english": "India"
+    },
+    {
+      "id": "information",
+      "english": "information"
+    },
+    {
+      "id": "inside",
+      "english": "inside"
+    },
+    {
+      "id": "interesting",
+      "english": "interesting"
+    },
+    {
+      "id": "internet",
+      "english": "internet"
+    },
+    {
+      "id": "island",
+      "english": "island"
+    },
+    {
+      "id": "italy",
+      "english": "Italy"
+    },
+    {
+      "id": "its",
+      "english": "its"
+    },
+    {
+      "id": "january",
+      "english": "January"
+    },
+    {
+      "id": "join",
+      "english": "join"
+    },
+    {
+      "id": "july",
+      "english": "July"
+    },
+    {
+      "id": "jump",
+      "english": "jump"
+    },
+    {
+      "id": "june",
+      "english": "June"
+    },
+    {
+      "id": "kangaroo",
+      "english": "kangaroo"
+    },
+    {
+      "id": "know",
+      "english": "know"
+    },
+    {
+      "id": "koala",
+      "english": "koala"
+    },
+    {
+      "id": "labour day",
+      "english": "Labour Day"
+    },
+    {
+      "id": "lake",
+      "english": "lake"
+    },
+    {
+      "id": "last",
+      "english": "last"
+    },
+    {
+      "id": "laugh",
+      "english": "laugh"
+    },
+    {
+      "id": "left",
+      "english": "left"
+    },
+    {
+      "id": "less",
+      "english": "less"
+    },
+    {
+      "id": "lesson",
+      "english": "lesson"
+    },
+    {
+      "id": "line",
+      "english": "line"
+    },
+    {
+      "id": "litter",
+      "english": "litter"
+    },
+    {
+      "id": "little",
+      "english": "little"
+    },
+    {
+      "id": "live",
+      "english": "live"
+    },
+    {
+      "id": "local",
+      "english": "local"
+    },
+    {
+      "id": "lost",
+      "english": "lost"
+    },
+    {
+      "id": "lotus",
+      "english": "lotus"
+    },
+    {
+      "id": "lovely",
+      "english": "lovely"
+    },
+    {
+      "id": "magazine",
+      "english": "magazine"
+    },
+    {
+      "id": "march",
+      "english": "March"
+    },
+    {
+      "id": "matter",
+      "english": "matter"
+    },
+    {
+      "id": "may",
+      "english": "May"
+    },
+    {
+      "id": "maybe",
+      "english": "maybe"
+    },
+    {
+      "id": "middle",
+      "english": "middle"
+    },
+    {
+      "id": "monday",
+      "english": "Monday"
+    },
+    {
+      "id": "mount taishan",
+      "english": "Mount Taishan"
+    },
+    {
+      "id": "mountain",
+      "english": "mountain"
+    },
+    {
+      "id": "move",
+      "english": "move"
+    },
+    {
+      "id": "mrs",
+      "english": "Mrs"
+    },
+    {
+      "id": "must",
+      "english": "must"
+    },
+    {
+      "id": "national day",
+      "english": "National Day"
+    },
+    {
+      "id": "nature",
+      "english": "nature"
+    },
+    {
+      "id": "next",
+      "english": "next"
+    },
+    {
+      "id": "night",
+      "english": "night"
+    },
+    {
+      "id": "northeast",
+      "english": "northeast"
+    },
+    {
+      "id": "note",
+      "english": "note"
+    },
+    {
+      "id": "november",
+      "english": "November"
+    },
+    {
+      "id": "october",
+      "english": "October"
+    },
+    {
+      "id": "on foot",
+      "english": "on foot"
+    },
+    {
+      "id": "open",
+      "english": "open"
+    },
+    {
+      "id": "painting",
+      "english": "painting"
+    },
+    {
+      "id": "palace",
+      "english": "palace"
+    },
+    {
+      "id": "parent",
+      "english": "parent"
+    },
+    {
+      "id": "party",
+      "english": "party"
+    },
+    {
+      "id": "password",
+      "english": "password"
+    },
+    {
+      "id": "phone",
+      "english": "phone"
+    },
+    {
+      "id": "piano",
+      "english": "piano"
+    },
+    {
+      "id": "ping-pong",
+      "english": "ping-pong"
+    },
+    {
+      "id": "pla day",
+      "english": "PLA Day"
+    },
+    {
+      "id": "plan",
+      "english": "plan"
+    },
+    {
+      "id": "plane",
+      "english": "plane"
+    },
+    {
+      "id": "player",
+      "english": "player"
+    },
+    {
+      "id": "project",
+      "english": "project"
+    },
+    {
+      "id": "pull",
+      "english": "pull"
+    },
+    {
+      "id": "pyramid",
+      "english": "pyramid"
+    },
+    {
+      "id": "raincoat",
+      "english": "raincoat"
+    },
+    {
+      "id": "recycle",
+      "english": "recycle"
+    },
+    {
+      "id": "rest",
+      "english": "rest"
+    },
+    {
+      "id": "return",
+      "english": "return"
+    },
+    {
+      "id": "ride",
+      "english": "ride"
+    },
+    {
+      "id": "river",
+      "english": "river"
+    },
+    {
+      "id": "robot",
+      "english": "robot"
+    },
+    {
+      "id": "root",
+      "english": "root"
+    },
+    {
+      "id": "rope",
+      "english": "rope"
+    },
+    {
+      "id": "round",
+      "english": "round"
+    },
+    {
+      "id": "sad",
+      "english": "sad"
+    },
+    {
+      "id": "saturday",
+      "english": "Saturday"
+    },
+    {
+      "id": "scare",
+      "english": "scare"
+    },
+    {
+      "id": "science",
+      "english": "science"
+    },
+    {
+      "id": "scientist",
+      "english": "scientist"
+    },
+    {
+      "id": "seafood",
+      "english": "seafood"
+    },
+    {
+      "id": "seed",
+      "english": "seed"
+    },
+    {
+      "id": "september",
+      "english": "September"
+    },
+    {
+      "id": "ship",
+      "english": "ship"
+    },
+    {
+      "id": "should",
+      "english": "should"
+    },
+    {
+      "id": "shout",
+      "english": "shout"
+    },
+    {
+      "id": "show",
+      "english": "show"
+    },
+    {
+      "id": "sign",
+      "english": "sign"
+    },
+    {
+      "id": "sir",
+      "english": "sir"
+    },
+    {
+      "id": "sit",
+      "english": "sit"
+    },
+    {
+      "id": "skate",
+      "english": "skate"
+    },
+    {
+      "id": "smoke",
+      "english": "smoke"
+    },
+    {
+      "id": "sometimes",
+      "english": "sometimes"
+    },
+    {
+      "id": "special",
+      "english": "special"
+    },
+    {
+      "id": "stand",
+      "english": "stand"
+    },
+    {
+      "id": "star",
+      "english": "star"
+    },
+    {
+      "id": "start",
+      "english": "start"
+    },
+    {
+      "id": "station",
+      "english": "station"
+    },
+    {
+      "id": "stay",
+      "english": "stay"
+    },
+    {
+      "id": "stem",
+      "english": "stem"
+    },
+    {
+      "id": "stone",
+      "english": "stone"
+    },
+    {
+      "id": "street",
+      "english": "street"
+    },
+    {
+      "id": "subject",
+      "english": "subject"
+    },
+    {
+      "id": "suggest",
+      "english": "suggest"
+    },
+    {
+      "id": "sunday",
+      "english": "Sunday"
+    },
+    {
+      "id": "sunshine",
+      "english": "sunshine"
+    },
+    {
+      "id": "take care of",
+      "english": "take care of"
+    },
+    {
+      "id": "taxi",
+      "english": "taxi"
+    },
+    {
+      "id": "tea",
+      "english": "tea"
+    },
+    {
+      "id": "teach",
+      "english": "teach"
+    },
+    {
+      "id": "team",
+      "english": "team"
+    },
+    {
+      "id": "thursday",
+      "english": "Thursday"
+    },
+    {
+      "id": "tip",
+      "english": "tip"
+    },
+    {
+      "id": "tooth",
+      "english": "tooth"
+    },
+    {
+      "id": "tour",
+      "english": "tour"
+    },
+    {
+      "id": "traffic",
+      "english": "traffic"
+    },
+    {
+      "id": "train",
+      "english": "train"
+    },
+    {
+      "id": "travel",
+      "english": "travel"
+    },
+    {
+      "id": "trip",
+      "english": "trip"
+    },
+    {
+      "id": "tuesday",
+      "english": "Tuesday"
+    },
+    {
+      "id": "turkey",
+      "english": "turkey"
+    },
+    {
+      "id": "twice",
+      "english": "twice"
+    },
+    {
+      "id": "umbrella",
+      "english": "umbrella"
+    },
+    {
+      "id": "underground",
+      "english": "underground"
+    },
+    {
+      "id": "usually",
+      "english": "usually"
+    },
+    {
+      "id": "visit",
+      "english": "visit"
+    },
+    {
+      "id": "visitor",
+      "english": "visitor"
+    },
+    {
+      "id": "volunteer",
+      "english": "volunteer"
+    },
+    {
+      "id": "wait",
+      "english": "wait"
+    },
+    {
+      "id": "waterfall",
+      "english": "waterfall"
+    },
+    {
+      "id": "way",
+      "english": "way"
+    },
+    {
+      "id": "wednesday",
+      "english": "Wednesday"
+    },
+    {
+      "id": "weekend",
+      "english": "weekend"
+    },
+    {
+      "id": "west",
+      "english": "west"
+    },
+    {
+      "id": "wild",
+      "english": "wild"
+    },
+    {
+      "id": "wind",
+      "english": "wind"
+    },
+    {
+      "id": "wish",
+      "english": "wish"
+    },
+    {
+      "id": "wonderful",
+      "english": "wonderful"
+    },
+    {
+      "id": "world",
+      "english": "world"
+    },
+    {
+      "id": "worried",
+      "english": "worried"
+    },
+    {
+      "id": "worry",
+      "english": "worry"
+    },
+    {
+      "id": "write",
+      "english": "write"
+    },
+    {
+      "id": "wrong",
+      "english": "wrong"
+    },
+    {
+      "id": "young",
+      "english": "young"
+    },
+    {
+      "id": "yours",
+      "english": "yours"
+    },
+    {
+      "id": "add",
+      "english": "add"
+    },
+    {
+      "id": "air conditioner",
+      "english": "air conditioner"
+    },
+    {
+      "id": "airport",
+      "english": "airport"
+    },
+    {
+      "id": "alien",
+      "english": "alien"
+    },
+    {
+      "id": "another",
+      "english": "another"
+    },
+    {
+      "id": "as",
+      "english": "as"
+    },
+    {
+      "id": "astronaut",
+      "english": "astronaut"
+    },
+    {
+      "id": "badminton",
+      "english": "badminton"
+    },
+    {
+      "id": "bamboo",
+      "english": "bamboo"
+    },
+    {
+      "id": "begin",
+      "english": "begin"
+    },
+    {
+      "id": "better",
+      "english": "better"
+    },
+    {
+      "id": "bigger",
+      "english": "bigger"
+    },
+    {
+      "id": "book fair",
+      "english": "book fair"
+    },
+    {
+      "id": "bottle",
+      "english": "bottle"
+    },
+    {
+      "id": "bought",
+      "english": "bought"
+    },
+    {
+      "id": "call",
+      "english": "call"
+    },
+    {
+      "id": "camp",
+      "english": "camp"
+    },
+    {
+      "id": "camping",
+      "english": "camping"
+    },
+    {
+      "id": "change",
+      "english": "change"
+    },
+    {
+      "id": "changed",
+      "english": "changed"
+    },
+    {
+      "id": "cheer",
+      "english": "cheer"
+    },
+    {
+      "id": "clay",
+      "english": "clay"
+    },
+    {
+      "id": "cleaned",
+      "english": "cleaned"
+    },
+    {
+      "id": "climb",
+      "english": "climb"
+    },
+    {
+      "id": "cloth",
+      "english": "cloth"
+    },
+    {
+      "id": "cloud",
+      "english": "cloud"
+    },
+    {
+      "id": "cough",
+      "english": "cough"
+    },
+    {
+      "id": "count down",
+      "english": "count down"
+    },
+    {
+      "id": "cry",
+      "english": "cry"
+    },
+    {
+      "id": "cycling",
+      "english": "cycling"
+    },
+    {
+      "id": "daytime",
+      "english": "daytime"
+    },
+    {
+      "id": "diet",
+      "english": "diet"
+    },
+    {
+      "id": "difference",
+      "english": "difference"
+    },
+    {
+      "id": "dining hall",
+      "english": "dining hall"
+    },
+    {
+      "id": "dirty",
+      "english": "dirty"
+    },
+    {
+      "id": "discuss",
+      "english": "discuss"
+    },
+    {
+      "id": "drank",
+      "english": "drank"
+    },
+    {
+      "id": "drink",
+      "english": "drink"
+    },
+    {
+      "id": "drive",
+      "english": "drive"
+    },
+    {
+      "id": "dry",
+      "english": "dry"
+    },
+    {
+      "id": "earth",
+      "english": "earth"
+    },
+    {
+      "id": "eiffel tower",
+      "english": "Eiffel Tower"
+    },
+    {
+      "id": "electricity",
+      "english": "electricity"
+    },
+    {
+      "id": "email",
+      "english": "email"
+    },
+    {
+      "id": "energy",
+      "english": "energy"
+    },
+    {
+      "id": "enjoy",
+      "english": "enjoy"
+    },
+    {
+      "id": "ever",
+      "english": "ever"
+    },
+    {
+      "id": "exciting",
+      "english": "exciting"
+    },
+    {
+      "id": "fell",
+      "english": "fell"
+    },
+    {
+      "id": "fever",
+      "english": "fever"
+    },
+    {
+      "id": "fishing",
+      "english": "fishing"
+    },
+    {
+      "id": "fixed",
+      "english": "fixed"
+    },
+    {
+      "id": "for example",
+      "english": "for example"
+    },
+    {
+      "id": "gala",
+      "english": "gala"
+    },
+    {
+      "id": "gingerbread house",
+      "english": "gingerbread house"
+    },
+    {
+      "id": "glass",
+      "english": "glass"
+    },
+    {
+      "id": "goods",
+      "english": "goods"
+    },
+    {
+      "id": "gym",
+      "english": "gym"
+    },
+    {
+      "id": "haircut",
+      "english": "haircut"
+    },
+    {
+      "id": "half",
+      "english": "half"
+    },
+    {
+      "id": "head",
+      "english": "head"
+    },
+    {
+      "id": "heat",
+      "english": "heat"
+    },
+    {
+      "id": "heavier",
+      "english": "heavier"
+    },
+    {
+      "id": "hong kong-zhuhai-macao bridge",
+      "english": "Hong Kong-Zhuhai-Macao Bridge"
+    },
+    {
+      "id": "ice-skate",
+      "english": "ice-skate"
+    },
+    {
+      "id": "ill",
+      "english": "ill"
+    },
+    {
+      "id": "inspiring",
+      "english": "inspiring"
+    },
+    {
+      "id": "into",
+      "english": "into"
+    },
+    {
+      "id": "jar",
+      "english": "jar"
+    },
+    {
+      "id": "jinggangshan revolution museum",
+      "english": "Jinggangshan Revolution Museum"
+    },
+    {
+      "id": "judge",
+      "english": "judge"
+    },
+    {
+      "id": "kilogram",
+      "english": "kilogram"
+    },
+    {
+      "id": "kilometre",
+      "english": "kilometre"
+    },
+    {
+      "id": "later",
+      "english": "later"
+    },
+    {
+      "id": "laughed",
+      "english": "laughed"
+    },
+    {
+      "id": "longer",
+      "english": "longer"
+    },
+    {
+      "id": "lucky",
+      "english": "lucky"
+    },
+    {
+      "id": "manage",
+      "english": "manage"
+    },
+    {
+      "id": "marathon",
+      "english": "marathon"
+    },
+    {
+      "id": "marble",
+      "english": "marble"
+    },
+    {
+      "id": "market",
+      "english": "market"
+    },
+    {
+      "id": "mars",
+      "english": "Mars"
+    },
+    {
+      "id": "metre",
+      "english": "metre"
+    },
+    {
+      "id": "microscope",
+      "english": "microscope"
+    },
+    {
+      "id": "money",
+      "english": "money"
+    },
+    {
+      "id": "month",
+      "english": "month"
+    },
+    {
+      "id": "moon",
+      "english": "moon"
+    },
+    {
+      "id": "new zealand",
+      "english": "New Zealand"
+    },
+    {
+      "id": "notice",
+      "english": "notice"
+    },
+    {
+      "id": "ocean",
+      "english": "ocean"
+    },
+    {
+      "id": "older",
+      "english": "older"
+    },
+    {
+      "id": "outer space",
+      "english": "outer space"
+    },
+    {
+      "id": "own",
+      "english": "own"
+    },
+    {
+      "id": "paris",
+      "english": "Paris"
+    },
+    {
+      "id": "paste",
+      "english": "paste"
+    },
+    {
+      "id": "planet",
+      "english": "planet"
+    },
+    {
+      "id": "pocket money",
+      "english": "pocket money"
+    },
+    {
+      "id": "power",
+      "english": "power"
+    },
+    {
+      "id": "pumpkin",
+      "english": "pumpkin"
+    },
+    {
+      "id": "question",
+      "english": "question"
+    },
+    {
+      "id": "quick",
+      "english": "quick"
+    },
+    {
+      "id": "race",
+      "english": "race"
+    },
+    {
+      "id": "reduce",
+      "english": "reduce"
+    },
+    {
+      "id": "resource",
+      "english": "resource"
+    },
+    {
+      "id": "restaurant",
+      "english": "restaurant"
+    },
+    {
+      "id": "reuse",
+      "english": "reuse"
+    },
+    {
+      "id": "rode",
+      "english": "rode"
+    },
+    {
+      "id": "rover",
+      "english": "rover"
+    },
+    {
+      "id": "run out",
+      "english": "run out"
+    },
+    {
+      "id": "runny nose",
+      "english": "runny nose"
+    },
+    {
+      "id": "sale",
+      "english": "sale"
+    },
+    {
+      "id": "sand",
+      "english": "sand"
+    },
+    {
+      "id": "satellite",
+      "english": "satellite"
+    },
+    {
+      "id": "save up",
+      "english": "save up"
+    },
+    {
+      "id": "schoolbag",
+      "english": "schoolbag"
+    },
+    {
+      "id": "sell",
+      "english": "sell"
+    },
+    {
+      "id": "send",
+      "english": "send"
+    },
+    {
+      "id": "service",
+      "english": "service"
+    },
+    {
+      "id": "shorter",
+      "english": "shorter"
+    },
+    {
+      "id": "shower",
+      "english": "shower"
+    },
+    {
+      "id": "side",
+      "english": "side"
+    },
+    {
+      "id": "sky",
+      "english": "sky"
+    },
+    {
+      "id": "slept",
+      "english": "slept"
+    },
+    {
+      "id": "smaller",
+      "english": "smaller"
+    },
+    {
+      "id": "soil",
+      "english": "soil"
+    },
+    {
+      "id": "solar",
+      "english": "solar"
+    },
+    {
+      "id": "soon",
+      "english": "soon"
+    },
+    {
+      "id": "space",
+      "english": "space"
+    },
+    {
+      "id": "space station",
+      "english": "space station"
+    },
+    {
+      "id": "spaceship",
+      "english": "spaceship"
+    },
+    {
+      "id": "stay up",
+      "english": "stay up"
+    },
+    {
+      "id": "stayed",
+      "english": "stayed"
+    },
+    {
+      "id": "stronger",
+      "english": "stronger"
+    },
+    {
+      "id": "sunrise",
+      "english": "sunrise"
+    },
+    {
+      "id": "sunset",
+      "english": "sunset"
+    },
+    {
+      "id": "swam",
+      "english": "swam"
+    },
+    {
+      "id": "taikonaut",
+      "english": "taikonaut"
+    },
+    {
+      "id": "taller",
+      "english": "taller"
+    },
+    {
+      "id": "telescope",
+      "english": "telescope"
+    },
+    {
+      "id": "terracotta warriors",
+      "english": "Terracotta Warriors"
+    },
+    {
+      "id": "than",
+      "english": "than"
+    },
+    {
+      "id": "the red army",
+      "english": "the Red Army"
+    },
+    {
+      "id": "thinner",
+      "english": "thinner"
+    },
+    {
+      "id": "thousand",
+      "english": "thousand"
+    },
+    {
+      "id": "ticket",
+      "english": "ticket"
+    },
+    {
+      "id": "took",
+      "english": "took"
+    },
+    {
+      "id": "toothpaste",
+      "english": "toothpaste"
+    },
+    {
+      "id": "top",
+      "english": "top"
+    },
+    {
+      "id": "type",
+      "english": "type"
+    },
+    {
+      "id": "unhappy",
+      "english": "unhappy"
+    },
+    {
+      "id": "unplug",
+      "english": "unplug"
+    },
+    {
+      "id": "useful",
+      "english": "useful"
+    },
+    {
+      "id": "video",
+      "english": "video"
+    },
+    {
+      "id": "view",
+      "english": "view"
+    },
+    {
+      "id": "village",
+      "english": "village"
+    },
+    {
+      "id": "wake",
+      "english": "wake"
+    },
+    {
+      "id": "was",
+      "english": "was"
+    },
+    {
+      "id": "washed",
+      "english": "washed"
+    },
+    {
+      "id": "watched",
+      "english": "watched"
+    },
+    {
+      "id": "win",
+      "english": "win"
+    },
+    {
+      "id": "winner",
+      "english": "winner"
+    },
+    {
+      "id": "writer",
+      "english": "writer"
+    },
+    {
+      "id": "yesterday",
+      "english": "yesterday"
+    },
+    {
+      "id": "younger",
+      "english": "younger"
+    },
+    {
+      "id": "y7:each other",
+      "english": "each other"
+    },
+    {
+      "id": "y7:glad",
+      "english": "glad"
+    },
+    {
+      "id": "y7:go by",
+      "english": "go by"
+    },
+    {
+      "id": "y7:greet",
+      "english": "greet"
+    },
+    {
+      "id": "y7:hobby",
+      "english": "hobby"
+    },
+    {
+      "id": "y7:introduce",
+      "english": "introduce"
+    },
+    {
+      "id": "y7:same",
+      "english": "same"
+    },
+    {
+      "id": "y7:be full of",
+      "english": "be full of"
+    },
+    {
+      "id": "y7:be good at",
+      "english": "be good at"
+    },
+    {
+      "id": "y7:be interested in",
+      "english": "be interested in"
+    },
+    {
+      "id": "y7:be ready to do sth",
+      "english": "be ready to do sth"
+    },
+    {
+      "id": "y7:classmate",
+      "english": "classmate"
+    },
+    {
+      "id": "y7:energy",
+      "english": "energy"
+    },
+    {
+      "id": "y7:friendly",
+      "english": "friendly"
+    },
+    {
+      "id": "y7:full",
+      "english": "full"
+    },
+    {
+      "id": "y7:grade",
+      "english": "grade"
+    },
+    {
+      "id": "y7:interested",
+      "english": "interested"
+    },
+    {
+      "id": "y7:other",
+      "english": "other"
+    },
+    {
+      "id": "y7:polite",
+      "english": "polite"
+    },
+    {
+      "id": "y7:ready",
+      "english": "ready"
+    },
+    {
+      "id": "y7:slim",
+      "english": "slim"
+    },
+    {
+      "id": "y7:smart",
+      "english": "smart"
+    },
+    {
+      "id": "y7:character",
+      "english": "character"
+    },
+    {
+      "id": "y7:looks",
+      "english": "looks"
+    },
+    {
+      "id": "y7:both",
+      "english": "both"
+    },
+    {
+      "id": "y7:enjoy",
+      "english": "enjoy"
+    },
+    {
+      "id": "y7:only",
+      "english": "only"
+    },
+    {
+      "id": "y7:pretty",
+      "english": "pretty"
+    },
+    {
+      "id": "y7:shy",
+      "english": "shy"
+    },
+    {
+      "id": "y7:chess",
+      "english": "chess"
+    },
+    {
+      "id": "y7:chinese chess",
+      "english": "Chinese chess"
+    },
+    {
+      "id": "y7:good luck",
+      "english": "good luck"
+    },
+    {
+      "id": "y7:luck",
+      "english": "luck"
+    },
+    {
+      "id": "y7:match",
+      "english": "match"
+    },
+    {
+      "id": "y7:stay",
+      "english": "stay"
+    },
+    {
+      "id": "y7:at the weekend",
+      "english": "at the weekend"
+    },
+    {
+      "id": "y7:fun",
+      "english": "fun"
+    },
+    {
+      "id": "y7:make friends with",
+      "english": "make friends with"
+    },
+    {
+      "id": "y7:problem",
+      "english": "problem"
+    },
+    {
+      "id": "y7:weekend",
+      "english": "weekend"
+    },
+    {
+      "id": "y7:all kinds of",
+      "english": "all kinds of"
+    },
+    {
+      "id": "y7:fit",
+      "english": "fit"
+    },
+    {
+      "id": "y7:jogging",
+      "english": "jogging"
+    },
+    {
+      "id": "y7:painting",
+      "english": "painting"
+    },
+    {
+      "id": "y7:paper-cutting",
+      "english": "paper-cutting"
+    },
+    {
+      "id": "y7:apart",
+      "english": "apart"
+    },
+    {
+      "id": "y7:around",
+      "english": "around"
+    },
+    {
+      "id": "y7:change",
+      "english": "change"
+    },
+    {
+      "id": "y7:come true",
+      "english": "come true"
+    },
+    {
+      "id": "y7:dream",
+      "english": "dream"
+    },
+    {
+      "id": "y7:endless",
+      "english": "endless"
+    },
+    {
+      "id": "y7:fix",
+      "english": "fix"
+    },
+    {
+      "id": "y7:life",
+      "english": "life"
+    },
+    {
+      "id": "y7:museum",
+      "english": "museum"
+    },
+    {
+      "id": "y7:scientist",
+      "english": "scientist"
+    },
+    {
+      "id": "y7:take ... apart",
+      "english": "take ... apart"
+    },
+    {
+      "id": "y7:thing",
+      "english": "thing"
+    },
+    {
+      "id": "y7:true",
+      "english": "true"
+    },
+    {
+      "id": "y7:paint",
+      "english": "paint"
+    },
+    {
+      "id": "y7:club",
+      "english": "club"
+    },
+    {
+      "id": "y7:each",
+      "english": "each"
+    },
+    {
+      "id": "y7:geography",
+      "english": "geography"
+    },
+    {
+      "id": "y7:join",
+      "english": "join"
+    },
+    {
+      "id": "y7:meeting",
+      "english": "meeting"
+    },
+    {
+      "id": "y7:member",
+      "english": "member"
+    },
+    {
+      "id": "y7:once",
+      "english": "once"
+    },
+    {
+      "id": "y7:p.m.",
+      "english": "p.m."
+    },
+    {
+      "id": "y7:volleyball",
+      "english": "volleyball"
+    },
+    {
+      "id": "y7:design",
+      "english": "design"
+    },
+    {
+      "id": "y7:model",
+      "english": "model"
+    },
+    {
+      "id": "y7:plan",
+      "english": "plan"
+    },
+    {
+      "id": "y7:questionnaire",
+      "english": "questionnaire"
+    },
+    {
+      "id": "y7:role",
+      "english": "role"
+    },
+    {
+      "id": "y7:role model",
+      "english": "role model"
+    },
+    {
+      "id": "y7:skill",
+      "english": "skill"
+    },
+    {
+      "id": "y7:sound",
+      "english": "sound"
+    },
+    {
+      "id": "y7:artist",
+      "english": "artist"
+    },
+    {
+      "id": "y7:become",
+      "english": "become"
+    },
+    {
+      "id": "y7:designer",
+      "english": "designer"
+    },
+    {
+      "id": "y7:future",
+      "english": "future"
+    },
+    {
+      "id": "y7:hope",
+      "english": "hope"
+    },
+    {
+      "id": "y7:in the future",
+      "english": "in the future"
+    },
+    {
+      "id": "y7:master",
+      "english": "master"
+    },
+    {
+      "id": "y7:work",
+      "english": "work"
+    },
+    {
+      "id": "y7:would 'd",
+      "english": "would 'd"
+    },
+    {
+      "id": "y7:would like",
+      "english": "would like"
+    },
+    {
+      "id": "y7:as well",
+      "english": "as well"
+    },
+    {
+      "id": "y7:bright",
+      "english": "bright"
+    },
+    {
+      "id": "y7:building",
+      "english": "building"
+    },
+    {
+      "id": "y7:dining",
+      "english": "dining"
+    },
+    {
+      "id": "y7:dining hall",
+      "english": "dining hall"
+    },
+    {
+      "id": "y7:field",
+      "english": "field"
+    },
+    {
+      "id": "y7:gym",
+      "english": "gym"
+    },
+    {
+      "id": "y7:hall",
+      "english": "hall"
+    },
+    {
+      "id": "y7:lab",
+      "english": "lab"
+    },
+    {
+      "id": "y7:modern",
+      "english": "modern"
+    },
+    {
+      "id": "y7:part",
+      "english": "part"
+    },
+    {
+      "id": "y7:sports field",
+      "english": "sports field"
+    },
+    {
+      "id": "y7:board",
+      "english": "board"
+    },
+    {
+      "id": "y7:chat",
+      "english": "chat"
+    },
+    {
+      "id": "y7:everyone",
+      "english": "everyone"
+    },
+    {
+      "id": "y7:exciting",
+      "english": "exciting"
+    },
+    {
+      "id": "y7:gate",
+      "english": "gate"
+    },
+    {
+      "id": "y7:like",
+      "english": "like"
+    },
+    {
+      "id": "y7:more",
+      "english": "more"
+    },
+    {
+      "id": "y7:news",
+      "english": "news"
+    },
+    {
+      "id": "y7:noticeboard",
+      "english": "noticeboard"
+    },
+    {
+      "id": "y7:perfect",
+      "english": "perfect"
+    },
+    {
+      "id": "y7:spend",
+      "english": "spend"
+    },
+    {
+      "id": "y7:take place",
+      "english": "take place"
+    },
+    {
+      "id": "y7:trust",
+      "english": "trust"
+    },
+    {
+      "id": "y7:really",
+      "english": "really"
+    },
+    {
+      "id": "y7:soon",
+      "english": "soon"
+    },
+    {
+      "id": "y7:teach",
+      "english": "teach"
+    },
+    {
+      "id": "y7:team",
+      "english": "team"
+    },
+    {
+      "id": "y7:form teacher",
+      "english": "form teacher"
+    },
+    {
+      "id": "y7:show",
+      "english": "show"
+    },
+    {
+      "id": "y7:borrow",
+      "english": "borrow"
+    },
+    {
+      "id": "y7:different",
+      "english": "different"
+    },
+    {
+      "id": "y7:fact",
+      "english": "fact"
+    },
+    {
+      "id": "y7:grey",
+      "english": "grey"
+    },
+    {
+      "id": "y7:in fact",
+      "english": "in fact"
+    },
+    {
+      "id": "y7:magazine",
+      "english": "magazine"
+    },
+    {
+      "id": "y7:newspaper",
+      "english": "newspaper"
+    },
+    {
+      "id": "y7:thousand",
+      "english": "thousand"
+    },
+    {
+      "id": "y7:care",
+      "english": "care"
+    },
+    {
+      "id": "y7:care about",
+      "english": "care about"
+    },
+    {
+      "id": "y7:else",
+      "english": "else"
+    },
+    {
+      "id": "y7:event",
+      "english": "event"
+    },
+    {
+      "id": "y7:large",
+      "english": "large"
+    },
+    {
+      "id": "y7:quite",
+      "english": "quite"
+    },
+    {
+      "id": "y7:special",
+      "english": "special"
+    },
+    {
+      "id": "y7:together",
+      "english": "together"
+    },
+    {
+      "id": "y7:a little",
+      "english": "a little"
+    },
+    {
+      "id": "y7:a.m.",
+      "english": "a.m."
+    },
+    {
+      "id": "y7:activity",
+      "english": "activity"
+    },
+    {
+      "id": "y7:enjoy oneself",
+      "english": "enjoy oneself"
+    },
+    {
+      "id": "y7:get up",
+      "english": "get up"
+    },
+    {
+      "id": "y7:homework",
+      "english": "homework"
+    },
+    {
+      "id": "y7:housework",
+      "english": "housework"
+    },
+    {
+      "id": "y7:jog",
+      "english": "jog"
+    },
+    {
+      "id": "y7:myself",
+      "english": "myself"
+    },
+    {
+      "id": "y7:on weekdays",
+      "english": "on weekdays"
+    },
+    {
+      "id": "y7:usually",
+      "english": "usually"
+    },
+    {
+      "id": "y7:weekday",
+      "english": "weekday"
+    },
+    {
+      "id": "y7:amazing",
+      "english": "amazing"
+    },
+    {
+      "id": "y7:biology",
+      "english": "biology"
+    },
+    {
+      "id": "y7:field trip",
+      "english": "field trip"
+    },
+    {
+      "id": "y7:first",
+      "english": "first"
+    },
+    {
+      "id": "y7:language",
+      "english": "language"
+    },
+    {
+      "id": "y7:leave",
+      "english": "leave"
+    },
+    {
+      "id": "y7:leave for",
+      "english": "leave for"
+    },
+    {
+      "id": "y7:living",
+      "english": "living"
+    },
+    {
+      "id": "y7:nature",
+      "english": "nature"
+    },
+    {
+      "id": "y7:pick",
+      "english": "pick"
+    },
+    {
+      "id": "y7:practise",
+      "english": "practise"
+    },
+    {
+      "id": "y7:start",
+      "english": "start"
+    },
+    {
+      "id": "y7:term",
+      "english": "term"
+    },
+    {
+      "id": "y7:trip",
+      "english": "trip"
+    },
+    {
+      "id": "y7:writer",
+      "english": "writer"
+    },
+    {
+      "id": "y7:of course",
+      "english": "of course"
+    },
+    {
+      "id": "y7:roller skate",
+      "english": "roller skate"
+    },
+    {
+      "id": "y7:seldom",
+      "english": "seldom"
+    },
+    {
+      "id": "y7:tennis",
+      "english": "tennis"
+    },
+    {
+      "id": "y7:grow",
+      "english": "grow"
+    },
+    {
+      "id": "y7:tour",
+      "english": "tour"
+    },
+    {
+      "id": "y7:video",
+      "english": "video"
+    },
+    {
+      "id": "y7:website",
+      "english": "website"
+    },
+    {
+      "id": "y7:area",
+      "english": "area"
+    },
+    {
+      "id": "y7:better",
+      "english": "better"
+    },
+    {
+      "id": "y7:duty",
+      "english": "duty"
+    },
+    {
+      "id": "y7:outside",
+      "english": "outside"
+    },
+    {
+      "id": "y7:peace",
+      "english": "peace"
+    },
+    {
+      "id": "y7:quiet",
+      "english": "quiet"
+    },
+    {
+      "id": "y7:take part in",
+      "english": "take part in"
+    },
+    {
+      "id": "y7:teamwork",
+      "english": "teamwork"
+    },
+    {
+      "id": "y7:tiring",
+      "english": "tiring"
+    },
+    {
+      "id": "y7:bin",
+      "english": "bin"
+    },
+    {
+      "id": "y7:empty",
+      "english": "empty"
+    },
+    {
+      "id": "y7:group",
+      "english": "group"
+    },
+    {
+      "id": "y7:something",
+      "english": "something"
+    },
+    {
+      "id": "y7:take care of",
+      "english": "take care of"
+    },
+    {
+      "id": "y7:take turns",
+      "english": "take turns"
+    },
+    {
+      "id": "y7:through",
+      "english": "through"
+    },
+    {
+      "id": "y7:turn",
+      "english": "turn"
+    },
+    {
+      "id": "y7:lifestyle",
+      "english": "lifestyle"
+    },
+    {
+      "id": "y7:beef",
+      "english": "beef"
+    },
+    {
+      "id": "y7:carrot",
+      "english": "carrot"
+    },
+    {
+      "id": "y7:chocolate",
+      "english": "chocolate"
+    },
+    {
+      "id": "y7:cucumber",
+      "english": "cucumber"
+    },
+    {
+      "id": "y7:delicious",
+      "english": "delicious"
+    },
+    {
+      "id": "y7:health",
+      "english": "health"
+    },
+    {
+      "id": "y7:lemon",
+      "english": "lemon"
+    },
+    {
+      "id": "y7:pepper",
+      "english": "pepper"
+    },
+    {
+      "id": "y7:pork",
+      "english": "pork"
+    },
+    {
+      "id": "y7:snack",
+      "english": "snack"
+    },
+    {
+      "id": "y7:sweet",
+      "english": "sweet"
+    },
+    {
+      "id": "y7:watermelon",
+      "english": "watermelon"
+    },
+    {
+      "id": "y7:diet",
+      "english": "diet"
+    },
+    {
+      "id": "y7:enough",
+      "english": "enough"
+    },
+    {
+      "id": "y7:have a sweet tooth",
+      "english": "have a sweet tooth"
+    },
+    {
+      "id": "y7:homebody",
+      "english": "homebody"
+    },
+    {
+      "id": "y7:important",
+      "english": "important"
+    },
+    {
+      "id": "y7:less",
+      "english": "less"
+    },
+    {
+      "id": "y7:mutton",
+      "english": "mutton"
+    },
+    {
+      "id": "y7:need",
+      "english": "need"
+    },
+    {
+      "id": "y7:pancake",
+      "english": "pancake"
+    },
+    {
+      "id": "y7:stay up",
+      "english": "stay up"
+    },
+    {
+      "id": "y7:sugar",
+      "english": "sugar"
+    },
+    {
+      "id": "y7:tofu",
+      "english": "tofu"
+    },
+    {
+      "id": "y7:tooth",
+      "english": "tooth"
+    },
+    {
+      "id": "y7:unhealthy",
+      "english": "unhealthy"
+    },
+    {
+      "id": "y7:without",
+      "english": "without"
+    },
+    {
+      "id": "y7:bottle",
+      "english": "bottle"
+    },
+    {
+      "id": "y7:bowl",
+      "english": "bowl"
+    },
+    {
+      "id": "y7:carton",
+      "english": "carton"
+    },
+    {
+      "id": "y7:cheese",
+      "english": "cheese"
+    },
+    {
+      "id": "y7:kilo",
+      "english": "kilo"
+    },
+    {
+      "id": "y7:maybe",
+      "english": "maybe"
+    },
+    {
+      "id": "y7:packet",
+      "english": "packet"
+    },
+    {
+      "id": "y7:piece",
+      "english": "piece"
+    },
+    {
+      "id": "y7:salt",
+      "english": "salt"
+    },
+    {
+      "id": "y7:almost",
+      "english": "almost"
+    },
+    {
+      "id": "y7:chip",
+      "english": "chip"
+    },
+    {
+      "id": "y7:smartphone",
+      "english": "smartphone"
+    },
+    {
+      "id": "y7:tablet",
+      "english": "tablet"
+    },
+    {
+      "id": "y7:than",
+      "english": "than"
+    },
+    {
+      "id": "y7:meal",
+      "english": "meal"
+    },
+    {
+      "id": "y7:miss",
+      "english": "miss"
+    },
+    {
+      "id": "y7:point",
+      "english": "point"
+    },
+    {
+      "id": "y7:porridge",
+      "english": "porridge"
+    },
+    {
+      "id": "y7:score",
+      "english": "score"
+    },
+    {
+      "id": "y7:whole",
+      "english": "whole"
+    },
+    {
+      "id": "y7:most",
+      "english": "most"
+    },
+    {
+      "id": "y7:pie",
+      "english": "pie"
+    },
+    {
+      "id": "y7:rest",
+      "english": "rest"
+    },
+    {
+      "id": "y7:yogurt",
+      "english": "yogurt"
+    },
+    {
+      "id": "y7:style",
+      "english": "style"
+    },
+    {
+      "id": "y7:blouse",
+      "english": "blouse"
+    },
+    {
+      "id": "y7:calm",
+      "english": "calm"
+    },
+    {
+      "id": "y7:jacket",
+      "english": "jacket"
+    },
+    {
+      "id": "y7:jeans",
+      "english": "jeans"
+    },
+    {
+      "id": "y7:scarf",
+      "english": "scarf"
+    },
+    {
+      "id": "y7:t-shirt",
+      "english": "T-shirt"
+    },
+    {
+      "id": "y7:tie",
+      "english": "tie"
+    },
+    {
+      "id": "y7:advice",
+      "english": "advice"
+    },
+    {
+      "id": "y7:casual",
+      "english": "casual"
+    },
+    {
+      "id": "y7:choose",
+      "english": "choose"
+    },
+    {
+      "id": "y7:could",
+      "english": "could"
+    },
+    {
+      "id": "y7:dark",
+      "english": "dark"
+    },
+    {
+      "id": "y7:depend",
+      "english": "depend"
+    },
+    {
+      "id": "y7:depend on",
+      "english": "depend on"
+    },
+    {
+      "id": "y7:example",
+      "english": "example"
+    },
+    {
+      "id": "y7:fashion",
+      "english": "fashion"
+    },
+    {
+      "id": "y7:for example",
+      "english": "for example"
+    },
+    {
+      "id": "y7:formal",
+      "english": "formal"
+    },
+    {
+      "id": "y7:mix",
+      "english": "mix"
+    },
+    {
+      "id": "y7:purple",
+      "english": "purple"
+    },
+    {
+      "id": "y7:similar",
+      "english": "similar"
+    },
+    {
+      "id": "y7:skin",
+      "english": "skin"
+    },
+    {
+      "id": "y7:stand out",
+      "english": "stand out"
+    },
+    {
+      "id": "y7:such as",
+      "english": "such as"
+    },
+    {
+      "id": "y7:suit",
+      "english": "suit"
+    },
+    {
+      "id": "y7:suitable",
+      "english": "suitable"
+    },
+    {
+      "id": "y7:comfortable",
+      "english": "comfortable"
+    },
+    {
+      "id": "y7:date",
+      "english": "date"
+    },
+    {
+      "id": "y7:primary",
+      "english": "primary"
+    },
+    {
+      "id": "y7:belt",
+      "english": "belt"
+    },
+    {
+      "id": "y7:close-fitting",
+      "english": "close-fitting"
+    },
+    {
+      "id": "y7:country",
+      "english": "country"
+    },
+    {
+      "id": "y7:culture",
+      "english": "culture"
+    },
+    {
+      "id": "y7:festival",
+      "english": "festival"
+    },
+    {
+      "id": "y7:history",
+      "english": "history"
+    },
+    {
+      "id": "y7:just",
+      "english": "just"
+    },
+    {
+      "id": "y7:loose",
+      "english": "loose"
+    },
+    {
+      "id": "y7:popular",
+      "english": "popular"
+    },
+    {
+      "id": "y7:traditional",
+      "english": "traditional"
+    },
+    {
+      "id": "y7:type",
+      "english": "type"
+    },
+    {
+      "id": "y7:wedding",
+      "english": "wedding"
+    },
+    {
+      "id": "y7:agree",
+      "english": "agree"
+    },
+    {
+      "id": "y7:be made of",
+      "english": "be made of"
+    },
+    {
+      "id": "y7:cotton",
+      "english": "cotton"
+    },
+    {
+      "id": "y7:feature",
+      "english": "feature"
+    },
+    {
+      "id": "y7:feel",
+      "english": "feel"
+    },
+    {
+      "id": "y7:leather",
+      "english": "leather"
+    },
+    {
+      "id": "y7:material",
+      "english": "material"
+    },
+    {
+      "id": "y7:silk",
+      "english": "silk"
+    },
+    {
+      "id": "y7:smooth",
+      "english": "smooth"
+    },
+    {
+      "id": "y7:soft",
+      "english": "soft"
+    },
+    {
+      "id": "y7:size",
+      "english": "size"
+    },
+    {
+      "id": "y7:wise",
+      "english": "wise"
+    },
+    {
+      "id": "y7:a set of",
+      "english": "a set of"
+    },
+    {
+      "id": "y7:another",
+      "english": "another"
+    },
+    {
+      "id": "y7:baseball",
+      "english": "baseball"
+    },
+    {
+      "id": "y7:colourful",
+      "english": "colourful"
+    },
+    {
+      "id": "y7:dollar",
+      "english": "dollar"
+    },
+    {
+      "id": "y7:euro",
+      "english": "euro"
+    },
+    {
+      "id": "y7:inside",
+      "english": "inside"
+    },
+    {
+      "id": "y7:key",
+      "english": "key"
+    },
+    {
+      "id": "y7:player",
+      "english": "player"
+    },
+    {
+      "id": "y7:pound",
+      "english": "pound"
+    },
+    {
+      "id": "y7:protect",
+      "english": "protect"
+    },
+    {
+      "id": "y7:ring",
+      "english": "ring"
+    },
+    {
+      "id": "y7:rouble",
+      "english": "rouble"
+    },
+    {
+      "id": "y7:russian",
+      "english": "Russian"
+    },
+    {
+      "id": "y7:set",
+      "english": "set"
+    },
+    {
+      "id": "y7:surprise",
+      "english": "surprise"
+    },
+    {
+      "id": "y7:yen",
+      "english": "yen"
+    },
+    {
+      "id": "y7:yuan",
+      "english": "yuan"
+    },
+    {
+      "id": "y7:account",
+      "english": "account"
+    },
+    {
+      "id": "y7:bank",
+      "english": "bank"
+    },
+    {
+      "id": "y7:budget",
+      "english": "budget"
+    },
+    {
+      "id": "y7:cost",
+      "english": "cost"
+    },
+    {
+      "id": "y7:cover",
+      "english": "cover"
+    },
+    {
+      "id": "y7:daily",
+      "english": "daily"
+    },
+    {
+      "id": "y7:education",
+      "english": "education"
+    },
+    {
+      "id": "y7:expensive",
+      "english": "expensive"
+    },
+    {
+      "id": "y7:flat",
+      "english": "flat"
+    },
+    {
+      "id": "y7:across",
+      "english": "across"
+    },
+    {
+      "id": "y7:mall",
+      "english": "mall"
+    },
+    {
+      "id": "y7:manage",
+      "english": "manage"
+    },
+    {
+      "id": "y7:pay",
+      "english": "pay"
+    },
+    {
+      "id": "y7:pay for",
+      "english": "pay for"
+    },
+    {
+      "id": "y7:per cent",
+      "english": "per cent"
+    },
+    {
+      "id": "y7:rainy",
+      "english": "rainy"
+    },
+    {
+      "id": "y7:save",
+      "english": "save"
+    },
+    {
+      "id": "y7:matter",
+      "english": "matter"
+    },
+    {
+      "id": "y7:notebook",
+      "english": "notebook"
+    },
+    {
+      "id": "y7:pocket",
+      "english": "pocket"
+    },
+    {
+      "id": "y7:pocket money",
+      "english": "pocket money"
+    },
+    {
+      "id": "y7:as",
+      "english": "as"
+    },
+    {
+      "id": "y7:away",
+      "english": "away"
+    },
+    {
+      "id": "y7:bookshop",
+      "english": "bookshop"
+    },
+    {
+      "id": "y7:eraser",
+      "english": "eraser"
+    },
+    {
+      "id": "y7:present",
+      "english": "present"
+    },
+    {
+      "id": "y7:strawberry",
+      "english": "strawberry"
+    },
+    {
+      "id": "y7:coin",
+      "english": "coin"
+    },
+    {
+      "id": "y7:deal",
+      "english": "deal"
+    },
+    {
+      "id": "y7:online",
+      "english": "online"
+    },
+    {
+      "id": "y7:shell",
+      "english": "shell"
+    },
+    {
+      "id": "y7:grandparent",
+      "english": "grandparent"
+    },
+    {
+      "id": "y7:lucky",
+      "english": "lucky"
+    },
+    {
+      "id": "y7:lucky money",
+      "english": "lucky money"
+    },
+    {
+      "id": "y7:red packet",
+      "english": "red packet"
+    },
+    {
+      "id": "y7:relative",
+      "english": "relative"
+    },
+    {
+      "id": "y7:send",
+      "english": "send"
+    },
+    {
+      "id": "y7:survey",
+      "english": "survey"
+    },
+    {
+      "id": "y7:beginning",
+      "english": "beginning"
+    },
+    {
+      "id": "y7:habit",
+      "english": "habit"
+    },
+    {
+      "id": "y7:in need",
+      "english": "in need"
+    },
+    {
+      "id": "y7:celebrate",
+      "english": "celebrate"
+    },
+    {
+      "id": "y7:christmas",
+      "english": "Christmas"
+    },
+    {
+      "id": "y7:dish",
+      "english": "dish"
+    },
+    {
+      "id": "y7:dragon",
+      "english": "dragon"
+    },
+    {
+      "id": "y7:dragon boat",
+      "english": "dragon boat"
+    },
+    {
+      "id": "y7:dumpling",
+      "english": "dumpling"
+    },
+    {
+      "id": "y7:haggis",
+      "english": "haggis"
+    },
+    {
+      "id": "y7:poem",
+      "english": "poem"
+    },
+    {
+      "id": "y7:poet",
+      "english": "poet"
+    },
+    {
+      "id": "y7:race",
+      "english": "race"
+    },
+    {
+      "id": "y7:remember",
+      "english": "remember"
+    },
+    {
+      "id": "y7:rice dumpling",
+      "english": "rice dumpling"
+    },
+    {
+      "id": "y7:scottish",
+      "english": "Scottish"
+    },
+    {
+      "id": "y7:ahead",
+      "english": "ahead"
+    },
+    {
+      "id": "y7:block",
+      "english": "block"
+    },
+    {
+      "id": "y7:carry",
+      "english": "carry"
+    },
+    {
+      "id": "y7:doorstep",
+      "english": "doorstep"
+    },
+    {
+      "id": "y7:gentleman",
+      "english": "gentleman"
+    },
+    {
+      "id": "y7:greek",
+      "english": "Greek"
+    },
+    {
+      "id": "y7:hang",
+      "english": "hang"
+    },
+    {
+      "id": "y7:in the hope of",
+      "english": "in the hope of"
+    },
+    {
+      "id": "y7:into",
+      "english": "into"
+    },
+    {
+      "id": "y7:lady",
+      "english": "lady"
+    },
+    {
+      "id": "y7:midnight",
+      "english": "midnight"
+    },
+    {
+      "id": "y7:onion",
+      "english": "onion"
+    },
+    {
+      "id": "y7:spread",
+      "english": "spread"
+    },
+    {
+      "id": "y7:strike",
+      "english": "strike"
+    },
+    {
+      "id": "y7:suitcase",
+      "english": "suitcase"
+    },
+    {
+      "id": "y7:symbol",
+      "english": "symbol"
+    },
+    {
+      "id": "y7:tradition",
+      "english": "tradition"
+    },
+    {
+      "id": "y7:traveller",
+      "english": "traveller"
+    },
+    {
+      "id": "y7:wherever",
+      "english": "wherever"
+    },
+    {
+      "id": "y7:lively",
+      "english": "lively"
+    },
+    {
+      "id": "y7:violin",
+      "english": "violin"
+    },
+    {
+      "id": "y7:at the moment",
+      "english": "at the moment"
+    },
+    {
+      "id": "y7:moment",
+      "english": "moment"
+    },
+    {
+      "id": "y7:spring roll",
+      "english": "spring roll"
+    },
+    {
+      "id": "y7:tonight",
+      "english": "tonight"
+    },
+    {
+      "id": "y7:lantern",
+      "english": "lantern"
+    },
+    {
+      "id": "y7:beauty",
+      "english": "beauty"
+    },
+    {
+      "id": "y7:climb",
+      "english": "climb"
+    },
+    {
+      "id": "y7:double",
+      "english": "double"
+    },
+    {
+      "id": "y7:elder",
+      "english": "elder"
+    },
+    {
+      "id": "y7:forever",
+      "english": "forever"
+    },
+    {
+      "id": "y7:mountain",
+      "english": "mountain"
+    },
+    {
+      "id": "y7:natural",
+      "english": "natural"
+    },
+    {
+      "id": "y7:respect",
+      "english": "respect"
+    },
+    {
+      "id": "y7:decorate",
+      "english": "decorate"
+    },
+    {
+      "id": "y7:put up",
+      "english": "put up"
+    },
+    {
+      "id": "y7:spring festival couplets",
+      "english": "Spring Festival couplets"
+    },
+    {
+      "id": "y7:beforehand",
+      "english": "beforehand"
+    },
+    {
+      "id": "y7:during",
+      "english": "during"
+    },
+    {
+      "id": "y7:heart",
+      "english": "heart"
+    },
+    {
+      "id": "y7:last",
+      "english": "last"
+    },
+    {
+      "id": "y7:meaning",
+      "english": "meaning"
+    },
+    {
+      "id": "y7:prepare",
+      "english": "prepare"
+    },
+    {
+      "id": "y7:till",
+      "english": "till"
+    },
+    {
+      "id": "y7:bedroom",
+      "english": "bedroom"
+    },
+    {
+      "id": "y7:cottage",
+      "english": "cottage"
+    },
+    {
+      "id": "y7:farmhouse",
+      "english": "farmhouse"
+    },
+    {
+      "id": "y7:hundred",
+      "english": "hundred"
+    },
+    {
+      "id": "y7:mobile",
+      "english": "mobile"
+    },
+    {
+      "id": "y7:mobile home",
+      "english": "mobile home"
+    },
+    {
+      "id": "y7:own",
+      "english": "own"
+    },
+    {
+      "id": "y7:relaxing",
+      "english": "relaxing"
+    },
+    {
+      "id": "y7:study",
+      "english": "study"
+    },
+    {
+      "id": "y7:town",
+      "english": "town"
+    },
+    {
+      "id": "y7:town house",
+      "english": "town house"
+    },
+    {
+      "id": "y7:west",
+      "english": "west"
+    },
+    {
+      "id": "y7:ahlan",
+      "english": "ahlan"
+    },
+    {
+      "id": "y7:balcony",
+      "english": "balcony"
+    },
+    {
+      "id": "y7:carpet",
+      "english": "carpet"
+    },
+    {
+      "id": "y7:collect",
+      "english": "collect"
+    },
+    {
+      "id": "y7:hen",
+      "english": "hen"
+    },
+    {
+      "id": "y7:living room",
+      "english": "living room"
+    },
+    {
+      "id": "y7:mile",
+      "english": "mile"
+    },
+    {
+      "id": "y7:next to",
+      "english": "next to"
+    },
+    {
+      "id": "y7:relax",
+      "english": "relax"
+    },
+    {
+      "id": "y7:south",
+      "english": "south"
+    },
+    {
+      "id": "y7:view",
+      "english": "view"
+    },
+    {
+      "id": "y7:village",
+      "english": "village"
+    },
+    {
+      "id": "y7:yard",
+      "english": "yard"
+    },
+    {
+      "id": "y7:bbq",
+      "english": "BBQ"
+    },
+    {
+      "id": "y7:firework",
+      "english": "firework"
+    },
+    {
+      "id": "y7:metre",
+      "english": "metre"
+    },
+    {
+      "id": "y7:million",
+      "english": "million"
+    },
+    {
+      "id": "y7:number",
+      "english": "number"
+    },
+    {
+      "id": "y7:square",
+      "english": "square"
+    },
+    {
+      "id": "y7:square metre",
+      "english": "square metre"
+    },
+    {
+      "id": "y7:zero",
+      "english": "zero"
+    },
+    {
+      "id": "y7:calendar",
+      "english": "calendar"
+    },
+    {
+      "id": "y7:lunar calendar",
+      "english": "lunar calendar"
+    },
+    {
+      "id": "y7:bamboo",
+      "english": "bamboo"
+    },
+    {
+      "id": "y7:build",
+      "english": "build"
+    },
+    {
+      "id": "y7:dry",
+      "english": "dry"
+    },
+    {
+      "id": "y7:east",
+      "english": "east"
+    },
+    {
+      "id": "y7:fishing",
+      "english": "fishing"
+    },
+    {
+      "id": "y7:grassland",
+      "english": "grassland"
+    },
+    {
+      "id": "y7:ground floor",
+      "english": "ground floor"
+    },
+    {
+      "id": "y7:hold",
+      "english": "hold"
+    },
+    {
+      "id": "y7:hold up",
+      "english": "hold up"
+    },
+    {
+      "id": "y7:north",
+      "english": "north"
+    },
+    {
+      "id": "y7:ride",
+      "english": "ride"
+    },
+    {
+      "id": "y7:seagrass",
+      "english": "seagrass"
+    },
+    {
+      "id": "y7:seaside",
+      "english": "seaside"
+    },
+    {
+      "id": "y7:south-west",
+      "english": "south-west"
+    },
+    {
+      "id": "y7:stone",
+      "english": "stone"
+    },
+    {
+      "id": "y7:tent",
+      "english": "tent"
+    },
+    {
+      "id": "y7:wind",
+      "english": "wind"
+    },
+    {
+      "id": "y7:wood",
+      "english": "wood"
+    },
+    {
+      "id": "y7:bathroom",
+      "english": "bathroom"
+    },
+    {
+      "id": "y7:centre",
+      "english": "centre"
+    },
+    {
+      "id": "y7:sky",
+      "english": "sky"
+    },
+    {
+      "id": "y7:smell",
+      "english": "smell"
+    },
+    {
+      "id": "y7:neighbourhood",
+      "english": "neighbourhood"
+    },
+    {
+      "id": "y7:community",
+      "english": "community"
+    },
+    {
+      "id": "y7:from time to time",
+      "english": "from time to time"
+    },
+    {
+      "id": "y7:law",
+      "english": "law"
+    },
+    {
+      "id": "y7:lawyer",
+      "english": "lawyer"
+    },
+    {
+      "id": "y7:neighbour",
+      "english": "neighbour"
+    },
+    {
+      "id": "y7:officer",
+      "english": "officer"
+    },
+    {
+      "id": "y7:police officer",
+      "english": "police officer"
+    },
+    {
+      "id": "y7:police station",
+      "english": "police station"
+    },
+    {
+      "id": "y7:restaurant",
+      "english": "restaurant"
+    },
+    {
+      "id": "y7:station",
+      "english": "station"
+    },
+    {
+      "id": "y7:anyone",
+      "english": "anyone"
+    },
+    {
+      "id": "y7:be willing to do sth",
+      "english": "be willing to do sth"
+    },
+    {
+      "id": "y7:broken",
+      "english": "broken"
+    },
+    {
+      "id": "y7:check",
+      "english": "check"
+    },
+    {
+      "id": "y7:college",
+      "english": "college"
+    },
+    {
+      "id": "y7:engineer",
+      "english": "engineer"
+    },
+    {
+      "id": "y7:laptop",
+      "english": "laptop"
+    },
+    {
+      "id": "y7:repair",
+      "english": "repair"
+    },
+    {
+      "id": "y7:someone",
+      "english": "someone"
+    },
+    {
+      "id": "y7:such",
+      "english": "such"
+    },
+    {
+      "id": "y7:tidy",
+      "english": "tidy"
+    },
+    {
+      "id": "y7:volunteer",
+      "english": "volunteer"
+    },
+    {
+      "id": "y7:willing",
+      "english": "willing"
+    },
+    {
+      "id": "y7:any time",
+      "english": "any time"
+    },
+    {
+      "id": "y7:bench",
+      "english": "bench"
+    },
+    {
+      "id": "y7:if",
+      "english": "if"
+    },
+    {
+      "id": "y7:pick up",
+      "english": "pick up"
+    },
+    {
+      "id": "y7:rubbish",
+      "english": "rubbish"
+    },
+    {
+      "id": "y7:anything",
+      "english": "anything"
+    },
+    {
+      "id": "y7:exchange",
+      "english": "exchange"
+    },
+    {
+      "id": "y7:exchange student",
+      "english": "exchange student"
+    },
+    {
+      "id": "y7:in a hurry",
+      "english": "in a hurry"
+    },
+    {
+      "id": "y7:invite",
+      "english": "invite"
+    },
+    {
+      "id": "y7:able",
+      "english": "able"
+    },
+    {
+      "id": "y7:below",
+      "english": "below"
+    },
+    {
+      "id": "y7:deal with",
+      "english": "deal with"
+    },
+    {
+      "id": "y7:fever",
+      "english": "fever"
+    },
+    {
+      "id": "y7:fridge",
+      "english": "fridge"
+    },
+    {
+      "id": "y7:information",
+      "english": "information"
+    },
+    {
+      "id": "y7:machine",
+      "english": "machine"
+    },
+    {
+      "id": "y7:notice",
+      "english": "notice"
+    },
+    {
+      "id": "y7:sore",
+      "english": "sore"
+    },
+    {
+      "id": "y7:throat",
+      "english": "throat"
+    },
+    {
+      "id": "y7:trouble",
+      "english": "trouble"
+    },
+    {
+      "id": "y7:washing machine",
+      "english": "washing machine"
+    },
+    {
+      "id": "y7:wonder",
+      "english": "wonder"
+    },
+    {
+      "id": "y7:post",
+      "english": "post"
+    },
+    {
+      "id": "y7:raise",
+      "english": "raise"
+    },
+    {
+      "id": "y7:give away",
+      "english": "give away"
+    },
+    {
+      "id": "y7:organize",
+      "english": "organize"
+    },
+    {
+      "id": "y7:attract",
+      "english": "attract"
+    },
+    {
+      "id": "y7:kilometre",
+      "english": "kilometre"
+    },
+    {
+      "id": "y7:object",
+      "english": "object"
+    },
+    {
+      "id": "y7:olympic",
+      "english": "Olympic"
+    },
+    {
+      "id": "y7:past",
+      "english": "past"
+    },
+    {
+      "id": "y7:shall",
+      "english": "shall"
+    },
+    {
+      "id": "y7:ancient",
+      "english": "ancient"
+    },
+    {
+      "id": "y7:be well worth",
+      "english": "be well worth"
+    },
+    {
+      "id": "y7:capital",
+      "english": "capital"
+    },
+    {
+      "id": "y7:courtyard",
+      "english": "courtyard"
+    },
+    {
+      "id": "y7:emperor",
+      "english": "emperor"
+    },
+    {
+      "id": "y7:flag",
+      "english": "flag"
+    },
+    {
+      "id": "y7:local",
+      "english": "local"
+    },
+    {
+      "id": "y7:national",
+      "english": "national"
+    },
+    {
+      "id": "y7:opera",
+      "english": "opera"
+    },
+    {
+      "id": "y7:palace",
+      "english": "palace"
+    },
+    {
+      "id": "y7:raising",
+      "english": "raising"
+    },
+    {
+      "id": "y7:show sb around",
+      "english": "show sb around"
+    },
+    {
+      "id": "y7:side",
+      "english": "side"
+    },
+    {
+      "id": "y7:taste",
+      "english": "taste"
+    },
+    {
+      "id": "y7:theatre",
+      "english": "theatre"
+    },
+    {
+      "id": "y7:treasure",
+      "english": "treasure"
+    },
+    {
+      "id": "y7:visitor",
+      "english": "visitor"
+    },
+    {
+      "id": "y7:worth",
+      "english": "worth"
+    },
+    {
+      "id": "y7:form",
+      "english": "form"
+    },
+    {
+      "id": "y7:interest",
+      "english": "interest"
+    },
+    {
+      "id": "y7:place of interest",
+      "english": "place of interest"
+    },
+    {
+      "id": "y7:date from",
+      "english": "date from"
+    },
+    {
+      "id": "y7:stadium",
+      "english": "stadium"
+    },
+    {
+      "id": "y7:above",
+      "english": "above"
+    },
+    {
+      "id": "y7:cage",
+      "english": "cage"
+    },
+    {
+      "id": "y7:leaf",
+      "english": "leaf"
+    },
+    {
+      "id": "y7:lie",
+      "english": "lie"
+    },
+    {
+      "id": "y7:roof",
+      "english": "roof"
+    },
+    {
+      "id": "y7:sandwich",
+      "english": "sandwich"
+    },
+    {
+      "id": "y7:shopkeeper",
+      "english": "shopkeeper"
+    },
+    {
+      "id": "y7:smile",
+      "english": "smile"
+    },
+    {
+      "id": "y7:wave",
+      "english": "wave"
+    },
+    {
+      "id": "y7:golden",
+      "english": "golden"
+    },
+    {
+      "id": "y7:high",
+      "english": "high"
+    },
+    {
+      "id": "y7:row",
+      "english": "row"
+    },
+    {
+      "id": "y7:shape",
+      "english": "shape"
+    },
+    {
+      "id": "y7:along",
+      "english": "along"
+    },
+    {
+      "id": "y7:fantastic",
+      "english": "fantastic"
+    },
+    {
+      "id": "y7:fish and chips",
+      "english": "fish and chips"
+    },
+    {
+      "id": "y7:recommend",
+      "english": "recommend"
+    },
+    {
+      "id": "y7:sunset",
+      "english": "sunset"
+    },
+    {
+      "id": "y7:tower",
+      "english": "tower"
+    },
+    {
+      "id": "y7:british",
+      "english": "British"
+    },
+    {
+      "id": "y7:end",
+      "english": "end"
+    },
+    {
+      "id": "y7:everything",
+      "english": "everything"
+    },
+    {
+      "id": "y7:seem",
+      "english": "seem"
+    },
+    {
+      "id": "y7:tool",
+      "english": "tool"
+    },
+    {
+      "id": "y7:folk",
+      "english": "folk"
+    },
+    {
+      "id": "y7:carve",
+      "english": "carve"
+    },
+    {
+      "id": "y7:china",
+      "english": "china"
+    },
+    {
+      "id": "y7:clay",
+      "english": "clay"
+    },
+    {
+      "id": "y7:craft",
+      "english": "craft"
+    },
+    {
+      "id": "y7:even",
+      "english": "even"
+    },
+    {
+      "id": "y7:scene",
+      "english": "scene"
+    },
+    {
+      "id": "y7:teapot",
+      "english": "teapot"
+    },
+    {
+      "id": "y7:woodcarving",
+      "english": "woodcarving"
+    },
+    {
+      "id": "y7:add",
+      "english": "add"
+    },
+    {
+      "id": "y7:alive",
+      "english": "alive"
+    },
+    {
+      "id": "y7:couple",
+      "english": "couple"
+    },
+    {
+      "id": "y7:express",
+      "english": "express"
+    },
+    {
+      "id": "y7:hand",
+      "english": "hand"
+    },
+    {
+      "id": "y7:happiness",
+      "english": "happiness"
+    },
+    {
+      "id": "y7:knife",
+      "english": "knife"
+    },
+    {
+      "id": "y7:landscape",
+      "english": "landscape"
+    },
+    {
+      "id": "y7:mean",
+      "english": "mean"
+    },
+    {
+      "id": "y7:paper-cut",
+      "english": "paper-cut"
+    },
+    {
+      "id": "y7:practice",
+      "english": "practice"
+    },
+    {
+      "id": "y7:quickly",
+      "english": "quickly"
+    },
+    {
+      "id": "y7:scissors",
+      "english": "scissors"
+    },
+    {
+      "id": "y7:warmth",
+      "english": "warmth"
+    },
+    {
+      "id": "y7:still",
+      "english": "still"
+    },
+    {
+      "id": "y7:chinese knot",
+      "english": "Chinese knot"
+    },
+    {
+      "id": "y7:hers",
+      "english": "hers"
+    },
+    {
+      "id": "y7:his",
+      "english": "his"
+    },
+    {
+      "id": "y7:mine",
+      "english": "mine"
+    },
+    {
+      "id": "y7:ours",
+      "english": "ours"
+    },
+    {
+      "id": "y7:postcard",
+      "english": "postcard"
+    },
+    {
+      "id": "y7:theirs",
+      "english": "theirs"
+    },
+    {
+      "id": "y7:yours",
+      "english": "yours"
+    },
+    {
+      "id": "y7:figure",
+      "english": "figure"
+    },
+    {
+      "id": "y7:mould",
+      "english": "mould"
+    },
+    {
+      "id": "y7:outdoor",
+      "english": "outdoor"
+    },
+    {
+      "id": "y7:simple",
+      "english": "simple"
+    },
+    {
+      "id": "y7:basic",
+      "english": "basic"
+    },
+    {
+      "id": "y7:craftsperson",
+      "english": "craftsperson"
+    },
+    {
+      "id": "y7:creative",
+      "english": "creative"
+    },
+    {
+      "id": "y7:cultural",
+      "english": "cultural"
+    },
+    {
+      "id": "y7:everyday",
+      "english": "everyday"
+    },
+    {
+      "id": "y7:handicraft",
+      "english": "handicraft"
+    },
+    {
+      "id": "y7:ordinary",
+      "english": "ordinary"
+    },
+    {
+      "id": "y7:spirit",
+      "english": "spirit"
+    },
+    {
+      "id": "y7:value",
+      "english": "value"
+    },
+    {
+      "id": "y7:among",
+      "english": "among"
+    },
+    {
+      "id": "y7:inkstick",
+      "english": "inkstick"
+    },
+    {
+      "id": "y7:itself",
+      "english": "itself"
+    },
+    {
+      "id": "y7:largely",
+      "english": "largely"
+    },
+    {
+      "id": "y7:main",
+      "english": "main"
+    },
+    {
+      "id": "y7:painter",
+      "english": "painter"
+    },
+    {
+      "id": "y7:pine",
+      "english": "pine"
+    },
+    {
+      "id": "y7:quality",
+      "english": "quality"
+    },
+    {
+      "id": "y7:ant",
+      "english": "ant"
+    },
+    {
+      "id": "y7:awake",
+      "english": "awake"
+    },
+    {
+      "id": "y7:bat",
+      "english": "bat"
+    },
+    {
+      "id": "y7:butterfly",
+      "english": "butterfly"
+    },
+    {
+      "id": "y7:gram",
+      "english": "gram"
+    },
+    {
+      "id": "y7:hole",
+      "english": "hole"
+    },
+    {
+      "id": "y7:honey",
+      "english": "honey"
+    },
+    {
+      "id": "y7:insect",
+      "english": "insect"
+    },
+    {
+      "id": "y7:lift",
+      "english": "lift"
+    },
+    {
+      "id": "y7:snail",
+      "english": "snail"
+    },
+    {
+      "id": "y7:times",
+      "english": "times"
+    },
+    {
+      "id": "y7:up to",
+      "english": "up to"
+    },
+    {
+      "id": "y7:weight",
+      "english": "weight"
+    },
+    {
+      "id": "y7:wing",
+      "english": "wing"
+    },
+    {
+      "id": "y7:worker",
+      "english": "worker"
+    },
+    {
+      "id": "y7:bite",
+      "english": "bite"
+    },
+    {
+      "id": "y7:fight",
+      "english": "fight"
+    },
+    {
+      "id": "y7:forget",
+      "english": "forget"
+    },
+    {
+      "id": "y7:fur",
+      "english": "fur"
+    },
+    {
+      "id": "y7:lonely",
+      "english": "lonely"
+    },
+    {
+      "id": "y7:look after",
+      "english": "look after"
+    },
+    {
+      "id": "y7:purr",
+      "english": "purr"
+    },
+    {
+      "id": "y7:stick",
+      "english": "stick"
+    },
+    {
+      "id": "y7:trick",
+      "english": "trick"
+    },
+    {
+      "id": "y7:alone",
+      "english": "alone"
+    },
+    {
+      "id": "y7:parrot",
+      "english": "parrot"
+    },
+    {
+      "id": "y7:corner",
+      "english": "corner"
+    },
+    {
+      "id": "y7:afraid",
+      "english": "afraid"
+    },
+    {
+      "id": "y7:goldfish",
+      "english": "goldfish"
+    },
+    {
+      "id": "y7:touch",
+      "english": "touch"
+    },
+    {
+      "id": "y7:allow",
+      "english": "allow"
+    },
+    {
+      "id": "y7:bone",
+      "english": "bone"
+    },
+    {
+      "id": "y7:echo",
+      "english": "echo"
+    },
+    {
+      "id": "y7:giraffe",
+      "english": "giraffe"
+    },
+    {
+      "id": "y7:human",
+      "english": "human"
+    },
+    {
+      "id": "y7:neck",
+      "english": "neck"
+    },
+    {
+      "id": "y7:radar",
+      "english": "radar"
+    },
+    {
+      "id": "y7:safely",
+      "english": "safely"
+    },
+    {
+      "id": "y7:snake",
+      "english": "snake"
+    },
+    {
+      "id": "y7:tip",
+      "english": "tip"
+    },
+    {
+      "id": "y7:care for",
+      "english": "care for"
+    },
+    {
+      "id": "y7:cheer",
+      "english": "cheer"
+    },
+    {
+      "id": "y7:cheer (sb) up",
+      "english": "cheer (sb) up"
+    },
+    {
+      "id": "y7:correct",
+      "english": "correct"
+    },
+    {
+      "id": "y7:guinea pig",
+      "english": "guinea pig"
+    },
+    {
+      "id": "y7:hard-working",
+      "english": "hard-working"
+    },
+    {
+      "id": "y7:relationship",
+      "english": "relationship"
+    },
+    {
+      "id": "y7:round",
+      "english": "round"
+    },
+    {
+      "id": "y7:useful",
+      "english": "useful"
+    },
+    {
+      "id": "y7:down",
+      "english": "down"
+    },
+    {
+      "id": "y7:loud",
+      "english": "loud"
+    },
+    {
+      "id": "y7:name",
+      "english": "name"
+    },
+    {
+      "id": "y7:noise",
+      "english": "noise"
+    },
+    {
+      "id": "y7:desert",
+      "english": "desert"
+    },
+    {
+      "id": "y7:forest",
+      "english": "forest"
+    },
+    {
+      "id": "y7:ground",
+      "english": "ground"
+    },
+    {
+      "id": "y7:land",
+      "english": "land"
+    },
+    {
+      "id": "y7:ocean",
+      "english": "ocean"
+    },
+    {
+      "id": "y7:plain",
+      "english": "plain"
+    },
+    {
+      "id": "y7:rise",
+      "english": "rise"
+    },
+    {
+      "id": "y7:rock",
+      "english": "rock"
+    },
+    {
+      "id": "y7:surface",
+      "english": "surface"
+    },
+    {
+      "id": "y7:a few",
+      "english": "a few"
+    },
+    {
+      "id": "y7:breathe",
+      "english": "breathe"
+    },
+    {
+      "id": "y7:conditions",
+      "english": "conditions"
+    },
+    {
+      "id": "y7:destroy",
+      "english": "destroy"
+    },
+    {
+      "id": "y7:farming",
+      "english": "farming"
+    },
+    {
+      "id": "y7:flood",
+      "english": "flood"
+    },
+    {
+      "id": "y7:fresh",
+      "english": "fresh"
+    },
+    {
+      "id": "y7:huge",
+      "english": "huge"
+    },
+    {
+      "id": "y7:mostly",
+      "english": "mostly"
+    },
+    {
+      "id": "y7:nobody",
+      "english": "nobody"
+    },
+    {
+      "id": "y7:nothing",
+      "english": "nothing"
+    },
+    {
+      "id": "y7:oxygen",
+      "english": "oxygen"
+    },
+    {
+      "id": "y7:planet",
+      "english": "planet"
+    },
+    {
+      "id": "y7:powerful",
+      "english": "powerful"
+    },
+    {
+      "id": "y7:produce",
+      "english": "produce"
+    },
+    {
+      "id": "y7:sand",
+      "english": "sand"
+    },
+    {
+      "id": "y7:survive",
+      "english": "survive"
+    },
+    {
+      "id": "y7:arctic char",
+      "english": "Arctic char"
+    },
+    {
+      "id": "y7:northern",
+      "english": "northern"
+    },
+    {
+      "id": "y7:camp",
+      "english": "camp"
+    },
+    {
+      "id": "y7:campfire",
+      "english": "campfire"
+    },
+    {
+      "id": "y7:camping",
+      "english": "camping"
+    },
+    {
+      "id": "y7:corn",
+      "english": "corn"
+    },
+    {
+      "id": "y7:landform",
+      "english": "landform"
+    },
+    {
+      "id": "y7:north-west",
+      "english": "north-west"
+    },
+    {
+      "id": "y7:power",
+      "english": "power"
+    },
+    {
+      "id": "y7:rainforest",
+      "english": "rainforest"
+    },
+    {
+      "id": "y7:sandstone",
+      "english": "sandstone"
+    },
+    {
+      "id": "y7:strange",
+      "english": "strange"
+    },
+    {
+      "id": "y7:treat",
+      "english": "treat"
+    },
+    {
+      "id": "y7:unusual",
+      "english": "unusual"
+    },
+    {
+      "id": "y7:waterfall",
+      "english": "waterfall"
+    },
+    {
+      "id": "y7:cloud",
+      "english": "cloud"
+    },
+    {
+      "id": "y7:sunrise",
+      "english": "sunrise"
+    },
+    {
+      "id": "y7:cable car",
+      "english": "cable car"
+    },
+    {
+      "id": "y7:overnight",
+      "english": "overnight"
+    },
+    {
+      "id": "y7:path",
+      "english": "path"
+    },
+    {
+      "id": "y7:several",
+      "english": "several"
+    },
+    {
+      "id": "y7:step",
+      "english": "step"
+    },
+    {
+      "id": "y7:wonderland",
+      "english": "wonderland"
+    },
+    {
+      "id": "y7:balance",
+      "english": "balance"
+    },
+    {
+      "id": "y7:break",
+      "english": "break"
+    },
+    {
+      "id": "y7:cycling",
+      "english": "cycling"
+    },
+    {
+      "id": "y7:horse riding",
+      "english": "horse riding"
+    },
+    {
+      "id": "y7:might",
+      "english": "might"
+    },
+    {
+      "id": "y7:on one's own",
+      "english": "on one's own"
+    },
+    {
+      "id": "y7:skating",
+      "english": "skating"
+    },
+    {
+      "id": "y7:skiing",
+      "english": "skiing"
+    },
+    {
+      "id": "y7:take a break",
+      "english": "take a break"
+    },
+    {
+      "id": "y7:would",
+      "english": "would"
+    },
+    {
+      "id": "y7:app",
+      "english": "app"
+    },
+    {
+      "id": "y7:arrive",
+      "english": "arrive"
+    },
+    {
+      "id": "y7:be proud of",
+      "english": "be proud of"
+    },
+    {
+      "id": "y7:countryside",
+      "english": "countryside"
+    },
+    {
+      "id": "y7:cycle",
+      "english": "cycle"
+    },
+    {
+      "id": "y7:detail",
+      "english": "detail"
+    },
+    {
+      "id": "y7:enjoyable",
+      "english": "enjoyable"
+    },
+    {
+      "id": "y7:experience",
+      "english": "experience"
+    },
+    {
+      "id": "y7:find out",
+      "english": "find out"
+    },
+    {
+      "id": "y7:follow",
+      "english": "follow"
+    },
+    {
+      "id": "y7:lost",
+      "english": "lost"
+    },
+    {
+      "id": "y7:luckily",
+      "english": "luckily"
+    },
+    {
+      "id": "y7:none",
+      "english": "none"
+    },
+    {
+      "id": "y7:proud",
+      "english": "proud"
+    },
+    {
+      "id": "y7:set off",
+      "english": "set off"
+    },
+    {
+      "id": "y7:worried",
+      "english": "worried"
+    },
+    {
+      "id": "y7:hiking",
+      "english": "hiking"
+    },
+    {
+      "id": "y7:later",
+      "english": "later"
+    },
+    {
+      "id": "y7:noon",
+      "english": "noon"
+    },
+    {
+      "id": "y7:at first",
+      "english": "at first"
+    },
+    {
+      "id": "y7:little by little",
+      "english": "little by little"
+    },
+    {
+      "id": "y7:skate",
+      "english": "skate"
+    },
+    {
+      "id": "y7:because of",
+      "english": "because of"
+    },
+    {
+      "id": "y7:campsite",
+      "english": "campsite"
+    },
+    {
+      "id": "y7:childhood",
+      "english": "childhood"
+    },
+    {
+      "id": "y7:picnic",
+      "english": "picnic"
+    },
+    {
+      "id": "y7:relaxed",
+      "english": "relaxed"
+    },
+    {
+      "id": "y7:while",
+      "english": "while"
+    },
+    {
+      "id": "y7:asleep",
+      "english": "asleep"
+    },
+    {
+      "id": "y7:camper",
+      "english": "camper"
+    },
+    {
+      "id": "y7:chance",
+      "english": "chance"
+    },
+    {
+      "id": "y7:ever",
+      "english": "ever"
+    },
+    {
+      "id": "y7:fall",
+      "english": "fall"
+    },
+    {
+      "id": "y7:first-time",
+      "english": "first-time"
+    },
+    {
+      "id": "y7:focus",
+      "english": "focus"
+    },
+    {
+      "id": "y7:medicine",
+      "english": "medicine"
+    },
+    {
+      "id": "y7:mind",
+      "english": "mind"
+    },
+    {
+      "id": "y7:roll out",
+      "english": "roll out"
+    },
+    {
+      "id": "y7:safety",
+      "english": "safety"
+    },
+    {
+      "id": "y7:sleeping bag",
+      "english": "sleeping bag"
+    },
+    {
+      "id": "y7:binoculars",
+      "english": "binoculars"
+    },
+    {
+      "id": "y7:birdwatching",
+      "english": "birdwatching"
+    },
+    {
+      "id": "y7:clearly",
+      "english": "clearly"
+    },
+    {
+      "id": "y7:had better",
+      "english": "had better"
+    },
+    {
+      "id": "y7:no problem",
+      "english": "no problem"
+    },
+    {
+      "id": "y7:thirsty",
+      "english": "thirsty"
+    },
+    {
+      "id": "y7:camera",
+      "english": "camera"
+    },
+    {
+      "id": "y7:narrow",
+      "english": "narrow"
+    },
+    {
+      "id": "y7:support",
+      "english": "support"
+    },
+    {
+      "id": "y7:adventure",
+      "english": "adventure"
+    },
+    {
+      "id": "y7:collection",
+      "english": "collection"
+    },
+    {
+      "id": "y7:fantasy",
+      "english": "fantasy"
+    },
+    {
+      "id": "y7:fisherman",
+      "english": "fisherman"
+    },
+    {
+      "id": "y7:god",
+      "english": "god"
+    },
+    {
+      "id": "y7:lend",
+      "english": "lend"
+    },
+    {
+      "id": "y7:magic",
+      "english": "magic"
+    },
+    {
+      "id": "y7:magical",
+      "english": "magical"
+    },
+    {
+      "id": "y7:paintbrush",
+      "english": "paintbrush"
+    },
+    {
+      "id": "y7:partner",
+      "english": "partner"
+    },
+    {
+      "id": "y7:poor",
+      "english": "poor"
+    },
+    {
+      "id": "y7:herself",
+      "english": "herself"
+    },
+    {
+      "id": "y7:hit",
+      "english": "hit"
+    },
+    {
+      "id": "y7:lock",
+      "english": "lock"
+    },
+    {
+      "id": "y7:locked",
+      "english": "locked"
+    },
+    {
+      "id": "y7:low",
+      "english": "low"
+    },
+    {
+      "id": "y7:pass",
+      "english": "pass"
+    },
+    {
+      "id": "y7:pass by",
+      "english": "pass by"
+    },
+    {
+      "id": "y7:happen",
+      "english": "happen"
+    },
+    {
+      "id": "y7:series",
+      "english": "series"
+    },
+    {
+      "id": "y7:be born",
+      "english": "be born"
+    },
+    {
+      "id": "y7:company",
+      "english": "company"
+    },
+    {
+      "id": "y7:die",
+      "english": "die"
+    },
+    {
+      "id": "y7:factory",
+      "english": "factory"
+    },
+    {
+      "id": "y7:lose",
+      "english": "lose"
+    },
+    {
+      "id": "y7:publish",
+      "english": "publish"
+    },
+    {
+      "id": "y7:fairy",
+      "english": "fairy"
+    },
+    {
+      "id": "y7:guide",
+      "english": "guide"
+    },
+    {
+      "id": "y7:happily",
+      "english": "happily"
+    },
+    {
+      "id": "y7:imagined",
+      "english": "imagined"
+    },
+    {
+      "id": "y7:nurse",
+      "english": "nurse"
+    },
+    {
+      "id": "y7:plot",
+      "english": "plot"
+    },
+    {
+      "id": "y7:real",
+      "english": "real"
+    },
+    {
+      "id": "y7:fill",
+      "english": "fill"
+    },
+    {
+      "id": "y7:finally",
+      "english": "finally"
+    },
+    {
+      "id": "y7:give up",
+      "english": "give up"
+    },
+    {
+      "id": "y7:goal",
+      "english": "goal"
+    },
+    {
+      "id": "y7:in the face of",
+      "english": "in the face of"
+    },
+    {
+      "id": "y7:peach",
+      "english": "peach"
+    },
+    {
+      "id": "y7:task",
+      "english": "task"
+    },
+    {
+      "id": "y7:walking stick",
+      "english": "walking stick"
+    },
+    {
+      "id": "y7:decide",
+      "english": "decide"
+    },
+    {
+      "id": "y7:enter",
+      "english": "enter"
+    },
+    {
+      "id": "y7:fail",
+      "english": "fail"
+    },
+    {
+      "id": "y7:note",
+      "english": "note"
+    },
+    {
+      "id": "y7:reach",
+      "english": "reach"
+    },
+    {
+      "id": "y7:suddenly",
+      "english": "suddenly"
+    },
+    {
+      "id": "y7:too ... to",
+      "english": "too ... to"
+    },
+    {
+      "id": "y7:towards",
+      "english": "towards"
+    }
+  ]
+}

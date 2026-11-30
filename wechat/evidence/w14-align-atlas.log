@@ -1,0 +1,9 @@
+command: node wechat/tools/check-atlas-match.cjs
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:35Z
+----- output -----
+check-atlas-match: js fields equal json fields
+source: Node
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:35Z

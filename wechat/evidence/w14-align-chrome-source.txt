@@ -1,0 +1,4 @@
+source: Linux Chrome adapter via playwright and google-chrome. Viewport 844x390.
+Not WeChat DevTools. Not a phone. Not a macOS simulator.
+w14-align-chrome-learn-v05-844x390.png is a copy of the replay-academy-v05 screenshot taken after LearnScene.ts was restored from main 83810053 and wechat/lib/game.cjs.js was rebuilt.
+Historical w8-* and academy-* evidence files were restored afterward so this commit does not rewrite them.

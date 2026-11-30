@@ -1,0 +1,12 @@
+command: node wechat/tools/check-catalog.cjs
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:34Z
+----- output -----
+CATALOG_WORDS.length 1694
+expect count 1694
+live sha256 7883549fb0b5ffe14f0d784d4ff7e416bea455230bb2bb642c126cab1ecea4d1
+expect sha256 7883549fb0b5ffe14f0d784d4ff7e416bea455230bb2bb642c126cab1ecea4d1
+catalog expect matches
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:34Z

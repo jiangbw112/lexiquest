@@ -1,0 +1,158 @@
+/**
+ * 计划里的 url 必须在 art-index 里且文件存在。base ≤ 30。
+ * union 不必等于全部 art-index：没被场景加载的图留在 unmapped，不删除。
+ */
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+
+const root = path.join(__dirname, "..");
+const plan = require(path.join(root, "packages/asset-plan.js"));
+const packed = require(path.join(root, "packages/art-index.js"));
+
+function duplicates(list) {
+  const seen = new Set();
+  const dup = [];
+  for (const url of list || []) {
+    if (seen.has(url)) dup.push(url);
+    seen.add(url);
+  }
+  return dup;
+}
+
+assert.ok(plan.base.length <= 30, `base ${plan.base.length}`);
+assert.deepStrictEqual(duplicates(plan.base), []);
+const union = new Set(plan.base);
+for (const [key, urls] of Object.entries(plan.byScene || {})) {
+  assert.deepStrictEqual(duplicates(urls), [], key);
+  for (const url of urls) union.add(url);
+}
+let missing = 0;
+for (const url of union) {
+  const rel = packed[url];
+  if (!rel || !fs.existsSync(path.join(root, rel))) {
+    console.log(`missing ${url} ${rel || ""}`);
+    missing += 1;
+  }
+}
+const unmapped = Object.keys(packed).filter((url) => !union.has(url)).sort();
+assert.deepStrictEqual(unmapped, [...plan.unmapped].sort());
+for (const url of unmapped) {
+  const rel = String(packed[url] || "");
+  if (url.toLowerCase().includes("forest") || rel.toLowerCase().includes("forest")) {
+    console.log(`forest still unmapped ${url}`);
+    missing += 1;
+  }
+}
+const forestLeft = [];
+function walk(dir) {
+  for (const name of fs.readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (fs.statSync(full).isDirectory()) walk(full);
+    else if (full.toLowerCase().includes("forest")) forestLeft.push(path.relative(root, full));
+  }
+}
+walk(path.join(root, "packages"));
+for (const rel of forestLeft) {
+  const mapped = Object.entries(packed).some(([url, packedRel]) => packedRel === rel.split(path.sep).join("/") && union.has(url));
+  const jsonMapped = rel.endsWith(".json");
+  if (!mapped && !jsonMapped) {
+    console.log(`forest file not in the traced plan ${rel}`);
+    missing += 1;
+  }
+}
+console.log(`asset plan base ${plan.base.length} union ${union.size} art-index ${Object.keys(packed).length} unmapped ${unmapped.length} forest files ${forestLeft.length}`);
+console.log("source: Node filesystem. Not WeChat DevTools, not a phone.");
+if (missing) process.exit(1);
+
+const { attach } = require(path.join(root, "pages/game/port.js"));
+let inflight = 0;
+let maxInflight = 0;
+const pending = [];
+class FakeImage {
+  constructor() {
+    this._src = "";
+    this.onload = null;
+    this.onerror = null;
+    this.width = 1;
+    this.height = 1;
+  }
+  set src(value) {
+    this._src = value;
+    if (!value) return;
+    inflight += 1;
+    maxInflight = Math.max(maxInflight, inflight);
+    pending.push(() => {
+      inflight -= 1;
+      if (this.onload) this.onload();
+    });
+  }
+  get src() {
+    return this._src;
+  }
+}
+const canvas = {
+  width: 844,
+  height: 390,
+  getBoundingClientRect() {
+    return { left: 0, top: 0, width: 844, height: 390 };
+  },
+  addEventListener() {},
+  createImage() {
+    return new FakeImage();
+  },
+};
+const ctx = {
+  fillStyle: "",
+  font: "",
+  textBaseline: "",
+  fillRect() {},
+  fillText() {},
+  save() {},
+  restore() {},
+  translate() {},
+  measureText() {
+    return { width: 12 };
+  },
+  drawImage() {},
+};
+const port = attach(canvas, { w: 844, h: 390 });
+const started = port.armImages(canvas);
+assert.ok(started <= 30, `armImages ${started}`);
+assert.ok(started > 0, "armImages decoded nothing");
+assert.ok(maxInflight <= 4, `decode concurrency ${maxInflight}`);
+const loading = port.paint(ctx, { w: 844, h: 390 });
+assert.ok(loading.texts.some((item) => item.text === "载入中"), "scene paints 载入中 before decode");
+function flushDecodes() {
+  let guard = 0;
+  while (pending.length && guard < 5000) {
+    const batch = pending.splice(0, pending.length);
+    for (const run of batch) run();
+    guard += 1;
+  }
+}
+function settle(pass) {
+  flushDecodes();
+  return Promise.resolve().then(() => {
+    flushDecodes();
+    const shown = port.paint(ctx, { w: 844, h: 390 });
+    if (!shown.texts.some((item) => item.text === "载入中") || pass >= 8) return shown;
+    return settle(pass + 1);
+  });
+}
+settle(0).then((shown) => {
+  assert.ok(shown && !shown.texts.some((item) => item.text === "载入中"), `scene paints after decode key ${port.runtime.active() && port.runtime.active().key}`);
+  const urls = Object.keys(packed);
+  const first = urls.slice(0, 150);
+  const rest = urls.slice(150, 160);
+  port.ensureAssets(first);
+  flushDecodes();
+  port.ensureAssets(rest);
+  flushDecodes();
+  const decoded = Object.keys(globalThis.__LEXI_IMAGE_BITMAPS__ || {});
+  assert.ok(decoded.length <= 140, `decoded ${decoded.length}`);
+  for (const url of rest) assert.ok(decoded.includes(url), `evicted current ${url}`);
+  console.log(`lazy armImages ${started} concurrency ${maxInflight} decoded ${decoded.length}`);
+  console.log("check-asset-plan: plan files exist, base is within 30, lazy decode evicts");
+  process.exit(0);
+});

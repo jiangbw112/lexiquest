@@ -1,12 +1,53 @@
 {
   "miniprogramRoot": "./",
   "projectname": "lexiquest-wechat",
-  "description": "词境练习家 P0 skeleton. touristappid is not a registered WeChat application.",
-  "appid": "touristappid",
+  "description": "词境练习家 P0.6 skeleton.",
+  "appid": "wx63db876009dfe905",
   "compileType": "miniprogram",
-  "libVersion": "3.5.5",
+  "libVersion": "3.7.9",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "value": "p05-check.cjs",
+        "type": "file"
+      },
+      {
+        "value": "p06-render.cjs",
+        "type": "file"
+      },
+      {
+        "value": "tools",
+        "type": "folder"
+      },
+      {
+        "value": "evidence",
+        "type": "folder"
+      },
+      {
+        "value": "engine",
+        "type": "folder"
+      },
+      {
+        "value": "platform",
+        "type": "folder"
+      },
+      {
+        "value": "src",
+        "type": "folder"
+      },
+      {
+        "value": ".md",
+        "type": "suffix"
+      },
+      {
+        "value": ".ts",
+        "type": "suffix"
+      },
+      {
+        "value": ".mjs",
+        "type": "suffix"
+      }
+    ],
     "include": []
   },
   "setting": {
@@ -32,8 +73,18 @@
       "outputPath": ""
     },
     "useIsolateContext": true,
-    "userConfirmedUseIsolateContext": true
+    "userConfirmedUseIsolateContext": true,
+    "compileWorklet": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false
   },
   "condition": {},
-  "simulatorPluginLibVersion": {}
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
 }

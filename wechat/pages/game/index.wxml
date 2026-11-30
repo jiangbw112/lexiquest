@@ -1,7 +1,25 @@
 <canvas
+  wx:if="{{showCanvas}}"
   type="2d"
   id="game-canvas"
   class="stage"
   disable-scroll="{{true}}"
   bindtouchstart="onTouchStart"
+  bindtouchmove="onTouchMove"
+  bindtouchend="onTouchEnd"
+  bindtouchcancel="onTouchCancel"
 ></canvas>
+<!--
+  原来：node 缺失和 context 缺失共用 cover-view，盖在仍挂着的原生画布上。验收里两种写法都看不见字。
+  现在：两条路径各自一块普通 view。showCanvas 为 false 时 canvas 不在树上。
+  为什么：原生组件还在树上时，普通 view 和 cover-view 都会被挡住。
+  需要复核：没有新的模拟器截图，不能把红字写成已经看见。
+-->
+<!--
+  原来：名字和 PIN 用 DOM input。
+  现在：页面准备一个原生 input，adjust-position 固定 false，默认不显示。
+  为什么：键盘顶起画布还没有真机记录。云端不能把这个节点写成输入法已经测过。
+-->
+<input wx:if="{{showNativeInput}}" class="native-field" value="{{spellValue}}" focus="{{spellFocus}}" adjust-position="{{false}}" hold-keyboard="{{true}}" bindinput="onSpellInput" bindblur="onSpellBlur" />
+<view wx:if="{{canvasNodeMissing}}" class="fallback">{{canvasNodeMissingText}}</view>
+<view wx:if="{{canvasContextMissing}}" class="fallback">{{canvasContextMissingText}}</view>

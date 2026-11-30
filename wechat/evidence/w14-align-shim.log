@@ -1,0 +1,14 @@
+command: node wechat/tools/check-shim-surface.cjs
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:34Z
+----- output -----
+add container,graphics,image,nineslice,rectangle,sprite,text,zone
+set setAlpha,setAppearance,setColor,setData,setDefaultCursor,setDepth,setDirection,setDisplaySize,setFillStyle,setFlipX,setFontSize,setFrame,setInteractive,setInterval,setItem,setLineSpacing,setMask,setName,setOrigin,setPosition,setResult,setRotation,setScale,setScroll,setScrollFactor,setSize,setStrokeStyle,setText,setTimeScale,setTimeout,setTint,setVisible,setY
+anims create,exists
+time addEvent,delayedCall,now
+tweens add,killAll,killTweensOf
+whitelist setAppearance,setDirection,setInterval,setItem,setResult,setScroll,setTimeScale,setTimeout
+missing: []
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:34Z

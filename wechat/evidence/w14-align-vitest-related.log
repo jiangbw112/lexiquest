@@ -1,0 +1,16 @@
+command: npx vitest run src/domain/forest-chapter-removed.test.ts src/game/layout.test.ts src/domain/chapter-route.test.ts src/game/destroy-drawn.test.ts src/domain/round3.test.ts src/domain/words.test.ts src/domain/learn-batch.test.ts
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:51:36Z
+----- output -----
+
+ RUN  v5.1.0 /agent/repos/lexiquest
+
+
+ Test Files  7 passed (7)
+      Tests  133 passed | 1 skipped (134)
+   Start at  06:51:37
+   Duration  1.17s (transform 48%, tests 27%, setup 17%, import 7%, worker 1%)
+
+----- exit 0 -----
+finished_utc: 2026-11-30T06:51:38Z

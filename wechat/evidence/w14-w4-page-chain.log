@@ -1,0 +1,26 @@
+learn 844x390 texts 15 font 14 hit 44 gap 8
+learn 667x375 texts 15 font 14 hit 44 gap 8
+learn 915x412 texts 15 font 14 hit 46.48205128205128 gap 8
+learn 1024x768 texts 15 font 14 hit 86.64615384615385 gap 8
+battle texts 8 hits 6 font 14
+results texts 18 font 15 hit 48 gap 8 battles 1/0
+scene create:grades active create nodes 50 texts 30
+scene profiles active profiles nodes 10 texts 8
+scene title active title nodes 11 texts 6
+scene grades active grades nodes 15 texts 10
+scene create active create nodes 50 texts 30
+scene overworld active overworld nodes 17 texts 12
+scene learn active learn nodes 17 texts 15
+scene stages active stages nodes 42 texts 12
+scene collection active collection nodes 6 texts 4
+scene review active review nodes 6 texts 4
+scene skills active skills nodes 40 texts 19
+scene wardrobe active wardrobe nodes 13 texts 11
+scene ending active ending nodes 12 texts 9
+scene duel active duel nodes 9 texts 6
+scene guide active guide nodes 25 texts 21
+scene exam-battle active stages nodes 42 texts 12
+scene exam-battle:exam_g3_s1_mid active exam-battle nodes 1 texts 1
+scene boot active profiles nodes 10 texts 8
+check-page-chain: learn, battle, results, and the scene matrix
+source: Node through wechat/pages/game/port.js. Not WeChat.

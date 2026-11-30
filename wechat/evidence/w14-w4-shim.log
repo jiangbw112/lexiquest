@@ -1,0 +1,7 @@
+add container,graphics,image,nineslice,rectangle,sprite,text,zone
+set setAlpha,setAppearance,setColor,setData,setDefaultCursor,setDepth,setDirection,setDisplaySize,setFillStyle,setFlipX,setFontSize,setFrame,setInteractive,setInterval,setItem,setLineSpacing,setMask,setName,setOrigin,setPosition,setResult,setRotation,setScale,setScroll,setScrollFactor,setSize,setStrokeStyle,setText,setTimeScale,setTimeout,setTint,setVisible,setY
+anims create,exists
+time addEvent,delayedCall,now
+tweens add,killAll,killTweensOf
+whitelist setAppearance,setDirection,setInterval,setItem,setResult,setScroll,setTimeScale,setTimeout
+missing: []

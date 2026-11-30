@@ -1,0 +1,133 @@
+command: node wechat/tools/check-closeout-r13.cjs
+CHROME_PATH: /usr/bin/google-chrome
+chrome_version: Google Chrome 156.0.8078.47 
+node: v22.23.4
+uname: Linux 6.12.113+ x86_64
+started_utc: 2026-11-30T06:52:15Z
+----- output -----
+runtime Chrome canvas, not WeChat DevTools, not a phone. viewport 844x390. boot title
+press 继续学习 -> 继续学习 (title -> overworld, on=true)
+w8-v02-overworld-844x390.png scene=overworld overflow=0 phase=- edge=123,160,86,255 | 167,148,128,255 | 120,157,81,255
+  texts 三年级 · 朋友与家人：已学 0/29 个词 / 今天没有到期复习，学 3 个新词也算完成 / 学堂 / 对战 / 词卡册 / 复习桌 / 技能 / 衣柜 / 同机练习 / 给家长 / 换角色 / 今日目标。已完成 0 / 3  ·  累计完成 0 天
+  hits 学堂@168,78 112x104 | 对战@372,28 112x104 | 词卡册@96,168 112x104 | 复习桌@640,156 112x104 | 技能@150,248 112x104 | 衣柜@372,258 112x104 | 同机练习@560,236 112x104 | 给家长@598,72 112x104 | 换角色@592,16 140x48
+press 衣柜 -> 衣柜 (overworld -> wardrobe, on=true)
+w8-v02-wardrobe-844x390.png scene=wardrobe overflow=0 phase=- edge=149,110,82,255 | 95,80,68,255 | 154,123,96,255
+  texts 衣柜 / 花环戴在帽外。战士只藏羽饰。 / 村子只见花环。 / 已有装备 / 整 / 旅行短衣 / 就是职业原本的衣服 / 穿着 / 称号。一次只戴一个。 / 还没有称号。 / 返回
+  hits 返回@56,18 100x44
+穿着 face rgb=40,117,105
+press 返回 -> 返回 (wardrobe -> overworld, on=true)
+press 技能 -> 技能 (overworld -> skills, on=true)
+w8-v02-skills-844x390.png scene=skills overflow=0 phase=- edge=149,110,82,255 | 255,244,220,255 | 154,123,96,255
+  texts 技能卡 / 技能卡不绑定单词。最多带 3 张。空位会补上基础招式。基础招式更弱，不花能量。答错时，效果只有答对的一半。 / 盾击 / ★1 / 撞上去，并挡住下一次一些伤害。 / 已装备 / 战吼 / 大喊一声，打出更重的一击。 / 坚守 / 举起盾，接下词灵的冲撞。 / 旋风斩 / 转一圈，把词灵推远。 / 返回 / 换职业 / 词卡、等级和进度都不会变。每个职业的卡组分开存。 / 未装备 / 未装备 / 未装备
+  hits 已装备@260,80 88x32 | 返回@56,16 100x44 | 换职业@628,312 140x48
+skill badges 已装备@260,80 | 已装备@283,89 | 未装备@570,80 | 未装备@260,176 | 未装备@570,176
+press 已装备 -> 已装备 (skills -> skills, on=true)
+w8-v02-skills-unequipped-844x390.png scene=skills overflow=0 phase=- edge=149,110,82,255 | 255,244,220,255 | 154,123,96,255
+  texts 技能卡 / 技能卡不绑定单词。最多带 3 张。空位会补上基础招式。基础招式更弱，不花能量。答错时，效果只有答对的一半。 / 盾击 / ★1 / 撞上去，并挡住下一次一些伤害。 / 未装备 / 战吼 / 大喊一声，打出更重的一击。 / 坚守 / 举起盾，接下词灵的冲撞。 / 旋风斩 / 转一圈，把词灵推远。 / 返回 / 换职业 / 词卡、等级和进度都不会变。每个职业的卡组分开存。 / 未装备 / 未装备 / 未装备
+  hits 未装备@260,80 88x32 | 返回@56,16 100x44 | 换职业@628,312 140x48
+press 未装备 -> 未装备 (skills -> skills, on=true)
+press 返回 -> 返回 (skills -> overworld, on=true)
+press 学堂 -> 学堂 (overworld -> learn, on=true)
+w8-v02-learn-844x390.png scene=learn overflow=0 phase=study edge=184,196,178,255 | 155,177,154,255 | 188,200,182,255
+  texts 返回 / 学堂 / 请选章 / 三年级 / 三年级 · 请选章 / 朋友与家人 0/29 / 动物好朋友 0/30 / 花园调色盘 0/32 / 彩虹数数 0/28 / 认识新朋友 0/28 / 爱学习的我 0/28 / 好吃又健康 0/28 / 玩具与数字 0/25 / 确认 / 取消
+  hits 返回@56,16 100x48 | 三年级@56,72 108x44 | 朋友与家人 0/29@172,72 148x44 | 动物好朋友 0/30@328,72 148x44 | 花园调色盘 0/32@483,72 148x44 | 彩虹数数 0/28@639,72 132x44 | 认识新朋友 0/28@56,124 148x44 | 爱学习的我 0/28@212,124 148x44 | 好吃又健康 0/28@367,124 148x44 | 玩具与数字 0/25@523,124 148x44 | 确认*@604,308 180x48 | 取消@480,308 112x48
+press 朋友与家人 0/29 -> 朋友与家人 0/29 (learn -> learn, on=true)
+w8-v02-learn-ready-844x390.png scene=learn overflow=0 phase=study edge=184,196,178,255 | 155,177,154,255 | 188,200,182,255
+  texts 返回 / 学堂 / 请选章 / 三年级 / 三年级 · 朋友与家人 / 朋友与家人 0/29 / 动物好朋友 0/30 / 花园调色盘 0/32 / 彩虹数数 0/28 / 认识新朋友 0/28 / 爱学习的我 0/28 / 好吃又健康 0/28 / 玩具与数字 0/25 / 确认 / 取消
+  hits 返回@56,16 100x48 | 三年级@56,72 108x44 | 朋友与家人 0/29@172,72 148x44 | 动物好朋友 0/30@328,72 148x44 | 花园调色盘 0/32@483,72 148x44 | 彩虹数数 0/28@639,72 132x44 | 认识新朋友 0/28@56,124 148x44 | 爱学习的我 0/28@212,124 148x44 | 好吃又健康 0/28@367,124 148x44 | 玩具与数字 0/25@523,124 148x44 | 确认@604,308 180x48 | 取消@480,308 112x48
+press 确认 -> 确认 (learn -> learn, on=true)
+learn confirm -> {"key":"learn","phase":"study","picking":false}
+w8-v02-learn-study-844x390.png scene=learn overflow=0 phase=study edge=184,196,178,255 | 255,244,220,255 | 188,200,182,255
+  texts 返回 / 三年级 · 朋友与家人 / 换一章 / 本关 0/29 / 今日 0/5 / arm / n. / 胳膊 / 名词 · 三年级 · 要会拼 / 本章还可学 29 词 / 听一听 / 选意思 / 拼一拼 / 学一学 / 上一个 / 下一个 / 确认 / 学堂 / Aa / ·
+  hits 返回@68,24 100x48 | 换一章@72,308 120x48 | 听一听@188,126 104x48 | 选意思@292,126 104x48 | 拼一拼@396,126 104x48 | 学一学@84,126 104x48 | 上一个@532,126 176x48 | 下一个@532,190 176x48 | 确认@532,308 176x48
+press 返回 -> 返回 (learn -> overworld, on=true)
+press 对战 -> 对战 (overworld -> stages, on=true)
+w8-v02-stages-844x390.png scene=stages overflow=0 phase=- edge=128,159,92,255 | 190,198,136,255 | 32,106,93,255
+  texts 上一章 / 第 1 / 8 章 / 下一章 / 三年级 · 朋友与家人 / 握手小路 / 进行中 / 本关已学 0/7 个词 / 这一关还有 7 个新词可以去学堂学 / 去学堂 / 小战斗 / 回村子 / 本章详情
+  hits 上一章*@64,308 154x48 | 下一章@226,308 154x48 | @126,226 64x64 | @204,196 64x64 | @366,86 64x64 | @458,120 64x64 | @560,148 80x80 | 去学堂@388,308 170x48 | 小战斗@566,308 214x48 | 回村子@72,28 120x48 | 本章详情@200,28 136x48
+stages chapter 1
+press 下一章 -> 下一章 (stages -> stages, on=true)
+w8-v02-stages-next-844x390.png scene=stages overflow=0 phase=- edge=62,106,53,255 | 189,197,135,255 | 127,162,89,255
+  texts 上一章 / 第 2 / 8 章 / 下一章 / 三年级 · 动物好朋友 / 外婆家门口 / 未开启 / 本关已学 0/8 个词 / 返回进度章 / 本章详情
+  hits 上一章@64,308 154x48 | 下一章@226,308 154x48 | @126,226 64x64 | @204,196 64x64 | @366,86 64x64 | @458,120 64x64 | @560,148 80x80 | 期中挑战@560,248 160x48 | 返回进度章@72,28 120x48 | 本章详情@200,28 136x48
+stages after 下一章 2
+press 上一章 -> 上一章 (stages -> stages, on=true)
+w8-v02-stages-prev-844x390.png scene=stages overflow=0 phase=- edge=128,159,92,255 | 190,198,136,255 | 32,106,93,255
+  texts 上一章 / 第 1 / 8 章 / 下一章 / 三年级 · 朋友与家人 / 握手小路 / 进行中 / 本关已学 0/7 个词 / 这一关还有 7 个新词可以去学堂学 / 去学堂 / 小战斗 / 回村子 / 本章详情
+  hits 上一章*@64,308 154x48 | 下一章@226,308 154x48 | @126,226 64x64 | @204,196 64x64 | @366,86 64x64 | @458,120 64x64 | @560,148 80x80 | 去学堂@388,308 170x48 | 小战斗@566,308 214x48 | 回村子@72,28 120x48 | 本章详情@200,28 136x48
+stages after 上一章 1
+press 下一章 -> 下一章 (stages -> stages, on=true)
+press 上一章 -> 上一章 (stages -> stages, on=true)
+press 小战斗 -> 小战斗 (stages -> battle, on=true)
+w8-v02-battle-844x390.png scene=battle overflow=0 phase=- edge=162,202,191,255 | 57,96,81,255 | 161,202,191,255
+  texts 学习者 / 抱枕灵 / 盾击 ★1 / 基础招式 / 基础招式 / 攻击 / 格挡 / 治疗
+  hits 盾击 ★1@300,148 64x52 | 基础招式@372,148 64x52 | 基础招式@444,148 64x52 | 攻击@220,300 128x48 | 格挡@360,300 128x48 | 治疗@500,300 128x48
+press 攻击 -> 攻击 (battle -> battle, on=true)
+w8-v02-battle-question-844x390.png scene=battle overflow=0 phase=- edge=162,202,191,255 | 57,96,81,255 | 161,202,191,255
+  texts 学习者 · 第1题 / 抱枕灵 / 「n. 朋友」用英语怎么说？ / can / say / friend
+  hits can@76,278 160x48 | say@252,278 160x48 | friend@428,278 160x48
+battle chain question hp=40/42 q=meaning || choose hp=32/37 q=- || choose hp=32/37 q=- || choose hp=32/37 q=- || question hp=32/37 q=meaning || choose hp=24/32 q=- || choose hp=24/32 q=- || choose hp=24/32 q=- || question hp=24/32 q=meaning || choose hp=16/27 q=- || choose hp=16/27 q=- || choose hp=16/27 q=- || question hp=16/27 q=meaning || choose hp=8/22 q=- || choose hp=8/22 q=- || choose hp=8/22 q=- || question hp=8/22 q=meaning || won hp=0/22 q=- || after-arm:battle-results
+w8-v02-battle-results-844x390.png scene=battle-results overflow=0 phase=- edge=31,102,87,255 | 255,244,220,255 | 50,60,52,255
+  texts 胜利！ / +20 / 5/5 / 本场单词 / friend / 朋友 / name / 名字 / ear / 耳朵 / help / 帮助 / aunt / 阿姨；姑姑 / 林间斗篷 / 盾击 ★1→★2 / 坚守 ★1 / 继续
+  hits 继续@628,308 160x48
+result friend -> 朋友,林间斗篷
+result name -> 名字
+result ear -> 耳朵,盾击 ★1→★2
+result help -> 帮助
+result aunt -> 阿姨；姑姑
+press 继续 -> 继续 (battle-results -> stages, on=true)
+exam words learned 59 cards via learnWord on 2026-01-15, then the map button
+exam save marked (chapterProgress pep_g3_01 and pep_g3_02 cleared, then the map button)
+exam scan 0 pep_g3_01 atlas=true frames=- hits=上一章 / 下一章 /  /  /  /  /  / 去学堂 / 小战斗 / 回村子 / 本章详情 fail=image not in package: assets/warm/backgrounds/bg_map_forest_2x.webp ; image not in package: assets/warm/backgrounds/bg_forest_battle_2x.webp
+press 下一章 -> 下一章 (stages -> stages, on=true)
+exam scan 1 pep_g3_02 atlas=true frames=map_node_exam_midterm_ready hits=上一章 / 下一章 /  /  /  /  /  / 期中挑战 /  /  /  /  /  /  /  /  / 去学堂 / 再战 / 回村子 / 本章详情 fail=image not in package: assets/warm/backgrounds/bg_map_forest_2x.webp ; image not in package: assets/warm/backgrounds/bg_forest_battle_2x.webp
+w8-v02-stages-exam-844x390.png scene=stages overflow=0 phase=- edge=62,106,53,255 | 189,197,135,255 | 127,162,89,255
+  texts 上一章 / 第 2 / 8 章 / 下一章 / 三年级 · 动物好朋友 / 外婆家门口 / 已通过 / 本关已学 8/8 个词 / 去学堂 / 再战 / 回村子 / 本章详情
+  hits 上一章@64,308 154x48 | 下一章@226,308 154x48 | @126,226 64x64 | @204,196 64x64 | @366,86 64x64 | @458,120 64x64 | @560,148 80x80 | 期中挑战@560,248 160x48 | @56,270 76x44 | @140,270 76x44 | @224,270 76x44 | @308,270 76x44 | @392,270 76x44 | @476,270 76x44 | @560,270 76x44 | @644,270 76x44 | 去学堂@388,308 170x48 | 再战@566,308 214x48 | 回村子@72,28 120x48 | 本章详情@200,28 136x48
+press 期中挑战 -> 期中挑战 (stages -> exam-battle, on=true)
+w8-v02-exam-intro-844x390.png scene=exam-battle overflow=0 phase=- edge=156,118,87,255 | 255,244,220,255 | 232,217,191,255
+  texts 三年级上 · 期中挑战 / 这次练习会用到最近学过的单词，看看哪些已经记住，哪些还要再练。准备好了就可以开始。
+  hits 开始答题@250,292 180x52
+press 开始答题 -> 开始答题 (exam-battle -> exam-battle, on=true)
+w8-v02-exam-battle-844x390.png scene=exam-battle overflow=0 phase=- edge=156,118,87,255 | 156,118,87,255 | 232,217,191,255
+  texts 期中挑战 / 「n. 眼睛」用英语怎么说？ / 第1题
+  hits like@76,278 160x48 | friend@252,278 160x48 | eye@428,278 160x48
+w8-v02-exam-question-844x390.png scene=exam-battle overflow=0 phase=- edge=156,118,87,255 | 156,118,87,255 | 232,217,191,255
+  texts 期中挑战 / 「n. 眼睛」用英语怎么说？ / 第1题
+  hits like@76,278 160x48 | friend@252,278 160x48 | eye@428,278 160x48
+exam-question stem=true choices=like|friend|eye
+press 重新开始 -> 重新开始 (title -> grades, on=true)
+w8-v02-grades-844x390.png scene=grades overflow=0 phase=- edge=35,73,58,255 | 151,136,109,255 | 35,68,59,255
+  texts 先选年级 / 先选年级。年级可以多选。选好以后再起名字。 / 三年级 / 四年级 / 五年级 / 六年级 / 七年级 / 至少选一个年级 / 选好了，去起名字 / 返回
+  hits 三年级@56,148 108x48 | 四年级@172,148 108x48 | 五年级@288,148 108x48 | 六年级@404,148 108x48 | 七年级@520,148 108x48 | 选好了，去起名字*@250,248 240x52 | 返回@56,18 100x44
+press 三年级 -> 三年级 (grades -> grades, on=true)
+w8-v02-grades-ready-844x390.png scene=grades overflow=0 phase=- edge=35,73,58,255 | 151,136,109,255 | 35,68,59,255
+  texts 先选年级 / 先选年级。年级可以多选。选好以后再起名字。 / 三年级 / 四年级 / 五年级 / 六年级 / 七年级 / 已选 三年级。 / 选好了，去起名字 / 返回
+  hits 三年级@56,148 108x48 | 四年级@172,148 108x48 | 五年级@288,148 108x48 | 六年级@404,148 108x48 | 七年级@520,148 108x48 | 选好了，去起名字@250,248 240x52 | 返回@56,18 100x44
+press 选好了 -> 选好了，去起名字 (grades -> create, on=true)
+w8-v02-create-844x390.png scene=create overflow=0 phase=- edge=149,110,82,255 | 249,234,205,255 | 154,123,96,255
+  texts 战士 / 冲到前面，边打边挡。 / 攻击和格挡更强 / 起始卡 盾击 / 法师 / 起始卡 火花 / 游侠 / 起始卡 瞄准 / 治愈师 / 起始卡 光愈 / 藏起来的职业 / 打败期末大 Boss 后解锁 / 探险家 / 起始卡 探路杖 / 选一个职业 / 已选年级：三年级 / 年级可以稍后在给家长里改。 / 重选年级 / 学习者 / 出发 / 返回 / 攻击和格挡更强 / 技能伤害更高 / 答对能量来得快 / 治疗更强 / 能先看到下一题 / ？ / 战士 / 起始卡 盾击 / 名字
+  hits @56,72 152x128 | @216,72 152x128 | @376,72 152x128 | @56,208 152x128 | @376,208 152x128 | @216,208 152x128 | 重选年级@666,306 122x48 | 出发@540,306 118x48 | 返回@56,16 96x48
+press 给家长 -> 给家长 (overworld -> guide, on=true)
+w8-v02-guide-setup-844x390.png scene=guide overflow=0 phase=- edge=238,223,191,255 | 255,244,220,255 | 238,223,191,255
+  texts 给家长 / 改年级和改每日目标前要先输入家长密码。这是为了避免孩子不小心改掉。清掉小程序数据后要重新设置。这不是安全登录。 / 取消 / 先设一个家长密码 / ○ / ○ / ○ / ○ / 4 位数字。不会显示明文。 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 清除 / 0 / 确认
+  hits 取消@176,300 100x44 | 1@484,70 48x48 | 2@540,70 48x48 | 3@596,70 48x48 | 4@484,126 48x48 | 5@540,126 48x48 | 6@596,126 48x48 | 7@484,182 48x48 | 8@540,182 48x48 | 9@596,182 48x48 | 清除@452,238 80x48 | 0@540,238 48x48 | 确认@596,238 80x48
+guide noteRight=414 keyLeft=452 keyRight=676 确认=80x48
+确认 face rgb=31,111,100
+press 1 -> 1 (guide -> guide, on=true)
+press 2 -> 2 (guide -> guide, on=true)
+press 3 -> 3 (guide -> guide, on=true)
+press 4 -> 4 (guide -> guide, on=true)
+w8-v02-guide-filled-844x390.png scene=guide overflow=0 phase=- edge=238,223,191,255 | 255,244,220,255 | 238,223,191,255
+  texts 给家长 / 改年级和改每日目标前要先输入家长密码。这是为了避免孩子不小心改掉。清掉小程序数据后要重新设置。这不是安全登录。 / 取消 / 先设一个家长密码 / ● / ● / ● / ● / 4 位数字。不会显示明文。 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 清除 / 0 / 确认
+  hits 取消@176,300 100x44 | 1@484,70 48x48 | 2@540,70 48x48 | 3@596,70 48x48 | 4@484,126 48x48 | 5@540,126 48x48 | 6@596,126 48x48 | 7@484,182 48x48 | 8@540,182 48x48 | 9@596,182 48x48 | 清除@452,238 80x48 | 0@540,238 48x48 | 确认@596,238 80x48
+filled capsules @176,96 | @226,96 | @276,96 | @326,96
+press 确认 -> 确认 (guide -> guide, on=true)
+w8-v02-guide-reenter-844x390.png scene=guide overflow=0 phase=- edge=238,223,191,255 | 255,244,220,255 | 238,223,191,255
+  texts 改年级和改每日目标前要先输入家长密码。这是为了避免孩子不小心改掉。清掉小程序数据后要重新设置。这不是安全登录。 / 取消 / 再输入一次 / ○ / ○ / ○ / ○ / 4 位数字。不会显示明文。 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 清除 / 0 / 确认
+  hits 取消@176,300 100x44 | 1@484,70 48x48 | 2@540,70 48x48 | 3@596,70 48x48 | 4@484,126 48x48 | 5@540,126 48x48 | 6@596,126 48x48 | 7@484,182 48x48 | 8@540,182 48x48 | 9@596,182 48x48 | 清除@452,238 80x48 | 0@540,238 48x48 | 确认@596,238 80x48
+reenter slots ○@176,76 50x48 | ○@226,76 50x48 | ○@276,76 50x48 | ○@326,76 50x48
+saved w8-v02-overworld-844x390.png w8-v02-wardrobe-844x390.png w8-v02-skills-844x390.png w8-v02-skills-unequipped-844x390.png w8-v02-learn-844x390.png w8-v02-learn-ready-844x390.png w8-v02-learn-study-844x390.png w8-v02-stages-844x390.png w8-v02-stages-next-844x390.png w8-v02-stages-prev-844x390.png w8-v02-battle-844x390.png w8-v02-battle-question-844x390.png w8-v02-battle-results-844x390.png w8-v02-stages-exam-844x390.png w8-v02-exam-intro-844x390.png w8-v02-exam-battle-844x390.png w8-v02-exam-question-844x390.png w8-v02-grades-844x390.png w8-v02-grades-ready-844x390.png w8-v02-create-844x390.png w8-v02-guide-setup-844x390.png w8-v02-guide-filled-844x390.png w8-v02-guide-reenter-844x390.png
+closeout r13 done. Chrome adapter paintFrame replay, not WeChat, not a phone.
+----- exit 0 -----
+finished_utc: 2026-11-30T06:52:30Z

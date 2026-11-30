@@ -1,0 +1,4 @@
+asset plan base 16 union 191 art-index 301 unmapped 110 forest files 8
+source: Node filesystem. Not WeChat DevTools, not a phone.
+lazy armImages 16 concurrency 4 decoded 140
+check-asset-plan: plan files exist, base is within 30, lazy decode evicts
