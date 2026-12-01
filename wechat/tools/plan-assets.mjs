@@ -20,6 +20,7 @@ globalThis.__LEXI_READ_FILE__ = (rel) => {
   }
 };
 const { readAsset } = require(path.join(wechat, "platform/read-asset.js"));
+const { examIds, expandTrackedScenes } = require(path.join(here, "dynamic-asset-paths.cjs"));
 const packed = require(path.join(wechat, "packages/art-index.js"));
 const readUrls = new Set();
 globalThis.__LEXI_READ_ASSET__ = (url) => {
@@ -109,6 +110,23 @@ function visit(key, data) {
   paintScene(runtime, before, key);
 }
 
+function visitExam(examId) {
+  const before = requested.length;
+  const runtime = game.createGame(canvas, { width: 844, height: 390 });
+  try {
+    runtime.start("exam-battle", { examId });
+  } catch (error) {
+    console.log(`start exam-battle ${examId} ${error.message}`);
+    return;
+  }
+  const scene = runtime.active();
+  if (!scene || scene.key !== "exam-battle") {
+    console.log(`exam ${examId} active ${scene && scene.key}`);
+    return;
+  }
+  paintScene(runtime, before, "exam-battle");
+}
+
 const lossView = {
   won: false,
   stars: null,
@@ -152,8 +170,12 @@ visit("learn");
 visit("battle", { stageId: practice.stageId, chapterId: practice.chapterId });
 visit("stages");
 visit("overworld");
-game.markExamWordsLearned("exam_g3_s1_mid");
-visit("exam-battle", { examId: "exam_g3_s1_mid" });
+const exams = examIds(path.join(wechat, ".."));
+console.log(`exams ${exams.length}`);
+for (const examId of exams) {
+  game.markExamWordsLearned(examId);
+  visitExam(examId);
+}
 
 const appearance = game.getSave() && game.getSave().player.appearance;
 const classIds = ["warrior", "mage", "ranger", "healer", "explorer"];
@@ -194,6 +216,11 @@ for (const classId of classIds) {
     visit("wardrobe");
   }
 }
+
+// 原来：只记下这一帧 drawImage 点到的原图。三年级期中进了考试场景，更高年级和期末不进。
+// 现在：考试目录按前缀补全，已经画过职业身体的场景补上发明家图集。
+// 为什么：exam-art 和 class-atlas 用模板拼路径，抽一帧覆盖不到其余年级和发明家。
+expandTrackedScenes(byScene, packed);
 
 const baseKeys = ["boot", "title", "grades"];
 const base = [...new Set(baseKeys.flatMap((key) => [...(byScene[key] || [])]))].sort();

@@ -1978,9 +1978,20 @@ function hex(color: number): string {
   return `#${(color >>> 0).toString(16).padStart(6, "0").slice(-6)}`;
 }
 
+function noteMissingBitmap(url: string): void {
+  const host = globalThis as { __LEXI_IMAGE_REQUESTS__?: string[] };
+  const bag = host.__LEXI_IMAGE_REQUESTS__ ?? (host.__LEXI_IMAGE_REQUESTS__ = []);
+  if (!bag.includes(url)) bag.push(url);
+}
+
 function bitmapFor(url: string): { width?: number; height?: number } | null {
   const table = (globalThis as { __LEXI_IMAGE_BITMAPS__?: Record<string, { width?: number; height?: number }> }).__LEXI_IMAGE_BITMAPS__;
-  return table?.[url] ?? null;
+  const bitmap = table?.[url] ?? null;
+  // 原来：位图不在表里就跳过这张图，画面上那一块是空的。
+  // 现在：把这次真正要画的原图地址记下来，页面可以再解码。
+  // 为什么：考试图和发明家图的路径是拼出来的，场景计划未必先列出这一张。
+  if (!bitmap && url) noteMissingBitmap(url);
+  return bitmap;
 }
 
 function paintImage(ctx: PaintContext, op: DrawImageOp): void {

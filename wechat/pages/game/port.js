@@ -63,6 +63,7 @@ function attach(canvas, view) {
   let sceneReady = true;
   const inflight = new Map();
   const decodeQueue = [];
+  const decodeFailed = new Set();
 
   function bitmapTable() {
     return globalThis.__LEXI_IMAGE_BITMAPS__ || (globalThis.__LEXI_IMAGE_BITMAPS__ = {});
@@ -92,6 +93,7 @@ function attach(canvas, view) {
   function decodeUrl(url, keep) {
     const images = bitmapTable();
     if (images[url]) return Promise.resolve(true);
+    if (decodeFailed.has(url)) return Promise.resolve(false);
     if (inflight.has(url)) return inflight.get(url);
     const task = new Promise((resolve) => {
       decodeQueue.push(() => {
@@ -109,6 +111,7 @@ function attach(canvas, view) {
           finish(true);
         };
         image.onerror = () => {
+          decodeFailed.add(url);
           runtime.failures.push(`image decode failed: ${url}`);
           finish(false);
         };
@@ -148,6 +151,17 @@ function attach(canvas, view) {
       if (name && !names.includes(name)) names.push(name);
     }
     return names;
+  }
+
+  function drawRequests() {
+    const bag = globalThis.__LEXI_IMAGE_REQUESTS__;
+    const urls = Array.isArray(bag) ? bag.splice(0, bag.length) : [];
+    const list = [];
+    for (const url of urls) {
+      if (!url || !packedImages[url] || decodeFailed.has(url) || bitmapTable()[url] || list.includes(url)) continue;
+      list.push(url);
+    }
+    return list;
   }
 
   function syncScene() {
@@ -224,7 +238,23 @@ function attach(canvas, view) {
         }
         return { hits: [], texts: [{ text: "载入中", x: 24, y: 48 }], minFont: 16, minHit: 0, minGap: null };
       }
-      return game.paintFrame(runtime.active(), ctx, frame);
+      const shown = game.paintFrame(runtime.active(), ctx, frame);
+      // 原来：场景计划没列出的图，画的时候直接跳过。
+      // 现在：这一帧真的要点的打包图，不在位图表里就补一次解码。
+      // 为什么：更高年级的期中、期末和发明家图可能要到开画才知道地址。
+      const needed = drawRequests();
+      if (needed.length) {
+        const scene = runtime.active();
+        const key = scene && scene.key ? scene.key : sceneKey;
+        const planned = assetPlan.byScene && assetPlan.byScene[key] ? assetPlan.byScene[key] : [];
+        const job = ensureAssets(planned.concat(needed));
+        sceneReady = job.ready;
+        const token = sceneKey;
+        job.pending.then(() => {
+          if (sceneKey === token) sceneReady = true;
+        });
+      }
+      return shown;
     },
     press(x, y, next) {
       return game.pressFrame(runtime.active(), box(next || view), x, y);
