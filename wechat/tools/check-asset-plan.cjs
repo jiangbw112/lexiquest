@@ -9,6 +9,7 @@ const assert = require("assert");
 const root = path.join(__dirname, "..");
 const plan = require(path.join(root, "packages/asset-plan.js"));
 const packed = require(path.join(root, "packages/art-index.js"));
+const { expectedDynamicUrls, inventorPortraitLeaks } = require(path.join(__dirname, "dynamic-asset-paths.cjs"));
 
 function duplicates(list) {
   const seen = new Set();
@@ -37,6 +38,27 @@ for (const url of union) {
 }
 const unmapped = Object.keys(packed).filter((url) => !union.has(url)).sort();
 assert.deepStrictEqual(unmapped, [...plan.unmapped].sort());
+const dynamicUrls = expectedDynamicUrls(path.join(root, ".."));
+let dynamicMiss = 0;
+for (const url of dynamicUrls) {
+  if (!packed[url]) {
+    console.log(`dynamic path not in art-index ${url}`);
+    missing += 1;
+    dynamicMiss += 1;
+    continue;
+  }
+  if (!union.has(url)) {
+    console.log(`dynamic path was not traced ${url}`);
+    missing += 1;
+    dynamicMiss += 1;
+  }
+}
+for (const leak of inventorPortraitLeaks(root, union)) {
+  console.log(`dynamic path was not traced ${leak}`);
+  missing += 1;
+  dynamicMiss += 1;
+}
+console.log(`dynamic paths ${dynamicUrls.length} missed ${dynamicMiss}`);
 for (const url of unmapped) {
   const rel = String(packed[url] || "");
   if (url.toLowerCase().includes("forest") || rel.toLowerCase().includes("forest")) {
