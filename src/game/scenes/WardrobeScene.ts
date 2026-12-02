@@ -47,6 +47,9 @@ export class WardrobeScene extends Phaser.Scene {
     queueClassWreath(this);
     queueChapterCosmetics(this);
     queueWarm(this, ["atlas_ui_core", "atlas_wardrobe"], ["bg_room"]);
+    if (!this.textures.exists(EQUIP_ICON_ATLAS)) {
+      this.load.atlas(EQUIP_ICON_ATLAS, "assets/warm/atlas/atlas_equip_icons.png", "assets/warm/atlas/atlas_equip_icons.json");
+    }
   }
 
   create(): void {

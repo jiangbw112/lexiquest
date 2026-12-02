@@ -46,6 +46,17 @@ export interface PhoneImage {
   placed?: boolean;
   /** Screen clip when a reward icon slides in a scrolling column. */
   clip?: { x: number; y: number; w: number; h: number };
+  /** Source blit. Set when a masked scene image is redrawn after the chip well. */
+  url?: string;
+  packed?: string;
+  sx?: number;
+  sy?: number;
+  sw?: number;
+  sh?: number;
+  alpha?: number;
+  rotation?: number;
+  flipX?: boolean;
+  tint?: number;
 }
 
 export interface PhoneChrome {
@@ -131,6 +142,8 @@ export interface PhoneCaption {
   /** When set, the caption does not inherit the donor text node's family or weight. */
   family?: string;
   weight?: string;
+  /** "over" keeps the caption above chrome painted in the face pass. */
+  layer?: "over";
 }
 
 export interface PhonePortrait {
@@ -152,6 +165,8 @@ export interface PhoneLayout {
   captions?: PhoneCaption[];
   /** Scene images painted after the parchment, still under the glyphs. */
   floats?: PhoneImage[];
+  /** Scene images painted after marks, still under face chrome and glyphs. */
+  icons?: PhoneImage[];
   /** Teal selection rings drawn over parchment, under glyphs. No packed ring slice exists. */
   rings?: Array<{ x: number; y: number; w: number; h: number }>;
   /** Academy study well, wood rules, and the status dot. Empty on every other page. */

@@ -1299,6 +1299,26 @@
     "w": 208,
     "h": 104
    }
+  },
+  "study_leaf_card": {
+   "frame": {
+    "x": 842,
+    "y": 2,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   }
   }
  },
  "meta": {

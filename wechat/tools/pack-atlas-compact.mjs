@@ -6,11 +6,13 @@
  * 为什么：
  *   1) 小程序代码包里的 .json 读不出来（readFileSync 只放行 png/jpg/wav 这类媒体后缀，
  *      .json/.js/.wxml/.webp 一律 permission denied），分包里也一样，所以文本文件这条路走不通；
- *   2) 原样 1.47MB 塞不进 2MB 主包，紧凑表实测约 0.2MB，主包放得下，还省掉 253 个文件和一个分包；
- *   3) 引擎只读 frames[name].frame 和 meta.size（见 wechat/engine/scene.ts frameRectOf），
- *      旋转帧数量为 0，trimmed 只影响 spriteSourceSize，而移植版不读这两个字段。
+ *   2) 原样 JSON 塞不进 2MB 主包。主包帧表只收 warm/atlas 和 atlases，
+ *      和 pack-main-json.mjs 同一范围。把 public/assets 下全部 JSON 压进来是 624KB，
+ *      叠在现有主包上会超过 2,097,152。班级、章节和考试图集仍留在 art-json 分包的 .json.png。
+ *   3) 运行时由 read-asset.js 把 [x,y,w,h] 还原成 frames[name].frame 和 meta.size。
+ *      这批主包帧没有旋转、没有裁切，还原时 spriteSourceSize 和 sourceSize 等于整帧。
  *
- * 非图集 JSON（如 classes/wreath/places.json）按原文收进同一张表的 text 字段。
+ * 非图集 JSON（如 atlas_index.json）按原文收进同一张表的 text 字段。
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,7 +33,11 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-const files = walk(path.join(publicRoot, "assets")).filter((file) => file.endsWith(".json")).sort();
+const roots = [
+  path.join(publicRoot, "assets/warm/atlas"),
+  path.join(publicRoot, "assets/atlases"),
+];
+const files = roots.flatMap((dir) => walk(dir)).filter((file) => file.endsWith(".json")).sort();
 const table = {};
 let rawBytes = 0;
 let frames = 0;

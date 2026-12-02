@@ -608,6 +608,7 @@ module.exports = {
       "assets/classes/v1.0/side/cls_warrior_side@2x.png",
       "assets/classes/v1.0/wreath/cls_wreath@2x.png",
       "assets/warm/atlas/atlas_battle.png",
+      "assets/warm/atlas/atlas_equip_icons.png",
       "assets/warm/atlas/atlas_ui_core.png",
       "assets/warm/atlas/atlas_village.png",
       "assets/warm/atlas/atlas_wardrobe.png",
@@ -646,6 +647,7 @@ module.exports = {
   "packages": {
     "art-ui": [
       "assets/warm/atlas/atlas_battle.png",
+      "assets/warm/atlas/atlas_equip_icons.png",
       "assets/warm/atlas/atlas_fx_projectiles.png",
       "assets/warm/atlas/atlas_map.png",
       "assets/warm/atlas/atlas_monsters.png",
