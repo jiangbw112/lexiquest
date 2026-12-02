@@ -403,3 +403,5 @@
 `pack-art.mjs` 没有按原样执行。它会把已经压成 webp 的包重新写成暖色大图，并丢掉非暖色的 art-index 项。新图集按现有暖色图集的方式进了 art-ui，帧表进主包。整份 public JSON 的紧凑表是 624KB，放进主包会超过 2,097,152，所以 `pack-atlas-compact.mjs` 只收 `warm/atlas` 和 `atlases`，和 `pack-main-json.mjs` 同一范围。班级、章节、考试 JSON 仍在 art-json 分包。Pillow 和 ffmpeg 的无损 webp 都不能逐像素还原这两张图，art-ui 里放的是 PNG 原字节。`required-but-not-packed` 从 2 张 400,146 字节变成 9 张 492,732 字节，多出来的是正式单帧和 `study_leaf_card.png`，它们不进 art-index，所以 unmapped 没有增加。
 
 命令：`npx tsc --noEmit` 退出码 0。`npx vitest run src/domain/wardrobe-list.test.ts` 8 通过。`node wechat/tools/build-lib.mjs` 成功。`node wechat/tools/check-engine.cjs` 成功。`node wechat/tools/scene-smoke.cjs` 18/18。没有改 `desktop/`，没有跑桌面测试，没有改版本号，没有打 tag，没有发布。
+
+另一台机器（macOS，微信开发者工具）2026-12-02 复核：`node wechat/tools/size-report.cjs` 重跑 `w10-resource-r4.json`，主包 1,746,584、art-ui 1,433,844、可导入合计 20,693,040，和 `w10-size-b7-after.json` 一致；r4 之前停在加图前的 1,725,655 / 20,416,605，这次一并对齐，只改数字，不改结构。同一轮在开发者工具里看到衣柜两行的小图标和学堂「Aa」卡上的双叶，两屏仍是 14/44（46）/8/0，所以 B1、B2 从「未验证」变为「开发者工具通过」；B3 仍进不去（考试入口打不开），B5、B6 仍缺真机。这是开发者工具，不是真机。

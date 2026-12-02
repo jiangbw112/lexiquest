@@ -1,8 +1,8 @@
 {
   "source": "filesystem. Not an IDE upload size.",
-  "mainBytes": 1725655,
+  "mainBytes": 1746584,
   "subpackages": {
-    "packages/art-ui": 1178338,
+    "packages/art-ui": 1433844,
     "packages/art-world": 304151,
     "packages/fonts": 999991,
     "packages/art-extra-01": 586757,
@@ -23,14 +23,14 @@
     "packages/art-extra-16": 416011,
     "packages/art-json": 1204347
   },
-  "importableBytes": 20416605,
+  "importableBytes": 20693040,
   "packedFontBytes": 999596,
   "packedFontFiles": 12,
   "packedMp3": 0,
-  "publicBytes": 33728430,
-  "publicImages": 297,
-  "artIndexImages": 301,
-  "requiredButNotPackedImages": 2,
-  "requiredButNotPackedBytes": 400146,
+  "publicBytes": 33991526,
+  "publicImages": 305,
+  "artIndexImages": 302,
+  "requiredButNotPackedImages": 9,
+  "requiredButNotPackedBytes": 492732,
   "publicWordMp3": 0
 }
