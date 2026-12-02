@@ -383,3 +383,23 @@
 | 死资源 | 完成 | `evidence/w14-w4-unmapped.json` | 删了 3 个未映射且路径含 forest 的文件，406822 字节。另外 8 个 forest 文件仍被角色外观加载，留着。其余 110 条 unmapped 只列清单。 |
 
 本轮无真机证据，P0.6 门禁结论不变。
+
+## 装备图标和学叶（ce250152 之后）
+
+本机是 Linux，没有微信开发者工具，没有真机，不能调用 `wx.loadSubpackage`，也不能按微信设备的方式 `loadFontFace` 读 TTF。下面凡是写「未验证」的，都没有当成通过。Node 场景图和 Chrome `measureText` 只说明仓库里的布局数字，不是开发者工具截图，不是真机截图。
+
+本轮无真机证据，P0.6 门禁结论不变。
+
+| 项 | 状态 | 说明 |
+|---|---|---|
+| B1 衣柜图标 | 仓库内完成 | 正式图集在 `public/assets/warm/atlas/atlas_equip_icons.png` 和同名 `.json`。`BootScene` 和 `load.ts` 的 ATLASES 表没有这个 key。`WardrobeScene.preload` 用 `this.load.atlas` 加载。帧在时画 `equip_{id}`，帧不在时仍用整/背/饰/头/装。Node 里装上 `__LEXI_READ_ASSET__` 后，衣柜出现 `equip_traveler` 和 `equip_forest-cape`，没有单字占位。点第二行后 `equippedOutfitId` 从 traveler 到 forest-cape，再点第一行回到 traveler。这是 Node 内存档，不是微信存档。844×390 的 Chrome 测量是 font 14、hit 44、gap 8、overflow 0。 |
+| B2 学堂学叶 | 仓库内完成，学词卡片没有打开 | `study_leaf_card` 合进 `atlas_ui_core`，矩形 `{x:842,y:2,w:176,h:176}`，叶子像素与正式单图一致。九宫格切线是 0，整张贴上，不改 3px 笔画。`layoutLearn` 在学词态且 `frameRect` 有宽时把这帧画在 Aa 羊皮纸上，Aa 字幕 `layer` 是 `over`。帧不在就只留羊皮纸。裸 `start("learn")` 停在选章页，没有进入学词态，所以没有看到 Aa 卡片上的叶子。 |
+| B3 失败结算 | 仓库内四个视口的门禁数字达到 | Chrome `measureText`，词是 apple/book/cat/classroom/dog，答对 1。844：font 14，hit 48，gap 8，overflow 0。667：font 14，hit 46.15，gap 8，overflow 0。915：font 14，hit 50.71，gap 8.45，overflow 0。1024：font 14，hit 94.52，gap 9.71，overflow 0。不是开发者工具，不是真机。 |
+| B4 回顾结局 | 未验证（缺真机） | 代码把「回顾结局」放在设计框 492,16,92×48，「换角色」放在 592,16,140×48，两框间距 8。Node 内存档把一章标成已通过后，村子场景里能找到这两个字。没有 `wx.reLaunch`，没有微信存档，没有点进结局。 |
+| B5 设备字体 | 未验证（缺真机） | `wechat/platform/font.ts` 把 TTF 读成 Data URL 交给 `wx.loadFontFace`。这台机器不能按微信设备那样读 TTF。没有把字体写成已加载。 |
+| B6 考试守护者 | 未验证（工具侧） | `wechat/platform/subpackages.js` 在 `wx.loadSubpackage` 不是函数时记「loadSubpackage missing」，不改布局。这里没有这个函数。没有声称守护者出现在设备上。 |
+| B7 体积 | 磁盘数字，上传体积未验证 | 加图前主包 1,725,867 字节，余量 371,285。加图后主包 1,746,584 字节，余量 350,568，大于 100KB。art-ui 从 1,178,338 到 1,433,844。可导入合计从 20,416,817 到 20,693,040，低于 20,971,520 提示线 278,480。unmapped 前后都是 19。`check-asset-plan.cjs` 的 unmapped 断言通过后，仍因 ce250152 上就有的 5 个 forest `.json.png` 退出码 1。没有为省字节去缩字体。 |
+
+`pack-art.mjs` 没有按原样执行。它会把已经压成 webp 的包重新写成暖色大图，并丢掉非暖色的 art-index 项。新图集按现有暖色图集的方式进了 art-ui，帧表进主包。整份 public JSON 的紧凑表是 624KB，放进主包会超过 2,097,152，所以 `pack-atlas-compact.mjs` 只收 `warm/atlas` 和 `atlases`，和 `pack-main-json.mjs` 同一范围。班级、章节、考试 JSON 仍在 art-json 分包。Pillow 和 ffmpeg 的无损 webp 都不能逐像素还原这两张图，art-ui 里放的是 PNG 原字节。`required-but-not-packed` 从 2 张 400,146 字节变成 9 张 492,732 字节，多出来的是正式单帧和 `study_leaf_card.png`，它们不进 art-index，所以 unmapped 没有增加。
+
+命令：`npx tsc --noEmit` 退出码 0。`npx vitest run src/domain/wardrobe-list.test.ts` 8 通过。`node wechat/tools/build-lib.mjs` 成功。`node wechat/tools/check-engine.cjs` 成功。`node wechat/tools/scene-smoke.cjs` 18/18。没有改 `desktop/`，没有跑桌面测试，没有改版本号，没有打 tag，没有发布。
