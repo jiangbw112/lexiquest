@@ -491,6 +491,7 @@ function layoutWardrobe(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const s = scaler(ctx.view);
   const marks: PhoneMark[] = [];
   const captions: PhoneCaption[] = [];
+  const icons: PhoneImage[] = [];
   const back = ctx.units.find((unit) => unit.interactive && unit.text.startsWith("返回"));
   const title = ctx.units.find((unit) => unit.text === "衣柜");
   if (back) {
@@ -548,6 +549,7 @@ function layoutWardrobe(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     const lock = rest.find((unit) => unit.text.includes("只给战士"));
     const words = rest.filter((unit) => unit !== wornUnit && unit !== lock);
     return {
+      node,
       hit,
       mark,
       name: words[0],
@@ -568,7 +570,13 @@ function layoutWardrobe(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     marks.push({ kind: "well", x: box.x, y: box.y, w: box.w, h: box.h, radius: 12 * Math.min(s.sx, s.sy), fill: "#F7E8CB", stroke: WOOD, strokeWidth: Math.max(2, 2 * Math.min(s.sx, s.sy)) });
     const chip = { x: box.x + 8 * s.sx, y: box.y + 8 * s.sy, w: 40 * s.sx, h: 40 * s.sy };
     marks.push({ kind: "well", x: chip.x, y: chip.y, w: chip.w, h: chip.h, radius: 10 * Math.min(s.sx, s.sy), fill: "#EAD8BD", stroke: WOOD, strokeWidth: Math.max(2, 1.5 * Math.min(s.sx, s.sy)) });
-    if (row.mark) {
+    const id = String(row.node.name || "").slice("wardrobe:".length);
+    // Same frame string as equipIconFrame: equip_{id}, including hyphenated ids.
+    const icon = equipIconBlit(sceneImages(ctx.scene, `equip_${id}`)[0], chip);
+    if (icon) {
+      icons.push(icon);
+      if (row.mark) hide(row.mark);
+    } else if (row.mark) {
       face(row.mark, FONT_TITLE, NOTE, "");
       place(row.mark, chip, 19, true);
     }
@@ -662,7 +670,53 @@ function layoutWardrobe(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     else if (frame.includes("wardrobe_stage")) placeImage(image, s.box(592, 288, 188, 70));
   }
   const foot = s.box(686, 286, 0, 0);
-  return { hero: placeHero(ctx, foot.x, foot.y, 168 * s.sy), skipMasks: true, chrome, marks, captions };
+  return { hero: placeHero(ctx, foot.x, foot.y, 168 * s.sy), skipMasks: true, chrome, marks, captions, icons };
+}
+
+function equipIconBlit(node: GameNode | undefined, box: Box): PhoneImage | null {
+  if (!node) return null;
+  const art = node as GameNode & { texture?: string; frame?: string };
+  const host = node.scene as {
+    textures?: {
+      get: (key: string) => {
+        missing?: boolean;
+        image?: string;
+        packed?: string;
+        frameRect?: (frame: string) => { x: number; y: number; w: number; h: number } | null;
+      };
+    };
+  };
+  const texture = art.texture ? host.textures?.get(art.texture) : undefined;
+  const rect = texture && !texture.missing && art.frame ? texture.frameRect?.(art.frame) : null;
+  if (!texture || !rect || rect.w <= 0 || rect.h <= 0) return null;
+  return {
+    x: box.x,
+    y: box.y,
+    w: box.w,
+    h: box.h,
+    node,
+    placed: true,
+    url: texture.image ?? "",
+    packed: texture.packed ?? "",
+    sx: rect.x,
+    sy: rect.y,
+    sw: rect.w,
+    sh: rect.h,
+    alpha: node.alpha,
+    rotation: node.rotation,
+    flipX: node.flipX,
+    tint: node.tint,
+  };
+}
+
+function atlasHasFrame(scene: PhoneContext["scene"], key: string, frame: string): boolean {
+  const host = scene as PhoneContext["scene"] & {
+    textures?: { get: (name: string) => { missing?: boolean; frameRect?: (frame: string) => { w?: number } | null } };
+  };
+  const texture = host.textures?.get(key);
+  if (!texture || texture.missing || !texture.frameRect) return false;
+  const rect = texture.frameRect(frame);
+  return Boolean(rect && (rect.w ?? 0) > 0);
 }
 
 function eachSceneNode(scene: PhoneContext["scene"], visit: (node: GameNode) => void): void {
@@ -1143,8 +1197,10 @@ function layoutLearn(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     });
     const aa = s.box(84, 196, 88, 88);
     chrome.push({ frame: "panel_parchment", box: aa });
-    // The formal board draws a leaf on this card. That leaf is not a packed asset, so the card stays the parchment Aa placeholder.
-    captions.push({ text: "Aa", x: aa.x, y: aa.y, w: aa.w, h: aa.h, color: MUTED, font: 26, family: FONT_LATIN, weight: "800" });
+    if (atlasHasFrame(ctx.scene, "atlas_ui_core", "study_leaf_card")) {
+      chrome.push({ frame: "study_leaf_card", box: aa, layer: "over" });
+    }
+    captions.push({ text: "Aa", x: aa.x, y: aa.y, w: aa.w, h: aa.h, color: MUTED, font: 26, family: FONT_LATIN, weight: "800", layer: "over" });
     const held = new Set<PhoneUnit>([heading, remaining, today, progress].filter((unit): unit is PhoneUnit => Boolean(unit)));
     const latin = ctx.units.filter((unit) => !unit.interactive && !held.has(unit) && /^[A-Za-z][A-Za-z' -]*$/.test(unit.text) && unit.text.length < 24 && !/^(n\.|v\.|adj\.|adv\.|pron\.|prep\.|conj\.|num\.|interj\.|art\.|phr\.|modal v\.)$/.test(unit.text.trim()));
     const word = latin.sort((a, b) => a.text.length - b.text.length)[0];
@@ -2379,6 +2435,8 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
   const s = scaler(ctx.view);
   const facts = lossFacts(ctx);
   const host = ctx.scene as ResultsHost;
+  const gapX = Math.max(8, 8 * s.sx);
+  const gapY = Math.max(8, 8 * s.sy);
   for (const fill of ctx.fills) {
     fill.w = 0;
     fill.h = 0;
@@ -2399,15 +2457,22 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
     if (unit === retry || unit === map) continue;
     hide(unit);
   }
+  const margin = Math.max(8, 56 * s.sx);
+  const retryW = Math.max(44, 168 * s.sx);
+  const mapW = Math.max(44, 140 * s.sx);
+  const buttonH = Math.max(44, 48 * s.sy);
+  const buttonY = 300 * s.sy + gapY;
+  const retryX = ctx.view.w - margin - retryW;
+  const mapX = retryX - gapX - mapW;
   if (retry) {
-    const box = s.box(620, 308, 168, 48);
-    place(retry, box, 18 * s.sy, true);
+    const box = { x: retryX, y: buttonY, w: retryW, h: buttonH };
+    place(retry, box, 18, true);
     face(retry, FONT_TITLE, INK, "");
     chrome.push({ frame: "btn_primary_normal", box });
   }
   if (map) {
-    const box = s.box(472, 308, 140, 48);
-    place(map, box, 18 * s.sy, true);
+    const box = { x: mapX, y: buttonY, w: mapW, h: buttonH };
+    place(map, box, 18, true);
     face(map, FONT_TITLE, INK, "");
     chrome.push({ frame: "btn_secondary_normal", box });
   }
@@ -2450,7 +2515,7 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
   };
   floatAt(take((image) => frameOf(image) === "result_banner"), s.box(162, 20, 520, 82));
   if (title) {
-    const font = 22 * s.sy;
+    const font = 22;
     title.text = "差一点点！";
     const textW = widthOf(title.text, font, "", FONT_TITLE) + 2;
     const plaqueCx = 422 * s.sx;
@@ -2470,14 +2535,14 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
     const textW = widthOf(text, font, weight, family) + 2;
     place(piece, { x: scoreX, y: scoreY - font / 2, w: textW, h: font }, font);
     face(piece, family, TEAL, weight);
-    scoreX += textW + 8 * s.sx;
+    scoreX += textW + gapX;
   };
-  writeScore(scorePrefix, "答对", 16 * s.sy, FONT_BODY, "700");
-  writeScore(scoreNum, String(facts.correct), 22 * s.sy, FONT_LATIN, "700");
-  writeScore(scoreSuffix, "题", 16 * s.sy, FONT_BODY, "700");
+  writeScore(scorePrefix, "答对", 16, FONT_BODY, "700");
+  writeScore(scoreNum, String(facts.correct), 22, FONT_LATIN, "700");
+  writeScore(scoreSuffix, "题", 16, FONT_BODY, "700");
 
   if (heading) {
-    const font = 15 * s.sy;
+    const font = 15;
     heading.text = "本场单词";
     const textW = widthOf(heading.text, font, "", FONT_TITLE) + 2;
     place(heading, { x: 92 * s.sx, y: 144 * s.sy, w: textW, h: font }, font);
@@ -2490,9 +2555,9 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
     if (!image) break;
     checks.push(image);
   }
-  const rowFont = 15 * s.sy;
-  const noteFont = 14 * s.sy;
-  const pitch = 23 * s.sy;
+  const rowFont = 15;
+  const noteFont = 14;
+  const pitch = rowFont + gapY;
   const rowTop0 = 175 * s.sy;
   const listBottom = 284 * s.sy;
   const clip: Box = { x: 80 * s.sx, y: rowTop0 - 8 * s.sy, w: 244 * s.sx, h: Math.max(1, listBottom - (rowTop0 - 8 * s.sy)) };
@@ -2517,13 +2582,13 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
     const enW = Math.min(108 * s.sx, widthOf(word.en, rowFont, "700", FONT_LATIN));
     const naturalZh = word.zh ? widthOf(word.zh, rowFont, "", FONT_BODY) : 0;
     const noteW = note ? widthOf("下次再见", noteFont, "", FONT_BODY) : 0;
-    let zhX = Math.max(230 * s.sx, enX + enW + 8 * s.sx);
+    let zhX = Math.max(230 * s.sx, enX + enW + gapX);
     let noteX = columnRight;
     if (note) {
-      noteX = Math.max(252 * s.sx, zhX + naturalZh + 8 * s.sx);
-      if (noteX + noteW > columnRight) noteX = Math.max(zhX + 8 * s.sx, columnRight - noteW);
+      noteX = Math.max(252 * s.sx, zhX + naturalZh + gapX);
+      if (noteX + noteW > columnRight) noteX = Math.max(zhX + gapX, columnRight - noteW);
     }
-    const zhMax = Math.max(rowFont, (note ? noteX - 8 * s.sx : columnRight) - zhX);
+    const zhMax = Math.max(0, (note ? noteX - gapX : columnRight) - zhX);
     if (word.ok && checks.length) {
       const icon = checks.shift() ?? null;
       if (icon) {
@@ -2540,7 +2605,7 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
     if (zh && word.zh) {
       zh.text = word.zh;
       const zhW = Math.min(zhMax, widthOf(word.zh, rowFont, "", FONT_BODY));
-      place(zh, { x: zhX, y, w: Math.max(zhW, 8), h: rowFont }, rowFont);
+      place(zh, { x: zhX, y, w: zhW, h: rowFont }, rowFont);
       face(zh, FONT_BODY, MUTED, "");
       if (maxScroll > 0) zh.clip = clip;
     }
@@ -2553,14 +2618,15 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
   });
 
   const heart = take((image) => textureOf(image) === "results_ico_heart") ?? take((image) => frameOf(image) === "icon_heart");
-  floatAt(heart, s.box(356, 164, 36, 36));
+  const heartBox = s.box(356, 164, 36, 36);
+  floatAt(heart, heartBox);
   const calmUnit = calm ?? claim();
   if (calmUnit) {
-    const font = 16 * s.sy;
+    const font = 16;
     calmUnit.text = LOSS_LINE;
     const textW = widthOf(LOSS_LINE, font, "", FONT_TITLE) + 2;
     const mid = 182 * s.sy;
-    place(calmUnit, { x: 400 * s.sx, y: mid - font / 2, w: textW, h: font }, font);
+    place(calmUnit, { x: heartBox.x + heartBox.w + gapX, y: mid - font / 2, w: textW, h: font }, font);
     face(calmUnit, FONT_TITLE, INK, "");
   }
   return { hero: null, skipMasks: true, chrome, floats, skipSheets: characterSheets(ctx.scene) };

@@ -1541,9 +1541,13 @@ const PHONE_SLICE: Record<string, { left: number; right: number; top: number; bo
   hp_frame: { left: 24, right: 24, top: 0, bottom: 0 },
   hp_fill_teal: { left: 16, right: 16, top: 0, bottom: 0 },
   hp_fill_coral: { left: 16, right: 16, top: 0, bottom: 0 },
+  study_leaf_card: { left: 0, right: 0, top: 0, bottom: 0 },
 };
 
 function phoneDestInsets(source: { left: number; right: number; top: number; bottom: number }, box: { w: number; h: number }): { left: number; right: number; top: number; bottom: number } {
+  if (source.left === 0 && source.right === 0 && source.top === 0 && source.bottom === 0) {
+    return { left: 0, right: 0, top: 0, bottom: 0 };
+  }
   const square = box.w > 0 && box.h > 0 && box.w / box.h > 0.85 && box.w / box.h < 1.15;
   if (square) return { left: 3, right: 3, top: 3, bottom: 3 };
   const capX = Math.max(4, box.w * 0.18);
@@ -2396,6 +2400,7 @@ export function paintFrame(scene: { children: { list: GameNode[] } } | null, ctx
   }
   if (scene) paintPhoneRings(scene, ctx);
   if (scene) paintPhoneMarks(scene, ctx);
+  if (scene) paintPhoneIcons(scene, ctx);
   if (scene) paintPhoneFace(scene, ctx);
   paintItems(ctx, plan);
   return plan;
@@ -2449,6 +2454,15 @@ function paintPhoneMarks(scene: { children: { list: GameNode[] } }, ctx: PaintCo
     }
     ctx.fillStyle = mark.fill || "#9A6B47";
     ctx.fillRect(mark.x, mark.y, Math.max(1, mark.w), Math.max(1, mark.h));
+  }
+}
+
+function paintPhoneIcons(scene: { children: { list: GameNode[] } }, ctx: PaintContext): void {
+  const icons = phoneLayoutOf(scene)?.icons;
+  if (!icons?.length) return;
+  for (const image of icons) {
+    if (!(image.w > 0) || !(image.h > 0) || !image.url) continue;
+    paintImage(ctx, image as DrawImageOp);
   }
 }
 

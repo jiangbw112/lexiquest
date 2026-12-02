@@ -13,8 +13,8 @@ import type { ClassId, SaveData } from "./types";
 export const OUTFIT_SLOT = "outfit";
 
 /**
- * Future reviewed icon atlas. Do not queue it until the art is in the repo.
- * Load it in the wardrobe scene next to `atlas_wardrobe`, never in BootScene.
+ * Reviewed icon atlas. WardrobeScene.preload queues it next to `atlas_wardrobe`.
+ * Do not add it to BootScene or the shared ATLASES table.
  * Each frame is `equip_{id}` and is drawn at `equipIconDisplaySize`.
  */
 export const EQUIP_ICON_ATLAS = "atlas_equip_icons";
@@ -30,7 +30,7 @@ export function equipIconDisplaySize(cellWidth: number): 48 | 64 {
 }
 
 /**
- * One character already in the font subset, until the icon atlas exists.
+ * One character already in the font subset, used when the atlas frame is missing.
  * Chest would start with 胸, which is not in the subset, so that slot uses 饰.
  */
 export function equipIconMark(slot: string): string {

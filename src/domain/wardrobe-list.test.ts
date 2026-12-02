@@ -242,7 +242,7 @@ describe("owned wardrobe list", () => {
     expect(clearNew.equipped).toEqual([{ id: "pin", slot: "cosmetic_chest" }]);
   });
 
-  it("reserves a fixed icon well and a slot mark until reviewed art arrives", () => {
+  it("loads the reviewed equip icon atlas from the wardrobe scene", () => {
     expect(equipIconDisplaySize(179)).toBe(48);
     expect(equipIconDisplaySize(180)).toBe(64);
     expect(equipIconDisplaySize(WARDROBE_LIST.width)).toBe(64);
@@ -259,8 +259,10 @@ describe("owned wardrobe list", () => {
     expect(preload).not.toContain(EQUIP_ICON_ATLAS);
     const load = readFileSync(new URL("../game/warm/load.ts", import.meta.url), "utf8");
     expect(load).not.toContain(EQUIP_ICON_ATLAS);
-    expect(existsSync(new URL("../../public/assets/warm/atlas/atlas_equip_icons.png", import.meta.url))).toBe(false);
-    expect(existsSync(new URL("../../public/assets/warm/atlas/atlas_equip_icons.json", import.meta.url))).toBe(false);
+    expect(existsSync(new URL("../../public/assets/warm/atlas/atlas_equip_icons.png", import.meta.url))).toBe(true);
+    expect(existsSync(new URL("../../public/assets/warm/atlas/atlas_equip_icons.json", import.meta.url))).toBe(true);
+    const scene = readFileSync(new URL("../game/scenes/WardrobeScene.ts", import.meta.url), "utf8");
+    expect(scene).toContain("this.load.atlas(EQUIP_ICON_ATLAS, \"assets/warm/atlas/atlas_equip_icons.png\", \"assets/warm/atlas/atlas_equip_icons.json\")");
   });
 
   it("draws checks from the owned list and drops the old wear buttons", () => {
@@ -273,7 +275,7 @@ describe("owned wardrobe list", () => {
     expect(scene).toContain("equipIconFrame");
     expect(scene).toContain("equipIconMark");
     expect(scene).toContain("equipIconDisplaySize");
-    expect(scene).not.toContain(`${EQUIP_ICON_ATLAS}.png`);
+    expect(scene).toContain("this.load.atlas(EQUIP_ICON_ATLAS, \"assets/warm/atlas/atlas_equip_icons.png\", \"assets/warm/atlas/atlas_equip_icons.json\")");
     expect(scene).toContain("this.scroll = 0");
     expect(scene).toContain("shutdown");
     expect(scene).not.toContain("换上");
