@@ -1,11 +1,36 @@
 /**
  * 原来：__LEXI_READ_ASSET__ 只查主包里的 warm JSON，班级和章节文本因此缺失。
- * 现在：先查主包文本，再按 art-json-index 读分包里的原文件。微信用 FileSystemManager.readFileSync，Node 证据用 __LEXI_READ_FILE__。
+ * 现在：先查主包紧凑帧表 compact.js，再查 index.js 全文，再按 art-json-index 读分包里的原文件。微信用 FileSystemManager.readFileSync，Node 证据用 __LEXI_READ_FILE__。
  * 为什么：主包不能 require 分包。读的是已经复制进来的 JSON，不是新的 https 或 cloud 地址。没有 wx、也没有宿主读文件时，仍返回 null。
  */
 
 const atlasText = require("../assets/atlas-json/index.js");
+const compact = require("../assets/atlas-json/compact.js");
 const packedJson = require("../packages/art-json-index.js");
+
+function expandCompact(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  if (typeof entry.text === "string") return entry.text;
+  if (!entry.frames || typeof entry.frames !== "object") return null;
+  const frames = {};
+  for (const [name, rect] of Object.entries(entry.frames)) {
+    if (!Array.isArray(rect) || rect.length < 4) continue;
+    const x = rect[0] | 0;
+    const y = rect[1] | 0;
+    const w = rect[2] | 0;
+    const h = rect[3] | 0;
+    if (w <= 0 || h <= 0) continue;
+    frames[name] = {
+      frame: { x, y, w, h },
+      rotated: false,
+      trimmed: false,
+      spriteSourceSize: { x: 0, y: 0, w, h },
+      sourceSize: { w, h },
+    };
+  }
+  const size = Array.isArray(entry.size) ? entry.size : [0, 0];
+  return JSON.stringify({ frames, meta: { size: { w: size[0] | 0, h: size[1] | 0 } } });
+}
 
 function readPackedFile(rel) {
   const host = typeof wx === "undefined" ? null : wx;
@@ -29,6 +54,10 @@ function readPackedFile(rel) {
 }
 
 function readAsset(url) {
+  if (url && Object.prototype.hasOwnProperty.call(compact, url)) {
+    const expanded = expandCompact(compact[url]);
+    if (expanded) return expanded;
+  }
   if (url && Object.prototype.hasOwnProperty.call(atlasText, url)) return atlasText[url];
   const rel = url && packedJson[url];
   if (!rel) return null;
