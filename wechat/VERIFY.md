@@ -405,3 +405,92 @@
 命令：`npx tsc --noEmit` 退出码 0。`npx vitest run src/domain/wardrobe-list.test.ts` 8 通过。`node wechat/tools/build-lib.mjs` 成功。`node wechat/tools/check-engine.cjs` 成功。`node wechat/tools/scene-smoke.cjs` 18/18。没有改 `desktop/`，没有跑桌面测试，没有改版本号，没有打 tag，没有发布。
 
 另一台机器（macOS，微信开发者工具）2026-12-02 复核：`node wechat/tools/size-report.cjs` 重跑 `w10-resource-r4.json`，主包 1,746,584、art-ui 1,433,844、可导入合计 20,693,040，和 `w10-size-b7-after.json` 一致；r4 之前停在加图前的 1,725,655 / 20,416,605，这次一并对齐，只改数字，不改结构。同一轮在开发者工具里看到衣柜两行的小图标和学堂「Aa」卡上的双叶，两屏仍是 14/44（46）/8/0，所以 B1、B2 从「未验证」变为「开发者工具通过」；B3 仍进不去（考试入口打不开），B5、B6 仍缺真机。这是开发者工具，不是真机。
+
+## C1–C5（f6c49e4 之后）
+
+本轮无真机证据，P0.6 门禁结论不变。
+
+起点 `f6c49e4a543749b915ded5f5d99e80b6ceda12cf`。分支 `cursor/wechat-native-c1-c5-c188`，在这个提交上普通追加，没有 amend，没有 rebase，没有 force-push。版本号仍是 1.0.8。没有打 tag，没有 Release，没有提审，没有合入 main，没有跑 `cli preview` / `cli upload`。没有改 `desktop/`。没有重做衣柜图标、学堂叶枝和上一轮体积账。`--check` 仍是 Bowen 已提交的那一套。
+
+这台机器是 Linux，没有微信开发者工具，没有真机，没有 `wx` 存档。下面凡是写「未验证」的，都没有当成通过。Node 读文件和 `npm run check:wechat` 不是开发者工具，也不是真机。
+
+### C1. CI 闸门
+
+根 `package.json` 在原有 scripts 之后加了 `check:wechat`。命令串是：`build-lib`、`git diff --exit-code -- wechat/lib`、`check-engine`、`check-catalog`、`check-save`、`check-uuid`、`check-page-chain`、`size-report.cjs --check`、`scene-smoke.cjs --check`。`.github/workflows/check.yml` 只在 `npx vitest run` 后面加了 `npm run check:wechat`。`check-asset-plan.cjs` 没有进这条链。
+
+在这台 Linux、Node 22、Vite 8.3.6 上，未改源码时 `build-lib` 产物与已提交的 `wechat/lib` 逐字节相同（`domain.cjs.js` 与 `game.cjs.js` 的 sha256 不变），所以没有改成「把 sha256 写进 evidence 再比对」。
+
+本地演示：
+
+| 情形 | 结果 |
+|---|---|
+| 把 `evidence/w10-resource-r4.json` 的 `mainBytes` 加 1，不刷新 | `size-report.cjs --check` 退出码 1。日志：`check FAILED evidence/w10-resource-r4.json`，路径 `mainBytes: 1746585 -> 1746584`。随后已还原该文件。 |
+| 把 `wechat/engine/coords.ts` 的 `UI_GAP` 改成 9，跑 `build-lib`，不提交 lib | `git diff --exit-code -- wechat/lib` 退出码 1，差异在 `wechat/lib/game.cjs.js`。随后已还原源码并重建 lib，diff 退出码 0。 |
+| C1 提交之后、C2 改包之前，工作区干净 | `npm run check:wechat` 退出码 0。`scene-smoke` 18/18，两份 `--check` 都打印 `check OK`。 |
+
+GitHub Actions 整份 `check` job（eslint、vitest、`check:wechat`、`npm run build`）要等开出的 PR Checks。上面三行是本机命令，不是 Actions 日志。
+
+`check-page-chain.cjs` 每次成功都会覆写 `wechat/evidence/w8-chain-r2.json`。这次跑出来衣柜 `texts` 是 11，仓库里仍是 13。脚本退出码仍是 0，CI 串不会因此变红。本轮没有刷新这份旧证据。
+
+### C2. 考试图集文本
+
+独立核对后，原因链成立，按最小改动做了：
+
+1. `StageMapScene.drawExamNode` 第一行在 `atlas_exam_ui` 不存在时直接返回。
+2. `exam-art.ts` 的 `queueExamUi` 加载 `/assets/exam/ui/atlas_exam_ui.png` 和同目录 json。
+3. `wechat/engine/scene.ts` 的 `Loader.start` 只从 `__LEXI_READ_ASSET__` 取文本，没有文本就记 `asset text missing`，不 `textures.add`。
+4. `compact.js`、`assets/atlas-json/index.js`、`packages/art-json-index.js` 原先都不含 `assets/exam/`。
+5. 像素已在 `packages/art-index.js`：`assets/exam/ui/atlas_exam_ui.png` → `packages/art-extra-14/assets__exam__ui__atlas_exam_ui.webp`。
+
+`pack-json.mjs` 的 wanted 增加了 `key.startsWith("assets/exam/")`，然后重跑了 `node wechat/tools/pack-json.mjs`。`app.json` 仍只有一个 `packages/art-json`，没有分裂出 `art-json-02`。`subpackage-names.js` 没有变化。
+
+体积账（`size-report.cjs` 刷新 `evidence/w10-resource-r4.json`，和代码在同一提交）：
+
+| 项 | 刷新前 | 刷新后 |
+|---|---|---|
+| 考试 JSON | 不在包内 | 95 份，259,864 字节（ui 3,544 / midterm 64,226 / final 192,094） |
+| art-json | 1,204,347 | 1,464,211（正好加上 259,864）。JSON 正文合计 1,463,816，hold 页仍是 395 字节 |
+| 主包 | 1,746,584 / 2,097,152，余 350,568 | 1,769,045 / 2,097,152，余 328,107 |
+| 可导入 | 20,693,040 / 20,971,520，余 278,480 | 20,975,365 |
+
+主包多出来的 22,461 字节是 `packages/art-json-index.js`（23,876 → 46,337）。预估把可导入写成 20,952,904、距 20,971,520 还剩 18,616，没有算这张路径表。实陆是 20,975,365，比预估高 22,461，并超过 20,971,520 提示线 3,845。`size-report.cjs` 因此打印 `OVER_20MB_WARN`，个人主体 30MB 线仍通过，退出码 0。没有删考试图，也没有在这个提交里改成紧凑帧表。
+
+`packed images` 从 461 / 17,939,343 变成 556 / 18,199,207，多出的 95 个、259,864 字节是后缀为 `.json.png` 的考试文本，不是新像素。`art-index` 仍是 302。`required-but-not-packed` 仍是 9 张、492,732 字节。
+
+Node 证据（设了 `__LEXI_READ_FILE__` 再调 `read-asset.js`，不是开发者工具）：`assets/exam/ui/atlas_exam_ui.json` 读到 3,544 字节、12 帧，含 `map_node_exam_midterm_locked/ready/cleared` 和 `map_node_exam_final_locked/ready/cleared`。三年级期中 idle 的 json 也能读到。`check-page-chain` 里的 `exam-battle` 仍是 Node，而且没有装这个读文件函数，所以那一行 `nodes 1 texts 1` 不能当成入口或守护者已经画出来。
+
+`check-asset-plan.cjs`：unmapped 前后都是 19。仍是原来那 5 个 forest `.json.png` 导致退出码 1。没有为了接这条链去改那 5 个文件。
+
+开发者工具验收（地图上的「期中挑战」、考试中间的守护者立绘和 HP 条、该屏 14/48/10/0）：未验证（工具侧）。
+
+### C3. 失败结算页
+
+`layoutResultsLoss` 里「再试一次」「回地图」的 `place` 字号从 18 改成 14。`screenFontPx` 把 18 画成 16、把 14 画成 14。按钮文案本来就是前缀匹配：`includes("再试一次")` 和 `/^回地图/`。`prepareExamFailShare` 里再试一次的 `pointerup` 用 `host.examId` 重新 `start("exam-battle")`。这是读代码，没有点过。
+
+几何、羊皮纸内的标题和答对数、两个按钮是否压边、点「再试一次」是否同一场、点「回地图」是否离开、截图：未验证（工具侧）。没有把 Node 或 Chrome 的 `measureText` 写成开发者工具或真机结果。
+
+### C4. 通关后的回顾结局
+
+`layoutVillage` 里「回顾结局」已是设计框 `s.box(492, 16, 92, 48)`，「换角色」是 `s.box(592, 16, 140, 48)`，两框相隔 8。`对战` 是 `s.box(372, 28, 112, 104)`，右缘 484，与回顾结局相隔 8。没有改这段布局。
+
+没有 `wx.getStorageSync`，没有备份，没有写入通关态，没有 `wx.reLaunch`，没有从标题走「继续学习」，没有点回顾结局，没有还原存档。未验证（缺真机）。
+
+### C5. 字体
+
+`wechat/platform/font.ts` 的 `PACKED_FACES` 仍是 12 个 face。没有能读这些 TTF 的微信运行时，没有 ok/fail 计数，也没有在两种字体下重跑村口八屏、入口三屏和考试页。
+
+系统字：未验证（缺真机）。没有新的 14/44/8/0 或 14/48/10/0。
+分包 TTF：未验证（缺真机）。没有新的 14/44/8/0 或 14/48/10/0。
+
+### 整轮命令
+
+在 C3 的 lib 已提交、工作区除 `check-page-chain` 临时改写的 `w8-chain-r2.json`（已还原）之外干净时：
+
+| 命令 | 退出码 |
+|---|---|
+| `npx tsc --noEmit` | 0 |
+| `npm run check:wechat`（含 `build-lib`、`git diff --exit-code -- wechat/lib`、五个 check、两个 `--check`） | 0。`check OK evidence/w10-resource-r4.json`。`check OK evidence/w7-scene-smoke.json`。`scene-smoke 18/18` |
+| `npx vitest run --testTimeout=30000` | 先因本机没有 fonttools，`subset-copy.test.ts` 与 `answer-reveal-words.test.ts` 失败。装上 CI 同款 `fonttools` 和 `brotli` 后重跑，退出码 0：90 个文件通过，661 passed，1 skipped。`desktop/protocol-path.test.ts` 在这台 Linux 上没有失败，没有为它改代码。 |
+
+上传体积、开发者工具截图和真机字体仍是未验证。本轮无真机证据，P0.6 门禁结论不变。
+
