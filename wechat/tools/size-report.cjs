@@ -2,10 +2,19 @@
  * 原来：把 ignore 之后的整个 wechat 目录当成一个主包，1084640 是那时还没有图和字体的磁盘数。
  * 现在：主包和每个分包分开数。public 里没打进来的图继续单列，不删掉它们来换一个更小的数字。
  * 为什么：主包和分包各自有 2MB，总包有 20MB（服务商代开发）或 30MB。磁盘数不是开发者工具的上传体积。
+ *
+ * 用法：
+ *   node wechat/tools/size-report.cjs               覆盖写 evidence/w10-resource-r4.json
+ *   node wechat/tools/size-report.cjs <name>.json   覆盖写指定文件
+ *   node wechat/tools/size-report.cjs --check       只比对不落盘；一致退出 0，过期退出 1
+ *
+ * `--check` 和文件名可以一起用：`--check w10-size-b7-after.json` 就对照那一份。
+ * 退出码：0 一致且预算通过，1 证据过期，2 包体超限。
  */
 
 const fs = require("fs");
 const path = require("path");
+const { report: checkEvidence } = require("./evidence-diff.cjs");
 
 const root = path.join(__dirname, "..");
 const mainLimit = 2 * 1024 * 1024;
@@ -85,10 +94,25 @@ const gap = {
   requiredButNotPackedBytes: sum(unpackedImages),
   publicWordMp3: publicAudio.length,
 };
-const outName = process.argv[2] || "w10-resource-r4.json";
-fs.mkdirSync(path.join(root, "evidence"), { recursive: true });
-fs.writeFileSync(path.join(root, "evidence", outName), JSON.stringify(gap, null, 2));
-console.log(`wrote evidence/${outName}`);
+const args = process.argv.slice(2);
+const check = args.includes("--check");
+const outName = args.find((arg) => !arg.startsWith("--")) || "w10-resource-r4.json";
+const outPath = path.join(root, "evidence", outName);
+let stale = false;
+if (check) {
+  let before = null;
+  try {
+    before = JSON.parse(fs.readFileSync(outPath, "utf8"));
+  } catch (error) {
+    console.log(`check FAILED evidence/${outName}: cannot read the committed file (${error.message})`);
+    stale = true;
+  }
+  if (before) stale = !checkEvidence(`evidence/${outName}`, before, gap);
+} else {
+  fs.mkdirSync(path.join(root, "evidence"), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(gap, null, 2));
+  console.log(`wrote evidence/${outName}`);
+}
 let running = sum(main);
 console.log(`budget running main ${running}`);
 for (const sub of subRoots) {
@@ -116,4 +140,8 @@ if (failures.length) {
   process.exit(2);
 }
 console.log("main and each subpackage are within 2MB, and the importable total is within the 30MB personal-subject line. The 20MB vendor line is printed above. IDE package size is 未验证.");
+if (stale) {
+  console.log(`check: evidence/${outName} is stale. Re-run without --check to refresh it.`);
+  process.exit(1);
+}
 process.exit(0);

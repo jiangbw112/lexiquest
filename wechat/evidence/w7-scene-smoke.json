@@ -104,28 +104,28 @@
       "key": "wardrobe",
       "ok": true,
       "nodes": 0,
-      "failures": 292,
+      "failures": 294,
       "payload": "none"
     },
     {
       "key": "ending",
       "ok": true,
       "nodes": 0,
-      "failures": 318,
+      "failures": 320,
       "payload": "none"
     },
     {
       "key": "duel",
       "ok": true,
       "nodes": 0,
-      "failures": 328,
+      "failures": 330,
       "payload": "none"
     },
     {
       "key": "guide",
       "ok": true,
       "nodes": 5,
-      "failures": 335,
+      "failures": 337,
       "payload": "none"
     }
   ]
