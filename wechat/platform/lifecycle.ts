@@ -1,3 +1,4 @@
+import { hostWx } from "./wx-host";
 /**
  * 原来：网页听 document.visibilitychange 和 window.resize。
  * 现在：记下 onHide / onShow / onWindowResize 的对应关系。有 wx 时才真正注册。
@@ -5,7 +6,7 @@
  */
 
 export function bindLifecycle(handlers: { onHide: () => void; onShow: () => void; onResize: () => void }): { bound: boolean; reason: string } {
-  const wx = (globalThis as { wx?: { onAppHide?: (fn: () => void) => void; onAppShow?: (fn: () => void) => void; onWindowResize?: (fn: () => void) => void } }).wx;
+  const wx = hostWx<{ onAppHide?: (fn: () => void) => void; onAppShow?: (fn: () => void) => void; onWindowResize?: (fn: () => void) => void }>();
   if (!wx?.onAppHide || !wx.onAppShow || !wx.onWindowResize) {
     return { bound: false, reason: "wx lifecycle APIs are not available" };
   }

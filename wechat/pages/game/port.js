@@ -33,6 +33,7 @@ function edgeBox(box) {
 
 function box(view) {
   const next = { w: view && view.w > 0 ? view.w : 844, h: view && view.h > 0 ? view.h : 390 };
+  if (view && view.dpr > 0) next.dpr = view.dpr;
   const safe = edgeBox(view && view.safe);
   const capsule = edgeBox(view && view.capsule);
   if (safe) next.safe = safe;
@@ -41,7 +42,7 @@ function box(view) {
 }
 
 function attach(canvas, view) {
-  const catalogExpect = require("./catalog-expect.json");
+  const catalogExpect = require("./catalog-expect.js");
   const catalog = domain.CATALOG_WORDS.length;
   const catalogDrift = catalog === catalogExpect.count ? "" : `catalog drift: ${catalog} != ${catalogExpect.count}`;
   const early = [];
@@ -49,6 +50,8 @@ function attach(canvas, view) {
   globalThis.__LEXI_SPEECH_GAP__ = (reason) => early.push(reason);
   const runtime = game.createGame(canvas, box(view));
   globalThis.__LEXI_SPEECH_GAP__ = (reason) => runtime.failures.push(reason);
+  // 宿主缺口（document 槽位被冻结、wx.getRandomValues 失败等）直接进失败行，不再只躺在全局变量里。
+  for (const gap of game.hostReportGaps ? game.hostReportGaps() : []) runtime.failures.push(`host: ${gap}`);
   for (const reason of early) runtime.failures.push(reason);
   const fonts = game.bootFonts();
   fonts.then((rows) => {
@@ -61,6 +64,9 @@ function attach(canvas, view) {
   let decoding = 0;
   let sceneKey = "";
   let sceneReady = true;
+  // 原来：press 不传量宽函数，命中框按估算宽度重排，和画出来的位置对不上（学堂章节卡点不中）。
+  // 现在：paint 时留一份 ctx 量宽，press / hold / release 复用同一份。
+  let lastMeasure = null;
   const inflight = new Map();
   const decodeQueue = [];
   const decodeFailed = new Set();
@@ -238,7 +244,8 @@ function attach(canvas, view) {
         }
         return { hits: [], texts: [{ text: "载入中", x: 24, y: 48 }], minFont: 16, minHit: 0, minGap: null };
       }
-      const shown = game.paintFrame(runtime.active(), ctx, frame);
+      lastMeasure = game.measureFromContext ? game.measureFromContext(ctx) : null;
+      const shown = game.paintFrame(runtime.active(), ctx, frame, lastMeasure || undefined);
       // 原来：场景计划没列出的图，画的时候直接跳过。
       // 现在：这一帧真的要点的打包图，不在位图表里就补一次解码。
       // 为什么：更高年级的期中、期末和发明家图可能要到开画才知道地址。
@@ -257,13 +264,13 @@ function attach(canvas, view) {
       return shown;
     },
     press(x, y, next) {
-      return game.pressFrame(runtime.active(), box(next || view), x, y);
+      return game.pressFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
     },
     holdHelp(x, y, next) {
-      return game.holdFrame(runtime.active(), box(next || view), x, y);
+      return game.holdFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
     },
     releaseHelp(x, y, next) {
-      return game.releaseFrame(runtime.active(), box(next || view), x, y);
+      return game.releaseFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
     },
     cancelHelp() {
       const scene = runtime.active();

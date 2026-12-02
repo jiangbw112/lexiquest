@@ -13,7 +13,14 @@ import { INK, MUTED, NOTE, PLUM } from "../warm/theme";
 
 const TONE_LABEL = { none: "未熟练", bright: "熟练", grey: "熟练·待复习" } as const;
 const TONE_BADGE = { none: "badge_mastery_none", bright: "badge_mastery_lit", grey: "badge_mastery_dim" } as const;
-const PAGE_SIZE = 35;
+/**
+ * 原来：一页 35 张，正好铺满 1280×800 的 7 列 5 行。
+ * 现在：一页 20 张。手机横屏是 844×390，重排后只有 5 列 4 行放得下
+ *       （卡片要同时装下单词、释义和熟练度，再窄就挤成一行）。
+ *       手机排（wechat/engine/phone-v02.ts 的 COLLECTION_PAGE）必须和这里一致，否则多出来的卡会被静默藏掉。
+ *       桌面上 20 张排成 7 列 3 行，最后一列不满，仍然在纸面内。
+ */
+const PAGE_SIZE = 20;
 
 export class CollectionScene extends Phaser.Scene {
   private page = 0;

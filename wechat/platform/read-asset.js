@@ -9,9 +9,12 @@ const packedJson = require("../packages/art-json-index.js");
 
 function readPackedFile(rel) {
   const host = typeof wx === "undefined" ? null : wx;
+  // 原来：直接把相对路径交给 readFileSync。现在：补成以 / 开头的包内绝对路径。
+  // 为什么：相对路径在 appservice 里按当前工作目录解析，分包文件读不到，图集文本会全部记 missing。
+  const filePath = rel && rel.charAt(0) === "/" ? rel : `/${rel}`;
   if (host && typeof host.getFileSystemManager === "function") {
     try {
-      const text = host.getFileSystemManager().readFileSync(rel, "utf8");
+      const text = host.getFileSystemManager().readFileSync(filePath, "utf8");
       return typeof text === "string" ? text : null;
     } catch (error) {
       return null;

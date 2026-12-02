@@ -60,14 +60,16 @@ export class GameText extends GameNode {
   }
 
   private measure(sample: string): number {
-    const canvas = (globalThis as { document?: { createElement?: (tag: string) => { getContext?: (kind: string) => { font: string; measureText: (value: string) => { width: number } } | null } } }).document;
+    // 原来：读 (globalThis as …).document 量文字宽度。现在：读裸 document（槽位里的那个）。
+    // 为什么：appservice 的 globalThis.document 是假对象，量宽度会让所有文本宽度退化成估算值。
+    const doc = typeof document === "undefined" ? undefined : (document as unknown as { createElement?: (tag: string) => { getContext?: (kind: string) => { font: string; measureText: (value: string) => { width: number } } | null } });
     const size = fontSizeOf(this.style);
     const family = this.style.fontFamily || "sans-serif";
     const weight = weightOf(this.style);
     const font = weight ? `${weight} ${size}px ${family}` : `${size}px ${family}`;
     this.context.font = font;
     try {
-      const node = canvas?.createElement?.("canvas");
+      const node = doc?.createElement?.("canvas");
       const ctx = node?.getContext?.("2d");
       if (ctx) {
         ctx.font = font;

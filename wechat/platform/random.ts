@@ -10,6 +10,13 @@ let pool = new Uint8Array(0);
 let poolAt = 0;
 let nativeGet: ((bytes: Uint8Array) => Uint8Array) | null = null;
 
+// 必须在 install-host 把 __LEXI_HOST__.crypto 桥到 globalThis 之前抓。
+// 运行时再查 globalThis.crypto 可能查回我们自己的 shim（getRandomValues → takeRandomBytes → 递归），
+// 而模块体先于 install-host 执行，这里的才是宿主的真实现（Node 的 webcrypto；小程序里没有就是 null）。
+const bootCrypto = (globalThis as { crypto?: { getRandomValues?: (bytes: Uint8Array) => Uint8Array } }).crypto;
+const bootGet =
+  bootCrypto && typeof bootCrypto.getRandomValues === "function" ? bootCrypto.getRandomValues.bind(bootCrypto) : null;
+
 export function takeRandomBytes(length: number): Uint8Array {
   if (nativeGet) {
     const bytes = new Uint8Array(length);
@@ -19,6 +26,13 @@ export function takeRandomBytes(length: number): Uint8Array {
   if (poolAt + length <= pool.length) {
     const bytes = pool.slice(poolAt, poolAt + length);
     poolAt += length;
+    return bytes;
+  }
+  // 宿主本来就有真 WebCrypto（Node 里的检查脚本）：直接借，别因为池子没灌就抛。
+  if (bootGet) {
+    nativeGet = bootGet;
+    const bytes = new Uint8Array(length);
+    bootGet(bytes);
     return bytes;
   }
   throw new Error("no CSPRNG: wx.getRandomValues is async and the pool is empty");
@@ -65,6 +79,22 @@ export function primeWxRandom(wx: WxRandom, length = 256): Promise<void> {
   });
 }
 
+/**
+ * 原来：installRandomPolyfill 直接把对象挂到 globalThis.crypto。
+ * 现在：拆出 createCryptoRandom 返回对象，install-host 把它填进 __LEXI_HOST__.crypto 槽位。
+ * 为什么：appservice 里裸 crypto 也是 undefined，只有往 lib 顶部的 var 槽位里填才生效。
+ */
+export function createCryptoRandom(): { getRandomValues: (bytes: Uint8Array) => Uint8Array; randomUUID: () => string } {
+  const shim = {
+    getRandomValues: (bytes: Uint8Array) => {
+      bytes.set(takeRandomBytes(bytes.length));
+      return bytes;
+    },
+    randomUUID: () => randomUuid(),
+  };
+  return shim;
+}
+
 export function installRandomPolyfill(): void {
   const current = globalThis.crypto;
   if (current && typeof current.getRandomValues === "function" && !nativeGet) {
@@ -72,14 +102,7 @@ export function installRandomPolyfill(): void {
     nativeGet = (bytes) => bound(bytes);
   }
   if (current && typeof current.randomUUID === "function" && typeof current.getRandomValues === "function") return;
-  const next = {
-    getRandomValues: (bytes: Uint8Array) => {
-      bytes.set(takeRandomBytes(bytes.length));
-      return bytes;
-    },
-    randomUUID: () => randomUuid(),
-  };
-  Object.defineProperty(globalThis, "crypto", { configurable: true, value: next });
+  Object.defineProperty(globalThis, "crypto", { configurable: true, value: createCryptoRandom() });
 }
 
 export function poolRemaining(): number {

@@ -21,8 +21,13 @@ export function spellSlotLetters(english: string): SpellSlotLetter[] {
 }
 
 export function spellInputValue(): string {
-  const doc = (globalThis as { document?: { getElementById?: (id: string) => { value?: string } | null } }).document;
-  return String(doc?.getElementById?.("spell-input")?.value ?? "");
+  return String(fieldById("spell-input")?.value ?? "");
+}
+
+/** 裸 document 的 getElementById。appservice 上 globalThis.document 是假对象，不能用。 */
+function fieldById(id: string): { value?: string } | null {
+  const doc = typeof document === "undefined" ? undefined : (document as unknown as { getElementById?: (id: string) => { value?: string } | null });
+  return doc?.getElementById?.(id) ?? null;
 }
 
 /**
@@ -40,8 +45,7 @@ export function spellHelpCovered(english: string, shown: number, typed: string):
 
 /** Write the revealed official prefix into the existing spelling field and keep a typed tail. */
 export function syncSpellInput(english: string, shown: number): void {
-  const doc = (globalThis as { document?: { getElementById?: (id: string) => { value?: string } | null } }).document;
-  const input = doc?.getElementById?.("spell-input");
+  const input = fieldById("spell-input");
   if (!input) return;
   const official = english.toLowerCase();
   const letters = spellSlotLetters(english);

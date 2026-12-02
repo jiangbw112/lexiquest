@@ -76,8 +76,14 @@ type WxStorage = {
   getStorageInfoSync?: () => { currentSize?: number; keys?: string[] };
 };
 
-export function installWxStorage(wx: WxStorage): void {
-  const storage = {
+/**
+ * 原来：installWxStorage 直接把对象挂到 globalThis.localStorage。
+ * 现在：拆出 createWxStorage 返回对象，install-host 把它填进 __LEXI_HOST__.localStorage 槽位。
+ * 为什么：小程序 appservice 里裸标识符 localStorage 是 undefined，挂 globalThis 改不到它；
+ *        lib 顶部用 var 遮蔽后，只有往槽位里填才生效。
+ */
+export function createWxStorage(wx: WxStorage) {
+  return {
     getItem(key: string) {
       const value = wx.getStorageSync(key);
       if (value === "" || value === undefined || value === null) return null;
@@ -91,6 +97,19 @@ export function installWxStorage(wx: WxStorage): void {
     removeItem(key: string) {
       wx.removeStorageSync(key);
     },
+    clear() {
+      const keys = wx.getStorageInfoSync?.().keys ?? [];
+      for (const key of keys) wx.removeStorageSync(key);
+    },
+    key(index: number) {
+      return wx.getStorageInfoSync?.().keys?.[index] ?? null;
+    },
+    get length() {
+      return wx.getStorageInfoSync?.().keys?.length ?? 0;
+    },
   };
-  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: storage });
+}
+
+export function installWxStorage(wx: WxStorage): void {
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: createWxStorage(wx) });
 }

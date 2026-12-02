@@ -12,6 +12,12 @@ export interface ViewBox {
   w: number;
   h: number;
   /**
+   * 画布像素比。页面在 draw 里先 setTransform(dpr,…) 再按 CSS 像素画，
+   * 角色层自己重设矩阵时必须乘回这个数，否则会被按 1/dpr 缩到左上角。
+   * 缺省按 1 处理（Chrome 适配器没有这一项）。
+   */
+  dpr?: number;
+  /**
    * Canvas-space safe rectangle from the page's window measurement.
    * Absent in the Chrome adapter, which has no WeChat window API.
    */

@@ -71,6 +71,13 @@ function createEnsurePacks(host) {
     for (const name of names || []) {
       if (name && !list.includes(name)) list.push(name);
     }
+    // 原来：每个分包各记一条 "wx.loadSubpackage is not available"，页面上刷成一片红。
+    // 现在：API 本身缺失只记一条，说明"这台运行环境不能预下载分包"，不点名 20 个分包。
+    // 为什么：开发者工具的自动化会话没有这个 API，真机有；按分包报错会盖住真正要看的失败。
+    if (!host || typeof host.loadSubpackage !== "function") {
+      if (list.length) pushFailure("subpackage preload unavailable: wx.loadSubpackage is missing");
+      return Promise.all(list.map((name) => Promise.resolve({ name, ok: false, reason: "loadSubpackage missing" })));
+    }
     return Promise.all(list.map(loadOne));
   };
 }

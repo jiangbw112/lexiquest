@@ -7,6 +7,7 @@
 import { screenFontPx, type ViewBox } from "./coords";
 import type { GameNode } from "./node";
 import { composeV2 } from "./phone-v02";
+import { hostWx } from "../platform/wx-host";
 
 export interface PhoneUnit {
   node: GameNode;
@@ -292,7 +293,7 @@ interface WxWindow {
 }
 
 function readWxSafe(view: ViewBox): { edges: EdgeBox; capsule: EdgeBox | null } | null {
-  const wx = (globalThis as { wx?: WxWindow }).wx;
+  const wx = hostWx<WxWindow>();
   if (!wx || typeof wx.getWindowInfo !== "function") return null;
   let info: { windowWidth?: number; windowHeight?: number; safeArea?: EdgeBox } | null = null;
   try {

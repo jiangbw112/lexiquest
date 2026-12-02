@@ -6,6 +6,7 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "ignoreDeprecations": "6.0",
     "baseUrl": "..",
     "paths": {
       "phaser": ["wechat/engine/phaser-shim.ts"]

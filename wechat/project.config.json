@@ -28,10 +28,6 @@
         "type": "folder"
       },
       {
-        "value": "platform",
-        "type": "folder"
-      },
-      {
         "value": "src",
         "type": "folder"
       },

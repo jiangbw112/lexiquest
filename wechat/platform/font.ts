@@ -1,3 +1,4 @@
+import { hostWx } from "./wx-host";
 /**
  * 原来：任务文写 wx.loadFont，并且说 woff2 不能用。
  * 现在：官方接口是 wx.loadFontFace。12 个已打进 fonts 分包的 TTF 读成 Data URL。project.config.json 的 libVersion 写成 3.7.9，因为官方写明 Data URL 从基础库 3.7.9 起。
@@ -39,7 +40,7 @@ export function fontCalls(): readonly FontLoadResult[] {
 }
 
 export function loadFace(family: string, source: string, extra: { weight?: string; global?: boolean; scopes?: string[] } = {}): Promise<FontLoadResult> {
-  const wx = (globalThis as { wx?: { loadFontFace?: (options: { family: string; source: string; global?: boolean; scopes?: string[]; desc?: { weight?: string }; success?: () => void; fail?: (err: { errMsg?: string }) => void }) => void } }).wx;
+  const wx = hostWx<{ loadFontFace?: (options: { family: string; source: string; global?: boolean; scopes?: string[]; desc?: { weight?: string }; success?: () => void; fail?: (err: { errMsg?: string }) => void }) => void }>();
   if (!wx?.loadFontFace) {
     const result = { ok: false, family, reason: "wx.loadFontFace is not available in this runtime. Official source is an https URL, or a Data URL from base library 3.7.9. No cloud URL was created." };
     calls.push(result);
@@ -72,7 +73,7 @@ export function loadFace(family: string, source: string, extra: { weight?: strin
 }
 
 async function dataUrlFor(file: string): Promise<string | null> {
-  const wx = (globalThis as { wx?: { getFileSystemManager?: () => { readFile: (options: { filePath: string; encoding: string; success?: (res: { data: string }) => void; fail?: () => void }) => void } } }).wx;
+  const wx = hostWx<{ getFileSystemManager?: () => { readFile: (options: { filePath: string; encoding: string; success?: (res: { data: string }) => void; fail?: () => void }) => void } }>();
   const reader = wx?.getFileSystemManager;
   if (!reader) return null;
   return new Promise((resolve) => {
@@ -87,13 +88,21 @@ async function dataUrlFor(file: string): Promise<string | null> {
 
 export async function loadPackedFonts(): Promise<FontLoadResult[]> {
   const results: FontLoadResult[] = [];
+  // 原来：12 个字体逐个尝试，每个都写一条 "wx.getFileSystemManager is absent"。
+  // 现在：第一份读不出来就停，只写一条汇总。
+  // 为什么：小程序代码包只放行媒体后缀，.ttf 用 readFileSync 一律 permission denied（真机同样如此），
+  //        逐个报 12 条会把状态带刷满，而且结论是同一条。缺字体时退回系统字体，正文仍然可读。
   for (const face of PACKED_FACES) {
     const source = await dataUrlFor(face.file);
     if (!source) {
-      const result = await loadFace(face.family, "missing");
-      results.push(result.reason.includes("not an https") ? { ...result, reason: `${face.file} is packed. wx.getFileSystemManager is absent, so it was not turned into a Data URL. Official loadFontFace source is https or, from base library 3.7.9, a Data URL.` } : result);
-      calls[calls.length - 1] = results[results.length - 1];
-      continue;
+      const result: FontLoadResult = {
+        ok: false,
+        family: "webfonts",
+        reason: `${PACKED_FACES.length} packed faces skipped: package .ttf cannot be read in this runtime; using system font`,
+      };
+      calls.push(result);
+      results.push(result);
+      break;
     }
     results.push(await loadFace(face.family, source, { weight: face.weight, global: true, scopes: ["webview", "native"] }));
   }

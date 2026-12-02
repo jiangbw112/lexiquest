@@ -1,9 +1,14 @@
 const store = new Map();
-globalThis.localStorage = {
+const area = {
   getItem(key) { return store.has(key) ? store.get(key) : null; },
   setItem(key, value) { store.set(key, String(value)); },
   removeItem(key) { store.delete(key); },
 };
+// lib 顶部的 banner 用 var 遮蔽了 localStorage，module 作用域里解析到的是
+// __LEXI_HOST__.localStorage，不是 globalThis.localStorage。两个都填，浏览器分支和
+// 小程序分支才走同一份内存区。
+globalThis.localStorage = area;
+globalThis.__LEXI_HOST__ = Object.assign(globalThis.__LEXI_HOST__ || {}, { localStorage: area });
 const { createSave, loadSave, writeSave, SAVE_KEY } = require("../lib/domain.cjs.js");
 const assert = require("assert");
 const save = createSave({

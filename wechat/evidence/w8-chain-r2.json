@@ -4,8 +4,8 @@
     {
       "key": "create:grades",
       "active": "create",
-      "nodes": 47,
-      "texts": 27,
+      "nodes": 50,
+      "texts": 29,
       "font": 14
     },
     {
@@ -18,51 +18,51 @@
     {
       "key": "title",
       "active": "title",
-      "nodes": 8,
-      "texts": 4,
-      "font": 20
+      "nodes": 11,
+      "texts": 6,
+      "font": 0
     },
     {
       "key": "grades",
       "active": "grades",
-      "nodes": 14,
+      "nodes": 15,
       "texts": 10,
-      "font": 16
+      "font": 14
     },
     {
       "key": "create",
-      "active": "grades",
-      "nodes": 14,
-      "texts": 10,
-      "font": 16
+      "active": "create",
+      "nodes": 50,
+      "texts": 29,
+      "font": 14
     },
     {
       "key": "overworld",
       "active": "overworld",
       "nodes": 17,
-      "texts": 13,
+      "texts": 12,
       "font": 14
     },
     {
       "key": "learn",
       "active": "learn",
-      "nodes": 18,
-      "texts": 25,
+      "nodes": 17,
+      "texts": 15,
       "font": 14
     },
     {
       "key": "stages",
       "active": "stages",
-      "nodes": 41,
-      "texts": 20,
+      "nodes": 42,
+      "texts": 12,
       "font": 14
     },
     {
       "key": "collection",
       "active": "collection",
       "nodes": 6,
-      "texts": 4,
-      "font": 16
+      "texts": 3,
+      "font": 14
     },
     {
       "key": "review",
@@ -75,14 +75,14 @@
       "key": "skills",
       "active": "skills",
       "nodes": 40,
-      "texts": 17,
+      "texts": 19,
       "font": 14
     },
     {
       "key": "wardrobe",
       "active": "wardrobe",
       "nodes": 13,
-      "texts": 7,
+      "texts": 13,
       "font": 14
     },
     {
@@ -97,28 +97,28 @@
       "active": "duel",
       "nodes": 9,
       "texts": 6,
-      "font": 16
+      "font": 14
     },
     {
       "key": "guide",
       "active": "guide",
-      "nodes": 5,
-      "texts": 3,
-      "font": 18
+      "nodes": 25,
+      "texts": 21,
+      "font": 14
     },
     {
       "key": "exam-battle",
       "active": "stages",
-      "nodes": 41,
-      "texts": 20,
+      "nodes": 42,
+      "texts": 12,
       "font": 14
     },
     {
       "key": "exam-battle:exam_g3_s1_mid",
       "active": "exam-battle",
       "nodes": 1,
-      "texts": 2,
-      "font": 20
+      "texts": 1,
+      "font": 18
     },
     {
       "key": "boot",

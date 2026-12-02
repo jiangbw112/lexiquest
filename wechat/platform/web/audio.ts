@@ -1,3 +1,4 @@
+import { hostWx } from "../../platform/wx-host";
 /**
  * 原来：src/game/audio.ts 用 WebAudio 振荡器，并在页面隐藏时 pause。
  * 现在：有 wx.createInnerAudioContext 时用 4 个短音槽和一个循环 BGM。没有 wx 时仍用 WebAudio。
@@ -37,7 +38,7 @@ let bgm: InnerAudio | null = null;
 let bgmWasPlaying = false;
 
 function wxAudio(): WxAudio | null {
-  const wx = (globalThis as { wx?: WxAudio }).wx;
+  const wx = hostWx<WxAudio>();
   if (!wx || typeof wx.createInnerAudioContext !== "function") return null;
   return wx;
 }
@@ -62,7 +63,9 @@ export function installRuntime(game: GameLike): void {
     if (context?.state === "suspended") void context.resume();
   };
   game.canvas?.addEventListener?.("pointerdown", unlock);
-  const doc = (globalThis as { document?: { addEventListener?: (event: string, fn: () => void) => void; hidden?: boolean } }).document;
+  // 原来：读 (globalThis as …).document 监听 visibilitychange。现在：读裸 document（槽位里的那个）。
+  // 为什么：appservice 的 globalThis.document 是假对象，那里拿不到 addEventListener/hidden。
+  const doc = typeof document === "undefined" ? undefined : (document as unknown as { addEventListener?: (event: string, fn: () => void) => void; hidden?: boolean });
   doc?.addEventListener?.("visibilitychange", () => {
     if (doc.hidden) {
       game.loop.sleep();

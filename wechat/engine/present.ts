@@ -39,7 +39,11 @@ interface PadScene {
 }
 
 function pinNode(id: string): PinNode | null {
-  const doc = (globalThis as { document?: { getElementById?: (id: string) => PinNode | null } }).document;
+  // 原来：读 (globalThis as …).document。现在：读裸 document。
+  // 为什么：appservice 上 globalThis.document 是不可配置的惰性 getter，取到的是一个只有 location 的假对象，
+  //        没有 getElementById —— 出发按钮因此一直 submit 不到表单，建角色静默失败。
+  //        lib 顶部的 host-prelude 已把裸 document 指向 __LEXI_HOST__ 槽位。
+  const doc = typeof document === "undefined" ? undefined : (document as unknown as { getElementById?: (id: string) => PinNode | null });
   return doc?.getElementById?.(id) ?? null;
 }
 

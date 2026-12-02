@@ -1490,14 +1490,17 @@ function hitCorners(node: GameNode, mat: Mat): Array<{ x: number; y: number }> |
   ];
 }
 
-function collectTreeHits(scene: { children: { list: GameNode[] } }, view: ViewBox): PaintBox[] {
+function collectTreeHits(scene: { children: { list: GameNode[] } }, view: ViewBox, covered?: Set<GameNode>): PaintBox[] {
   const hits: PaintBox[] = [];
   const visit = (node: GameNode, parent: Mat, masks: MaskShape[][]) => {
     if (!node.visible) return;
+    // 手机排已经把这一块放好了，就别再按遮罩矩阵补一个位置不同的热区：
+    // 两个热区叠在一起会把间距算成负数，而且错位的那个排在后面会抢走点击。
+    const skipSelf = covered?.has(node) ?? false;
     const mat = mul(parent, localMat(node));
     const own = maskShapesWorld(node);
     const next = own ? masks.concat([own]) : masks;
-    const corners = hitCorners(node, mat);
+    const corners = skipSelf ? null : hitCorners(node, mat);
     if (corners && (next.length > 0 || transformed(mat))) {
       const screen = corners.map((point) => worldToScreen(point, view));
       const xs = screen.map((point) => point.x);
@@ -1657,7 +1660,10 @@ export function layoutFrame(scene: { children: { list: GameNode[] } } | null, vi
 
   const liftMaskText = usesPhone(sceneKeyOf(scene));
   for (const node of visible) {
-    if (paintedByTree(node) && !(liftMaskText && node.type === "text")) continue;
+    // 带遮罩的节点整棵跳过：位置要按遮罩换算，交给 collectTreeHits。
+    // 但遮罩里的按钮本体要留一个单位，否则衣柜的槽位在手机上永远点不到
+    // （它就是一个空文字的容器，遮罩只是让滚动时不出界）。
+    if (paintedByTree(node) && !(liftMaskText && node.type === "text") && !node.inputEnabled) continue;
     const root = outermostHit(node) ?? buttonShellOwner(node);
     const owner = root ?? (node.type === "text" ? node : null);
     if (!owner || used.has(owner)) continue;
@@ -1892,11 +1898,16 @@ export function layoutFrame(scene: { children: { list: GameNode[] } } | null, vi
   const texts = items.filter((item) => item.kind === "text" && item.text.length > 0);
   const shelfHits = items.filter((item) => item.interactive);
   // 裁剪后的热区可能只剩一条。44 像素是货架按钮的规则，不拿裁剪余量去改它。
-  const hits = shelfHits.concat(scene ? collectTreeHits(scene, view) : []);
+  const placedHitNodes = new Set(shelfHits.map((item) => item.node));
+  const hits = shelfHits.concat(scene ? collectTreeHits(scene, view, placedHitNodes) : []);
   const fonts = texts.map((item) => item.fontPx);
   const hitSides = shelfHits.flatMap((item) => [item.w, item.h]);
   const gaps: number[] = [];
-  const gapItems = items.filter((item) => !item.nested && (item.kind === "text" || item.interactive));
+  // 卡片自己的名字和说明落在自己的热区里，这不是「两个控件贴太近」。
+  // 和 nested 一样排除掉，否则一张带字的卡永远算 -40 多，gate 就失去意义了。
+  const controlBoxes = items.filter((item) => item.interactive).map((item) => ({ x: item.x, y: item.y, w: item.w, h: item.h }));
+  const insideControl = (item: PaintBox) => controlBoxes.some((box) => item.x >= box.x && item.y >= box.y && item.x + item.w <= box.x + box.w && item.y + item.h <= box.y + box.h);
+  const gapItems = items.filter((item) => !item.nested && (item.kind === "text" || item.interactive) && (item.interactive || !insideControl(item)));
   for (let left = 0; left < gapItems.length; left += 1) {
     for (let right = left + 1; right < gapItems.length; right += 1) {
       const gap = neighborGap(gapItems[left], gapItems[right]);
@@ -2104,7 +2115,15 @@ function paintGlyph(ctx: PaintContext, node: GameNode, lines: string[], fontPx: 
   ctx.font = `${weight ? `${weight} ` : ""}${fontPx}px ${family}`;
   const textH = fontPx * Math.max(1, lines.length);
   const drawY = align === "center" ? y + Math.max(0, (boxH - textH) / 2) : y;
-  lines.forEach((line, index) => ctx.fillText(line, x, drawY + index * fontPx));
+  // 原来：没有字形纹理时只把 y 居中，x 直接用左边，居中的按钮字全贴在左描边上。
+  // 现在：按测量宽度补上水平居中；量不出来就退回左边。
+  // measureText 必须挂在 ctx 上调用，解构出来再调会 Illegal invocation。
+  const centered = align === "center" && typeof ctx.measureText === "function";
+  lines.forEach((line, index) => {
+    const width = centered && ctx.measureText ? ctx.measureText(line).width : 0;
+    const drawX = width > 0 ? x + Math.max(0, (boxW - width) / 2) : x;
+    ctx.fillText(line, drawX, drawY + index * fontPx);
+  });
 }
 
 function drawLocal(ctx: PaintContext, node: GameNode): void {
@@ -2210,7 +2229,12 @@ function traceClip(ctx: PaintContext, shapes: MaskShape[], view: ViewBox): void 
 function applyScreen(ctx: PaintContext, mat: Mat, view: ViewBox, camera?: { scale: number; ox: number; oy: number } | null): void {
   const scale = camera ? camera.scale : worldScale(view);
   const offset = camera ? { x: camera.ox, y: camera.oy } : worldOffset(view);
-  ctx.setTransform?.(scale * mat.a, scale * mat.b, scale * mat.c, scale * mat.d, offset.x + scale * mat.e, offset.y + scale * mat.f);
+  // 原来：这里直接 setTransform，丢掉页面 draw() 先设的 dpr。
+  // 现在：把 dpr 乘回去。
+  // 为什么：页面按「dpr 变换 + CSS 像素」作画，角色层重设矩阵时不带 dpr，就变成 1/dpr 大小、
+  //        位置也缩到左上角 —— 战斗里的小人只剩一个几像素的点。
+  const dpr = view.dpr && view.dpr > 0 ? view.dpr : 1;
+  ctx.setTransform?.(dpr * scale * mat.a, dpr * scale * mat.b, dpr * scale * mat.c, dpr * scale * mat.d, dpr * (offset.x + scale * mat.e), dpr * (offset.y + scale * mat.f));
 }
 
 function paintTree(ctx: PaintContext, node: GameNode, parent: Mat, view: ViewBox, inherited: boolean): void {
@@ -2328,15 +2352,24 @@ function inkBoxOf(ctx: PaintContext, text: string, fontPx: number, weight: strin
   };
 }
 
+/**
+ * 原来：paintFrame 内部临时拼一个用 ctx.measureText 的量宽函数，pressFrame 拿不到它。
+ * 现在：把同一条量宽导出，画和点各用一份，页面在 paint 后留一份给 press。
+ * 为什么：没有它时 press 走 estimateWidth，按估算宽度重排，按钮位置和画出来的不一样，
+ *        于是点到的坐标落空（学堂的章节卡就是这么点不中的）。
+ */
+export function measureFromContext(ctx: PaintContext | null): MeasureText | undefined {
+  if (!ctx?.measureText) return undefined;
+  return Object.assign((text: string, fontPx: number, weight: string, family: string) => {
+    ctx.font = `${weight ? `${weight} ` : ""}${fontPx}px ${family || "sans-serif"}`;
+    return ctx.measureText?.(text).width ?? estimateWidth(text, fontPx);
+  }, {
+    ink: (text: string, fontPx: number, weight: string, family: string) => inkBoxOf(ctx, text, fontPx, weight, family),
+  });
+}
+
 export function paintFrame(scene: { children: { list: GameNode[] } } | null, ctx: PaintContext | null, view: ViewBox, measure?: MeasureText): FramePlan {
-  const used: MeasureText | undefined = ctx?.measureText
-    ? Object.assign((text: string, fontPx: number, weight: string, family: string) => {
-        ctx.font = `${weight ? `${weight} ` : ""}${fontPx}px ${family || "sans-serif"}`;
-        return ctx.measureText?.(text).width ?? estimateWidth(text, fontPx);
-      }, {
-        ink: (text: string, fontPx: number, weight: string, family: string) => inkBoxOf(ctx, text, fontPx, weight, family),
-      })
-    : measure;
+  const used: MeasureText | undefined = measureFromContext(ctx) ?? measure;
   const plan = layoutFrame(scene, view, used);
   if (!ctx) return plan;
   const maskAt = scene ? firstMaskIndex(scene) : Number.POSITIVE_INFINITY;

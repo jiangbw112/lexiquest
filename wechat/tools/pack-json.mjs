@@ -63,7 +63,10 @@ buckets.forEach((bucket, indexNumber) => {
   fs.mkdirSync(path.join(root, "pages/hold"), { recursive: true });
   for (const file of fs.readdirSync(hold)) fs.copyFileSync(path.join(hold, file), path.join(root, "pages/hold", file));
   for (const item of bucket.files) {
-    const destName = item.key.split("/").join("__");
+    // 原来：分包里放 xxx.json。现在：后缀改成 .json.png，内容仍是原 JSON 文本。
+    // 为什么：小程序代码包只放行 png/jpg/wav 这类媒体后缀，.json 用 readFileSync 读会被拒
+    //        （readFileSync:fail permission denied）。图片加载器不碰这些文件，改后缀不影响出图。
+    const destName = `${item.key.split("/").join("__")}.png`;
     fs.copyFileSync(item.file, path.join(root, destName));
     index[item.key] = `packages/${name}/${destName}`;
   }

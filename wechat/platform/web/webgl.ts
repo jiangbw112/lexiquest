@@ -1,3 +1,4 @@
+import { hostWx } from "../../platform/wx-host";
 export const WEBGL_REQUIRED_MESSAGE =
   "这台电脑没有可用的 WebGL。请用打开了硬件加速的桌面版 Chrome、Edge 或 Safari。";
 
@@ -7,7 +8,7 @@ export const WEBGL_REQUIRED_MESSAGE =
  * 为什么：小程序画布是 type=2d。场景文件不改，不能因为缺少 WebGL 把整棵场景树挡在外面。
  */
 export function webglAvailable(): boolean {
-  const wx = (globalThis as { wx?: unknown }).wx;
+  const wx = hostWx<unknown>();
   if (wx) return true;
   try {
     const canvas = document.createElement("canvas");

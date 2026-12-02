@@ -578,7 +578,7 @@ Page({
       this.armImages(canvas);
       this.armPortLoop();
     } catch (err) {
-      this._portError = String(err && err.message ? err.message : err);
+      this._portError = String(err && err.stack ? err.stack : err && err.message ? err.message : err);
       this._failures.atlas = this._portError;
     }
   },
@@ -604,6 +604,8 @@ Page({
 
   gameView() {
     const view = { w: this._viewW, h: this._viewH };
+    // 角色层要在自己的矩阵里乘回画布像素比，这里把 dpr 一起带下去。
+    if (this._dpr > 0) view.dpr = this._dpr;
     const safe = this._safeUsed;
     const capsule = this._capsuleUsed;
     if (safe && safe.right > safe.left && safe.bottom > safe.top) view.safe = safe;
@@ -652,7 +654,9 @@ Page({
     if (this._port) {
       this.noteSubpackage();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      this._port.paint(ctx, this.gameView());
+      const shown = this._port.paint(ctx, this.gameView());
+      // 记下这一帧的热区，自动化验证和后面的触摸回归都用它，不用猜坐标。
+      this._shown = shown || this._shown;
       const failures = this._port.runtime && this._port.runtime.failures;
       if (failures && failures.length) {
         const audio = failures.find((item) => String(item).includes("word audio"));

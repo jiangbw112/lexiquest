@@ -1,6 +1,6 @@
 {
   "source": "Node filesystem plus domain CATALOG_WORDS. Not a WeChat package upload.",
-  "catalog": 863,
+  "catalog": 1694,
   "wordAudioPresent": 0,
   "packedMp3": 0,
   "pathTemplate": "assets/audio/words/<id>.mp3",
@@ -11,11 +11,15 @@
     "fonts/NotoSansSC-Bold-g4.woff2",
     "fonts/NotoSansSC-Bold-g5.woff2",
     "fonts/NotoSansSC-Bold-g6.woff2",
+    "fonts/NotoSansSC-Bold-g7.woff2",
+    "fonts/NotoSansSC-Bold-g7b.woff2",
     "fonts/NotoSansSC-Regular-core.woff2",
     "fonts/NotoSansSC-Regular-g3.woff2",
     "fonts/NotoSansSC-Regular-g4.woff2",
     "fonts/NotoSansSC-Regular-g5.woff2",
     "fonts/NotoSansSC-Regular-g6.woff2",
+    "fonts/NotoSansSC-Regular-g7.woff2",
+    "fonts/NotoSansSC-Regular-g7b.woff2",
     "fonts/Nunito-latin.woff2",
     "fonts/ZCOOLKuaiLe-ui.woff2"
   ],
@@ -24,9 +28,672 @@
   "fontDoc": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/font/wx.loadFontFace.html",
   "fontGap": "Public fonts are woff2 only. No TTF/WOFF was converted or packed. loadFontFace is not called.",
   "publicImages": 297,
-  "packedImages": 1,
+  "packedImages": 664,
   "packedImageFiles": [
-    "assets/atlas/skeleton-atlas.png"
+    "assets/atlas/skeleton-atlas.png",
+    "evidence/chrome-adapter-replay-academy-learn-844x390.png",
+    "evidence/chrome-adapter-replay-academy-learn-v05-844x390.png",
+    "evidence/chrome-adapter-replay-academy-spell-help-disabled-all-844x390.png",
+    "evidence/chrome-adapter-replay-academy-spell-help-idle-0-844x390.png",
+    "evidence/chrome-adapter-replay-academy-spell-help-idle-1-844x390.png",
+    "evidence/chrome-adapter-replay-academy-spell-help-pressed-0-844x390.png",
+    "evidence/chrome-adapter-replay-create-character-844x390.png",
+    "evidence/chrome-adapter-replay-map-hud-expanded-844x390.png",
+    "evidence/chrome-adapter-replay-map-hud-glance-844x390.png",
+    "evidence/w14-align-chrome-learn-v05-844x390.png",
+    "evidence/w3-browser-canvas-r3.png",
+    "evidence/w3-browser-canvas.png",
+    "evidence/w3-clip-container-r3.png",
+    "evidence/w3-clip-container-r6.png",
+    "evidence/w3-clip-container-r7.png",
+    "evidence/w3-clip-container-r8.png",
+    "evidence/w3-clip-container.png",
+    "evidence/w3-clip-nested-r3.png",
+    "evidence/w3-clip-nested-r6.png",
+    "evidence/w3-clip-nested-r7.png",
+    "evidence/w3-clip-nested-r8.png",
+    "evidence/w3-clip-nested.png",
+    "evidence/w3-clip-transform-r3.png",
+    "evidence/w3-clip-transform-r6.png",
+    "evidence/w3-clip-transform-r7.png",
+    "evidence/w3-clip-transform-r8.png",
+    "evidence/w3-clip-transform.png",
+    "evidence/w3-results-after.png",
+    "evidence/w3-results-before.png",
+    "evidence/w3-results-r5-after.png",
+    "evidence/w3-results-r5-before.png",
+    "evidence/w3-results-r5-live.png",
+    "evidence/w3-results-r6-after.png",
+    "evidence/w3-results-r6-before.png",
+    "evidence/w3-results-r6-live.png",
+    "evidence/w3-results-r7-after.png",
+    "evidence/w3-results-r7-live.png",
+    "evidence/w3-wardrobe-after-r2.png",
+    "evidence/w3-wardrobe-after-r3.png",
+    "evidence/w3-wardrobe-after-r6.png",
+    "evidence/w3-wardrobe-after-r7.png",
+    "evidence/w3-wardrobe-after-r8.png",
+    "evidence/w3-wardrobe-after.png",
+    "evidence/w3-wardrobe-before-r2.png",
+    "evidence/w3-wardrobe-before-r3.png",
+    "evidence/w3-wardrobe-before-r6.png",
+    "evidence/w3-wardrobe-before-r7.png",
+    "evidence/w3-wardrobe-before-r8.png",
+    "evidence/w3-wardrobe-before.png",
+    "evidence/w3-wardrobe-full-r2.png",
+    "evidence/w3-wardrobe-full-r3.png",
+    "evidence/w3-wardrobe-full-r6.png",
+    "evidence/w3-wardrobe-full-r7.png",
+    "evidence/w3-wardrobe-full-r8.png",
+    "evidence/w3-wardrobe-full-r9.png",
+    "evidence/w3-wardrobe-full.png",
+    "evidence/w3-wardrobe-overlap-after-r2.png",
+    "evidence/w3-wardrobe-overlap-after-r3.png",
+    "evidence/w3-wardrobe-overlap-after-r6.png",
+    "evidence/w3-wardrobe-overlap-after-r7.png",
+    "evidence/w3-wardrobe-overlap-after-r8.png",
+    "evidence/w3-wardrobe-overlap-after-r9.png",
+    "evidence/w3-wardrobe-overlap-after.png",
+    "evidence/w3-wardrobe-overlap-before.png",
+    "evidence/w3-wardrobe-scrolled-r2.png",
+    "evidence/w3-wardrobe-scrolled-r3.png",
+    "evidence/w3-wardrobe-scrolled-r6.png",
+    "evidence/w3-wardrobe-scrolled-r7.png",
+    "evidence/w3-wardrobe-scrolled-r8.png",
+    "evidence/w3-wardrobe-scrolled.png",
+    "evidence/w8-r10-guide-filled-1280x800.png",
+    "evidence/w8-r10-guide-setup-1280x800.png",
+    "evidence/w8-r10-guide-setup-844x390.png",
+    "evidence/w8-r10-guide-unlocked-1280x800.png",
+    "evidence/w8-r10-guide-verify-1280x800.png",
+    "evidence/w8-r10-stages-1280x800.png",
+    "evidence/w8-r10-title-1280x800.png",
+    "evidence/w8-r10-title-844x390.png",
+    "evidence/w8-r10-wardrobe-1280x800.png",
+    "evidence/w8-r10-wardrobe-844x390.png",
+    "evidence/w8-r11-guide-filled-1280x800.png",
+    "evidence/w8-r11-guide-filled-844x390.png",
+    "evidence/w8-r11-guide-setup-1280x800.png",
+    "evidence/w8-r11-guide-setup-844x390.png",
+    "evidence/w8-r11-guide-unlocked-1280x800.png",
+    "evidence/w8-r11-guide-unlocked-844x390.png",
+    "evidence/w8-r11-title-1280x800.png",
+    "evidence/w8-r11-title-844x390.png",
+    "evidence/w8-r11-wardrobe-1280x800.png",
+    "evidence/w8-r11-wardrobe-844x390.png",
+    "evidence/w8-r12-collection-844x390.png",
+    "evidence/w8-r12-duel-844x390.png",
+    "evidence/w8-r12-ending-844x390.png",
+    "evidence/w8-r12-grades-844x390.png",
+    "evidence/w8-r12-learn-844x390.png",
+    "evidence/w8-r12-overworld-844x390.png",
+    "evidence/w8-r12-profiles-844x390.png",
+    "evidence/w8-r12-review-844x390.png",
+    "evidence/w8-r12-skills-844x390.png",
+    "evidence/w8-r12-stages-844x390.png",
+    "evidence/w8-r13-battle-844x390.png",
+    "evidence/w8-r13-battle-results-844x390.png",
+    "evidence/w8-r13-create-844x390.png",
+    "evidence/w8-r13-exam-battle-844x390.png",
+    "evidence/w8-r13-exam-intro-844x390.png",
+    "evidence/w8-r13-exam-question-844x390.png",
+    "evidence/w8-r13-grades-844x390.png",
+    "evidence/w8-r13-grades-ready-844x390.png",
+    "evidence/w8-r13-guide-setup-844x390.png",
+    "evidence/w8-r13-learn-844x390.png",
+    "evidence/w8-r13-learn-ready-844x390.png",
+    "evidence/w8-r13-learn-study-844x390.png",
+    "evidence/w8-r13-overworld-844x390.png",
+    "evidence/w8-r13-skills-844x390.png",
+    "evidence/w8-r13-stages-844x390.png",
+    "evidence/w8-r13-stages-exam-844x390.png",
+    "evidence/w8-r13-stages-next-844x390.png",
+    "evidence/w8-r13-stages-prev-844x390.png",
+    "evidence/w8-r4-duel.png",
+    "evidence/w8-r4-ending.png",
+    "evidence/w8-r4-exam-battle.png",
+    "evidence/w8-r4-guide.png",
+    "evidence/w8-r4-skills.png",
+    "evidence/w8-r4-title.png",
+    "evidence/w8-r4-wardrobe.png",
+    "evidence/w8-r5-duel.png",
+    "evidence/w8-r5-ending.png",
+    "evidence/w8-r5-exam-battle.png",
+    "evidence/w8-r5-guide.png",
+    "evidence/w8-r5-skills.png",
+    "evidence/w8-r5-title.png",
+    "evidence/w8-r5-wardrobe.png",
+    "evidence/w8-r6-duel.png",
+    "evidence/w8-r6-ending.png",
+    "evidence/w8-r6-exam-battle.png",
+    "evidence/w8-r6-guide.png",
+    "evidence/w8-r6-skills.png",
+    "evidence/w8-r6-title.png",
+    "evidence/w8-r6-wardrobe.png",
+    "evidence/w8-r7-duel.png",
+    "evidence/w8-r7-ending.png",
+    "evidence/w8-r7-exam-battle.png",
+    "evidence/w8-r7-guide-before.png",
+    "evidence/w8-r7-guide.png",
+    "evidence/w8-r7-skills-before.png",
+    "evidence/w8-r7-skills.png",
+    "evidence/w8-r7-title.png",
+    "evidence/w8-r7-wardrobe.png",
+    "evidence/w8-r9-adapter-1280x800-duel.png",
+    "evidence/w8-r9-adapter-1280x800-ending.png",
+    "evidence/w8-r9-adapter-1280x800-guide.png",
+    "evidence/w8-r9-adapter-1280x800-skills.png",
+    "evidence/w8-r9-adapter-1280x800-title.png",
+    "evidence/w8-r9-adapter-1280x800-wardrobe.png",
+    "evidence/w8-r9-adapter-844x390-duel.png",
+    "evidence/w8-r9-adapter-844x390-ending.png",
+    "evidence/w8-r9-adapter-844x390-guide.png",
+    "evidence/w8-r9-adapter-844x390-skills.png",
+    "evidence/w8-r9-adapter-844x390-title.png",
+    "evidence/w8-r9-adapter-844x390-wardrobe.png",
+    "evidence/w8-r9-web-1280x800-duel.png",
+    "evidence/w8-r9-web-1280x800-ending.png",
+    "evidence/w8-r9-web-1280x800-guide.png",
+    "evidence/w8-r9-web-1280x800-skills.png",
+    "evidence/w8-r9-web-1280x800-stages-no-questions.png",
+    "evidence/w8-r9-web-1280x800-title.png",
+    "evidence/w8-r9-web-1280x800-wardrobe.png",
+    "evidence/w8-r9-web-844x390-duel.png",
+    "evidence/w8-r9-web-844x390-ending.png",
+    "evidence/w8-r9-web-844x390-guide.png",
+    "evidence/w8-r9-web-844x390-skills.png",
+    "evidence/w8-r9-web-844x390-stages-no-questions.png",
+    "evidence/w8-r9-web-844x390-title.png",
+    "evidence/w8-r9-web-844x390-wardrobe.png",
+    "evidence/w8-v02-battle-844x390.png",
+    "evidence/w8-v02-battle-question-844x390.png",
+    "evidence/w8-v02-battle-results-844x390.png",
+    "evidence/w8-v02-create-844x390.png",
+    "evidence/w8-v02-exam-battle-844x390.png",
+    "evidence/w8-v02-exam-intro-844x390.png",
+    "evidence/w8-v02-exam-question-844x390.png",
+    "evidence/w8-v02-grades-844x390.png",
+    "evidence/w8-v02-grades-ready-844x390.png",
+    "evidence/w8-v02-guide-filled-1280x800.png",
+    "evidence/w8-v02-guide-filled-844x390.png",
+    "evidence/w8-v02-guide-reenter-844x390.png",
+    "evidence/w8-v02-guide-setup-1280x800.png",
+    "evidence/w8-v02-guide-setup-844x390.png",
+    "evidence/w8-v02-guide-unlocked-1280x800.png",
+    "evidence/w8-v02-guide-unlocked-844x390.png",
+    "evidence/w8-v02-learn-844x390.png",
+    "evidence/w8-v02-learn-ready-844x390.png",
+    "evidence/w8-v02-learn-study-844x390.png",
+    "evidence/w8-v02-overworld-844x390.png",
+    "evidence/w8-v02-skills-844x390.png",
+    "evidence/w8-v02-skills-unequipped-844x390.png",
+    "evidence/w8-v02-stages-844x390.png",
+    "evidence/w8-v02-stages-exam-844x390.png",
+    "evidence/w8-v02-stages-next-844x390.png",
+    "evidence/w8-v02-stages-prev-844x390.png",
+    "evidence/w8-v02-title-1280x800.png",
+    "evidence/w8-v02-title-844x390.png",
+    "evidence/w8-v02-wardrobe-1280x800.png",
+    "evidence/w8-v02-wardrobe-844x390.png",
+    "packages/art-extra-01/assets__boss__canopy__v0.1__atlas__boss_canopy_w_defeat@2x.webp",
+    "packages/art-extra-01/assets__chapter__scenes__minions__atlas_monsters_scenes.webp",
+    "packages/art-extra-01/assets__classes__v1.0__side__cls_warrior_side@2x.webp",
+    "packages/art-extra-01/assets__classes__v1.0__top__cls_warrior_top@2x.webp",
+    "packages/art-extra-02/assets__boss__canopy__v0.1__atlas__boss_canopy_w_attack@2x.webp",
+    "packages/art-extra-02/assets__chapter__bosses__wreath__boss_wreath_w_attack@2x.webp",
+    "packages/art-extra-02/assets__classes__v1.0__portrait__cls_portraits@2x.webp",
+    "packages/art-extra-02/assets__classes__v1.0__top__cls_explorer_top@2x.webp",
+    "packages/art-extra-02/assets__classes__v1.0__top__cls_healer_top@2x.webp",
+    "packages/art-extra-02/assets__classes__v1.0__top__cls_inventor_top@2x.webp",
+    "packages/art-extra-03/assets__chapter__bosses__lotusk__boss_lotusk_w_defeat@2x.webp",
+    "packages/art-extra-03/assets__chapter__bosses__wreath__boss_wreath_w_defeat@2x.webp",
+    "packages/art-extra-03/assets__chapter__scenes__animals__bg_map.webp",
+    "packages/art-extra-03/assets__classes__v1.0__side__cls_explorer_side@2x.webp",
+    "packages/art-extra-03/assets__classes__v1.0__top__cls_mage_top@2x.webp",
+    "packages/art-extra-03/assets__classes__v1.0__top__cls_ranger_top@2x.webp",
+    "packages/art-extra-04/assets__chapter__bosses__family_album__boss_family_album_w_defeat@2x.webp",
+    "packages/art-extra-04/assets__chapter__bosses__lotusk__boss_lotusk_w_attack@2x.webp",
+    "packages/art-extra-04/assets__chapter__scenes__home__bg_map.webp",
+    "packages/art-extra-04/assets__classes__v1.0__side__cls_healer_side@2x.webp",
+    "packages/art-extra-04/assets__classes__v1.0__side__cls_inventor_side@2x.webp",
+    "packages/art-extra-04/assets__classes__v1.0__side__cls_mage_side@2x.webp",
+    "packages/art-extra-04/assets__classes__v1.0__top__cls_shared_top@2x.webp",
+    "packages/art-extra-05/assets__boss__canopy__v0.1__atlas__boss_canopy_w_idle@2x.webp",
+    "packages/art-extra-05/assets__chapter__bosses__family_album__boss_family_album_w_attack@2x.webp",
+    "packages/art-extra-05/assets__chapter__bosses__mealmap__boss_mealmap_w_attack@2x.webp",
+    "packages/art-extra-05/assets__chapter__bosses__mealmap__boss_mealmap_w_defeat@2x.webp",
+    "packages/art-extra-05/assets__chapter__bosses__smilesign__boss_smilesign_w_attack@2x.webp",
+    "packages/art-extra-05/assets__chapter__bosses__smilesign__boss_smilesign_w_defeat@2x.webp",
+    "packages/art-extra-05/assets__classes__v1.0__side__cls_ranger_side@2x.webp",
+    "packages/art-extra-05/assets__classes__v1.0__side__cls_shared_side@2x.png",
+    "packages/art-extra-05/assets__classes__v1.0__top__cls_warrior_top@1x.webp",
+    "packages/art-extra-06/assets__boss__canopy__v0.1__atlas__boss_canopy_w_hit@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__camelbell__boss_camelbell_w_attack@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__dragonboat__boss_dragonboat_w_attack@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__dragonboat__boss_dragonboat_w_defeat@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__emptybowl__boss_emptybowl_w_attack@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__tigerkin__boss_tigerkin_w_attack@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__tigerkin__boss_tigerkin_w_defeat@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__warmsun__boss_warmsun_w_attack@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__warmsun__boss_warmsun_w_defeat@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__wreath__boss_wreath_w_hit@2x.webp",
+    "packages/art-extra-06/assets__chapter__bosses__wreath__boss_wreath_w_idle@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__camelbell__boss_camelbell_w_defeat@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__duckbrush__boss_duckbrush_w_attack@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__duckbrush__boss_duckbrush_w_defeat@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__emptybowl__boss_emptybowl_w_defeat@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__family_album__boss_family_album_w_hit@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__lotusk__boss_lotusk_w_idle@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__piggybank__boss_piggybank_w_attack@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__sleeplamp__boss_sleeplamp_w_attack@2x.webp",
+    "packages/art-extra-07/assets__chapter__bosses__sleeplamp__boss_sleeplamp_w_defeat@2x.webp",
+    "packages/art-extra-07/assets__chapter__scenes__farm__bg_map.webp",
+    "packages/art-extra-07/assets__chapter__scenes__minions__atlas_monsters_scenes_2.webp",
+    "packages/art-extra-07/assets__classes__v1.0__top__cls_explorer_top@1x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__bowlkin__boss_bowlkin_w_attack@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__giftbox__boss_giftbox_w_attack@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__giftbox__boss_giftbox_w_defeat@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__lotusk__boss_lotusk_w_hit@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__marble__boss_marble_w_attack@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__piggybank__boss_piggybank_w_defeat@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__sleepmoon__boss_sleepmoon_w_attack@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__sleepmoon__boss_sleepmoon_w_defeat@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__travelmap__boss_travelmap_w_attack@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__travelmap__boss_travelmap_w_defeat@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__waterfall__boss_waterfall_w_attack@2x.webp",
+    "packages/art-extra-08/assets__chapter__bosses__waterfall__boss_waterfall_w_defeat@2x.webp",
+    "packages/art-extra-08/assets__classes__v1.0__top__cls_healer_top@1x.webp",
+    "packages/art-extra-09/assets__chapter__bosses__bowlkin__boss_bowlkin_w_defeat@2x.webp",
+    "packages/art-extra-09/assets__chapter__bosses__family_album__boss_family_album_w_idle@2x.webp",
+    "packages/art-extra-09/assets__chapter__bosses__marble__boss_marble_w_defeat@2x.webp",
+    "packages/art-extra-09/assets__chapter__bosses__mealmap__boss_mealmap_w_idle@2x.webp",
+    "packages/art-extra-09/assets__chapter__bosses__smilesign__boss_smilesign_w_hit@2x.webp",
+    "packages/art-extra-09/assets__chapter__forest__v0.1__atlas__char_cos_forestLeafCape_e@2x.webp",
+    "packages/art-extra-09/assets__chapter__scenes__food__bg_map.webp",
+    "packages/art-extra-09/assets__chapter__scenes__school__bg_map.webp",
+    "packages/art-extra-09/assets__classes__v1.0__top__cls_inventor_top@1x.webp",
+    "packages/art-extra-09/assets__classes__v1.0__top__cls_mage_top@1x.webp",
+    "packages/art-extra-09/assets__classes__v1.0__top__cls_ranger_top@1x.webp",
+    "packages/art-extra-09/assets__exam__final__boss__exam_final__g3__v0.1__atlas__boss_exam_final_g3_w_attack@2x.webp",
+    "packages/art-extra-09/assets__exam__final__boss__exam_final__g4__v0.1__atlas__boss_exam_final_g4_w_attack@2x.webp",
+    "packages/art-extra-09/assets__exam__final__boss__exam_final__g5__v0.1__atlas__boss_exam_final_g5_w_attack@2x.webp",
+    "packages/art-extra-09/assets__exam__final__boss__exam_final__g6__v0.1__atlas__boss_exam_final_g6_w_attack@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__bootprint__boss_bootprint_w_attack@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__bootprint__boss_bootprint_w_defeat@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__dragonboat__boss_dragonboat_w_idle@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__emptybowl__boss_emptybowl_w_idle@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__envelope__boss_envelope_w_defeat@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__lookout__boss_lookout_w_attack@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__mealmap__boss_mealmap_w_hit@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__smilesign__boss_smilesign_w_idle@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__tigerkin__boss_tigerkin_w_idle@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__turnsign__boss_turnsign_w_attack@2x.webp",
+    "packages/art-extra-10/assets__chapter__bosses__windsock__boss_windsock_w_attack@2x.webp",
+    "packages/art-extra-10/assets__chapter__scenes__journey__bg_map_night.webp",
+    "packages/art-extra-10/assets__classes__v1.0__top__cls_shared_top@1x.webp",
+    "packages/art-extra-10/assets__exam__final__boss__exam_final__g3__v0.1__atlas__boss_exam_final_g3_w_defeat@2x.webp",
+    "packages/art-extra-10/assets__exam__final__boss__exam_final__g4__v0.1__atlas__boss_exam_final_g4_w_defeat@2x.webp",
+    "packages/art-extra-10/assets__exam__final__boss__exam_final__g5__v0.1__atlas__boss_exam_final_g5_w_defeat@2x.webp",
+    "packages/art-extra-10/assets__exam__final__boss__exam_final__g6__v0.1__atlas__boss_exam_final_g6_w_defeat@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__camelbell__boss_camelbell_w_idle@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__dragonboat__boss_dragonboat_w_hit@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__emptybowl__boss_emptybowl_w_hit@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__envelope__boss_envelope_w_attack@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__giftbox__boss_giftbox_w_idle@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__oldalbum__boss_oldalbum_w_attack@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__pricetag__boss_pricetag_w_attack@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__tigerkin__boss_tigerkin_w_hit@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__warmsun__boss_warmsun_w_hit@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__warmsun__boss_warmsun_w_idle@2x.webp",
+    "packages/art-extra-11/assets__chapter__bosses__windsock__boss_windsock_w_defeat@2x.webp",
+    "packages/art-extra-11/assets__chapter__scenes__journey__bg_map_day.webp",
+    "packages/art-extra-11/assets__chapter__scenes__town__bg_battle.webp",
+    "packages/art-extra-11/assets__chapter__scenes__weather__bg_map.webp",
+    "packages/art-extra-11/assets__exam__midterm__boss__exam_midterm__g3__v0.1__atlas__boss_exam_midterm_g3_w_attack@2x.webp",
+    "packages/art-extra-11/assets__exam__midterm__boss__exam_midterm__g4__v0.1__atlas__boss_exam_midterm_g4_w_attack@2x.webp",
+    "packages/art-extra-11/assets__exam__midterm__boss__exam_midterm__g5__v0.1__atlas__boss_exam_midterm_g5_w_attack@2x.webp",
+    "packages/art-extra-11/assets__exam__midterm__boss__exam_midterm__g6__v0.1__atlas__boss_exam_midterm_g6_w_attack@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__camelbell__boss_camelbell_w_hit@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__desk__boss_desk_w_attack@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__duckbrush__boss_duckbrush_w_hit@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__duckbrush__boss_duckbrush_w_idle@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__giftbox__boss_giftbox_w_hit@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__heightrod__boss_heightrod_w_attack@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__lookout__boss_lookout_w_defeat@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__piggybank__boss_piggybank_w_idle@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__pricetag__boss_pricetag_w_defeat@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__sleeplamp__boss_sleeplamp_w_hit@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__sleeplamp__boss_sleeplamp_w_idle@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__starlight__boss_starlight_w_attack@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__turnsign__boss_turnsign_w_defeat@2x.webp",
+    "packages/art-extra-12/assets__chapter__bosses__weekcal__boss_weekcal_w_attack@2x.webp",
+    "packages/art-extra-12/assets__chapter__scenes__town__bg_map.webp",
+    "packages/art-extra-12/assets__chapter__scenes__weather__bg_battle.webp",
+    "packages/art-extra-12/assets__exam__midterm__boss__exam_midterm__g3__v0.1__atlas__boss_exam_midterm_g3_w_defeat@2x.webp",
+    "packages/art-extra-12/assets__exam__midterm__boss__exam_midterm__g4__v0.1__atlas__boss_exam_midterm_g4_w_defeat@2x.webp",
+    "packages/art-extra-12/assets__exam__midterm__boss__exam_midterm__g5__v0.1__atlas__boss_exam_midterm_g5_w_defeat@2x.webp",
+    "packages/art-extra-12/assets__exam__midterm__boss__exam_midterm__g6__v0.1__atlas__boss_exam_midterm_g6_w_defeat@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__bowlkin__boss_bowlkin_w_hit@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__desk__boss_desk_w_defeat@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__heightrod__boss_heightrod_w_defeat@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__marble__boss_marble_w_hit@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__marble__boss_marble_w_idle@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__oldalbum__boss_oldalbum_w_defeat@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__penciler__boss_penciler_w_attack@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__penciler__boss_penciler_w_defeat@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__piggybank__boss_piggybank_w_hit@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__sleepmoon__boss_sleepmoon_w_hit@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__sleepmoon__boss_sleepmoon_w_idle@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__starlight__boss_starlight_w_defeat@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__travelmap__boss_travelmap_w_hit@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__travelmap__boss_travelmap_w_idle@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__waterfall__boss_waterfall_w_hit@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__waterfall__boss_waterfall_w_idle@2x.webp",
+    "packages/art-extra-13/assets__chapter__bosses__weekcal__boss_weekcal_w_defeat@2x.webp",
+    "packages/art-extra-13/assets__chapter__scenes__animals__bg_battle.webp",
+    "packages/art-extra-13/assets__chapter__scenes__farm__bg_battle.webp",
+    "packages/art-extra-13/assets__chapter__scenes__food__bg_battle.webp",
+    "packages/art-extra-13/assets__chapter__scenes__home__bg_battle.webp",
+    "packages/art-extra-13/assets__chapter__scenes__school__bg_battle.webp",
+    "packages/art-extra-14/assets__chapter__bosses__bootprint__boss_bootprint_w_hit@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__bootprint__boss_bootprint_w_idle@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__envelope__boss_envelope_w_hit@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__envelope__boss_envelope_w_idle@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__lookout__boss_lookout_w_idle@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__oldalbum__boss_oldalbum_w_idle@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__pricetag__boss_pricetag_w_idle@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__starlight__boss_starlight_w_idle@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__turnsign__boss_turnsign_w_hit@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__turnsign__boss_turnsign_w_idle@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__windsock__boss_windsock_w_hit@2x.webp",
+    "packages/art-extra-14/assets__chapter__bosses__windsock__boss_windsock_w_idle@2x.webp",
+    "packages/art-extra-14/assets__chapter__forest__v0.1__atlas__char_cos_forestWreath_e@2x.webp",
+    "packages/art-extra-14/assets__chapter__scenes__journey__bg_battle_day.webp",
+    "packages/art-extra-14/assets__chapter__scenes__journey__bg_battle_night.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__g3__v0.1__atlas__boss_exam_final_g3_w_hit@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__g3__v0.1__atlas__boss_exam_final_g3_w_idle@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__g4__v0.1__atlas__boss_exam_final_g4_w_hit@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__g4__v0.1__atlas__boss_exam_final_g4_w_idle@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__g5__v0.1__atlas__boss_exam_final_g5_w_hit@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__g5__v0.1__atlas__boss_exam_final_g5_w_idle@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__g6__v0.1__atlas__boss_exam_final_g6_w_hit@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__g6__v0.1__atlas__boss_exam_final_g6_w_idle@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_21786D_w_defeat@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_316E60_w_defeat@2x.webp",
+    "packages/art-extra-14/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_379786_w_defeat@2x.webp",
+    "packages/art-extra-14/assets__exam__midterm__boss__exam_midterm__g6__v0.1__atlas__boss_exam_midterm_g6_w_idle@2x.webp",
+    "packages/art-extra-14/assets__exam__ui__atlas_exam_ui.webp",
+    "packages/art-extra-15/assets__atlases__actors.webp",
+    "packages/art-extra-15/assets__chapter__bosses__bowlkin__boss_bowlkin_w_idle@2x.png",
+    "packages/art-extra-15/assets__chapter__bosses__desk__boss_desk_w_hit@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__desk__boss_desk_w_idle@2x.png",
+    "packages/art-extra-15/assets__chapter__bosses__heightrod__boss_heightrod_w_hit@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__heightrod__boss_heightrod_w_idle@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__lookout__boss_lookout_w_hit@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__oldalbum__boss_oldalbum_w_hit@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__penciler__boss_penciler_w_hit@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__penciler__boss_penciler_w_idle@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__pricetag__boss_pricetag_w_hit@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__starlight__boss_starlight_w_hit@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__weekcal__boss_weekcal_w_hit@2x.webp",
+    "packages/art-extra-15/assets__chapter__bosses__weekcal__boss_weekcal_w_idle@2x.webp",
+    "packages/art-extra-15/assets__classes__v1.0__portrait__cls_portraits_locked@2x.webp",
+    "packages/art-extra-15/assets__classes__v1.0__wreath__cls_wreath@2x.webp",
+    "packages/art-extra-15/assets__exam__bg__bg_exam_final_battle_2x.webp",
+    "packages/art-extra-15/assets__exam__bg__bg_exam_midterm_battle_2x.webp",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_21786D_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_21786D_w_idle@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_316E60_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_316E60_w_idle@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_379786_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_379786_w_idle@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EAC670_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EAC670_w_defeat@2x.webp",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EBC873_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EBC873_w_defeat@2x.webp",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EECF83_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EECF83_w_defeat@2x.webp",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EAC670_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EAC670_w_defeat@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EBC873_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EBC873_w_defeat@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EECF83_w_attack@2x.png",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__fx_exam_final_shared_w_phasechange12@2x.webp",
+    "packages/art-extra-15/assets__exam__final__boss__exam_final__shared__v0.1__atlas__fx_exam_final_shared_w_phasechange23@2x.webp",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__g3__v0.1__atlas__boss_exam_midterm_g3_w_hit@2x.webp",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__g3__v0.1__atlas__boss_exam_midterm_g3_w_idle@2x.webp",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__g4__v0.1__atlas__boss_exam_midterm_g4_w_hit@2x.webp",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__g4__v0.1__atlas__boss_exam_midterm_g4_w_idle@2x.webp",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__g5__v0.1__atlas__boss_exam_midterm_g5_w_hit@2x.webp",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__g5__v0.1__atlas__boss_exam_midterm_g5_w_idle@2x.webp",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__g6__v0.1__atlas__boss_exam_midterm_g6_w_hit@2x.webp",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__shared__v0.1__atlas__boss_exam_midterm_shared_badge_EAC670_w@2x.png",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__shared__v0.1__atlas__boss_exam_midterm_shared_badge_EBC873_w@2x.png",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__shared__v0.1__atlas__boss_exam_midterm_shared_badge_EECF83_w@2x.png",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__shared__v0.1__atlas__boss_exam_midterm_shared_glow_w@2x.png",
+    "packages/art-extra-15/assets__exam__midterm__boss__exam_midterm__shared__v0.1__atlas__fx_exam_midterm_shared_w_phasechange@2x.webp",
+    "packages/art-extra-16/assets__chapter__forest__v0.1__atlas__char_cos_acornPin_e@2x.webp",
+    "packages/art-extra-16/assets__chapter__forest__v0.1__atlas__ui_title_forest@2x.webp",
+    "packages/art-extra-16/assets__classes__v1.0__wreath__cls_wreath@1x.webp",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__g6__v0.1__atlas__boss_exam_final_g6_compass_w@2x.webp",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_21786D_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_316E60_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_379786_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EAC670_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EAC670_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EBC873_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EBC873_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EECF83_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cloak_gold_EECF83_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EAC670_w_attack@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EAC670_w_defeat@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EAC670_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EAC670_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EBC873_w_attack@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EBC873_w_defeat@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EBC873_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EBC873_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EECF83_w_attack@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EECF83_w_defeat@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EECF83_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p1_EECF83_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EAC670_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EAC670_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EBC873_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EBC873_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EECF83_w_defeat@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EECF83_w_hit@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_cover_gold_p3_EECF83_w_idle@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_crown_base_EAC670_w@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_crown_base_EBC873_w@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_crown_base_EECF83_w@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_crown_enhanced_EAC670_w@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_crown_enhanced_EBC873_w@2x.png",
+    "packages/art-extra-16/assets__exam__final__boss__exam_final__shared__v0.1__atlas__boss_exam_final_shared_crown_enhanced_EECF83_w@2x.png",
+    "packages/art-extra-16/assets__map__village.webp",
+    "packages/art-json/assets__chapter__bosses__bootprint__boss_bootprint_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__bootprint__boss_bootprint_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__bootprint__boss_bootprint_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__bootprint__boss_bootprint_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__bowlkin__boss_bowlkin_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__bowlkin__boss_bowlkin_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__bowlkin__boss_bowlkin_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__bowlkin__boss_bowlkin_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__camelbell__boss_camelbell_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__camelbell__boss_camelbell_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__camelbell__boss_camelbell_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__camelbell__boss_camelbell_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__desk__boss_desk_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__desk__boss_desk_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__desk__boss_desk_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__desk__boss_desk_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__dragonboat__boss_dragonboat_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__dragonboat__boss_dragonboat_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__dragonboat__boss_dragonboat_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__dragonboat__boss_dragonboat_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__duckbrush__boss_duckbrush_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__duckbrush__boss_duckbrush_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__duckbrush__boss_duckbrush_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__duckbrush__boss_duckbrush_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__emptybowl__boss_emptybowl_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__emptybowl__boss_emptybowl_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__emptybowl__boss_emptybowl_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__emptybowl__boss_emptybowl_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__envelope__boss_envelope_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__envelope__boss_envelope_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__envelope__boss_envelope_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__envelope__boss_envelope_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__family_album__boss_family_album_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__family_album__boss_family_album_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__family_album__boss_family_album_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__family_album__boss_family_album_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__giftbox__boss_giftbox_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__giftbox__boss_giftbox_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__giftbox__boss_giftbox_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__giftbox__boss_giftbox_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__heightrod__boss_heightrod_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__heightrod__boss_heightrod_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__heightrod__boss_heightrod_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__heightrod__boss_heightrod_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__lookout__boss_lookout_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__lookout__boss_lookout_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__lookout__boss_lookout_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__lookout__boss_lookout_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__lotusk__boss_lotusk_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__lotusk__boss_lotusk_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__lotusk__boss_lotusk_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__lotusk__boss_lotusk_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__marble__boss_marble_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__marble__boss_marble_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__marble__boss_marble_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__marble__boss_marble_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__mealmap__boss_mealmap_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__mealmap__boss_mealmap_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__mealmap__boss_mealmap_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__mealmap__boss_mealmap_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__oldalbum__boss_oldalbum_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__oldalbum__boss_oldalbum_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__oldalbum__boss_oldalbum_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__oldalbum__boss_oldalbum_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__penciler__boss_penciler_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__penciler__boss_penciler_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__penciler__boss_penciler_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__penciler__boss_penciler_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__piggybank__boss_piggybank_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__piggybank__boss_piggybank_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__piggybank__boss_piggybank_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__piggybank__boss_piggybank_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__pricetag__boss_pricetag_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__pricetag__boss_pricetag_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__pricetag__boss_pricetag_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__pricetag__boss_pricetag_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__sleeplamp__boss_sleeplamp_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__sleeplamp__boss_sleeplamp_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__sleeplamp__boss_sleeplamp_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__sleeplamp__boss_sleeplamp_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__sleepmoon__boss_sleepmoon_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__sleepmoon__boss_sleepmoon_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__sleepmoon__boss_sleepmoon_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__sleepmoon__boss_sleepmoon_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__smilesign__boss_smilesign_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__smilesign__boss_smilesign_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__smilesign__boss_smilesign_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__smilesign__boss_smilesign_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__starlight__boss_starlight_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__starlight__boss_starlight_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__starlight__boss_starlight_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__starlight__boss_starlight_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__tigerkin__boss_tigerkin_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__tigerkin__boss_tigerkin_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__tigerkin__boss_tigerkin_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__tigerkin__boss_tigerkin_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__travelmap__boss_travelmap_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__travelmap__boss_travelmap_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__travelmap__boss_travelmap_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__travelmap__boss_travelmap_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__turnsign__boss_turnsign_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__turnsign__boss_turnsign_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__turnsign__boss_turnsign_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__turnsign__boss_turnsign_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__warmsun__boss_warmsun_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__warmsun__boss_warmsun_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__warmsun__boss_warmsun_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__warmsun__boss_warmsun_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__waterfall__boss_waterfall_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__waterfall__boss_waterfall_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__waterfall__boss_waterfall_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__waterfall__boss_waterfall_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__weekcal__boss_weekcal_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__weekcal__boss_weekcal_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__weekcal__boss_weekcal_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__weekcal__boss_weekcal_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__windsock__boss_windsock_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__windsock__boss_windsock_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__windsock__boss_windsock_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__windsock__boss_windsock_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__wreath__boss_wreath_w_attack@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__wreath__boss_wreath_w_defeat@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__wreath__boss_wreath_w_hit@2x.json.png",
+    "packages/art-json/assets__chapter__bosses__wreath__boss_wreath_w_idle@2x.json.png",
+    "packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_acornPin_e@2x.json.png",
+    "packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_forestLeafCape_e@2x.json.png",
+    "packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_forestWreath_e@2x.json.png",
+    "packages/art-json/assets__chapter__forest__v0.1__atlas__ui_title_forest@2x.json.png",
+    "packages/art-json/assets__chapter__forest__v0.1__manifest.json.png",
+    "packages/art-json/assets__chapter__scenes__minions__atlas_monsters_scenes.json.png",
+    "packages/art-json/assets__chapter__scenes__minions__atlas_monsters_scenes_2.json.png",
+    "packages/art-json/assets__classes__v1.0__manifest.json.png",
+    "packages/art-json/assets__classes__v1.0__portrait__cls_portraits@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__portrait__cls_portraits_locked@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__side__cls_explorer_side@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__side__cls_healer_side@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__side__cls_inventor_side@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__side__cls_mage_side@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__side__cls_ranger_side@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__side__cls_shared_side@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__side__cls_warrior_side@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_explorer_top@1x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_explorer_top@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_healer_top@1x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_healer_top@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_inventor_top@1x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_inventor_top@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_mage_top@1x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_mage_top@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_ranger_top@1x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_ranger_top@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_shared_top@1x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_shared_top@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_warrior_top@1x.json.png",
+    "packages/art-json/assets__classes__v1.0__top__cls_warrior_top@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__wreath__cls_wreath@1x.json.png",
+    "packages/art-json/assets__classes__v1.0__wreath__cls_wreath@2x.json.png",
+    "packages/art-json/assets__classes__v1.0__wreath__places.json.png",
+    "packages/art-ui/atlas__atlas_battle.webp",
+    "packages/art-ui/atlas__atlas_fx_projectiles.png",
+    "packages/art-ui/atlas__atlas_map.png",
+    "packages/art-ui/atlas__atlas_monsters.webp",
+    "packages/art-ui/atlas__atlas_skills.webp",
+    "packages/art-ui/atlas__atlas_ui_core.webp",
+    "packages/art-ui/atlas__atlas_ui_pages.webp",
+    "packages/art-ui/atlas__atlas_village.webp",
+    "packages/art-ui/atlas__atlas_wardrobe.webp",
+    "packages/art-ui/backgrounds__bg_ending_2x.webp",
+    "packages/art-ui/backgrounds__bg_village_2x.webp",
+    "packages/art-ui/ico_heart.png",
+    "packages/art-ui/ico_score.png",
+    "packages/art-ui/ico_stamp.png",
+    "packages/art-ui/ico_word_check.png",
+    "packages/art-ui/ico_xp.png",
+    "packages/art-ui/logo_lexiquest_v02.png",
+    "packages/art-world/atlas__atlas_map_results.png",
+    "packages/art-world/atlas__atlas_parent.webp",
+    "packages/art-world/atlas__atlas_results.png",
+    "packages/art-world/backgrounds__bg_home_2x.webp",
+    "packages/art-world/backgrounds__bg_learn_blur_2x.webp",
+    "packages/art-world/backgrounds__bg_parent_paper_2x.webp",
+    "packages/art-world/backgrounds__bg_room_2x.webp",
+    "packages/art-world/logo__logo_title_2x.webp"
   ],
   "imageGap": "The only packed image is the P0.6 skeleton sheet. Warm atlas PNG and webp pixels stay in public/.",
   "words": [
@@ -5206,6 +5873,4992 @@
       "id": "younger",
       "english": "younger",
       "path": "assets/audio/words/younger.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:each other",
+      "english": "each other",
+      "path": "assets/audio/words/y7:each other.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:glad",
+      "english": "glad",
+      "path": "assets/audio/words/y7:glad.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:go by",
+      "english": "go by",
+      "path": "assets/audio/words/y7:go by.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:greet",
+      "english": "greet",
+      "path": "assets/audio/words/y7:greet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hobby",
+      "english": "hobby",
+      "path": "assets/audio/words/y7:hobby.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:introduce",
+      "english": "introduce",
+      "path": "assets/audio/words/y7:introduce.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:same",
+      "english": "same",
+      "path": "assets/audio/words/y7:same.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be full of",
+      "english": "be full of",
+      "path": "assets/audio/words/y7:be full of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be good at",
+      "english": "be good at",
+      "path": "assets/audio/words/y7:be good at.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be interested in",
+      "english": "be interested in",
+      "path": "assets/audio/words/y7:be interested in.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be ready to do sth",
+      "english": "be ready to do sth",
+      "path": "assets/audio/words/y7:be ready to do sth.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:classmate",
+      "english": "classmate",
+      "path": "assets/audio/words/y7:classmate.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:energy",
+      "english": "energy",
+      "path": "assets/audio/words/y7:energy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:friendly",
+      "english": "friendly",
+      "path": "assets/audio/words/y7:friendly.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:full",
+      "english": "full",
+      "path": "assets/audio/words/y7:full.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:grade",
+      "english": "grade",
+      "path": "assets/audio/words/y7:grade.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:interested",
+      "english": "interested",
+      "path": "assets/audio/words/y7:interested.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:other",
+      "english": "other",
+      "path": "assets/audio/words/y7:other.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:polite",
+      "english": "polite",
+      "path": "assets/audio/words/y7:polite.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ready",
+      "english": "ready",
+      "path": "assets/audio/words/y7:ready.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:slim",
+      "english": "slim",
+      "path": "assets/audio/words/y7:slim.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:smart",
+      "english": "smart",
+      "path": "assets/audio/words/y7:smart.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:character",
+      "english": "character",
+      "path": "assets/audio/words/y7:character.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:looks",
+      "english": "looks",
+      "path": "assets/audio/words/y7:looks.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:both",
+      "english": "both",
+      "path": "assets/audio/words/y7:both.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:enjoy",
+      "english": "enjoy",
+      "path": "assets/audio/words/y7:enjoy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:only",
+      "english": "only",
+      "path": "assets/audio/words/y7:only.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pretty",
+      "english": "pretty",
+      "path": "assets/audio/words/y7:pretty.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:shy",
+      "english": "shy",
+      "path": "assets/audio/words/y7:shy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:chess",
+      "english": "chess",
+      "path": "assets/audio/words/y7:chess.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:chinese chess",
+      "english": "Chinese chess",
+      "path": "assets/audio/words/y7:chinese chess.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:good luck",
+      "english": "good luck",
+      "path": "assets/audio/words/y7:good luck.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:luck",
+      "english": "luck",
+      "path": "assets/audio/words/y7:luck.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:match",
+      "english": "match",
+      "path": "assets/audio/words/y7:match.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:stay",
+      "english": "stay",
+      "path": "assets/audio/words/y7:stay.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:at the weekend",
+      "english": "at the weekend",
+      "path": "assets/audio/words/y7:at the weekend.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fun",
+      "english": "fun",
+      "path": "assets/audio/words/y7:fun.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:make friends with",
+      "english": "make friends with",
+      "path": "assets/audio/words/y7:make friends with.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:problem",
+      "english": "problem",
+      "path": "assets/audio/words/y7:problem.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:weekend",
+      "english": "weekend",
+      "path": "assets/audio/words/y7:weekend.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:all kinds of",
+      "english": "all kinds of",
+      "path": "assets/audio/words/y7:all kinds of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fit",
+      "english": "fit",
+      "path": "assets/audio/words/y7:fit.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:jogging",
+      "english": "jogging",
+      "path": "assets/audio/words/y7:jogging.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:painting",
+      "english": "painting",
+      "path": "assets/audio/words/y7:painting.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:paper-cutting",
+      "english": "paper-cutting",
+      "path": "assets/audio/words/y7:paper-cutting.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:apart",
+      "english": "apart",
+      "path": "assets/audio/words/y7:apart.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:around",
+      "english": "around",
+      "path": "assets/audio/words/y7:around.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:change",
+      "english": "change",
+      "path": "assets/audio/words/y7:change.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:come true",
+      "english": "come true",
+      "path": "assets/audio/words/y7:come true.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dream",
+      "english": "dream",
+      "path": "assets/audio/words/y7:dream.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:endless",
+      "english": "endless",
+      "path": "assets/audio/words/y7:endless.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fix",
+      "english": "fix",
+      "path": "assets/audio/words/y7:fix.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:life",
+      "english": "life",
+      "path": "assets/audio/words/y7:life.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:museum",
+      "english": "museum",
+      "path": "assets/audio/words/y7:museum.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:scientist",
+      "english": "scientist",
+      "path": "assets/audio/words/y7:scientist.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:take ... apart",
+      "english": "take ... apart",
+      "path": "assets/audio/words/y7:take ... apart.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:thing",
+      "english": "thing",
+      "path": "assets/audio/words/y7:thing.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:true",
+      "english": "true",
+      "path": "assets/audio/words/y7:true.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:paint",
+      "english": "paint",
+      "path": "assets/audio/words/y7:paint.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:club",
+      "english": "club",
+      "path": "assets/audio/words/y7:club.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:each",
+      "english": "each",
+      "path": "assets/audio/words/y7:each.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:geography",
+      "english": "geography",
+      "path": "assets/audio/words/y7:geography.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:join",
+      "english": "join",
+      "path": "assets/audio/words/y7:join.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:meeting",
+      "english": "meeting",
+      "path": "assets/audio/words/y7:meeting.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:member",
+      "english": "member",
+      "path": "assets/audio/words/y7:member.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:once",
+      "english": "once",
+      "path": "assets/audio/words/y7:once.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:p.m.",
+      "english": "p.m.",
+      "path": "assets/audio/words/y7:p.m..mp3",
+      "present": false
+    },
+    {
+      "id": "y7:volleyball",
+      "english": "volleyball",
+      "path": "assets/audio/words/y7:volleyball.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:design",
+      "english": "design",
+      "path": "assets/audio/words/y7:design.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:model",
+      "english": "model",
+      "path": "assets/audio/words/y7:model.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:plan",
+      "english": "plan",
+      "path": "assets/audio/words/y7:plan.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:questionnaire",
+      "english": "questionnaire",
+      "path": "assets/audio/words/y7:questionnaire.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:role",
+      "english": "role",
+      "path": "assets/audio/words/y7:role.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:role model",
+      "english": "role model",
+      "path": "assets/audio/words/y7:role model.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:skill",
+      "english": "skill",
+      "path": "assets/audio/words/y7:skill.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sound",
+      "english": "sound",
+      "path": "assets/audio/words/y7:sound.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:artist",
+      "english": "artist",
+      "path": "assets/audio/words/y7:artist.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:become",
+      "english": "become",
+      "path": "assets/audio/words/y7:become.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:designer",
+      "english": "designer",
+      "path": "assets/audio/words/y7:designer.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:future",
+      "english": "future",
+      "path": "assets/audio/words/y7:future.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hope",
+      "english": "hope",
+      "path": "assets/audio/words/y7:hope.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:in the future",
+      "english": "in the future",
+      "path": "assets/audio/words/y7:in the future.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:master",
+      "english": "master",
+      "path": "assets/audio/words/y7:master.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:work",
+      "english": "work",
+      "path": "assets/audio/words/y7:work.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:would 'd",
+      "english": "would 'd",
+      "path": "assets/audio/words/y7:would 'd.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:would like",
+      "english": "would like",
+      "path": "assets/audio/words/y7:would like.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:as well",
+      "english": "as well",
+      "path": "assets/audio/words/y7:as well.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bright",
+      "english": "bright",
+      "path": "assets/audio/words/y7:bright.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:building",
+      "english": "building",
+      "path": "assets/audio/words/y7:building.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dining",
+      "english": "dining",
+      "path": "assets/audio/words/y7:dining.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dining hall",
+      "english": "dining hall",
+      "path": "assets/audio/words/y7:dining hall.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:field",
+      "english": "field",
+      "path": "assets/audio/words/y7:field.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:gym",
+      "english": "gym",
+      "path": "assets/audio/words/y7:gym.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hall",
+      "english": "hall",
+      "path": "assets/audio/words/y7:hall.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lab",
+      "english": "lab",
+      "path": "assets/audio/words/y7:lab.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:modern",
+      "english": "modern",
+      "path": "assets/audio/words/y7:modern.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:part",
+      "english": "part",
+      "path": "assets/audio/words/y7:part.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sports field",
+      "english": "sports field",
+      "path": "assets/audio/words/y7:sports field.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:board",
+      "english": "board",
+      "path": "assets/audio/words/y7:board.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:chat",
+      "english": "chat",
+      "path": "assets/audio/words/y7:chat.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:everyone",
+      "english": "everyone",
+      "path": "assets/audio/words/y7:everyone.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:exciting",
+      "english": "exciting",
+      "path": "assets/audio/words/y7:exciting.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:gate",
+      "english": "gate",
+      "path": "assets/audio/words/y7:gate.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:like",
+      "english": "like",
+      "path": "assets/audio/words/y7:like.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:more",
+      "english": "more",
+      "path": "assets/audio/words/y7:more.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:news",
+      "english": "news",
+      "path": "assets/audio/words/y7:news.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:noticeboard",
+      "english": "noticeboard",
+      "path": "assets/audio/words/y7:noticeboard.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:perfect",
+      "english": "perfect",
+      "path": "assets/audio/words/y7:perfect.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:spend",
+      "english": "spend",
+      "path": "assets/audio/words/y7:spend.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:take place",
+      "english": "take place",
+      "path": "assets/audio/words/y7:take place.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:trust",
+      "english": "trust",
+      "path": "assets/audio/words/y7:trust.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:really",
+      "english": "really",
+      "path": "assets/audio/words/y7:really.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:soon",
+      "english": "soon",
+      "path": "assets/audio/words/y7:soon.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:teach",
+      "english": "teach",
+      "path": "assets/audio/words/y7:teach.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:team",
+      "english": "team",
+      "path": "assets/audio/words/y7:team.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:form teacher",
+      "english": "form teacher",
+      "path": "assets/audio/words/y7:form teacher.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:show",
+      "english": "show",
+      "path": "assets/audio/words/y7:show.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:borrow",
+      "english": "borrow",
+      "path": "assets/audio/words/y7:borrow.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:different",
+      "english": "different",
+      "path": "assets/audio/words/y7:different.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fact",
+      "english": "fact",
+      "path": "assets/audio/words/y7:fact.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:grey",
+      "english": "grey",
+      "path": "assets/audio/words/y7:grey.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:in fact",
+      "english": "in fact",
+      "path": "assets/audio/words/y7:in fact.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:magazine",
+      "english": "magazine",
+      "path": "assets/audio/words/y7:magazine.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:newspaper",
+      "english": "newspaper",
+      "path": "assets/audio/words/y7:newspaper.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:thousand",
+      "english": "thousand",
+      "path": "assets/audio/words/y7:thousand.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:care",
+      "english": "care",
+      "path": "assets/audio/words/y7:care.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:care about",
+      "english": "care about",
+      "path": "assets/audio/words/y7:care about.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:else",
+      "english": "else",
+      "path": "assets/audio/words/y7:else.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:event",
+      "english": "event",
+      "path": "assets/audio/words/y7:event.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:large",
+      "english": "large",
+      "path": "assets/audio/words/y7:large.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:quite",
+      "english": "quite",
+      "path": "assets/audio/words/y7:quite.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:special",
+      "english": "special",
+      "path": "assets/audio/words/y7:special.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:together",
+      "english": "together",
+      "path": "assets/audio/words/y7:together.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:a little",
+      "english": "a little",
+      "path": "assets/audio/words/y7:a little.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:a.m.",
+      "english": "a.m.",
+      "path": "assets/audio/words/y7:a.m..mp3",
+      "present": false
+    },
+    {
+      "id": "y7:activity",
+      "english": "activity",
+      "path": "assets/audio/words/y7:activity.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:enjoy oneself",
+      "english": "enjoy oneself",
+      "path": "assets/audio/words/y7:enjoy oneself.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:get up",
+      "english": "get up",
+      "path": "assets/audio/words/y7:get up.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:homework",
+      "english": "homework",
+      "path": "assets/audio/words/y7:homework.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:housework",
+      "english": "housework",
+      "path": "assets/audio/words/y7:housework.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:jog",
+      "english": "jog",
+      "path": "assets/audio/words/y7:jog.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:myself",
+      "english": "myself",
+      "path": "assets/audio/words/y7:myself.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:on weekdays",
+      "english": "on weekdays",
+      "path": "assets/audio/words/y7:on weekdays.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:usually",
+      "english": "usually",
+      "path": "assets/audio/words/y7:usually.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:weekday",
+      "english": "weekday",
+      "path": "assets/audio/words/y7:weekday.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:amazing",
+      "english": "amazing",
+      "path": "assets/audio/words/y7:amazing.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:biology",
+      "english": "biology",
+      "path": "assets/audio/words/y7:biology.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:field trip",
+      "english": "field trip",
+      "path": "assets/audio/words/y7:field trip.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:first",
+      "english": "first",
+      "path": "assets/audio/words/y7:first.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:language",
+      "english": "language",
+      "path": "assets/audio/words/y7:language.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:leave",
+      "english": "leave",
+      "path": "assets/audio/words/y7:leave.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:leave for",
+      "english": "leave for",
+      "path": "assets/audio/words/y7:leave for.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:living",
+      "english": "living",
+      "path": "assets/audio/words/y7:living.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:nature",
+      "english": "nature",
+      "path": "assets/audio/words/y7:nature.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pick",
+      "english": "pick",
+      "path": "assets/audio/words/y7:pick.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:practise",
+      "english": "practise",
+      "path": "assets/audio/words/y7:practise.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:start",
+      "english": "start",
+      "path": "assets/audio/words/y7:start.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:term",
+      "english": "term",
+      "path": "assets/audio/words/y7:term.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:trip",
+      "english": "trip",
+      "path": "assets/audio/words/y7:trip.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:writer",
+      "english": "writer",
+      "path": "assets/audio/words/y7:writer.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:of course",
+      "english": "of course",
+      "path": "assets/audio/words/y7:of course.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:roller skate",
+      "english": "roller skate",
+      "path": "assets/audio/words/y7:roller skate.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:seldom",
+      "english": "seldom",
+      "path": "assets/audio/words/y7:seldom.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tennis",
+      "english": "tennis",
+      "path": "assets/audio/words/y7:tennis.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:grow",
+      "english": "grow",
+      "path": "assets/audio/words/y7:grow.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tour",
+      "english": "tour",
+      "path": "assets/audio/words/y7:tour.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:video",
+      "english": "video",
+      "path": "assets/audio/words/y7:video.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:website",
+      "english": "website",
+      "path": "assets/audio/words/y7:website.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:area",
+      "english": "area",
+      "path": "assets/audio/words/y7:area.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:better",
+      "english": "better",
+      "path": "assets/audio/words/y7:better.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:duty",
+      "english": "duty",
+      "path": "assets/audio/words/y7:duty.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:outside",
+      "english": "outside",
+      "path": "assets/audio/words/y7:outside.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:peace",
+      "english": "peace",
+      "path": "assets/audio/words/y7:peace.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:quiet",
+      "english": "quiet",
+      "path": "assets/audio/words/y7:quiet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:take part in",
+      "english": "take part in",
+      "path": "assets/audio/words/y7:take part in.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:teamwork",
+      "english": "teamwork",
+      "path": "assets/audio/words/y7:teamwork.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tiring",
+      "english": "tiring",
+      "path": "assets/audio/words/y7:tiring.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bin",
+      "english": "bin",
+      "path": "assets/audio/words/y7:bin.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:empty",
+      "english": "empty",
+      "path": "assets/audio/words/y7:empty.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:group",
+      "english": "group",
+      "path": "assets/audio/words/y7:group.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:something",
+      "english": "something",
+      "path": "assets/audio/words/y7:something.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:take care of",
+      "english": "take care of",
+      "path": "assets/audio/words/y7:take care of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:take turns",
+      "english": "take turns",
+      "path": "assets/audio/words/y7:take turns.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:through",
+      "english": "through",
+      "path": "assets/audio/words/y7:through.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:turn",
+      "english": "turn",
+      "path": "assets/audio/words/y7:turn.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lifestyle",
+      "english": "lifestyle",
+      "path": "assets/audio/words/y7:lifestyle.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:beef",
+      "english": "beef",
+      "path": "assets/audio/words/y7:beef.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:carrot",
+      "english": "carrot",
+      "path": "assets/audio/words/y7:carrot.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:chocolate",
+      "english": "chocolate",
+      "path": "assets/audio/words/y7:chocolate.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cucumber",
+      "english": "cucumber",
+      "path": "assets/audio/words/y7:cucumber.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:delicious",
+      "english": "delicious",
+      "path": "assets/audio/words/y7:delicious.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:health",
+      "english": "health",
+      "path": "assets/audio/words/y7:health.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lemon",
+      "english": "lemon",
+      "path": "assets/audio/words/y7:lemon.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pepper",
+      "english": "pepper",
+      "path": "assets/audio/words/y7:pepper.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pork",
+      "english": "pork",
+      "path": "assets/audio/words/y7:pork.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:snack",
+      "english": "snack",
+      "path": "assets/audio/words/y7:snack.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sweet",
+      "english": "sweet",
+      "path": "assets/audio/words/y7:sweet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:watermelon",
+      "english": "watermelon",
+      "path": "assets/audio/words/y7:watermelon.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:diet",
+      "english": "diet",
+      "path": "assets/audio/words/y7:diet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:enough",
+      "english": "enough",
+      "path": "assets/audio/words/y7:enough.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:have a sweet tooth",
+      "english": "have a sweet tooth",
+      "path": "assets/audio/words/y7:have a sweet tooth.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:homebody",
+      "english": "homebody",
+      "path": "assets/audio/words/y7:homebody.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:important",
+      "english": "important",
+      "path": "assets/audio/words/y7:important.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:less",
+      "english": "less",
+      "path": "assets/audio/words/y7:less.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mutton",
+      "english": "mutton",
+      "path": "assets/audio/words/y7:mutton.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:need",
+      "english": "need",
+      "path": "assets/audio/words/y7:need.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pancake",
+      "english": "pancake",
+      "path": "assets/audio/words/y7:pancake.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:stay up",
+      "english": "stay up",
+      "path": "assets/audio/words/y7:stay up.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sugar",
+      "english": "sugar",
+      "path": "assets/audio/words/y7:sugar.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tofu",
+      "english": "tofu",
+      "path": "assets/audio/words/y7:tofu.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tooth",
+      "english": "tooth",
+      "path": "assets/audio/words/y7:tooth.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:unhealthy",
+      "english": "unhealthy",
+      "path": "assets/audio/words/y7:unhealthy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:without",
+      "english": "without",
+      "path": "assets/audio/words/y7:without.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bottle",
+      "english": "bottle",
+      "path": "assets/audio/words/y7:bottle.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bowl",
+      "english": "bowl",
+      "path": "assets/audio/words/y7:bowl.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:carton",
+      "english": "carton",
+      "path": "assets/audio/words/y7:carton.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cheese",
+      "english": "cheese",
+      "path": "assets/audio/words/y7:cheese.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:kilo",
+      "english": "kilo",
+      "path": "assets/audio/words/y7:kilo.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:maybe",
+      "english": "maybe",
+      "path": "assets/audio/words/y7:maybe.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:packet",
+      "english": "packet",
+      "path": "assets/audio/words/y7:packet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:piece",
+      "english": "piece",
+      "path": "assets/audio/words/y7:piece.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:salt",
+      "english": "salt",
+      "path": "assets/audio/words/y7:salt.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:almost",
+      "english": "almost",
+      "path": "assets/audio/words/y7:almost.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:chip",
+      "english": "chip",
+      "path": "assets/audio/words/y7:chip.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:smartphone",
+      "english": "smartphone",
+      "path": "assets/audio/words/y7:smartphone.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tablet",
+      "english": "tablet",
+      "path": "assets/audio/words/y7:tablet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:than",
+      "english": "than",
+      "path": "assets/audio/words/y7:than.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:meal",
+      "english": "meal",
+      "path": "assets/audio/words/y7:meal.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:miss",
+      "english": "miss",
+      "path": "assets/audio/words/y7:miss.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:point",
+      "english": "point",
+      "path": "assets/audio/words/y7:point.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:porridge",
+      "english": "porridge",
+      "path": "assets/audio/words/y7:porridge.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:score",
+      "english": "score",
+      "path": "assets/audio/words/y7:score.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:whole",
+      "english": "whole",
+      "path": "assets/audio/words/y7:whole.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:most",
+      "english": "most",
+      "path": "assets/audio/words/y7:most.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pie",
+      "english": "pie",
+      "path": "assets/audio/words/y7:pie.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:rest",
+      "english": "rest",
+      "path": "assets/audio/words/y7:rest.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:yogurt",
+      "english": "yogurt",
+      "path": "assets/audio/words/y7:yogurt.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:style",
+      "english": "style",
+      "path": "assets/audio/words/y7:style.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:blouse",
+      "english": "blouse",
+      "path": "assets/audio/words/y7:blouse.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:calm",
+      "english": "calm",
+      "path": "assets/audio/words/y7:calm.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:jacket",
+      "english": "jacket",
+      "path": "assets/audio/words/y7:jacket.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:jeans",
+      "english": "jeans",
+      "path": "assets/audio/words/y7:jeans.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:scarf",
+      "english": "scarf",
+      "path": "assets/audio/words/y7:scarf.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:t-shirt",
+      "english": "T-shirt",
+      "path": "assets/audio/words/y7:t-shirt.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tie",
+      "english": "tie",
+      "path": "assets/audio/words/y7:tie.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:advice",
+      "english": "advice",
+      "path": "assets/audio/words/y7:advice.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:casual",
+      "english": "casual",
+      "path": "assets/audio/words/y7:casual.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:choose",
+      "english": "choose",
+      "path": "assets/audio/words/y7:choose.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:could",
+      "english": "could",
+      "path": "assets/audio/words/y7:could.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dark",
+      "english": "dark",
+      "path": "assets/audio/words/y7:dark.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:depend",
+      "english": "depend",
+      "path": "assets/audio/words/y7:depend.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:depend on",
+      "english": "depend on",
+      "path": "assets/audio/words/y7:depend on.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:example",
+      "english": "example",
+      "path": "assets/audio/words/y7:example.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fashion",
+      "english": "fashion",
+      "path": "assets/audio/words/y7:fashion.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:for example",
+      "english": "for example",
+      "path": "assets/audio/words/y7:for example.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:formal",
+      "english": "formal",
+      "path": "assets/audio/words/y7:formal.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mix",
+      "english": "mix",
+      "path": "assets/audio/words/y7:mix.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:purple",
+      "english": "purple",
+      "path": "assets/audio/words/y7:purple.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:similar",
+      "english": "similar",
+      "path": "assets/audio/words/y7:similar.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:skin",
+      "english": "skin",
+      "path": "assets/audio/words/y7:skin.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:stand out",
+      "english": "stand out",
+      "path": "assets/audio/words/y7:stand out.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:such as",
+      "english": "such as",
+      "path": "assets/audio/words/y7:such as.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:suit",
+      "english": "suit",
+      "path": "assets/audio/words/y7:suit.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:suitable",
+      "english": "suitable",
+      "path": "assets/audio/words/y7:suitable.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:comfortable",
+      "english": "comfortable",
+      "path": "assets/audio/words/y7:comfortable.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:date",
+      "english": "date",
+      "path": "assets/audio/words/y7:date.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:primary",
+      "english": "primary",
+      "path": "assets/audio/words/y7:primary.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:belt",
+      "english": "belt",
+      "path": "assets/audio/words/y7:belt.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:close-fitting",
+      "english": "close-fitting",
+      "path": "assets/audio/words/y7:close-fitting.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:country",
+      "english": "country",
+      "path": "assets/audio/words/y7:country.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:culture",
+      "english": "culture",
+      "path": "assets/audio/words/y7:culture.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:festival",
+      "english": "festival",
+      "path": "assets/audio/words/y7:festival.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:history",
+      "english": "history",
+      "path": "assets/audio/words/y7:history.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:just",
+      "english": "just",
+      "path": "assets/audio/words/y7:just.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:loose",
+      "english": "loose",
+      "path": "assets/audio/words/y7:loose.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:popular",
+      "english": "popular",
+      "path": "assets/audio/words/y7:popular.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:traditional",
+      "english": "traditional",
+      "path": "assets/audio/words/y7:traditional.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:type",
+      "english": "type",
+      "path": "assets/audio/words/y7:type.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wedding",
+      "english": "wedding",
+      "path": "assets/audio/words/y7:wedding.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:agree",
+      "english": "agree",
+      "path": "assets/audio/words/y7:agree.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be made of",
+      "english": "be made of",
+      "path": "assets/audio/words/y7:be made of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cotton",
+      "english": "cotton",
+      "path": "assets/audio/words/y7:cotton.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:feature",
+      "english": "feature",
+      "path": "assets/audio/words/y7:feature.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:feel",
+      "english": "feel",
+      "path": "assets/audio/words/y7:feel.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:leather",
+      "english": "leather",
+      "path": "assets/audio/words/y7:leather.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:material",
+      "english": "material",
+      "path": "assets/audio/words/y7:material.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:silk",
+      "english": "silk",
+      "path": "assets/audio/words/y7:silk.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:smooth",
+      "english": "smooth",
+      "path": "assets/audio/words/y7:smooth.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:soft",
+      "english": "soft",
+      "path": "assets/audio/words/y7:soft.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:size",
+      "english": "size",
+      "path": "assets/audio/words/y7:size.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wise",
+      "english": "wise",
+      "path": "assets/audio/words/y7:wise.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:a set of",
+      "english": "a set of",
+      "path": "assets/audio/words/y7:a set of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:another",
+      "english": "another",
+      "path": "assets/audio/words/y7:another.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:baseball",
+      "english": "baseball",
+      "path": "assets/audio/words/y7:baseball.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:colourful",
+      "english": "colourful",
+      "path": "assets/audio/words/y7:colourful.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dollar",
+      "english": "dollar",
+      "path": "assets/audio/words/y7:dollar.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:euro",
+      "english": "euro",
+      "path": "assets/audio/words/y7:euro.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:inside",
+      "english": "inside",
+      "path": "assets/audio/words/y7:inside.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:key",
+      "english": "key",
+      "path": "assets/audio/words/y7:key.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:player",
+      "english": "player",
+      "path": "assets/audio/words/y7:player.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pound",
+      "english": "pound",
+      "path": "assets/audio/words/y7:pound.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:protect",
+      "english": "protect",
+      "path": "assets/audio/words/y7:protect.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ring",
+      "english": "ring",
+      "path": "assets/audio/words/y7:ring.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:rouble",
+      "english": "rouble",
+      "path": "assets/audio/words/y7:rouble.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:russian",
+      "english": "Russian",
+      "path": "assets/audio/words/y7:russian.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:set",
+      "english": "set",
+      "path": "assets/audio/words/y7:set.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:surprise",
+      "english": "surprise",
+      "path": "assets/audio/words/y7:surprise.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:yen",
+      "english": "yen",
+      "path": "assets/audio/words/y7:yen.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:yuan",
+      "english": "yuan",
+      "path": "assets/audio/words/y7:yuan.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:account",
+      "english": "account",
+      "path": "assets/audio/words/y7:account.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bank",
+      "english": "bank",
+      "path": "assets/audio/words/y7:bank.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:budget",
+      "english": "budget",
+      "path": "assets/audio/words/y7:budget.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cost",
+      "english": "cost",
+      "path": "assets/audio/words/y7:cost.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cover",
+      "english": "cover",
+      "path": "assets/audio/words/y7:cover.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:daily",
+      "english": "daily",
+      "path": "assets/audio/words/y7:daily.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:education",
+      "english": "education",
+      "path": "assets/audio/words/y7:education.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:expensive",
+      "english": "expensive",
+      "path": "assets/audio/words/y7:expensive.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:flat",
+      "english": "flat",
+      "path": "assets/audio/words/y7:flat.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:across",
+      "english": "across",
+      "path": "assets/audio/words/y7:across.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mall",
+      "english": "mall",
+      "path": "assets/audio/words/y7:mall.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:manage",
+      "english": "manage",
+      "path": "assets/audio/words/y7:manage.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pay",
+      "english": "pay",
+      "path": "assets/audio/words/y7:pay.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pay for",
+      "english": "pay for",
+      "path": "assets/audio/words/y7:pay for.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:per cent",
+      "english": "per cent",
+      "path": "assets/audio/words/y7:per cent.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:rainy",
+      "english": "rainy",
+      "path": "assets/audio/words/y7:rainy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:save",
+      "english": "save",
+      "path": "assets/audio/words/y7:save.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:matter",
+      "english": "matter",
+      "path": "assets/audio/words/y7:matter.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:notebook",
+      "english": "notebook",
+      "path": "assets/audio/words/y7:notebook.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pocket",
+      "english": "pocket",
+      "path": "assets/audio/words/y7:pocket.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pocket money",
+      "english": "pocket money",
+      "path": "assets/audio/words/y7:pocket money.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:as",
+      "english": "as",
+      "path": "assets/audio/words/y7:as.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:away",
+      "english": "away",
+      "path": "assets/audio/words/y7:away.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bookshop",
+      "english": "bookshop",
+      "path": "assets/audio/words/y7:bookshop.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:eraser",
+      "english": "eraser",
+      "path": "assets/audio/words/y7:eraser.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:present",
+      "english": "present",
+      "path": "assets/audio/words/y7:present.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:strawberry",
+      "english": "strawberry",
+      "path": "assets/audio/words/y7:strawberry.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:coin",
+      "english": "coin",
+      "path": "assets/audio/words/y7:coin.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:deal",
+      "english": "deal",
+      "path": "assets/audio/words/y7:deal.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:online",
+      "english": "online",
+      "path": "assets/audio/words/y7:online.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:shell",
+      "english": "shell",
+      "path": "assets/audio/words/y7:shell.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:grandparent",
+      "english": "grandparent",
+      "path": "assets/audio/words/y7:grandparent.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lucky",
+      "english": "lucky",
+      "path": "assets/audio/words/y7:lucky.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lucky money",
+      "english": "lucky money",
+      "path": "assets/audio/words/y7:lucky money.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:red packet",
+      "english": "red packet",
+      "path": "assets/audio/words/y7:red packet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:relative",
+      "english": "relative",
+      "path": "assets/audio/words/y7:relative.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:send",
+      "english": "send",
+      "path": "assets/audio/words/y7:send.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:survey",
+      "english": "survey",
+      "path": "assets/audio/words/y7:survey.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:beginning",
+      "english": "beginning",
+      "path": "assets/audio/words/y7:beginning.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:habit",
+      "english": "habit",
+      "path": "assets/audio/words/y7:habit.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:in need",
+      "english": "in need",
+      "path": "assets/audio/words/y7:in need.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:celebrate",
+      "english": "celebrate",
+      "path": "assets/audio/words/y7:celebrate.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:christmas",
+      "english": "Christmas",
+      "path": "assets/audio/words/y7:christmas.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dish",
+      "english": "dish",
+      "path": "assets/audio/words/y7:dish.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dragon",
+      "english": "dragon",
+      "path": "assets/audio/words/y7:dragon.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dragon boat",
+      "english": "dragon boat",
+      "path": "assets/audio/words/y7:dragon boat.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dumpling",
+      "english": "dumpling",
+      "path": "assets/audio/words/y7:dumpling.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:haggis",
+      "english": "haggis",
+      "path": "assets/audio/words/y7:haggis.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:poem",
+      "english": "poem",
+      "path": "assets/audio/words/y7:poem.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:poet",
+      "english": "poet",
+      "path": "assets/audio/words/y7:poet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:race",
+      "english": "race",
+      "path": "assets/audio/words/y7:race.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:remember",
+      "english": "remember",
+      "path": "assets/audio/words/y7:remember.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:rice dumpling",
+      "english": "rice dumpling",
+      "path": "assets/audio/words/y7:rice dumpling.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:scottish",
+      "english": "Scottish",
+      "path": "assets/audio/words/y7:scottish.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ahead",
+      "english": "ahead",
+      "path": "assets/audio/words/y7:ahead.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:block",
+      "english": "block",
+      "path": "assets/audio/words/y7:block.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:carry",
+      "english": "carry",
+      "path": "assets/audio/words/y7:carry.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:doorstep",
+      "english": "doorstep",
+      "path": "assets/audio/words/y7:doorstep.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:gentleman",
+      "english": "gentleman",
+      "path": "assets/audio/words/y7:gentleman.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:greek",
+      "english": "Greek",
+      "path": "assets/audio/words/y7:greek.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hang",
+      "english": "hang",
+      "path": "assets/audio/words/y7:hang.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:in the hope of",
+      "english": "in the hope of",
+      "path": "assets/audio/words/y7:in the hope of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:into",
+      "english": "into",
+      "path": "assets/audio/words/y7:into.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lady",
+      "english": "lady",
+      "path": "assets/audio/words/y7:lady.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:midnight",
+      "english": "midnight",
+      "path": "assets/audio/words/y7:midnight.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:onion",
+      "english": "onion",
+      "path": "assets/audio/words/y7:onion.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:spread",
+      "english": "spread",
+      "path": "assets/audio/words/y7:spread.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:strike",
+      "english": "strike",
+      "path": "assets/audio/words/y7:strike.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:suitcase",
+      "english": "suitcase",
+      "path": "assets/audio/words/y7:suitcase.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:symbol",
+      "english": "symbol",
+      "path": "assets/audio/words/y7:symbol.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tradition",
+      "english": "tradition",
+      "path": "assets/audio/words/y7:tradition.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:traveller",
+      "english": "traveller",
+      "path": "assets/audio/words/y7:traveller.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wherever",
+      "english": "wherever",
+      "path": "assets/audio/words/y7:wherever.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lively",
+      "english": "lively",
+      "path": "assets/audio/words/y7:lively.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:violin",
+      "english": "violin",
+      "path": "assets/audio/words/y7:violin.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:at the moment",
+      "english": "at the moment",
+      "path": "assets/audio/words/y7:at the moment.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:moment",
+      "english": "moment",
+      "path": "assets/audio/words/y7:moment.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:spring roll",
+      "english": "spring roll",
+      "path": "assets/audio/words/y7:spring roll.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tonight",
+      "english": "tonight",
+      "path": "assets/audio/words/y7:tonight.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lantern",
+      "english": "lantern",
+      "path": "assets/audio/words/y7:lantern.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:beauty",
+      "english": "beauty",
+      "path": "assets/audio/words/y7:beauty.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:climb",
+      "english": "climb",
+      "path": "assets/audio/words/y7:climb.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:double",
+      "english": "double",
+      "path": "assets/audio/words/y7:double.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:elder",
+      "english": "elder",
+      "path": "assets/audio/words/y7:elder.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:forever",
+      "english": "forever",
+      "path": "assets/audio/words/y7:forever.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mountain",
+      "english": "mountain",
+      "path": "assets/audio/words/y7:mountain.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:natural",
+      "english": "natural",
+      "path": "assets/audio/words/y7:natural.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:respect",
+      "english": "respect",
+      "path": "assets/audio/words/y7:respect.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:decorate",
+      "english": "decorate",
+      "path": "assets/audio/words/y7:decorate.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:put up",
+      "english": "put up",
+      "path": "assets/audio/words/y7:put up.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:spring festival couplets",
+      "english": "Spring Festival couplets",
+      "path": "assets/audio/words/y7:spring festival couplets.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:beforehand",
+      "english": "beforehand",
+      "path": "assets/audio/words/y7:beforehand.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:during",
+      "english": "during",
+      "path": "assets/audio/words/y7:during.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:heart",
+      "english": "heart",
+      "path": "assets/audio/words/y7:heart.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:last",
+      "english": "last",
+      "path": "assets/audio/words/y7:last.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:meaning",
+      "english": "meaning",
+      "path": "assets/audio/words/y7:meaning.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:prepare",
+      "english": "prepare",
+      "path": "assets/audio/words/y7:prepare.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:till",
+      "english": "till",
+      "path": "assets/audio/words/y7:till.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bedroom",
+      "english": "bedroom",
+      "path": "assets/audio/words/y7:bedroom.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cottage",
+      "english": "cottage",
+      "path": "assets/audio/words/y7:cottage.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:farmhouse",
+      "english": "farmhouse",
+      "path": "assets/audio/words/y7:farmhouse.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hundred",
+      "english": "hundred",
+      "path": "assets/audio/words/y7:hundred.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mobile",
+      "english": "mobile",
+      "path": "assets/audio/words/y7:mobile.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mobile home",
+      "english": "mobile home",
+      "path": "assets/audio/words/y7:mobile home.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:own",
+      "english": "own",
+      "path": "assets/audio/words/y7:own.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:relaxing",
+      "english": "relaxing",
+      "path": "assets/audio/words/y7:relaxing.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:study",
+      "english": "study",
+      "path": "assets/audio/words/y7:study.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:town",
+      "english": "town",
+      "path": "assets/audio/words/y7:town.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:town house",
+      "english": "town house",
+      "path": "assets/audio/words/y7:town house.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:west",
+      "english": "west",
+      "path": "assets/audio/words/y7:west.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ahlan",
+      "english": "ahlan",
+      "path": "assets/audio/words/y7:ahlan.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:balcony",
+      "english": "balcony",
+      "path": "assets/audio/words/y7:balcony.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:carpet",
+      "english": "carpet",
+      "path": "assets/audio/words/y7:carpet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:collect",
+      "english": "collect",
+      "path": "assets/audio/words/y7:collect.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hen",
+      "english": "hen",
+      "path": "assets/audio/words/y7:hen.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:living room",
+      "english": "living room",
+      "path": "assets/audio/words/y7:living room.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mile",
+      "english": "mile",
+      "path": "assets/audio/words/y7:mile.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:next to",
+      "english": "next to",
+      "path": "assets/audio/words/y7:next to.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:relax",
+      "english": "relax",
+      "path": "assets/audio/words/y7:relax.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:south",
+      "english": "south",
+      "path": "assets/audio/words/y7:south.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:view",
+      "english": "view",
+      "path": "assets/audio/words/y7:view.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:village",
+      "english": "village",
+      "path": "assets/audio/words/y7:village.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:yard",
+      "english": "yard",
+      "path": "assets/audio/words/y7:yard.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bbq",
+      "english": "BBQ",
+      "path": "assets/audio/words/y7:bbq.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:firework",
+      "english": "firework",
+      "path": "assets/audio/words/y7:firework.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:metre",
+      "english": "metre",
+      "path": "assets/audio/words/y7:metre.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:million",
+      "english": "million",
+      "path": "assets/audio/words/y7:million.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:number",
+      "english": "number",
+      "path": "assets/audio/words/y7:number.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:square",
+      "english": "square",
+      "path": "assets/audio/words/y7:square.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:square metre",
+      "english": "square metre",
+      "path": "assets/audio/words/y7:square metre.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:zero",
+      "english": "zero",
+      "path": "assets/audio/words/y7:zero.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:calendar",
+      "english": "calendar",
+      "path": "assets/audio/words/y7:calendar.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lunar calendar",
+      "english": "lunar calendar",
+      "path": "assets/audio/words/y7:lunar calendar.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bamboo",
+      "english": "bamboo",
+      "path": "assets/audio/words/y7:bamboo.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:build",
+      "english": "build",
+      "path": "assets/audio/words/y7:build.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:dry",
+      "english": "dry",
+      "path": "assets/audio/words/y7:dry.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:east",
+      "english": "east",
+      "path": "assets/audio/words/y7:east.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fishing",
+      "english": "fishing",
+      "path": "assets/audio/words/y7:fishing.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:grassland",
+      "english": "grassland",
+      "path": "assets/audio/words/y7:grassland.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ground floor",
+      "english": "ground floor",
+      "path": "assets/audio/words/y7:ground floor.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hold",
+      "english": "hold",
+      "path": "assets/audio/words/y7:hold.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hold up",
+      "english": "hold up",
+      "path": "assets/audio/words/y7:hold up.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:north",
+      "english": "north",
+      "path": "assets/audio/words/y7:north.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ride",
+      "english": "ride",
+      "path": "assets/audio/words/y7:ride.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:seagrass",
+      "english": "seagrass",
+      "path": "assets/audio/words/y7:seagrass.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:seaside",
+      "english": "seaside",
+      "path": "assets/audio/words/y7:seaside.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:south-west",
+      "english": "south-west",
+      "path": "assets/audio/words/y7:south-west.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:stone",
+      "english": "stone",
+      "path": "assets/audio/words/y7:stone.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tent",
+      "english": "tent",
+      "path": "assets/audio/words/y7:tent.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wind",
+      "english": "wind",
+      "path": "assets/audio/words/y7:wind.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wood",
+      "english": "wood",
+      "path": "assets/audio/words/y7:wood.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bathroom",
+      "english": "bathroom",
+      "path": "assets/audio/words/y7:bathroom.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:centre",
+      "english": "centre",
+      "path": "assets/audio/words/y7:centre.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sky",
+      "english": "sky",
+      "path": "assets/audio/words/y7:sky.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:smell",
+      "english": "smell",
+      "path": "assets/audio/words/y7:smell.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:neighbourhood",
+      "english": "neighbourhood",
+      "path": "assets/audio/words/y7:neighbourhood.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:community",
+      "english": "community",
+      "path": "assets/audio/words/y7:community.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:from time to time",
+      "english": "from time to time",
+      "path": "assets/audio/words/y7:from time to time.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:law",
+      "english": "law",
+      "path": "assets/audio/words/y7:law.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lawyer",
+      "english": "lawyer",
+      "path": "assets/audio/words/y7:lawyer.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:neighbour",
+      "english": "neighbour",
+      "path": "assets/audio/words/y7:neighbour.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:officer",
+      "english": "officer",
+      "path": "assets/audio/words/y7:officer.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:police officer",
+      "english": "police officer",
+      "path": "assets/audio/words/y7:police officer.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:police station",
+      "english": "police station",
+      "path": "assets/audio/words/y7:police station.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:restaurant",
+      "english": "restaurant",
+      "path": "assets/audio/words/y7:restaurant.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:station",
+      "english": "station",
+      "path": "assets/audio/words/y7:station.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:anyone",
+      "english": "anyone",
+      "path": "assets/audio/words/y7:anyone.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be willing to do sth",
+      "english": "be willing to do sth",
+      "path": "assets/audio/words/y7:be willing to do sth.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:broken",
+      "english": "broken",
+      "path": "assets/audio/words/y7:broken.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:check",
+      "english": "check",
+      "path": "assets/audio/words/y7:check.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:college",
+      "english": "college",
+      "path": "assets/audio/words/y7:college.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:engineer",
+      "english": "engineer",
+      "path": "assets/audio/words/y7:engineer.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:laptop",
+      "english": "laptop",
+      "path": "assets/audio/words/y7:laptop.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:repair",
+      "english": "repair",
+      "path": "assets/audio/words/y7:repair.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:someone",
+      "english": "someone",
+      "path": "assets/audio/words/y7:someone.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:such",
+      "english": "such",
+      "path": "assets/audio/words/y7:such.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tidy",
+      "english": "tidy",
+      "path": "assets/audio/words/y7:tidy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:volunteer",
+      "english": "volunteer",
+      "path": "assets/audio/words/y7:volunteer.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:willing",
+      "english": "willing",
+      "path": "assets/audio/words/y7:willing.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:any time",
+      "english": "any time",
+      "path": "assets/audio/words/y7:any time.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bench",
+      "english": "bench",
+      "path": "assets/audio/words/y7:bench.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:if",
+      "english": "if",
+      "path": "assets/audio/words/y7:if.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pick up",
+      "english": "pick up",
+      "path": "assets/audio/words/y7:pick up.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:rubbish",
+      "english": "rubbish",
+      "path": "assets/audio/words/y7:rubbish.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:anything",
+      "english": "anything",
+      "path": "assets/audio/words/y7:anything.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:exchange",
+      "english": "exchange",
+      "path": "assets/audio/words/y7:exchange.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:exchange student",
+      "english": "exchange student",
+      "path": "assets/audio/words/y7:exchange student.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:in a hurry",
+      "english": "in a hurry",
+      "path": "assets/audio/words/y7:in a hurry.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:invite",
+      "english": "invite",
+      "path": "assets/audio/words/y7:invite.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:able",
+      "english": "able",
+      "path": "assets/audio/words/y7:able.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:below",
+      "english": "below",
+      "path": "assets/audio/words/y7:below.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:deal with",
+      "english": "deal with",
+      "path": "assets/audio/words/y7:deal with.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fever",
+      "english": "fever",
+      "path": "assets/audio/words/y7:fever.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fridge",
+      "english": "fridge",
+      "path": "assets/audio/words/y7:fridge.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:information",
+      "english": "information",
+      "path": "assets/audio/words/y7:information.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:machine",
+      "english": "machine",
+      "path": "assets/audio/words/y7:machine.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:notice",
+      "english": "notice",
+      "path": "assets/audio/words/y7:notice.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sore",
+      "english": "sore",
+      "path": "assets/audio/words/y7:sore.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:throat",
+      "english": "throat",
+      "path": "assets/audio/words/y7:throat.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:trouble",
+      "english": "trouble",
+      "path": "assets/audio/words/y7:trouble.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:washing machine",
+      "english": "washing machine",
+      "path": "assets/audio/words/y7:washing machine.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wonder",
+      "english": "wonder",
+      "path": "assets/audio/words/y7:wonder.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:post",
+      "english": "post",
+      "path": "assets/audio/words/y7:post.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:raise",
+      "english": "raise",
+      "path": "assets/audio/words/y7:raise.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:give away",
+      "english": "give away",
+      "path": "assets/audio/words/y7:give away.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:organize",
+      "english": "organize",
+      "path": "assets/audio/words/y7:organize.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:attract",
+      "english": "attract",
+      "path": "assets/audio/words/y7:attract.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:kilometre",
+      "english": "kilometre",
+      "path": "assets/audio/words/y7:kilometre.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:object",
+      "english": "object",
+      "path": "assets/audio/words/y7:object.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:olympic",
+      "english": "Olympic",
+      "path": "assets/audio/words/y7:olympic.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:past",
+      "english": "past",
+      "path": "assets/audio/words/y7:past.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:shall",
+      "english": "shall",
+      "path": "assets/audio/words/y7:shall.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ancient",
+      "english": "ancient",
+      "path": "assets/audio/words/y7:ancient.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be well worth",
+      "english": "be well worth",
+      "path": "assets/audio/words/y7:be well worth.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:capital",
+      "english": "capital",
+      "path": "assets/audio/words/y7:capital.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:courtyard",
+      "english": "courtyard",
+      "path": "assets/audio/words/y7:courtyard.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:emperor",
+      "english": "emperor",
+      "path": "assets/audio/words/y7:emperor.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:flag",
+      "english": "flag",
+      "path": "assets/audio/words/y7:flag.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:local",
+      "english": "local",
+      "path": "assets/audio/words/y7:local.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:national",
+      "english": "national",
+      "path": "assets/audio/words/y7:national.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:opera",
+      "english": "opera",
+      "path": "assets/audio/words/y7:opera.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:palace",
+      "english": "palace",
+      "path": "assets/audio/words/y7:palace.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:raising",
+      "english": "raising",
+      "path": "assets/audio/words/y7:raising.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:show sb around",
+      "english": "show sb around",
+      "path": "assets/audio/words/y7:show sb around.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:side",
+      "english": "side",
+      "path": "assets/audio/words/y7:side.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:taste",
+      "english": "taste",
+      "path": "assets/audio/words/y7:taste.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:theatre",
+      "english": "theatre",
+      "path": "assets/audio/words/y7:theatre.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:treasure",
+      "english": "treasure",
+      "path": "assets/audio/words/y7:treasure.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:visitor",
+      "english": "visitor",
+      "path": "assets/audio/words/y7:visitor.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:worth",
+      "english": "worth",
+      "path": "assets/audio/words/y7:worth.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:form",
+      "english": "form",
+      "path": "assets/audio/words/y7:form.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:interest",
+      "english": "interest",
+      "path": "assets/audio/words/y7:interest.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:place of interest",
+      "english": "place of interest",
+      "path": "assets/audio/words/y7:place of interest.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:date from",
+      "english": "date from",
+      "path": "assets/audio/words/y7:date from.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:stadium",
+      "english": "stadium",
+      "path": "assets/audio/words/y7:stadium.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:above",
+      "english": "above",
+      "path": "assets/audio/words/y7:above.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cage",
+      "english": "cage",
+      "path": "assets/audio/words/y7:cage.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:leaf",
+      "english": "leaf",
+      "path": "assets/audio/words/y7:leaf.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lie",
+      "english": "lie",
+      "path": "assets/audio/words/y7:lie.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:roof",
+      "english": "roof",
+      "path": "assets/audio/words/y7:roof.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sandwich",
+      "english": "sandwich",
+      "path": "assets/audio/words/y7:sandwich.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:shopkeeper",
+      "english": "shopkeeper",
+      "path": "assets/audio/words/y7:shopkeeper.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:smile",
+      "english": "smile",
+      "path": "assets/audio/words/y7:smile.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wave",
+      "english": "wave",
+      "path": "assets/audio/words/y7:wave.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:golden",
+      "english": "golden",
+      "path": "assets/audio/words/y7:golden.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:high",
+      "english": "high",
+      "path": "assets/audio/words/y7:high.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:row",
+      "english": "row",
+      "path": "assets/audio/words/y7:row.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:shape",
+      "english": "shape",
+      "path": "assets/audio/words/y7:shape.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:along",
+      "english": "along",
+      "path": "assets/audio/words/y7:along.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fantastic",
+      "english": "fantastic",
+      "path": "assets/audio/words/y7:fantastic.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fish and chips",
+      "english": "fish and chips",
+      "path": "assets/audio/words/y7:fish and chips.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:recommend",
+      "english": "recommend",
+      "path": "assets/audio/words/y7:recommend.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sunset",
+      "english": "sunset",
+      "path": "assets/audio/words/y7:sunset.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tower",
+      "english": "tower",
+      "path": "assets/audio/words/y7:tower.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:british",
+      "english": "British",
+      "path": "assets/audio/words/y7:british.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:end",
+      "english": "end",
+      "path": "assets/audio/words/y7:end.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:everything",
+      "english": "everything",
+      "path": "assets/audio/words/y7:everything.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:seem",
+      "english": "seem",
+      "path": "assets/audio/words/y7:seem.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tool",
+      "english": "tool",
+      "path": "assets/audio/words/y7:tool.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:folk",
+      "english": "folk",
+      "path": "assets/audio/words/y7:folk.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:carve",
+      "english": "carve",
+      "path": "assets/audio/words/y7:carve.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:china",
+      "english": "china",
+      "path": "assets/audio/words/y7:china.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:clay",
+      "english": "clay",
+      "path": "assets/audio/words/y7:clay.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:craft",
+      "english": "craft",
+      "path": "assets/audio/words/y7:craft.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:even",
+      "english": "even",
+      "path": "assets/audio/words/y7:even.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:scene",
+      "english": "scene",
+      "path": "assets/audio/words/y7:scene.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:teapot",
+      "english": "teapot",
+      "path": "assets/audio/words/y7:teapot.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:woodcarving",
+      "english": "woodcarving",
+      "path": "assets/audio/words/y7:woodcarving.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:add",
+      "english": "add",
+      "path": "assets/audio/words/y7:add.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:alive",
+      "english": "alive",
+      "path": "assets/audio/words/y7:alive.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:couple",
+      "english": "couple",
+      "path": "assets/audio/words/y7:couple.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:express",
+      "english": "express",
+      "path": "assets/audio/words/y7:express.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hand",
+      "english": "hand",
+      "path": "assets/audio/words/y7:hand.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:happiness",
+      "english": "happiness",
+      "path": "assets/audio/words/y7:happiness.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:knife",
+      "english": "knife",
+      "path": "assets/audio/words/y7:knife.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:landscape",
+      "english": "landscape",
+      "path": "assets/audio/words/y7:landscape.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mean",
+      "english": "mean",
+      "path": "assets/audio/words/y7:mean.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:paper-cut",
+      "english": "paper-cut",
+      "path": "assets/audio/words/y7:paper-cut.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:practice",
+      "english": "practice",
+      "path": "assets/audio/words/y7:practice.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:quickly",
+      "english": "quickly",
+      "path": "assets/audio/words/y7:quickly.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:scissors",
+      "english": "scissors",
+      "path": "assets/audio/words/y7:scissors.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:warmth",
+      "english": "warmth",
+      "path": "assets/audio/words/y7:warmth.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:still",
+      "english": "still",
+      "path": "assets/audio/words/y7:still.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:chinese knot",
+      "english": "Chinese knot",
+      "path": "assets/audio/words/y7:chinese knot.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hers",
+      "english": "hers",
+      "path": "assets/audio/words/y7:hers.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:his",
+      "english": "his",
+      "path": "assets/audio/words/y7:his.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mine",
+      "english": "mine",
+      "path": "assets/audio/words/y7:mine.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ours",
+      "english": "ours",
+      "path": "assets/audio/words/y7:ours.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:postcard",
+      "english": "postcard",
+      "path": "assets/audio/words/y7:postcard.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:theirs",
+      "english": "theirs",
+      "path": "assets/audio/words/y7:theirs.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:yours",
+      "english": "yours",
+      "path": "assets/audio/words/y7:yours.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:figure",
+      "english": "figure",
+      "path": "assets/audio/words/y7:figure.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mould",
+      "english": "mould",
+      "path": "assets/audio/words/y7:mould.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:outdoor",
+      "english": "outdoor",
+      "path": "assets/audio/words/y7:outdoor.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:simple",
+      "english": "simple",
+      "path": "assets/audio/words/y7:simple.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:basic",
+      "english": "basic",
+      "path": "assets/audio/words/y7:basic.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:craftsperson",
+      "english": "craftsperson",
+      "path": "assets/audio/words/y7:craftsperson.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:creative",
+      "english": "creative",
+      "path": "assets/audio/words/y7:creative.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cultural",
+      "english": "cultural",
+      "path": "assets/audio/words/y7:cultural.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:everyday",
+      "english": "everyday",
+      "path": "assets/audio/words/y7:everyday.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:handicraft",
+      "english": "handicraft",
+      "path": "assets/audio/words/y7:handicraft.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ordinary",
+      "english": "ordinary",
+      "path": "assets/audio/words/y7:ordinary.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:spirit",
+      "english": "spirit",
+      "path": "assets/audio/words/y7:spirit.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:value",
+      "english": "value",
+      "path": "assets/audio/words/y7:value.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:among",
+      "english": "among",
+      "path": "assets/audio/words/y7:among.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:inkstick",
+      "english": "inkstick",
+      "path": "assets/audio/words/y7:inkstick.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:itself",
+      "english": "itself",
+      "path": "assets/audio/words/y7:itself.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:largely",
+      "english": "largely",
+      "path": "assets/audio/words/y7:largely.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:main",
+      "english": "main",
+      "path": "assets/audio/words/y7:main.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:painter",
+      "english": "painter",
+      "path": "assets/audio/words/y7:painter.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pine",
+      "english": "pine",
+      "path": "assets/audio/words/y7:pine.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:quality",
+      "english": "quality",
+      "path": "assets/audio/words/y7:quality.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ant",
+      "english": "ant",
+      "path": "assets/audio/words/y7:ant.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:awake",
+      "english": "awake",
+      "path": "assets/audio/words/y7:awake.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bat",
+      "english": "bat",
+      "path": "assets/audio/words/y7:bat.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:butterfly",
+      "english": "butterfly",
+      "path": "assets/audio/words/y7:butterfly.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:gram",
+      "english": "gram",
+      "path": "assets/audio/words/y7:gram.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hole",
+      "english": "hole",
+      "path": "assets/audio/words/y7:hole.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:honey",
+      "english": "honey",
+      "path": "assets/audio/words/y7:honey.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:insect",
+      "english": "insect",
+      "path": "assets/audio/words/y7:insect.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lift",
+      "english": "lift",
+      "path": "assets/audio/words/y7:lift.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:snail",
+      "english": "snail",
+      "path": "assets/audio/words/y7:snail.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:times",
+      "english": "times",
+      "path": "assets/audio/words/y7:times.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:up to",
+      "english": "up to",
+      "path": "assets/audio/words/y7:up to.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:weight",
+      "english": "weight",
+      "path": "assets/audio/words/y7:weight.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wing",
+      "english": "wing",
+      "path": "assets/audio/words/y7:wing.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:worker",
+      "english": "worker",
+      "path": "assets/audio/words/y7:worker.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bite",
+      "english": "bite",
+      "path": "assets/audio/words/y7:bite.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fight",
+      "english": "fight",
+      "path": "assets/audio/words/y7:fight.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:forget",
+      "english": "forget",
+      "path": "assets/audio/words/y7:forget.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fur",
+      "english": "fur",
+      "path": "assets/audio/words/y7:fur.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lonely",
+      "english": "lonely",
+      "path": "assets/audio/words/y7:lonely.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:look after",
+      "english": "look after",
+      "path": "assets/audio/words/y7:look after.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:purr",
+      "english": "purr",
+      "path": "assets/audio/words/y7:purr.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:stick",
+      "english": "stick",
+      "path": "assets/audio/words/y7:stick.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:trick",
+      "english": "trick",
+      "path": "assets/audio/words/y7:trick.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:alone",
+      "english": "alone",
+      "path": "assets/audio/words/y7:alone.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:parrot",
+      "english": "parrot",
+      "path": "assets/audio/words/y7:parrot.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:corner",
+      "english": "corner",
+      "path": "assets/audio/words/y7:corner.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:afraid",
+      "english": "afraid",
+      "path": "assets/audio/words/y7:afraid.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:goldfish",
+      "english": "goldfish",
+      "path": "assets/audio/words/y7:goldfish.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:touch",
+      "english": "touch",
+      "path": "assets/audio/words/y7:touch.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:allow",
+      "english": "allow",
+      "path": "assets/audio/words/y7:allow.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:bone",
+      "english": "bone",
+      "path": "assets/audio/words/y7:bone.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:echo",
+      "english": "echo",
+      "path": "assets/audio/words/y7:echo.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:giraffe",
+      "english": "giraffe",
+      "path": "assets/audio/words/y7:giraffe.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:human",
+      "english": "human",
+      "path": "assets/audio/words/y7:human.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:neck",
+      "english": "neck",
+      "path": "assets/audio/words/y7:neck.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:radar",
+      "english": "radar",
+      "path": "assets/audio/words/y7:radar.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:safely",
+      "english": "safely",
+      "path": "assets/audio/words/y7:safely.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:snake",
+      "english": "snake",
+      "path": "assets/audio/words/y7:snake.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:tip",
+      "english": "tip",
+      "path": "assets/audio/words/y7:tip.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:care for",
+      "english": "care for",
+      "path": "assets/audio/words/y7:care for.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cheer",
+      "english": "cheer",
+      "path": "assets/audio/words/y7:cheer.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cheer (sb) up",
+      "english": "cheer (sb) up",
+      "path": "assets/audio/words/y7:cheer (sb) up.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:correct",
+      "english": "correct",
+      "path": "assets/audio/words/y7:correct.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:guinea pig",
+      "english": "guinea pig",
+      "path": "assets/audio/words/y7:guinea pig.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hard-working",
+      "english": "hard-working",
+      "path": "assets/audio/words/y7:hard-working.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:relationship",
+      "english": "relationship",
+      "path": "assets/audio/words/y7:relationship.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:round",
+      "english": "round",
+      "path": "assets/audio/words/y7:round.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:useful",
+      "english": "useful",
+      "path": "assets/audio/words/y7:useful.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:down",
+      "english": "down",
+      "path": "assets/audio/words/y7:down.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:loud",
+      "english": "loud",
+      "path": "assets/audio/words/y7:loud.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:name",
+      "english": "name",
+      "path": "assets/audio/words/y7:name.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:noise",
+      "english": "noise",
+      "path": "assets/audio/words/y7:noise.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:desert",
+      "english": "desert",
+      "path": "assets/audio/words/y7:desert.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:forest",
+      "english": "forest",
+      "path": "assets/audio/words/y7:forest.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ground",
+      "english": "ground",
+      "path": "assets/audio/words/y7:ground.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:land",
+      "english": "land",
+      "path": "assets/audio/words/y7:land.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ocean",
+      "english": "ocean",
+      "path": "assets/audio/words/y7:ocean.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:plain",
+      "english": "plain",
+      "path": "assets/audio/words/y7:plain.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:rise",
+      "english": "rise",
+      "path": "assets/audio/words/y7:rise.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:rock",
+      "english": "rock",
+      "path": "assets/audio/words/y7:rock.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:surface",
+      "english": "surface",
+      "path": "assets/audio/words/y7:surface.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:a few",
+      "english": "a few",
+      "path": "assets/audio/words/y7:a few.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:breathe",
+      "english": "breathe",
+      "path": "assets/audio/words/y7:breathe.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:conditions",
+      "english": "conditions",
+      "path": "assets/audio/words/y7:conditions.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:destroy",
+      "english": "destroy",
+      "path": "assets/audio/words/y7:destroy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:farming",
+      "english": "farming",
+      "path": "assets/audio/words/y7:farming.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:flood",
+      "english": "flood",
+      "path": "assets/audio/words/y7:flood.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fresh",
+      "english": "fresh",
+      "path": "assets/audio/words/y7:fresh.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:huge",
+      "english": "huge",
+      "path": "assets/audio/words/y7:huge.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mostly",
+      "english": "mostly",
+      "path": "assets/audio/words/y7:mostly.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:nobody",
+      "english": "nobody",
+      "path": "assets/audio/words/y7:nobody.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:nothing",
+      "english": "nothing",
+      "path": "assets/audio/words/y7:nothing.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:oxygen",
+      "english": "oxygen",
+      "path": "assets/audio/words/y7:oxygen.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:planet",
+      "english": "planet",
+      "path": "assets/audio/words/y7:planet.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:powerful",
+      "english": "powerful",
+      "path": "assets/audio/words/y7:powerful.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:produce",
+      "english": "produce",
+      "path": "assets/audio/words/y7:produce.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sand",
+      "english": "sand",
+      "path": "assets/audio/words/y7:sand.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:survive",
+      "english": "survive",
+      "path": "assets/audio/words/y7:survive.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:arctic char",
+      "english": "Arctic char",
+      "path": "assets/audio/words/y7:arctic char.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:northern",
+      "english": "northern",
+      "path": "assets/audio/words/y7:northern.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:camp",
+      "english": "camp",
+      "path": "assets/audio/words/y7:camp.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:campfire",
+      "english": "campfire",
+      "path": "assets/audio/words/y7:campfire.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:camping",
+      "english": "camping",
+      "path": "assets/audio/words/y7:camping.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:corn",
+      "english": "corn",
+      "path": "assets/audio/words/y7:corn.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:landform",
+      "english": "landform",
+      "path": "assets/audio/words/y7:landform.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:north-west",
+      "english": "north-west",
+      "path": "assets/audio/words/y7:north-west.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:power",
+      "english": "power",
+      "path": "assets/audio/words/y7:power.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:rainforest",
+      "english": "rainforest",
+      "path": "assets/audio/words/y7:rainforest.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sandstone",
+      "english": "sandstone",
+      "path": "assets/audio/words/y7:sandstone.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:strange",
+      "english": "strange",
+      "path": "assets/audio/words/y7:strange.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:treat",
+      "english": "treat",
+      "path": "assets/audio/words/y7:treat.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:unusual",
+      "english": "unusual",
+      "path": "assets/audio/words/y7:unusual.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:waterfall",
+      "english": "waterfall",
+      "path": "assets/audio/words/y7:waterfall.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cloud",
+      "english": "cloud",
+      "path": "assets/audio/words/y7:cloud.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sunrise",
+      "english": "sunrise",
+      "path": "assets/audio/words/y7:sunrise.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cable car",
+      "english": "cable car",
+      "path": "assets/audio/words/y7:cable car.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:overnight",
+      "english": "overnight",
+      "path": "assets/audio/words/y7:overnight.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:path",
+      "english": "path",
+      "path": "assets/audio/words/y7:path.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:several",
+      "english": "several",
+      "path": "assets/audio/words/y7:several.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:step",
+      "english": "step",
+      "path": "assets/audio/words/y7:step.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:wonderland",
+      "english": "wonderland",
+      "path": "assets/audio/words/y7:wonderland.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:balance",
+      "english": "balance",
+      "path": "assets/audio/words/y7:balance.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:break",
+      "english": "break",
+      "path": "assets/audio/words/y7:break.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cycling",
+      "english": "cycling",
+      "path": "assets/audio/words/y7:cycling.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:horse riding",
+      "english": "horse riding",
+      "path": "assets/audio/words/y7:horse riding.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:might",
+      "english": "might",
+      "path": "assets/audio/words/y7:might.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:on one's own",
+      "english": "on one's own",
+      "path": "assets/audio/words/y7:on one's own.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:skating",
+      "english": "skating",
+      "path": "assets/audio/words/y7:skating.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:skiing",
+      "english": "skiing",
+      "path": "assets/audio/words/y7:skiing.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:take a break",
+      "english": "take a break",
+      "path": "assets/audio/words/y7:take a break.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:would",
+      "english": "would",
+      "path": "assets/audio/words/y7:would.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:app",
+      "english": "app",
+      "path": "assets/audio/words/y7:app.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:arrive",
+      "english": "arrive",
+      "path": "assets/audio/words/y7:arrive.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be proud of",
+      "english": "be proud of",
+      "path": "assets/audio/words/y7:be proud of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:countryside",
+      "english": "countryside",
+      "path": "assets/audio/words/y7:countryside.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:cycle",
+      "english": "cycle",
+      "path": "assets/audio/words/y7:cycle.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:detail",
+      "english": "detail",
+      "path": "assets/audio/words/y7:detail.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:enjoyable",
+      "english": "enjoyable",
+      "path": "assets/audio/words/y7:enjoyable.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:experience",
+      "english": "experience",
+      "path": "assets/audio/words/y7:experience.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:find out",
+      "english": "find out",
+      "path": "assets/audio/words/y7:find out.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:follow",
+      "english": "follow",
+      "path": "assets/audio/words/y7:follow.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lost",
+      "english": "lost",
+      "path": "assets/audio/words/y7:lost.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:luckily",
+      "english": "luckily",
+      "path": "assets/audio/words/y7:luckily.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:none",
+      "english": "none",
+      "path": "assets/audio/words/y7:none.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:proud",
+      "english": "proud",
+      "path": "assets/audio/words/y7:proud.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:set off",
+      "english": "set off",
+      "path": "assets/audio/words/y7:set off.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:worried",
+      "english": "worried",
+      "path": "assets/audio/words/y7:worried.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hiking",
+      "english": "hiking",
+      "path": "assets/audio/words/y7:hiking.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:later",
+      "english": "later",
+      "path": "assets/audio/words/y7:later.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:noon",
+      "english": "noon",
+      "path": "assets/audio/words/y7:noon.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:at first",
+      "english": "at first",
+      "path": "assets/audio/words/y7:at first.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:little by little",
+      "english": "little by little",
+      "path": "assets/audio/words/y7:little by little.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:skate",
+      "english": "skate",
+      "path": "assets/audio/words/y7:skate.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:because of",
+      "english": "because of",
+      "path": "assets/audio/words/y7:because of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:campsite",
+      "english": "campsite",
+      "path": "assets/audio/words/y7:campsite.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:childhood",
+      "english": "childhood",
+      "path": "assets/audio/words/y7:childhood.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:picnic",
+      "english": "picnic",
+      "path": "assets/audio/words/y7:picnic.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:relaxed",
+      "english": "relaxed",
+      "path": "assets/audio/words/y7:relaxed.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:while",
+      "english": "while",
+      "path": "assets/audio/words/y7:while.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:asleep",
+      "english": "asleep",
+      "path": "assets/audio/words/y7:asleep.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:camper",
+      "english": "camper",
+      "path": "assets/audio/words/y7:camper.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:chance",
+      "english": "chance",
+      "path": "assets/audio/words/y7:chance.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:ever",
+      "english": "ever",
+      "path": "assets/audio/words/y7:ever.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fall",
+      "english": "fall",
+      "path": "assets/audio/words/y7:fall.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:first-time",
+      "english": "first-time",
+      "path": "assets/audio/words/y7:first-time.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:focus",
+      "english": "focus",
+      "path": "assets/audio/words/y7:focus.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:medicine",
+      "english": "medicine",
+      "path": "assets/audio/words/y7:medicine.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:mind",
+      "english": "mind",
+      "path": "assets/audio/words/y7:mind.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:roll out",
+      "english": "roll out",
+      "path": "assets/audio/words/y7:roll out.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:safety",
+      "english": "safety",
+      "path": "assets/audio/words/y7:safety.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:sleeping bag",
+      "english": "sleeping bag",
+      "path": "assets/audio/words/y7:sleeping bag.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:binoculars",
+      "english": "binoculars",
+      "path": "assets/audio/words/y7:binoculars.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:birdwatching",
+      "english": "birdwatching",
+      "path": "assets/audio/words/y7:birdwatching.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:clearly",
+      "english": "clearly",
+      "path": "assets/audio/words/y7:clearly.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:had better",
+      "english": "had better",
+      "path": "assets/audio/words/y7:had better.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:no problem",
+      "english": "no problem",
+      "path": "assets/audio/words/y7:no problem.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:thirsty",
+      "english": "thirsty",
+      "path": "assets/audio/words/y7:thirsty.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:camera",
+      "english": "camera",
+      "path": "assets/audio/words/y7:camera.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:narrow",
+      "english": "narrow",
+      "path": "assets/audio/words/y7:narrow.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:support",
+      "english": "support",
+      "path": "assets/audio/words/y7:support.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:adventure",
+      "english": "adventure",
+      "path": "assets/audio/words/y7:adventure.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:collection",
+      "english": "collection",
+      "path": "assets/audio/words/y7:collection.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fantasy",
+      "english": "fantasy",
+      "path": "assets/audio/words/y7:fantasy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fisherman",
+      "english": "fisherman",
+      "path": "assets/audio/words/y7:fisherman.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:god",
+      "english": "god",
+      "path": "assets/audio/words/y7:god.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lend",
+      "english": "lend",
+      "path": "assets/audio/words/y7:lend.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:magic",
+      "english": "magic",
+      "path": "assets/audio/words/y7:magic.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:magical",
+      "english": "magical",
+      "path": "assets/audio/words/y7:magical.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:paintbrush",
+      "english": "paintbrush",
+      "path": "assets/audio/words/y7:paintbrush.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:partner",
+      "english": "partner",
+      "path": "assets/audio/words/y7:partner.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:poor",
+      "english": "poor",
+      "path": "assets/audio/words/y7:poor.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:herself",
+      "english": "herself",
+      "path": "assets/audio/words/y7:herself.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:hit",
+      "english": "hit",
+      "path": "assets/audio/words/y7:hit.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lock",
+      "english": "lock",
+      "path": "assets/audio/words/y7:lock.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:locked",
+      "english": "locked",
+      "path": "assets/audio/words/y7:locked.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:low",
+      "english": "low",
+      "path": "assets/audio/words/y7:low.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pass",
+      "english": "pass",
+      "path": "assets/audio/words/y7:pass.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:pass by",
+      "english": "pass by",
+      "path": "assets/audio/words/y7:pass by.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:happen",
+      "english": "happen",
+      "path": "assets/audio/words/y7:happen.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:series",
+      "english": "series",
+      "path": "assets/audio/words/y7:series.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:be born",
+      "english": "be born",
+      "path": "assets/audio/words/y7:be born.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:company",
+      "english": "company",
+      "path": "assets/audio/words/y7:company.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:die",
+      "english": "die",
+      "path": "assets/audio/words/y7:die.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:factory",
+      "english": "factory",
+      "path": "assets/audio/words/y7:factory.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:lose",
+      "english": "lose",
+      "path": "assets/audio/words/y7:lose.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:publish",
+      "english": "publish",
+      "path": "assets/audio/words/y7:publish.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fairy",
+      "english": "fairy",
+      "path": "assets/audio/words/y7:fairy.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:guide",
+      "english": "guide",
+      "path": "assets/audio/words/y7:guide.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:happily",
+      "english": "happily",
+      "path": "assets/audio/words/y7:happily.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:imagined",
+      "english": "imagined",
+      "path": "assets/audio/words/y7:imagined.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:nurse",
+      "english": "nurse",
+      "path": "assets/audio/words/y7:nurse.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:plot",
+      "english": "plot",
+      "path": "assets/audio/words/y7:plot.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:real",
+      "english": "real",
+      "path": "assets/audio/words/y7:real.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fill",
+      "english": "fill",
+      "path": "assets/audio/words/y7:fill.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:finally",
+      "english": "finally",
+      "path": "assets/audio/words/y7:finally.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:give up",
+      "english": "give up",
+      "path": "assets/audio/words/y7:give up.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:goal",
+      "english": "goal",
+      "path": "assets/audio/words/y7:goal.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:in the face of",
+      "english": "in the face of",
+      "path": "assets/audio/words/y7:in the face of.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:peach",
+      "english": "peach",
+      "path": "assets/audio/words/y7:peach.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:task",
+      "english": "task",
+      "path": "assets/audio/words/y7:task.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:walking stick",
+      "english": "walking stick",
+      "path": "assets/audio/words/y7:walking stick.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:decide",
+      "english": "decide",
+      "path": "assets/audio/words/y7:decide.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:enter",
+      "english": "enter",
+      "path": "assets/audio/words/y7:enter.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:fail",
+      "english": "fail",
+      "path": "assets/audio/words/y7:fail.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:note",
+      "english": "note",
+      "path": "assets/audio/words/y7:note.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:reach",
+      "english": "reach",
+      "path": "assets/audio/words/y7:reach.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:suddenly",
+      "english": "suddenly",
+      "path": "assets/audio/words/y7:suddenly.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:too ... to",
+      "english": "too ... to",
+      "path": "assets/audio/words/y7:too ... to.mp3",
+      "present": false
+    },
+    {
+      "id": "y7:towards",
+      "english": "towards",
+      "path": "assets/audio/words/y7:towards.mp3",
       "present": false
     }
   ]

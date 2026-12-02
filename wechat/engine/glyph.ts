@@ -75,8 +75,11 @@ function fontOf(spec: GlyphSpec): string {
 function makeCanvas(width: number, height: number): { getContext?: (kind: string) => GlyphDraw | null; width?: number; height?: number } | null {
   const offscreen = (globalThis as { OffscreenCanvas?: new (w: number, h: number) => { getContext?: (kind: string) => GlyphDraw | null; width: number; height: number } }).OffscreenCanvas;
   if (typeof offscreen === "function") return new offscreen(width, height);
-  const document = (globalThis as { document?: { createElement?: (tag: string) => { getContext?: (kind: string) => GlyphDraw | null; width: number; height: number } } }).document;
-  const canvas = document?.createElement?.("canvas");
+  // 原来：读 (globalThis as …).document。现在：读裸 document（host-prelude 指向 __LEXI_HOST__ 槽位）。
+  // 为什么：appservice 的 globalThis.document 是没有 createElement / createElement('canvas') 返 null 的假对象。
+  if (typeof document === "undefined") return null;
+  const doc = document as unknown as { createElement?: (tag: string) => { getContext?: (kind: string) => GlyphDraw | null; width: number; height: number } };
+  const canvas = doc.createElement?.("canvas");
   if (!canvas) return null;
   canvas.width = width;
   canvas.height = height;
