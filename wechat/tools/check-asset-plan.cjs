@@ -1,6 +1,7 @@
 /**
  * 计划里的 url 必须在 art-index 里且文件存在。base ≤ 30。
  * union 不必等于全部 art-index：没被场景加载的图留在 unmapped，不删除。
+ * 图集文本（.json.png）不进 art-index，按 art-json-index 核对。
  */
 const fs = require("fs");
 const path = require("path");
@@ -9,6 +10,7 @@ const assert = require("assert");
 const root = path.join(__dirname, "..");
 const plan = require(path.join(root, "packages/asset-plan.js"));
 const packed = require(path.join(root, "packages/art-index.js"));
+const packedJson = require(path.join(root, "packages/art-json-index.js"));
 const { expectedDynamicUrls, inventorPortraitLeaks } = require(path.join(__dirname, "dynamic-asset-paths.cjs"));
 
 function duplicates(list) {
@@ -75,14 +77,32 @@ function walk(dir) {
   }
 }
 walk(path.join(root, "packages"));
+// 原来：森林文件一律问 art-index，.json.png 文本包因此被判成没进计划。
+// 现在：.json.png 用文件名还原 url，再到 art-json-index 里查；其它文件仍走 art-index 加 union。
+// 为什么：文本包按设计不进图片表。查到这张表就算已追踪，不必为了变绿删文件或改 unmapped。
+let textPacksChecked = 0;
 for (const rel of forestLeft) {
-  const mapped = Object.entries(packed).some(([url, packedRel]) => packedRel === rel.split(path.sep).join("/") && union.has(url));
-  const jsonMapped = rel.endsWith(".json");
+  const normalized = rel.split(path.sep).join("/");
+  if (normalized.endsWith(".json.png")) {
+    textPacksChecked += 1;
+    const base = path.basename(normalized);
+    const url = base.slice(0, -".png".length).split("__").join("/");
+    const indexed = packedJson[url];
+    const indexedPath = String(indexed || "").split("\\").join("/");
+    if (!indexed || indexedPath !== normalized) {
+      console.log(`forest text pack not in art-json-index ${rel}`);
+      missing += 1;
+    }
+    continue;
+  }
+  const mapped = Object.entries(packed).some(([url, packedRel]) => packedRel === normalized && union.has(url));
+  const jsonMapped = normalized.endsWith(".json");
   if (!mapped && !jsonMapped) {
     console.log(`forest file not in the traced plan ${rel}`);
     missing += 1;
   }
 }
+console.log(`text packs checked ${textPacksChecked} via art-json-index`);
 console.log(`asset plan base ${plan.base.length} union ${union.size} art-index ${Object.keys(packed).length} unmapped ${unmapped.length} forest files ${forestLeft.length}`);
 console.log("source: Node filesystem. Not WeChat DevTools, not a phone.");
 if (missing) process.exit(1);
