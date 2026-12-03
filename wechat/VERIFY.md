@@ -703,3 +703,47 @@ Node 对照（`pages/game/port.js` 的 `paint`，844×390，不是开发者工�
 | 再点攻击 | 期中挑战；good 是什么意思？；第2题 | adj. 好的；n. 朋友；n. 哥哥；弟弟 | question / meaning |
 
 四步都做了：`layoutExam` 按 `kind === "spelling"` 单独画题面、完成键提示和槽位，并带上血条、守护者和头像；`syncSpellField` 只多开考试拼写这一条，用 `wordId` 记 `_spellKey`；`index.wxml` 加了 `confirm-type="done"` 和 `bindconfirm="onSpellConfirm"`；`onSpellConfirm` 派发 submit 之后调用 `this.draw()`。没有改 `ExamBattleScene.ts`，没有把拼写题移出题池。`scene-smoke` 没有加拼写行。
+
+## `wechat/tsconfig.wechat.json` 第二批（P3，2026-12-03）
+
+只清 TS2503、TS2339、TS2554。没有把 `tsc` 接进 `check:wechat`。
+
+清之前是第一批留下的结果：`npx tsc -p wechat/tsconfig.wechat.json --noEmit` 退出码 2，总数 251。分类：
+
+| 错误码 | 条数 |
+|---|---|
+| TS2503 | 153 |
+| TS2339 | 32 |
+| TS2554 | 26 |
+| TS2345 | 11 |
+| TS2353 | 9 |
+| TS2550 | 9 |
+| TS2322 | 4 |
+| TS7006 | 3 |
+| TS2531 | 2 |
+| TS18046 | 1 |
+| TS18048 | 1 |
+
+清之后同一条命令退出码仍是 2，总数 33。目标三个错误码都是 0。分类：
+
+| 错误码 | 条数 |
+|---|---|
+| TS2345 | 10 |
+| TS2550 | 9 |
+| TS2532 | 7 |
+| TS7006 | 3 |
+| TS2322 | 3 |
+| TS18048 | 1 |
+| TS2503 | 0 |
+| TS2339 | 0 |
+| TS2554 | 0 |
+
+做法：
+
+- TS2503 全是「找不到命名空间 Phaser」。`wechat/types/phaser-wechat.d.ts` 用 `export = Phaser` 补上命名空间。`tsconfig` 的 `paths` 只在类型检查时改指这份声明，并打开 `allowSyntheticDefaultImports`。打包别名仍是 `wechat/engine/phaser-shim.ts`，`game.cjs.js` 里的 Phaser 对象没有被这份声明改写。
+- TS2339：`wechat/types/import-meta.d.ts` 补 `import.meta.env` 的 DEV、PROD、VITE_E2E。`PhoneFill` 补可选 `node`，`PadScene` 补可选 `scene`，画布类型补可选 `getBoundingClientRect`。`GameText` 增加 `displayWidth`（返回已经量好的 `width`）。场景管理器的类型补上 `launch` / `pause` / `isActive` / `isPaused`，并在实现里加上 `isPaused: () => false`。这个宿主同时只有一个场景，没有暂停栈。
+- TS2554：`add.rectangle` 的类型多收一个可选 alpha，实现本来就不读第 6 个参数。`add.container` 的类型补上已经实现的子节点参数。`scene.stop` 的类型允许多余的 key。`destroy` 和 `setInteractive` 的类型收下 Phaser 多传的参数，函数体仍按原来的矩形命中和摘除方式做。`make.graphics` 的类型多收一个 `addToScene`，实现本来就不把这支画笔放进场景列表。
+
+运行时因此多出来的只有两处：`isPaused` 恒为 false，以及 `displayWidth` 读 `width`。其余是类型。`wechat/lib/game.cjs.js` 只因这两处重打。没有改 `port.js` 的闸门，也没有改 `read-asset.js` 的读取顺序。
+
+TS2532 的 7 条是 Phaser.Scene 能检查之后才露出来的（角色花环、顶饰、战斗容器）。TS2353 的 9 条和 TS2531 的 2 条不再报，是因为场景上的 `add` 在这份宽松声明里是 `any`，`useHandCursor` 和可能为空的画布不再被这条检查拦住。这两类不在本批要清的三个错误码里，没有另改运行时去消它们。

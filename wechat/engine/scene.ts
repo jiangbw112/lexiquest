@@ -493,13 +493,20 @@ export class RuntimeScene {
   };
   sys: { game: RuntimeGame };
   game: RuntimeGame;
-    scene: { start: (key: string, data?: unknown) => void; stop: () => void };
+    scene: {
+      start: (key: string, data?: unknown) => void;
+      launch: (key: string, data?: unknown) => void;
+      pause: () => void;
+      stop: (key?: string) => void;
+      isActive: (key?: string) => boolean;
+      isPaused: (key?: string) => boolean;
+    };
   add: {
     text: (x: number, y: number, text: string, style?: TextStyle) => GameText;
     image: (x: number, y: number, key: string, frame?: string) => ImageNode;
     sprite: (x: number, y: number, key: string, frame?: string) => ImageNode;
-    rectangle: (x: number, y: number, width: number, height: number, fill?: number) => RectangleNode;
-    container: (x?: number, y?: number) => ContainerNode;
+    rectangle: (x: number, y: number, width: number, height: number, fill?: number, alpha?: number) => RectangleNode;
+    container: (x?: number, y?: number, children?: GameNode[]) => ContainerNode;
     graphics: () => GameGraphics;
     zone: (x: number, y: number, width: number, height: number) => ZoneNode;
     nineslice: (
@@ -515,7 +522,7 @@ export class RuntimeScene {
       bottom: number,
     ) => NineSlice;
   };
-  make: { graphics: (config?: { x?: number; y?: number }) => GameGraphics };
+  make: { graphics: (config?: { x?: number; y?: number }, addToScene?: boolean) => GameGraphics };
 
   constructor(config: string | { key?: string }, game?: RuntimeGame) {
     this.key = typeof config === "string" ? config : config.key || "scene";
@@ -587,6 +594,10 @@ export class RuntimeScene {
       pause: () => undefined,
       stop: () => this.shutdown(),
       isActive: () => this.game.active() === this,
+      // 原来：类型上没有 isPaused，战斗的按键处理一调用就会在类型和运行时两边失败。
+      // 现在：这个宿主同时只有一个场景，暂停永远是 false。
+      // 为什么：Phaser 用它挡住暂停中的键盘。这里没有暂停栈，不能假装已经暂停。
+      isPaused: () => false,
     };
   }
 
@@ -608,7 +619,10 @@ export class RuntimeScene {
 export class RuntimeGame {
   readonly failures: string[] = [];
   readonly textures = new TextureStore();
-  canvas: { width: number; height: number; addEventListener?: (event: string, fn: () => void) => void } | null = null;
+  // 原来：画布类型上没有 getBoundingClientRect，引导和档案页一读就报 TS2339。
+  // 现在：类型允许这个方法。宿主的画布对象本来就可以量位置，这里不新造实现。
+  // 为什么：错误出在类型，不在运行时。
+  canvas: { width: number; height: number; addEventListener?: (event: string, fn: () => void) => void; getBoundingClientRect?: () => { left: number; top: number; width: number; height: number } } | null = null;
   loop = { sleep: () => undefined, wake: (_fromSleep?: boolean) => undefined };
   sound = {
     pauseOnBlur: false,

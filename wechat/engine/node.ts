@@ -151,7 +151,10 @@ export class GameNode {
     return this;
   }
 
-  setInteractive(rect?: { x: number; y: number; width: number; height: number }): this {
+  // 原来：setInteractive 只收一个矩形，Phaser 的第二个参数是命中函数。
+  // 现在：把命中函数接进签名，仍然用矩形做命中。
+  // 为什么：调用处传的是 Geom.Rectangle.Contains。这个宿主的命中已经由矩形完成，函数本身不用再跑一遍。
+  setInteractive(rect?: { x: number; y: number; width: number; height: number }, _contains?: (hit: unknown, x: number, y: number) => boolean): this {
     this.inputEnabled = true;
     this.hitRect = rect ?? { x: 0, y: 0, width: this.width, height: this.height };
     return this;
@@ -182,7 +185,10 @@ export class GameNode {
     return this.setDisplaySize(width, height);
   }
 
-  destroy(): void {
+  // 原来：destroy 不接参数。Phaser 的 destroy(true) 表示从场景里摘掉。
+  // 现在：收下这个布尔值，行为仍是从父列表里摘掉并关掉点击。
+  // 为什么：建角色和考试都在调用 destroy(true)。多出来的参数不改变摘除方式。
+  destroy(_fromScene?: boolean): void {
     this.visible = false;
     this.inputEnabled = false;
     const list = (this.parent as { list?: GameNode[] } | null)?.list;
