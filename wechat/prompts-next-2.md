@@ -1,20 +1,22 @@
-# 词境练习家 · 下一轮交接（P0–P4）
+# 词境练习家 · 下一轮交接（P0–P5）
 
-仓库：https://github.com/jiangbw112/lexiquest　分支 `main`　基线 `48cc7c3`（2026-12-03 已推送）
+仓库：https://github.com/jiangbw112/lexiquest　分支 `main`
+基线 `48cc7c3`（写这份文档时）；**当前 HEAD `c79d76f`**（PR #60 已合入，见「状态更新」）
 
 上两轮的提示词留档是 `wechat/prompts.md`（A/B）和 `wechat/prompts-next.md`（C1–C5）。
 **C1–C5 已经做完并合入**，`art-json` 文本包的闸门、`check-page-chain --check` 都已上线，别再照那两份重做。
 同目录的 `wechat/prompts-next.md`、`wechat/review-1203.md` 也一并提交了，但它们对应的代码状态早于 `48cc7c3`，
 只能当历史参考；以这份为准。
 
-这份文档写接下来的五件事。顺序 **P0 → P4 → P1 → P2 → P3**：P0 和 P4 是同一台设备上十分钟的事，
-却是唯一能回答「闸门到底修好没有」的两个动作；P1 归零之后才能把检查接进 CI，否则 CI 从第一天就是红的。
+这份文档原来写五件事，顺序 **P0 → P4 → P1 → P2 → P3**。其中 P1、P2 已在 PR #60 做完，P3 只做完第一批；
+现在真正待做的是 **P0 → P4 → P5**，外加 P3 的第二批。P0 和 P4 是同一台设备上十分钟的事，
+却是唯一能回答「闸门到底修好没有」的两个动作；P5 是新发现的阻断问题，孩子答到拼写题就卡死，优先级仅次于 P0。
 
 ---
 
 ## 0. 已经确认的地基（省得重新排查）
 
-| 项 | 当前值 |
+| 项 | `48cc7c3` 时的值（最新数字见下一小节） |
 | --- | --- |
 | HEAD | `48cc7c3` "Gate the atlas text pack and enforce the page-chain evidence check" |
 | 主包 | 1,771,103 B / 2,097,152 B，余 326,049 B |
@@ -36,17 +38,35 @@
 3. **`font ≥ 14`、`hit ≥ 44` 是构造性保证**（`coords.screenFontPx` 把 12/14/16 一律映射成 14，按钮高固定 `UI_HIT = 44`）。
    真正有鉴别力的是 `gap` 和 `overflow`，「14/44 通过」本身不说明排版好。
 
+### 状态更新（PR #60 之后，HEAD `c79d76f`）
+
+| 项 | `48cc7c3`（本文档原基线） | 现在 `c79d76f` |
+| --- | --- | --- |
+| 主包 | 1,771,103 B | 1,810,734 B（余 286,418 B） |
+| 可导入合计 | 20,977,423 B（超 5,903 B） | **20,757,190 B（低于 20 MB 线 214,330 B）** |
+| `packages/art-json` | 1,464,211 B | 1,204,347 B（考试图集 259,864 B 已搬进主包紧凑表） |
+| `check-asset-plan` | 退出 1 | **退出 0**，`text packs checked 5`，已进 `check:wechat` |
+| `tsc -p wechat/tsconfig.wechat.json` | 253 error | **251 error**（TS7016 清零，仍未进 CI） |
+| 检查链 | 7 条 | 8 条（多了 `check-asset-plan`），全绿、`scene-smoke 18/18` |
+
+对应的完成情况：
+
+- **P1 已完成**：`check-asset-plan` 按 `art-json-index` 核 `*.json.png`，归零并接进 `check:wechat`。不用再做。
+- **P2 已完成**：考试图集 95 份压成紧凑表进主包，逐帧比对 613 帧 0 差异。不用再做。
+- **P3 第一批已完成**：两个 `.d.ts`，253 → 251；第二批（`TS2503` 153、`TS2339` 32、`TS2554` 26）仍待做。
+- **P0、P4 仍未做**：仓库里只有 `1598df6` 一节「验不了」的记录，没有真机证据。
+- **P5 是新加的**：本轮复查时发现的阻断问题，见下文。
+
 ---
 
 ## 全局约束（每条任务默认带上）
 
-- 只改任务点到的地方。P0 不改代码；P1/P2/P3 各自独立，不要顺手重构 `port.js` 的闸门和 `read-asset.js` 的读取顺序。
+- 只改任务点到的地方。P0 不改代码；P3/P5 各自独立，不要顺手重构 `port.js` 的闸门和 `read-asset.js` 的读取顺序。
 - 每轮动手前先跑一遍基线：
   ```bash
-  npm run check:wechat
-  node wechat/tools/check-asset-plan.cjs   # 目前预期退出 1
+  npm run check:wechat      # 8 条检查，必须退出 0
   ```
-  第一条必须退出 0；出现不 0 先报告，不要继续。
+  出现不 0 先报告，不要继续。`check-asset-plan` 已经在这条链里，不用单独跑。
 - 证据文件（`wechat/evidence/*.json`）只由工具写，不要手改。改了代码就重跑对应工具，让差异出现在 diff 里。
 - 不把 `AppID`、密钥、商户号写进任何文件或提交信息。
 - 提交信息写清「为什么」，中文注释保留原风格：先写「原来…」「现在…」「为什么…」三行再改代码。
@@ -80,8 +100,9 @@
 - 失败带截图或 `failures` 的文本。
 
 **如果真机上也没有 `wx.loadSubpackage`**：不要直接把 `art-json` 加进 `BOOT_PACKS`。
-那会在启动页多下 1,464,211 B，可导入合计会从 20,977,423 B 涨到约 22.4 MB，直接顶破 20 MB 提示线。
-先做 P2 的考试图集 compact，把余量腾出来再讨论。
+P2 已经把余量腾到 214,330 B，但 `art-json` 现在仍有 1,204,347 B，
+塞进启动页会让可导入合计从 20,757,190 B 涨到 21,961,537 B，超 20 MB 提示线约 990 KB。
+真要走这条路，先做「启动后空闲预下载 + 首屏不依赖图集」，别再往启动包里塞。
 
 ---
 
@@ -104,6 +125,9 @@
 ---
 
 ## P1. 把 `check-asset-plan` 归零并接进 `check:wechat`
+
+> **状态：已完成（`3cfb0e0`，HEAD 已含）。** 保留这一节只为说明当时为什么退出 1，不要重新做。
+> 现在 `node wechat/tools/check-asset-plan.cjs` 退出 0，输出 `text packs checked 5 via art-json-index`。
 
 **背景**：这里同时存在三张表，先分清再动手。
 
@@ -154,6 +178,9 @@ assets__chapter__forest__v0.1__manifest.json.png
 
 ## P2. 体积：把考试图集改成紧凑表，腾出 20 MB 线的余量
 
+> **状态：已完成（`0a6b83e`）。** 考试图集已从 `packages/art-json` 移除并进主包紧凑表，
+> `importableBytes` 20,757,190，低于 20 MB 线 214,330 B。不要重做；这一节留作做法参考。
+
 **背景**：`importableBytes` 20,977,423 B，比 20 MB 提示线（20,971,520 B）高 5,903 B。
 下一次动主包或任一分包都会把它推得更高。最省事的一块是考试图集：`packages/art-json` 里 `assets/exam` 共 95 个文件、259,864 B，
 每个文件是一份带完整 `meta`、`spriteSourceSize`、`sourceSize` 的 TexturePacker JSON，真正用到的只有 `frame{x,y,w,h}`。
@@ -179,6 +206,9 @@ assets__chapter__forest__v0.1__manifest.json.png
 
 ## P3. `wechat/tsconfig.wechat.json` 的 253 个错误分两批收敛
 
+> **状态：第一批已完成（`485f06e`）。** `TS7016` 已清零，总数 253 → 251，仍未接 CI。
+> 下面第 1、2 步不用再做，直接从第二批开始：`TS2503` 153、`TS2339` 32、`TS2554` 26。
+
 **背景**：`npx tsc -p wechat/tsconfig.wechat.json --noEmit` 退出码 2、253 个 error，且没接进任何检查。
 现在没人知道新写的 TS 有没有把错误从 253 变成 254。
 
@@ -196,9 +226,107 @@ assets__chapter__forest__v0.1__manifest.json.png
 
 ---
 
+## P5. 考试拼写题：画布不画题面，输入框也不开（孩子卡死）
+
+**背景**：期中/期末挑战的题池里有拼写题（`kind: "spelling"`，题面形如 `用键盘拼出「v. 帮助」。`）。
+网页/桌面靠 DOM 表单 `spell-form` 输入并回车提交；小程序没有 DOM，这条路径在 `exam-battle` 里从来没接上。
+
+**实测（开发者工具 2.02.2611301 / 基础库 3.18.2 / 自动化会话，`c79d76f`）**
+
+推到拼写题（这一场是第 3 题）后，画面只剩考场背景、守护者和右上角「期中挑战」角标：
+
+| 项 | 值 |
+| --- | --- |
+| `scene.state.phase` / `question.kind` | `question` / `spelling` |
+| 场景里确实存在的题面 | `用键盘拼出「v. 帮助」。` |
+| `_shown.texts` | `["期中挑战"]`（只有角标） |
+| `_shown.hits` | `[]` |
+| `_shown.images` | 16（背景＋守护者） |
+| `showNativeInput` | `false` |
+| 点画面任意位置 | 无变化，仍然 0 热区 |
+
+同一存档在 `3a70e36`（紧凑表之前）现象完全一样，所以与 P2 无关，是 pre-existing。
+
+**两处根因，缺一不可**
+
+1. **画布层不认拼写题。** `wechat/engine/phone-v02.ts` 的 `layoutExam()`（2661 行起）用文本关键字找题面：
+   只匹配「意思」「？」「怎么说」「?」四个词（2707 行）。
+   拼写题面 `用键盘拼出「…」。` 一个都不含 → `prompt` 是 undefined，
+   而题面面板、选项、血条都写在 `if (prompt)` 里面，整块跳过；紧接着 caption 循环（2731 行）
+   把超过 22 字的提示 `在画面上的输入框里用键盘拼写，然后 Enter。` 也 `hide()` 掉。
+   剩下的就只有角标和守护者，热区自然为 0。
+2. **输入层没接。** `wechat/pages/game/index.js` 的 `syncSpellField()`（462–472 行）只在
+   `scene.key === "learn" && scene.phase === "spell"`（465 行）时开原生输入，`exam-battle` 恒为 false；
+   `wechat/pages/game/index.wxml` 第 23 行的 `<input>` 只有 `bindinput`/`bindblur`，没有 `bindconfirm`；
+   而 `src/game/scenes/ExamBattleScene.ts` 的 `submitSpelling()`（424 行）只挂在 `#spell-form` 的 `submit` 上，
+   页面从不派发这个事件。
+   注意这个 `<input>` 是**隐形**的（`index.wxss`：`left:-240px; opacity:0`），它只负责拉起键盘，
+   孩子看到的字母必须由画布画出来。
+
+**要做的**（四步，每步都能单独验）
+
+1. **布局分支**：在 `layoutExam()` 里按场景状态判断，不要再往那个关键字列表里加词。
+   读 `(ctx.scene as { state?: { question?: { kind?: string; prompt?: string; answer?: string } } }).state?.question`，
+   `kind === "spelling"` 时单独一支（**这一支要自己声明 `const captions: PhoneCaption[] = []`**，
+   下面那个 `captions` 是 2726 行才声明的，别提前用；返回对象里把 `bars`、`captions`、`chrome` 都带上）：
+   - 用 `chrome.push({ frame: "panel_parchment", box: s.box(56, 228, 732, 126) })` 开题面；
+   - 题面用 `captions.push({ text: q.prompt, ... })` 直接写（绕开 unit 匹配，18px）；
+   - 第二行写操作提示，小程序侧文案改成「拼好后点键盘上的「完成」」，不要照抄「然后 Enter」；
+   - 第三行画槽位：按 `q.answer.length` 画 `_`，把已输入字母填进去。
+     已输入内容从 bundle 作用域里的 `document.getElementById("spell-input")` 读
+     （`engine/present.ts` 的 `pinNode` 就是这个写法；**不要**在页面里读 `document`，页面里那个是只有 `location` 的假对象）；
+   - 血条、守护者、角色头像沿用现有那几行，别只画题面就 return。
+2. **开输入框**：`syncSpellField()` 的 `spell` 判定加一条
+   `scene.key === "exam-battle" && scene.state?.phase === "question" && scene.state?.question?.kind === "spelling"`。
+   换题时只抢一次焦点：用 `question.wordId` 记一个 `_spellKey`，同一个 `wordId` 不重复 `setData({ spellFocus: true })`，
+   否则 `draw()` 每帧都会跟键盘抢焦点。
+3. **提交**：`index.wxml` 的 input 加 `confirm-type="done" bindconfirm="onSpellConfirm"`，页面加：
+   ```js
+   onSpellConfirm() {
+     if (!this._port) return;
+     const field = this._port.field ? this._port.field("spell-input") : null;
+     const form = this._port.field ? this._port.field("spell-form") : null;
+     if (field) field.value = this.data.spellValue || "";
+     if (form && typeof form.dispatch === "function") form.dispatch("submit");
+     this.draw();
+   },
+   ```
+   `spell-form` 已在 `wechat/pages/game/port.js` 第 27 行的 `NATIVE_FIELDS` 里，`dispatch` 在
+   `wechat/src/install-host.ts`（181 行）有实现，`ExamBattleScene` 的监听会走到 `submitSpelling()`。
+   这是 `engine/present.ts` 里 `submitForm()`（50–58 行）用过的同一条路，学习场景的「确认」就是这么提交的。
+4. **提交后重画**：`submitSpelling()` → `choose()` → `drawFight()` 只改场景图，不通知页面；
+   所以 `onSpellConfirm` 末尾必须 `this.draw()`（`onSpellInput` 已经这么做了）。
+   画完 `syncSpellField()` 会看到 phase 不再是 question，自动收起键盘。
+
+**验收**：
+- 开发者工具走到拼写题：`_shown.texts` 里出现 `用键盘拼出`，`showNativeInput` 为 true，
+  画布上有槽位；`onSpellInput` 送一个字母后槽位跟着变；
+  触发 `onSpellConfirm` 后 `state.phase` 离开 `question`，`examProgress[id].phaseRun.pending` 变 null，
+  画面出下一题或结算。
+- 选择题不受影响：同一场考试前两道选择题的 `texts` / `hits` 与 `c79d76f` 逐条一致（改之前先存一份）。
+- `npm run check:wechat` 退出 0，`scene-smoke 18/18`。
+- 真机补一条：键盘弹出不把画面顶飞（`adjust-position=false` 已设），「完成」能提交。
+
+**禁止**：
+- 不要把 `syncSpellField` 改成「所有场景都开输入」——复习桌、选意思会多出一块挡住画面的隐形焦点区。
+- 不要为了小程序去改 `src/game/scenes/ExamBattleScene.ts` 的 DOM 逻辑，网页端还在用；
+  小程序侧走 `port.field(...).dispatch("submit")`。
+- 不要用「把拼写题从题池里去掉」绕过去。`examCardPool` 的出题比例是有意的，去掉会让成绩虚高。
+
+**可选（不做也算完成）**：`scene-smoke` 现在没有拼写题这一行。要加的话，不能只 `start("exam-battle")`——
+它需要「章节已通、该场有词、`phaseRun.pending.kind === "spelling"`」的存档才会进到拼写题，
+比现有 18 行都重。可行的做法是先按 P0 里的两个 helper 造存档，`start` 之后调
+`layoutFrame(scene, {x:0,y:0,w:844,h:390})`（这个函数 `lib/game.cjs.js` 有导出），断言 `texts` 里同时有
+`用键盘拼出` 和槽位；跑通再用写模式刷新 `evidence/w7-scene-smoke.json` 并 `--check`。
+如果成本超过半小时，就别加，手工验一次即可。
+
+---
+
 ## 交付时要带回的东西
 
-1. `VERIFY.md` 新增两到三节：真机结果（P0）、正常模式结论（P4）、tsc 分类表（P3）。
+1. `VERIFY.md` 新增两到三节：真机结果（P0）、正常模式结论（P4）、拼写题修复前后的画面对比（P5）；tsc 第二批如果做了也补一节。
 2. 真机截图：关卡地图（含「期中挑战」）、期中挑战题面、失败带。
-3. P1/P2 完成后，`npm run check:wechat` 的完整输出（末尾三行 `check OK` + `scene-smoke 18/18`）。
-4. 每条任务的提交信息分开，不要把 P1/P2/P3 混成一个 commit。
+3. P5 的前后对照：修之前「只有角标和守护者、0 热区」一张，修之后「题面＋槽位＋键盘」一张；
+   外加前两道选择题的 `texts` / `hits` 快照，证明没被改坏。
+4. `npm run check:wechat` 的完整输出（末尾 `check OK` 若干行 + `scene-smoke 18/18`）。
+5. 每条任务的提交信息分开，不要把 P5 和 P3 混成一个 commit。
