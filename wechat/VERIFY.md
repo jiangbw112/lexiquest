@@ -494,3 +494,6 @@ Node 证据（设了 `__LEXI_READ_FILE__` 再调 `read-asset.js`，不是开发�
 
 上传体积、开发者工具截图和真机字体仍是未验证。本轮无真机证据，P0.6 门禁结论不变。
 
+## 页面链矩阵（2026-12-03，基线 f6c49e4a543749b915ded5f5d99e80b6ceda12cf）
+
+`evidence/w8-chain-r2.json` 的衣柜 `texts` 从 13 改成 11。不是回归，也不是掉字。`e339ee0` 给 `layoutWardrobe` 的返回值加了 `skipMasks: true`（`wechat/engine/phone-v02.ts` 第 673 行）。被遮罩的占位词卡不再进 layout 输出，所以这一行 `paint` 数到的 texts 少了 2。nodes 仍是 13，font 仍是 14。矩阵一共 18 行，只有这一行变了，其余 17 行没有变化。上一轮衣柜文字从 12 变成 7，也是因为行标签改到 mask 里画。这次用 `node wechat/tools/check-page-chain.cjs` 刷新。来源是 Node 页面 `port.js`，不是微信开发者工具，也不是真机。
