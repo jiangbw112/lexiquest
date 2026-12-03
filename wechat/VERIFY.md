@@ -747,3 +747,15 @@ Node 对照（`pages/game/port.js` 的 `paint`，844×390，不是开发者工�
 运行时因此多出来的只有两处：`isPaused` 恒为 false，以及 `displayWidth` 读 `width`。其余是类型。`wechat/lib/game.cjs.js` 只因这两处重打。没有改 `port.js` 的闸门，也没有改 `read-asset.js` 的读取顺序。
 
 TS2532 的 7 条是 Phaser.Scene 能检查之后才露出来的（角色花环、顶饰、战斗容器）。TS2353 的 9 条和 TS2531 的 2 条不再报，是因为场景上的 `add` 在这份宽松声明里是 `any`，`useHandCursor` 和可能为空的画布不再被这条检查拦住。这两类不在本批要清的三个错误码里，没有另改运行时去消它们。
+
+## 体积账（2026-12-03，工具重写）
+
+`node wechat/tools/size-report.cjs` 覆盖写了 `wechat/evidence/w10-resource-r4.json`。只动了两个数，没有手改：
+
+| 项 | 基线 a525aaaa | 现在 |
+|---|---|---|
+| mainBytes | 1,810,734 | 1,814,607（+3,873） |
+| importableBytes | 20,757,190 | 20,761,063（+3,873） |
+| packages/art-json | 1,204,347 | 1,204,347 |
+
+20,761,063 仍低于 20,971,520，余 210,457。涨的是主包里的 `lib/game.cjs.js`（拼写题布局和 `isPaused` / `displayWidth`）、考试页的 `index.js` / `index.wxml`，以及 `tsconfig.wechat.json`。`art-json` 没进 `BOOT_PACKS`。
