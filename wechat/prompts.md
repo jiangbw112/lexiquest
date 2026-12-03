@@ -7,9 +7,9 @@
 - **A 美术**：只有两张图要新画，含画风、帧规格、可逐帧复制的英文提示词、落盘格式。
 - **B 代码**：七条待办，每条一段提示词，带 GitHub 位置、完成标准和现成验证命令。
 
-**关于行号**：`wechat/engine/phone-v02.ts`（2465 → 3118 行）和 `wechat/engine/paint.ts` 本地有大量未提交
-改动，GitHub 上是旧形状，所以这两个文件只给链接不给行号，按函数名搜。其余文件在 `main` 上与本地一致，
-给了 `#L` 精确锚点。
+**关于行号**：`wechat/engine/phone-v02.ts` 和 `wechat/engine/paint.ts` 的版面改动已经提交在 `main` 上
+（`f7f89ed` 提交了当时的布局，`e339ee0` 又改过这两个文件）。当前 `main` 上 `phone-v02.ts` 是 3184 行，
+`paint.ts` 是 2562 行。行号锚点可用，这两个文件可以给 `#L` 行号。其余文件同样以 `main` 为准，给了 `#L` 精确锚点。
 
 ---
 
@@ -70,7 +70,7 @@
 
 ## A3. 第二批：学堂「Aa」卡上的叶枝 `study_leaf_card`
 
-**为什么需要**：[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts)
+**为什么需要**：[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts#L1203)
 的学一学卡左侧有一块 88×88 的羊皮纸小卡（搜 `text: "Aa"`），桌面稿在这里画了一支叶枝，
 但这张图没进图集，现在卡里只有一行 `Aa` 占位字（代码注释写明了）。
 
@@ -106,7 +106,7 @@
 | 帧名 | 严格按 A2 表格的 `equip_{id}`，连字符保留（`equip_forest-cape`） |
 
 交回来之后我这边按顺序做：
-`pack-atlas-compact.mjs`（重建主包帧表，本地新增未提交，仓库 [tools/](https://github.com/jiangbw112/lexiquest/tree/main/wechat/tools) 目录里还没有）
+[pack-atlas-compact.mjs](https://github.com/jiangbw112/lexiquest/blob/main/wechat/tools/pack-atlas-compact.mjs)（重建主包帧表，已在仓库 [tools/](https://github.com/jiangbw112/lexiquest/tree/main/wechat/tools)）
 → [pack-art.mjs](https://github.com/jiangbw112/lexiquest/blob/main/wechat/tools/pack-art.mjs)（字节进 art 分包）
 → [check-asset-plan.cjs](https://github.com/jiangbw112/lexiquest/blob/main/wechat/tools/check-asset-plan.cjs)（`unmapped` 不许增加）
 → 衣柜 preload 与手机版 chip 接图 → [size-report.cjs](https://github.com/jiangbw112/lexiquest/blob/main/wechat/tools/size-report.cjs) 复核主包余量。
@@ -185,7 +185,7 @@
 [WardrobeScene.ts preload](https://github.com/jiangbw112/lexiquest/blob/main/src/game/scenes/WardrobeScene.ts#L45) ·
 [WardrobeScene.ts 图标分支](https://github.com/jiangbw112/lexiquest/blob/main/src/game/scenes/WardrobeScene.ts#L207) ·
 [wardrobe-list.test.ts](https://github.com/jiangbw112/lexiquest/blob/main/src/domain/wardrobe-list.test.ts#L245) ·
-[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts)（搜 `function layoutWardrobe`）
+[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts#L490)（`function layoutWardrobe`）
 
 ## B2. 学堂「Aa」卡换成叶枝 `study_leaf_card`（阻塞：等美术）
 
@@ -210,7 +210,7 @@
 - 学堂屏仍是 14/46/8/0（audit.cjs 的「学堂」一行）。
 ```
 
-涉及位置：[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts)（搜 `text: "Aa"`）
+涉及位置：[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts#L1203)（`text: "Aa"`）
 
 ## B3. 失败结算页 `layoutResultsLoss` 实机走查（现在就能做）
 
@@ -236,7 +236,7 @@
 验收：失败页 14/44/8/0，标题、答对数、心、整句都在羊皮纸板内，两个按钮不压板边。
 ```
 
-涉及位置：[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts)（搜 `function layoutResultsLoss`）
+涉及位置：[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts#L2434)（`function layoutResultsLoss`）
 
 ## B4. 真存档通关态下的村子复核（回顾结局）
 
@@ -259,7 +259,7 @@ start overworld 会把版面套两遍，那次量出来的 −24 不可信，不
 验收：通关态村子 14/≥44/8/0，回顾结局可点且落在结局页。
 ```
 
-涉及位置：[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts)（搜 `回顾结局`）
+涉及位置：[phone-v02.ts](https://github.com/jiangbw112/lexiquest/blob/main/wechat/engine/phone-v02.ts#L314)（`回顾结局`）
 
 ## B5. 真机字体与 14px 闸门复测
 
