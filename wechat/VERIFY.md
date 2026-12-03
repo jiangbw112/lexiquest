@@ -497,3 +497,87 @@ Node 证据（设了 `__LEXI_READ_FILE__` 再调 `read-asset.js`，不是开发�
 ## 页面链矩阵（2026-12-03，基线 f6c49e4a543749b915ded5f5d99e80b6ceda12cf）
 
 `evidence/w8-chain-r2.json` 的衣柜 `texts` 从 13 改成 11。不是回归，也不是掉字。`e339ee0` 给 `layoutWardrobe` 的返回值加了 `skipMasks: true`（`wechat/engine/phone-v02.ts` 第 673 行）。被遮罩的占位词卡不再进 layout 输出，所以这一行 `paint` 数到的 texts 少了 2。nodes 仍是 13，font 仍是 14。矩阵一共 18 行，只有这一行变了，其余 17 行没有变化。上一轮衣柜文字从 12 变成 7，也是因为行标签改到 mask 里画。这次用 `node wechat/tools/check-page-chain.cjs` 刷新。来源是 Node 页面 `port.js`，不是微信开发者工具，也不是真机。
+
+## 图集文本包与页面链闸门（2026-12-03 下午）
+
+### 1. `check:wechat` 里的页面链改成 `--check`
+
+原来这条链跑的是 `check-page-chain.cjs` 的写模式：证据过期会被静默刷新，退出码仍是 0，等于没有闸门。根 `package.json` 的 `check:wechat` 改成 `check-page-chain.cjs --check`。
+
+演示（Node）：把 `evidence/w8-chain-r2.json` 的 `matrix[0].texts` 改成 99 后，
+
+- `node wechat/tools/check-page-chain.cjs` → 退出码 0，并把文件写回 29。CI 以前走的就是这一条。
+- `node wechat/tools/check-page-chain.cjs --check` → 退出码 1，日志 `check FAILED evidence/w8-chain-r2.json: 1 difference`。
+
+### 2. `art-json` 分包从来没被下载过
+
+`assets/exam`、`assets/classes`、`assets/chapter` 的图集 JSON 都在 `packages/art-json` 里，而：
+
+- `BOOT_PACKS` 只有 `art-ui`、`art-world`、`fonts`；`app.json` 的 `preloadRule` 同样是这三个。
+- `packages/asset-plan.js` 里没有 `art-json`。
+- `port.js` 的 `syncScene` 调 `ensurePacks(packagesFor(urls))`，分包名只从**图片**路径推，永远是 `art-extra-NN`。
+- `platform/read-asset.js` 的 `readPackedFile` 是同步 `readFileSync`，不会等分包下载。
+
+所以文本读不到时 `textures.add` 不执行，`StageMapScene.drawExamNode` 第一行直接 return。`pack-json.mjs` 把字节装进了包，但真机上没有任何路径把它下载下来。
+
+修法：
+
+- `platform/subpackages.js` 给 ensure 函数挂 `done(name)`，可以同步问「这个分包下载好了吗」。
+- `pages/game/port.js` 进页面就 `ensure(["art-json"])`；`stages`、`battle`、`exam-battle` 在文本包未就绪时先画「载入中」，包到了再 `runtime.start`。Node 和没有 `loadSubpackage` 的自动化会话保持原行为，不拦场景。
+- 没有加进 `BOOT_PACKS`：那会在启动页多下 1.46MB，而这几个图集只有进游戏后才用得上。
+
+证据（Node 模拟真机：`loadSubpackage` 120ms 后成功，成功前 `readFileSync` 抛错）：
+
+| 走法 | 第一帧 | 包到之后 |
+|---|---|---|
+| `port.start("stages")` | `载入中` | `stages`，`textures.exists("atlas_exam_ui")` 为 true，exam 相关 failures 0 |
+| 直接 `runtime.start("stages")`（旧行为） | 地图 12 行文本 | `atlas_exam_ui` 仍为 false，failures 1 |
+
+这两条都是 Node，不是开发者工具，也不是真机。真机上的下载耗时、首次进入是否看到「载入中」、考试入口是否真的出现，仍未验证。
+
+### 3. 体积
+
+主包 1,769,045 → 1,771,103（+2,058，`port.js` 与 `subpackages.js`），可导入 20,975,365 → 20,977,423，仍高于 20,971,520 提示线 5,903，个人主体 30MB 线通过。`wechat/lib` 没有变化，这两个文件不进 bundle。
+
+### 4. 整轮命令
+
+`npm run check:wechat` 退出码 0：`check OK evidence/w8-chain-r2.json`、`check OK evidence/w10-resource-r4.json`、`check OK evidence/w7-scene-smoke.json`、`scene-smoke 18/18`。刷新 `w10-resource-r4.json` 只改 `mainBytes` 与 `importableBytes` 两个数。
+
+## 开发者工具实跑（2026-12-03 15:05–15:17）
+
+环境：微信开发者工具 2.02.2611301，基础库 3.18.2，项目 `wechat/`，AppID `wx63db876009dfe905`，`envVersion=develop`，模拟器 844×390、dpr 3，自动化 `ws://127.0.0.1:9420`。
+
+### 1. 这个会话里没有 `wx.loadSubpackage`
+
+页面里 `typeof wx.loadSubpackage` 是 `undefined`，`wx.canIUse("loadSubpackage")` 是 `false`（`wx` 共 750 个键，没有这个 API）。所以 `port.js` 的闸门走的是「运行环境没有下载能力就别拦场景」那条早退分支：`stages` 直接起，不出现「载入中」。这不是闸门失效，是这条会话里闸门的入口条件不成立。真机上有没有这个 API，开发者工具这条通道回答不了。
+
+连带现象：分包文件在文件系统里 `readdirSync` 列得出来，`readFileSync` 一律 `permission denied`（`art-extra-10` 实测：目录 17 个文件，逐个读全部拒绝）。上一轮会话下载过的包（`art-json`、`art-extra-15`、`art-extra-16`）文件可读。因此：
+
+- 顶部失败带常驻 `subpackage preload unavailable: wx.loadSubpackage is missing`。
+- `assets/chapter/bosses/bootprint/boss_bootprint_w_{attack,hit,defeat}@2x.png` 解码失败，落在 `failures` 里。`public/assets` 里三张图都在，`packages/art-extra-10` 里也有对应 webp，只是这个包没被下载。是环境现象，不是资产缺口。
+
+### 2. 闸门的真实路径另用可控分包跑通
+
+开发者工具里没有下载能力，就把 ensure 换成可控版本再走一遍 UI：页面 `__LEXI_ENSURE_PACKS__` 换成「只登记不 resolve」的函数、`done()` 恒 false，进页面后 `ensure(["art-json"])` 挂起。
+
+| 步骤 | 结果 |
+|---|---|
+| 选角色 → 标题 → 村子（未进关卡） | 正常，`held` 3 条待下载 |
+| 点「对战」 | `_shown.texts` 只有 `["载入中"]`，`hits` 为空，画面是 `#143d2c` 底 + 「载入中」 |
+| 放行（resolve 全部）后 300ms | `stages`，地图 12 行文本齐全，含「期中挑战」按钮，`atlas_exam_ui` true |
+
+截图：`_run/shots/dt11-hold-loading.png`（载入中）、`dt12-hold-stages.png`（放行后的关卡地图）。这是小程序运行时里的实跑，不是 Node 模拟。
+
+### 3. 走了一遍主链
+
+冷启动 5s：2 条 `info`，0 条 `warn/error`，0 个 exception。
+
+选角色 → 标题 → 村子 → 学堂（学一学/听一听/选意思/拼一拼）→ 词卡册（13 张卡）→ 技能卡（盾击 ★3、战吼 ★1）→ 衣柜 → 复习桌 → 同机练习 → 对战（关卡地图，第 2/62 章）→ 期中挑战（介绍页 → 第 1 题「n. 名字」三选一 → 第 2 题「can」）→ 再战（学习者 vs 爪爪灵，攻击/格挡/治疗）。
+
+过程中写入了存档：今日目标从 0/4 变成 2/4。截图在 `_run/shots/dt2`–`dt15`。
+
+### 4. 仍然没验证的
+
+- 真机上 `wx.loadSubpackage` 是否存在、`art-json` 实际下载耗时、首次进关卡是否真的闪一帧「载入中」。
+- 真机上 `atlas_exam_ui` 是否真的注册成功（开发者工具里文本一直可读，看不出差异）。
+- 开发者工具正常模式（非自动化会话）有没有 `loadSubpackage`。本轮只跑了自动化会话，没法回答。

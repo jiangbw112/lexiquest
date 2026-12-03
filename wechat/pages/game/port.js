@@ -11,6 +11,8 @@ const packedImages = require("../../packages/art-index.js");
 const assetPlan = require("../../packages/asset-plan.js");
 const MAX_DECODED = 140;
 const DECODE_LIMIT = 4;
+// 这三个场景要读 art-json 里的图集文本（章节守护者、期中期末节点）。别的场景只用主包紧凑帧表。
+const ATLAS_TEXT_SCENES = new Set(["stages", "battle", "exam-battle"]);
 
 if (typeof globalThis.__LEXI_READ_ASSET__ !== "function") {
   globalThis.__LEXI_READ_ASSET__ = (url) => readAsset(url);
@@ -64,6 +66,29 @@ function attach(canvas, view) {
   let decoding = 0;
   let sceneKey = "";
   let sceneReady = true;
+  // 原来：图集文本（assets/exam、assets/classes、assets/chapter）只从 art-json 分包读，
+  //       但没有任何代码下载这个分包，真机上读不到 → 图集帧不注册 → 考试入口和守护者不画。
+  // 现在：进游戏页先 ensure(["art-json"])；文本包没到位时先画「载入中」，场景等包到了再 start。
+  // 为什么：readAsset 是同步的，场景一 start 就定了缺不缺文本，之后再下载也补不回纹理。
+  let atlasReady = true;
+  let queuedStart = null;
+
+  function ensureAtlasText() {
+    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+    const host = typeof wx === "undefined" ? null : wx;
+    // Node 和没有 loadSubpackage 的自动化会话保持原样：没有下载能力，就别拦场景。
+    if (typeof ensure !== "function" || !host || typeof host.loadSubpackage !== "function") return;
+    if (typeof ensure.done === "function" && ensure.done("art-json")) return;
+    atlasReady = false;
+    Promise.resolve(ensure(["art-json"])).then((rows) => {
+      for (const row of rows || []) if (!row.ok) runtime.failures.push(`atlas text pack: ${row.reason || row.name}`);
+      atlasReady = true;
+      const next = queuedStart;
+      queuedStart = null;
+      if (next) runtime.start(next.key, next.data);
+    });
+  }
+  ensureAtlasText();
   // 原来：press 不传量宽函数，命中框按估算宽度重排，和画出来的位置对不上（学堂章节卡点不中）。
   // 现在：paint 时留一份 ctx 量宽，press / hold / release 复用同一份。
   let lastMeasure = null;
@@ -224,6 +249,10 @@ function attach(canvas, view) {
       return ensureAssets(urls);
     },
     start(key, data) {
+      if (!atlasReady && ATLAS_TEXT_SCENES.has(key)) {
+        queuedStart = { key, data };
+        return runtime.active();
+      }
       return runtime.start(key, data);
     },
     step(delta) {
@@ -233,7 +262,7 @@ function attach(canvas, view) {
     paint(ctx, next) {
       syncScene();
       const frame = box(next || view);
-      if (canDecode() && !sceneReady) {
+      if (queuedStart || (canDecode() && !sceneReady)) {
         if (ctx && ctx.fillRect && ctx.fillText) {
           ctx.fillStyle = "#143d2c";
           ctx.fillRect(0, 0, frame.w, frame.h);

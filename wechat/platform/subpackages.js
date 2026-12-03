@@ -80,6 +80,10 @@ function createEnsurePacks(host) {
     }
     return Promise.all(list.map(loadOne));
   };
+
+  // 让调用方能同步问一句「这个分包已经下载好了吗」，不用先发一个必然 resolve 的 Promise。
+  // 为什么：图集文本是同步读的，场景一起就必须拿到文本；同步查到已下载才能不起「载入中」这一帧。
+  return Object.defineProperty(ensurePacks, "done", { value: (name) => done.has(name) });
 }
 
 module.exports = { BOOT_PACKS, createEnsurePacks };
