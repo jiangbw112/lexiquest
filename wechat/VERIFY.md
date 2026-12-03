@@ -581,3 +581,26 @@ Node 证据（设了 `__LEXI_READ_FILE__` 再调 `read-asset.js`，不是开发�
 - 真机上 `wx.loadSubpackage` 是否存在、`art-json` 实际下载耗时、首次进关卡是否真的闪一帧「载入中」。
 - 真机上 `atlas_exam_ui` 是否真的注册成功（开发者工具里文本一直可读，看不出差异）。
 - 开发者工具正常模式（非自动化会话）有没有 `loadSubpackage`。本轮只跑了自动化会话，没法回答。
+
+## 真机闸门与开发者工具正常模式（2026-12-03，基线 3a70e36cdee55379ad79ff8fc5acc9ae5bc9646c）
+
+本轮无真机证据，P0.6 门禁结论不变。
+
+### P0. 真机验证 `art-json` 闸门：未验证
+
+没有改代码。四项都没有记录，所以这条没有验完：
+
+- `typeof wx.loadSubpackage` 与 `wx.canIUse("loadSubpackage")` 的真机返回值
+- 从点「对战」到关卡地图出现的时间
+- 首次进关卡有没有可见的「载入中」闪帧
+- 关卡地图上有没有「期中挑战 / 期末挑战」，守护者头像有没有画出来
+
+也没有期中挑战题面，没有失败带。
+
+原因：这台云环境没有 iOS 或 Android 真机，也不能手动打开微信开发者工具。没有跑 `cli auto`、`cli preview`、`cli upload`。没有把 `art-json` 加进 `BOOT_PACKS`，没有改 `StageMapScene.drawExamNode` 的守卫，也没有在 `ensure` 的 `then` 里留时间戳。
+
+### P4. 开发者工具正常模式：未验证
+
+没有手动打开开发者工具，所以没有控制台两行、AppData 里 `__LEXI_SUBPACKAGE__`、关卡地图这三张截图，也不能写「正常模式有没有 `loadSubpackage`」的结论。
+
+原因与 P0 相同：这台云环境不能手动打开开发者工具。没有用自动化会话代替正常模式，因为上一轮已经记过自动化会话里没有这个 API，那不能回答正常模式。
