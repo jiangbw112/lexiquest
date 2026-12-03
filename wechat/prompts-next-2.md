@@ -4,7 +4,8 @@
 
 上两轮的提示词留档是 `wechat/prompts.md`（A/B）和 `wechat/prompts-next.md`（C1–C5）。
 **C1–C5 已经做完并合入**，`art-json` 文本包的闸门、`check-page-chain --check` 都已上线，别再照那两份重做。
-工作区里如果有未跟踪的 `prompts-next.md`、`review-1203.md`，它们对应的代码状态早于 `48cc7c3`，只能当历史参考。
+同目录的 `wechat/prompts-next.md`、`wechat/review-1203.md` 也一并提交了，但它们对应的代码状态早于 `48cc7c3`，
+只能当历史参考；以这份为准。
 
 这份文档写接下来的五件事。顺序 **P0 → P4 → P1 → P2 → P3**：P0 和 P4 是同一台设备上十分钟的事，
 却是唯一能回答「闸门到底修好没有」的两个动作；P1 归零之后才能把检查接进 CI，否则 CI 从第一天就是红的。
