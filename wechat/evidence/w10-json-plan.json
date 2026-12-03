@@ -1,12 +1,12 @@
 {
-  "source": "filesystem copy of existing public class, chapter, and exam JSON. Not an IDE upload size. No file was dropped.",
+  "source": "filesystem copy of existing public class and chapter JSON. Exam atlas JSON lives in the main compact table. Not an IDE upload size. No class or chapter file was dropped.",
   "packages": [
     {
       "name": "art-json",
-      "bytes": 1463816,
-      "files": 253
+      "bytes": 1203952,
+      "files": 158
     }
   ],
-  "files": 253,
-  "bytes": 1463816
+  "files": 158,
+  "bytes": 1203952
 }

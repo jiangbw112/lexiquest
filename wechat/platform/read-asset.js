@@ -20,12 +20,20 @@ function expandCompact(entry) {
     const w = rect[2] | 0;
     const h = rect[3] | 0;
     if (w <= 0 || h <= 0) continue;
+    // 原来：四元组还原成整帧，spriteSourceSize 和 sourceSize 都等于裁块。
+    // 现在：八元组再带回裁切偏移和源画布宽高。不够八个数时，结果与原来逐字段相同。
+    // 为什么：考试各层共用一张 768 源画布和同一个脚点。只留裁块的话，斗篷和身体会分开站。
+    const placed = rect.length >= 8;
+    const trimX = placed ? rect[4] | 0 : 0;
+    const trimY = placed ? rect[5] | 0 : 0;
+    const sourceW = placed ? rect[6] | 0 : w;
+    const sourceH = placed ? rect[7] | 0 : h;
     frames[name] = {
       frame: { x, y, w, h },
       rotated: false,
-      trimmed: false,
-      spriteSourceSize: { x: 0, y: 0, w, h },
-      sourceSize: { w, h },
+      trimmed: trimX !== 0 || trimY !== 0 || sourceW !== w || sourceH !== h,
+      spriteSourceSize: { x: trimX, y: trimY, w, h },
+      sourceSize: { w: sourceW, h: sourceH },
     };
   }
   const size = Array.isArray(entry.size) ? entry.size : [0, 0];
@@ -64,4 +72,4 @@ function readAsset(url) {
   return readPackedFile(rel);
 }
 
-module.exports = { readAsset, packedJson };
+module.exports = { readAsset, packedJson, expandCompact };
