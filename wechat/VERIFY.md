@@ -581,3 +581,76 @@ Node 证据（设了 `__LEXI_READ_FILE__` 再调 `read-asset.js`，不是开发�
 - 真机上 `wx.loadSubpackage` 是否存在、`art-json` 实际下载耗时、首次进关卡是否真的闪一帧「载入中」。
 - 真机上 `atlas_exam_ui` 是否真的注册成功（开发者工具里文本一直可读，看不出差异）。
 - 开发者工具正常模式（非自动化会话）有没有 `loadSubpackage`。本轮只跑了自动化会话，没法回答。
+
+## 真机闸门与开发者工具正常模式（2026-12-03，基线 3a70e36cdee55379ad79ff8fc5acc9ae5bc9646c）
+
+本轮无真机证据，P0.6 门禁结论不变。
+
+### P0. 真机验证 `art-json` 闸门：未验证
+
+没有改代码。四项都没有记录，所以这条没有验完：
+
+- `typeof wx.loadSubpackage` 与 `wx.canIUse("loadSubpackage")` 的真机返回值
+- 从点「对战」到关卡地图出现的时间
+- 首次进关卡有没有可见的「载入中」闪帧
+- 关卡地图上有没有「期中挑战 / 期末挑战」，守护者头像有没有画出来
+
+也没有期中挑战题面，没有失败带。
+
+原因：这台云环境没有 iOS 或 Android 真机，也不能手动打开微信开发者工具。没有跑 `cli auto`、`cli preview`、`cli upload`。没有把 `art-json` 加进 `BOOT_PACKS`，没有改 `StageMapScene.drawExamNode` 的守卫，也没有在 `ensure` 的 `then` 里留时间戳。
+
+### P4. 开发者工具正常模式：未验证
+
+没有手动打开开发者工具，所以没有控制台两行、AppData 里 `__LEXI_SUBPACKAGE__`、关卡地图这三张截图，也不能写「正常模式有没有 `loadSubpackage`」的结论。
+
+原因与 P0 相同：这台云环境不能手动打开开发者工具。没有用自动化会话代替正常模式，因为上一轮已经记过自动化会话里没有这个 API，那不能回答正常模式。
+
+## 考试图集紧凑表（P2，2026-12-03）
+
+期中挑战题面截图与压缩前一致：未验证。P0 没有真机，这台环境也不能打开开发者工具，没有压前压后的题面截图可以比。
+
+`scene-smoke --check` 压前压后都是 `18/18`，退出码 0。这条脚本本身不打印 images。它 `start("exam-battle")` 后画出来的那一帧是 nodes 0、images 0，压前压后一样。
+
+另外用页面同一条 `port.paint` 量了播种后的 `exam_g3_s1_mid`（`markChaptersCleared(["pep_g3_01","pep_g3_02"])` 和 `markExamWordsLearned("exam_g3_s1_mid")`，再读文本）。压前压后都是：
+
+| 画面 | images | 文本 |
+|---|---|---|
+| 介绍页 | 22 | 「三年级上 · 期中挑战」和准备说明 |
+| 介绍页关掉之后 | 25 | 「期中挑战」 |
+
+22 和 25 落在文档写的 22–25 里。介绍页和战斗页的图片盒子（x/y/w/h）与压前逐条相同。来源是 Node，不是开发者工具，也不是真机。
+
+体积（`size-report` 写模式，再 `--check` 退出码 0）：
+
+| 项 | 压前 | 压后 |
+|---|---|---|
+| mainBytes | 1,771,103 | 1,810,734（+39,631） |
+| packages/art-json | 1,464,211 | 1,204,347（−259,864） |
+| importableBytes | 20,977,423 | 20,757,190 |
+
+20,757,190 低于 20,971,520。主包涨幅 39,631 小于 art-json 减少的 259,864。`w10-resource-r4.json` 只动了这三个数。`w10-json-plan.json` 是 `pack-json` 自己的复制清单，考试 95 份离开这个分包后由工具改成 158 份、1,203,952 字节。控制台里的 `packed images` 从 556 / 18,199,207 变成 461 / 17,939,343，少的正好是 95 个、259,864 字节的 `.json.png`，这三项不在 r4 账本里。`art-extra-*` 的字节没有变。
+
+## `wechat/tsconfig.wechat.json` 第一批（P3，2026-12-03）
+
+只清 TS7016。加了 `wechat/assets/audio/words/index.d.ts` 和 `wechat/platform/word-audio.d.ts`。没有改运行时，没有动 `wechat/lib`，没有把 `tsc` 接进 `check:wechat`。
+
+`npx tsc -p wechat/tsconfig.wechat.json --noEmit` 清之前退出码 2，253 条。分类是 `grep "error TS"` 再按错误码计数：
+
+| 错误码 | 条数 |
+|---|---|
+| TS2503 | 153 |
+| TS2339 | 32 |
+| TS2554 | 26 |
+| TS2345 | 11 |
+| TS2353 | 9 |
+| TS2550 | 9 |
+| TS2322 | 4 |
+| TS7006 | 3 |
+| TS7016 | 2 |
+| TS2531 | 2 |
+| TS18046 | 1 |
+| TS18048 | 1 |
+
+两条 TS7016 都在 `wechat/platform/tts.ts`：`../assets/audio/words/index.js` 和 `./word-audio.js`。
+
+清完之后退出码仍是 2，总数 251。TS7016 为 0，上表其余错误码的条数没有变。

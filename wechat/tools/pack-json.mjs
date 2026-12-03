@@ -1,7 +1,7 @@
 /**
- * 原来：班级、章节和考试的图集 JSON 只在 public。考试文本不在这张表里时，地图不画期中挑战，考试页也没有守护者。
- * 现在：把 public 里已有的这些 JSON 复制进 art-json 分包，主包只留路径表。考试走 assets/exam/。
- * 为什么：主包再塞进约 1.2MB 文本会超过 2MB。文件仍是原来的 JSON，没有云地址，也不为了体积删掉。
+ * 原来：班级、章节和考试的图集 JSON 一起复制进 art-json 分包。
+ * 现在：班级和章节仍复制进 art-json。assets/exam 不再复制，改由 pack-atlas-compact 收进主包紧凑表。
+ * 为什么：考试图集原文会把可导入合计顶过 20MB 提示线。紧凑表只留帧矩形和脚点，读的时候仍走 expandCompact。
  */
 
 import fs from "fs";
@@ -30,7 +30,11 @@ function rel(file) {
 const wanted = walk(publicRoot).filter((file) => {
   if (!file.endsWith(".json")) return false;
   const key = rel(file);
-  return key.startsWith("assets/classes/") || key.startsWith("assets/chapter/") || key.includes("/chapter/") || key.startsWith("assets/exam/");
+  // 原来：考试 JSON 跟班级、章节一起进 art-json。
+  // 现在：assets/exam 跳过。紧凑表在 assets/atlas-json/compact.js，readAsset 先查那张表。
+  // 为什么：再留一份 .json.png 就省不下可导入体积。
+  if (key.startsWith("assets/exam/")) return false;
+  return key.startsWith("assets/classes/") || key.startsWith("assets/chapter/") || key.includes("/chapter/");
 });
 
 const packagesDir = path.join(wechat, "packages");
@@ -90,7 +94,7 @@ const names = app.subpackages.map((item) => item.name);
 fs.writeFileSync(path.join(packagesDir, "subpackage-names.js"), `module.exports = ${JSON.stringify(names, null, 2)};\n`);
 
 const plan = {
-  source: "filesystem copy of existing public class, chapter, and exam JSON. Not an IDE upload size. No file was dropped.",
+  source: "filesystem copy of existing public class and chapter JSON. Exam atlas JSON lives in the main compact table. Not an IDE upload size. No class or chapter file was dropped.",
   packages: made,
   files: pending.length,
   bytes: pending.reduce((sum, item) => sum + item.bytes, 0),
