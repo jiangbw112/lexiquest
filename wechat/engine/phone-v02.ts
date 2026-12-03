@@ -2704,6 +2704,67 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
     ink(right);
     place(right, s.box(604, 16, 184, 32), 14, true);
   }
+  // 原来：题面只认「意思」「？」「怎么说」「?」。拼写题「用键盘拼出…」一个都没有，面板、槽位和血条整块跳过。
+  // 现在：kind === "spelling" 单独一支。这一支自己声明 captions，写下题面、完成键提示和槽位，血条、守护者和头像仍用原来的位置。
+  // 为什么：再往关键字里加词会把别的句子卷进来。已输入的字母在 bundle 的 spell-input 上，页面里的 document 没有这个字段。
+  const spellQuestion = (ctx.scene as { state?: { question?: { kind?: string; prompt?: string; answer?: string } } }).state?.question;
+  if (spellQuestion?.kind === "spelling") {
+    const captions: PhoneCaption[] = [];
+    chrome.push({ frame: "panel_parchment", box: s.box(56, 228, 732, 126) });
+    const stem = s.box(80, 240, 680, 28);
+    captions.push({ text: spellQuestion.prompt ?? "", x: stem.x, y: stem.y, w: stem.w, h: stem.h, color: INK, font: 18, family: FONT_BODY });
+    const hint = s.box(80, 272, 680, 24);
+    captions.push({ text: "拼好后点键盘上的「完成」", x: hint.x, y: hint.y, w: hint.w, h: hint.h, color: "#46363A", font: 14, family: FONT_BODY });
+    const typed = spellInputValue();
+    const answer = spellQuestion.answer ?? "";
+    const slotText = Array.from(answer).map((ch, index) => {
+      if (ch === " ") return " ";
+      const got = Array.from(typed)[index] ?? "";
+      return got && got !== " " ? got : "_";
+    }).join(" ");
+    const slots = s.box(80, 300, 680, 36);
+    captions.push({ text: slotText || "_", x: slots.x, y: slots.y, w: slots.w, h: slots.h, color: INK, font: 18, family: FONT_LATIN });
+    for (const unit of ctx.units) {
+      if (!unit.interactive && (unit.text.includes("用键盘拼出") || unit.text.includes("然后 Enter") || unit.text.includes("输入框"))) hide(unit);
+    }
+    const life = lifeReadout(ctx.scene);
+    let hudY = s.box(0, 22, 0, 0).y;
+    let named = false;
+    for (const unit of ctx.units) {
+      if (unit.onPaper || unit.interactive || !unit.text.trim()) continue;
+      if (unit.text.length > 22 || unit.designY > 180) {
+        hide(unit);
+        continue;
+      }
+      if (life.asked != null && !named && unit.designX < 500 && !/[？?]/.test(unit.text)) {
+        unit.text = `${unit.text} · 第${life.asked}题`;
+        unit.lines = [unit.text];
+        named = true;
+      }
+      ink(unit);
+      hudY = write(ctx, unit, s.box(108, 0, 0, 0).x, hudY, s.box(0, 0, 220, 0).w, 14);
+    }
+    if (life.asked != null && !named) {
+      const tag = { x: s.box(108, 0, 0, 0).x, y: hudY, w: 140 * s.sx, h: 22 * s.sy };
+      captions.push({ text: `第${life.asked}题`, x: tag.x, y: tag.y, w: tag.w, h: tag.h, color: "#3B2A20", font: 14 });
+      hudY = tag.y + tag.h;
+    }
+    const bars: PhoneBar[] = [];
+    const barH = 16 * s.sy;
+    parkBar(bars, s.box(108, 0, 0, 0).x, hudY + 4 * s.sy, 150 * s.sx, barH, life.player, "teal", s.box(0, 68, 0, 0).y);
+    parkBar(bars, s.box(620, 0, 0, 0).x, s.box(0, 50, 0, 0).y, 110 * s.sx, barH, life.enemy, "coral", s.box(0, 70, 0, 0).y);
+    placeBoss(ctx, life.enemy != null ? s.box(620, 70, 150, 148) : s.box(620, 48, 160, 170));
+    const portraits = placeExamAvatar(ctx, s, false);
+    return {
+      hero: placeHero(ctx, s.box(150, 190, 0, 0).x, s.box(0, 190, 0, 0).y, 120 * s.sy),
+      skipMasks: true,
+      chrome,
+      bars,
+      captions,
+      portraits,
+      skipSheets: portraits.map((item) => item.node),
+    };
+  }
   const prompt = ctx.units.find((unit) => !unit.interactive && (unit.text.includes("意思") || unit.text.includes("？") || unit.text.includes("怎么说") || unit.text.includes("?")));
   const options = ctx.units.filter((unit) => unit.interactive && unit.text.trim() && unit.text !== "攻击" && !/返回|回地图|休息/.test(unit.text));
   if (prompt) {

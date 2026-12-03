@@ -101,6 +101,10 @@ export interface PhoneFill {
   h: number;
   color: number;
   role?: "sheet";
+  // 原来：填充类型上没有 node，绘制时读 fill.node 报 TS2339。
+  // 现在：节点是可选的。没有节点的填充就跳过贴图判断。
+  // 为什么：这个字段已经在运行时被读，缺的是类型。
+  node?: GameNode;
 }
 
 export interface PhoneContext {

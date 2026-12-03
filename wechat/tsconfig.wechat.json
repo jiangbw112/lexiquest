@@ -8,10 +8,11 @@
     "noEmit": true,
     "ignoreDeprecations": "6.0",
     "baseUrl": "..",
+    "allowSyntheticDefaultImports": true,
     "paths": {
-      "phaser": ["wechat/engine/phaser-shim.ts"]
+      "phaser": ["wechat/types/phaser-wechat.d.ts"]
     },
     "types": []
   },
-  "include": ["engine", "platform", "src"]
+  "include": ["engine", "platform", "src", "types"]
 }

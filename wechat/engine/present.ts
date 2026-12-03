@@ -36,6 +36,10 @@ interface PadScene {
     image?: (x: number, y: number, key: string, frame?: string) => GameNode & { setDisplaySize?: (w: number, h: number) => unknown };
   };
   draw?: () => void;
+  // 原来：PadScene 没有 scene，年级页回退时读 scene.start 报 TS2339。
+  // 现在：补上 start。真正的场景对象在 RuntimeScene 上，这里只是这份布局用的窄类型。
+  // 为什么：不把整份 Phaser 场景塞进布局接口。
+  scene?: { start: (key: string, data?: unknown) => void };
 }
 
 function pinNode(id: string): PinNode | null {

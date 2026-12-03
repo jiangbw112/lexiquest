@@ -45,6 +45,12 @@ function weightOf(style: TextStyle): string {
 export class GameText extends GameNode {
   text: string;
   style: TextStyle;
+  // 原来：学堂词义行读 displayWidth，这里只有 width。
+  // 现在：displayWidth 就是量好的 width。
+  // 为什么：Phaser 文本用 displayWidth。类型上没有它就是 TS2339，运行时读到的也是 undefined。
+  get displayWidth(): number {
+    return this.width;
+  }
   context: { measureText: (sample: string) => { width: number }; font: string };
   private measuredWith: "canvas" | "fallback" = "fallback";
 
