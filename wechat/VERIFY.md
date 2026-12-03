@@ -629,3 +629,28 @@ Node 证据（设了 `__LEXI_READ_FILE__` 再调 `read-asset.js`，不是开发�
 | importableBytes | 20,977,423 | 20,757,190 |
 
 20,757,190 低于 20,971,520。主包涨幅 39,631 小于 art-json 减少的 259,864。`w10-resource-r4.json` 只动了这三个数。`w10-json-plan.json` 是 `pack-json` 自己的复制清单，考试 95 份离开这个分包后由工具改成 158 份、1,203,952 字节。控制台里的 `packed images` 从 556 / 18,199,207 变成 461 / 17,939,343，少的正好是 95 个、259,864 字节的 `.json.png`，这三项不在 r4 账本里。`art-extra-*` 的字节没有变。
+
+## `wechat/tsconfig.wechat.json` 第一批（P3，2026-12-03）
+
+只清 TS7016。加了 `wechat/assets/audio/words/index.d.ts` 和 `wechat/platform/word-audio.d.ts`。没有改运行时，没有动 `wechat/lib`，没有把 `tsc` 接进 `check:wechat`。
+
+`npx tsc -p wechat/tsconfig.wechat.json --noEmit` 清之前退出码 2，253 条。分类是 `grep "error TS"` 再按错误码计数：
+
+| 错误码 | 条数 |
+|---|---|
+| TS2503 | 153 |
+| TS2339 | 32 |
+| TS2554 | 26 |
+| TS2345 | 11 |
+| TS2353 | 9 |
+| TS2550 | 9 |
+| TS2322 | 4 |
+| TS7006 | 3 |
+| TS7016 | 2 |
+| TS2531 | 2 |
+| TS18046 | 1 |
+| TS18048 | 1 |
+
+两条 TS7016 都在 `wechat/platform/tts.ts`：`../assets/audio/words/index.js` 和 `./word-audio.js`。
+
+清完之后退出码仍是 2，总数 251。TS7016 为 0，上表其余错误码的条数没有变。
