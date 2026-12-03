@@ -1,8 +1,18 @@
-// 这是旧的 openPractice 回归。用户链在 check-user-chain.cjs。这里改写 w8-chain-r2.json，不覆盖 w8-chain.json。
+/**
+ * 这是旧的 openPractice 回归。用户链在 check-user-chain.cjs。
+ * 这里改写 evidence/w8-chain-r2.json，不覆盖 w8-chain.json。
+ * 为什么：不带参数时每跑一次就覆写证据，串进 CI 会红在 evidence 上而不是代码上。
+ *
+ * 用法：
+ *   node wechat/tools/check-page-chain.cjs           覆盖写 evidence/w8-chain-r2.json
+ *   node wechat/tools/check-page-chain.cjs --check   只比对不落盘；一致退出 0，证据过期退出 1
+ *   断言失败仍是 1。assert 抛错后由回调 catch 再 exit(1)，与是否带 --check 无关
+ */
 const fs = require("fs");
 const path = require("path");
 const assert = require("assert");
 const { attach } = require("../pages/game/port.js");
+const { report: checkEvidence } = require("./evidence-diff.cjs");
 
 const page = fs.readFileSync(path.join(__dirname, "../pages/game/index.js"), "utf8");
 assert(page.includes('require("./port.js")'), "the page loads port.js");
@@ -140,11 +150,29 @@ setTimeout(() => {
     console.log(`scene boot active ${scene.key} nodes ${scene.children.length} texts ${plan.texts.length}`);
     assert.strictEqual(scene.key, "profiles", "page boot route reaches profiles");
     assert.ok(plan.texts.length > 0, "profiles has copy");
+    const evidence = { source: "Node page port.js. Not WeChat DevTools or a phone.", matrix };
+    const check = process.argv.includes("--check");
     const out = path.join(__dirname, "../evidence/w8-chain-r2.json");
-    fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, JSON.stringify({ source: "Node page port.js. Not WeChat DevTools or a phone.", matrix }, null, 2));
+    let stale = false;
+    if (check) {
+      let before = null;
+      try {
+        before = JSON.parse(fs.readFileSync(out, "utf8"));
+      } catch (error) {
+        console.log(`check FAILED evidence/w8-chain-r2.json: cannot read the committed file (${error.message})`);
+        stale = true;
+      }
+      if (before) stale = !checkEvidence("evidence/w8-chain-r2.json", before, evidence);
+    } else {
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, JSON.stringify(evidence, null, 2));
+    }
     console.log("check-page-chain: learn, battle, results, and the scene matrix");
     console.log("source: Node through wechat/pages/game/port.js. Not WeChat.");
+    if (stale) {
+      console.log("check: evidence/w8-chain-r2.json is stale. Re-run without --check to refresh it.");
+      process.exit(1);
+    }
     process.exit(0);
   } catch (error) {
     console.log(`scene boot ERR ${error.message}`);

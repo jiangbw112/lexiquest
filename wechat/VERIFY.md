@@ -405,3 +405,7 @@
 命令：`npx tsc --noEmit` 退出码 0。`npx vitest run src/domain/wardrobe-list.test.ts` 8 通过。`node wechat/tools/build-lib.mjs` 成功。`node wechat/tools/check-engine.cjs` 成功。`node wechat/tools/scene-smoke.cjs` 18/18。没有改 `desktop/`，没有跑桌面测试，没有改版本号，没有打 tag，没有发布。
 
 另一台机器（macOS，微信开发者工具）2026-12-02 复核：`node wechat/tools/size-report.cjs` 重跑 `w10-resource-r4.json`，主包 1,746,584、art-ui 1,433,844、可导入合计 20,693,040，和 `w10-size-b7-after.json` 一致；r4 之前停在加图前的 1,725,655 / 20,416,605，这次一并对齐，只改数字，不改结构。同一轮在开发者工具里看到衣柜两行的小图标和学堂「Aa」卡上的双叶，两屏仍是 14/44（46）/8/0，所以 B1、B2 从「未验证」变为「开发者工具通过」；B3 仍进不去（考试入口打不开），B5、B6 仍缺真机。这是开发者工具，不是真机。
+
+## 页面链矩阵（2026-12-03，基线 f6c49e4a543749b915ded5f5d99e80b6ceda12cf）
+
+`evidence/w8-chain-r2.json` 的衣柜 `texts` 从 13 改成 11。不是回归，也不是掉字。`e339ee0` 给 `layoutWardrobe` 的返回值加了 `skipMasks: true`（`wechat/engine/phone-v02.ts` 第 673 行）。被遮罩的占位词卡不再进 layout 输出，所以这一行 `paint` 数到的 texts 少了 2。nodes 仍是 13，font 仍是 14。矩阵一共 18 行，只有这一行变了，其余 17 行没有变化。上一轮衣柜文字从 12 变成 7，也是因为行标签改到 mask 里画。这次用 `node wechat/tools/check-page-chain.cjs` 刷新。来源是 Node 页面 `port.js`，不是微信开发者工具，也不是真机。
