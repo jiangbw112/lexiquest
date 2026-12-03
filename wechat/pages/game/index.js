@@ -86,6 +86,7 @@ Page({
     this._onWindowResize = null;
     this._helpHold = false;
     this._wasSpell = false;
+    this._spellKey = "";
   },
 
   onReady() {
@@ -145,6 +146,7 @@ Page({
     this._portLoop = null;
     this._helpHold = false;
     this._wasSpell = false;
+    this._spellKey = "";
     if (this._port) this._port.stop();
     this._port = null;
     if (this._onWindowResize && typeof wx.offWindowResize === "function") {
@@ -459,13 +461,37 @@ Page({
     if (this.data.spellFocus) this.setData({ spellFocus: false });
   },
 
+  // 原来：隐形输入只有 bindinput / bindblur，考试拼写题没有办法把回车交回 #spell-form。
+  // 现在：键盘「完成」走 onSpellConfirm，把当前值写入 spell-input，再派发 spell-form 的 submit，最后重画。
+  // 为什么：ExamBattleScene 的 submitSpelling 只听这个 submit。场景自己不会通知页面，不重画的话槽位和下一步都停在旧画面。
+  onSpellConfirm() {
+    if (!this._port) return;
+    const field = this._port.field ? this._port.field("spell-input") : null;
+    const form = this._port.field ? this._port.field("spell-form") : null;
+    if (field) field.value = this.data.spellValue || "";
+    if (form && typeof form.dispatch === "function") form.dispatch("submit");
+    this.draw();
+  },
+
   syncSpellField() {
     if (!this._port || !this._port.runtime || typeof this._port.runtime.active !== "function") return;
     const scene = this._port.runtime.active();
-    const spell = !!(scene && scene.key === "learn" && scene.phase === "spell");
+    const learnSpell = !!(scene && scene.key === "learn" && scene.phase === "spell");
+    const question = scene && scene.state && scene.state.question;
+    // 原来：只有学堂 phase === "spell" 才打开原生输入，考试拼写题恒为 false。
+    // 现在：多一条 exam-battle + phase question + kind spelling。用 wordId 记 _spellKey，同一题不重复抢焦点。
+    // 为什么：draw() 每帧都会进这里。每次都 setData({ spellFocus: true }) 会跟键盘抢焦点。别的场景仍然不开输入。
+    const examSpell = !!(scene && scene.key === "exam-battle" && scene.state && scene.state.phase === "question" && question && question.kind === "spelling");
+    const spell = learnSpell || examSpell;
     const field = this._port.field ? this._port.field("spell-input") : null;
     const value = field && typeof field.value === "string" ? field.value : "";
-    if (spell && !this._wasSpell) this.setData({ spellFocus: true });
+    const nextKey = examSpell ? String(question.wordId || "") : (learnSpell ? "learn" : "");
+    if (spell && nextKey !== this._spellKey) {
+      this._spellKey = nextKey;
+      this.setData({ spellFocus: true });
+    } else if (!spell && this._spellKey) {
+      this._spellKey = "";
+    }
     this._wasSpell = spell;
     if (this.data.showNativeInput === spell && this.data.spellValue === value) return;
     this.setData({ showNativeInput: spell, spellValue: value });

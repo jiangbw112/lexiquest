@@ -677,3 +677,29 @@ Node 证据（设了 `__LEXI_READ_FILE__` 再调 `read-asset.js`，不是开发�
 没有手动打开开发者工具，所以没有控制台两行、AppData 里 `__LEXI_SUBPACKAGE__`、关卡地图这三张截图，也不能写「正常模式有没有 `loadSubpackage`」的结论。
 
 原因与 P0 相同：本云环境不能手动打开开发者工具。没有用自动化会话代替正常模式。上一轮已经记过自动化会话里没有这个 API，那不能回答正常模式。
+
+## 考试拼写题（P5，2026-12-03）
+
+本轮无真机证据，P0.6 门禁结论不变。
+
+开发者工具走到拼写题：未验证。真机键盘弹出、以及键盘上的「完成」提交：未验证。原因：本云环境没有真机，也不能手动打开开发者工具。没有跑 `cli auto`。
+
+Node 对照（`pages/game/port.js` 的 `paint`，844×390，不是开发者工具，也不是真机）：
+
+改前先存了同一场前两道选择题。时钟固定在 `Date.now = () => 1733220000000`，再 `markChaptersCleared(["pep_g3_01","pep_g3_02"])` 和 `markExamWordsLearned("exam_g3_s1_mid")`。改后用同一时钟重跑，`texts` / `hits` 逐条相同（文字、x、y、w、h、fontPx）：
+
+| 题 | texts | hits |
+|---|---|---|
+| 第 1 题 | 期中挑战；「adj. 快的」用英语怎么说？；第1题 | fast；father；grandfather |
+| 第 2 题 | 期中挑战；have 是什么意思？；第2题 | n. 长颈鹿；v. 有；n. 狗 |
+
+拼写题用存档里的 `phaseRun.pending = { wordId: "help", kind: "spelling" }` 进到第 1 题。改前 `texts` 只有「期中挑战」，`hits` 为 0。改后：
+
+| 步骤 | texts | hits | phase |
+|---|---|---|---|
+| 空输入 | 期中挑战；用键盘拼出「v. 帮助」。；拼好后点键盘上的「完成」；`_ _ _ _`；第1题 | 无 | question / spelling |
+| `spell-input` 写成 `he` 再画 | 槽位变成 `h e _ _` | 无 | question / spelling |
+| `spell-form` 派发 submit（答案 help） | 期中挑战 | 攻击 | choose，`phaseRun.pending` 为 null |
+| 再点攻击 | 期中挑战；good 是什么意思？；第2题 | adj. 好的；n. 朋友；n. 哥哥；弟弟 | question / meaning |
+
+四步都做了：`layoutExam` 按 `kind === "spelling"` 单独画题面、完成键提示和槽位，并带上血条、守护者和头像；`syncSpellField` 只多开考试拼写这一条，用 `wordId` 记 `_spellKey`；`index.wxml` 加了 `confirm-type="done"` 和 `bindconfirm="onSpellConfirm"`；`onSpellConfirm` 派发 submit 之后调用 `this.draw()`。没有改 `ExamBattleScene.ts`，没有把拼写题移出题池。`scene-smoke` 没有加拼写行。
