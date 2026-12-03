@@ -19,7 +19,8 @@
     "smoke:desktop": "node desktop/smoke.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:wechat": "node wechat/tools/build-lib.mjs && git diff --exit-code -- wechat/lib && node wechat/tools/check-engine.cjs && node wechat/tools/check-catalog.cjs && node wechat/tools/check-save.cjs && node wechat/tools/check-uuid.cjs && node wechat/tools/check-page-chain.cjs && node wechat/tools/size-report.cjs --check && node wechat/tools/scene-smoke.cjs --check"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

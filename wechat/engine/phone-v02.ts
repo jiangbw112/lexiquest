@@ -2429,7 +2429,7 @@ function lossFacts(ctx: PhoneContext): { correct: number; words: LossWordRow[] }
 /**
  * 原来：失败页把桌面的安慰句和经验再堆进木牌，题数还会带上总题数。
  * 现在：按失败结算 r2 排。标题「差一点点！」，题数是本场答对数「答对 N 题」，右栏只有心和整句。
- * 为什么：不写总题数，也不放假奖励。再试一次和回地图在板外。考试未通过走同一页。
+ * 为什么：不写总题数，也不放假奖励。再试一次和回地图在板外。考试未通过走同一页。按钮和其他页一样用 14。
  */
 function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const s = scaler(ctx.view);
@@ -2466,13 +2466,13 @@ function layoutResultsLoss(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayou
   const mapX = retryX - gapX - mapW;
   if (retry) {
     const box = { x: retryX, y: buttonY, w: retryW, h: buttonH };
-    place(retry, box, 18, true);
+    place(retry, box, 14, true);
     face(retry, FONT_TITLE, INK, "");
     chrome.push({ frame: "btn_primary_normal", box });
   }
   if (map) {
     const box = { x: mapX, y: buttonY, w: mapW, h: buttonH };
-    place(map, box, 18, true);
+    place(map, box, 14, true);
     face(map, FONT_TITLE, INK, "");
     chrome.push({ frame: "btn_secondary_normal", box });
   }

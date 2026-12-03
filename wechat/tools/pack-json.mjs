@@ -1,6 +1,6 @@
 /**
- * 原来：班级和章节的图集 JSON 只在 public，游戏读 assets/atlas-json 时记 asset text missing。
- * 现在：把 public 里已有的这些 JSON 复制进 art-json 分包，主包只留路径表。
+ * 原来：班级、章节和考试的图集 JSON 只在 public。考试文本不在这张表里时，地图不画期中挑战，考试页也没有守护者。
+ * 现在：把 public 里已有的这些 JSON 复制进 art-json 分包，主包只留路径表。考试走 assets/exam/。
  * 为什么：主包再塞进约 1.2MB 文本会超过 2MB。文件仍是原来的 JSON，没有云地址，也不为了体积删掉。
  */
 
@@ -30,7 +30,7 @@ function rel(file) {
 const wanted = walk(publicRoot).filter((file) => {
   if (!file.endsWith(".json")) return false;
   const key = rel(file);
-  return key.startsWith("assets/classes/") || key.startsWith("assets/chapter/") || key.includes("/chapter/");
+  return key.startsWith("assets/classes/") || key.startsWith("assets/chapter/") || key.includes("/chapter/") || key.startsWith("assets/exam/");
 });
 
 const packagesDir = path.join(wechat, "packages");
@@ -90,7 +90,7 @@ const names = app.subpackages.map((item) => item.name);
 fs.writeFileSync(path.join(packagesDir, "subpackage-names.js"), `module.exports = ${JSON.stringify(names, null, 2)};\n`);
 
 const plan = {
-  source: "filesystem copy of existing public class and chapter JSON. Not an IDE upload size. No file was dropped.",
+  source: "filesystem copy of existing public class, chapter, and exam JSON. Not an IDE upload size. No file was dropped.",
   packages: made,
   files: pending.length,
   bytes: pending.reduce((sum, item) => sum + item.bytes, 0),
