@@ -277,7 +277,7 @@ describe("yilin grade 7 catalog", () => {
     expect(examSpellingCounter("G5")).toBeNull();
   }, 30000);
 
-  it("does not let exams block later chapters, and does not open a graduation battle or inventor", () => {
+  it("does not let exams block later chapters, and does not open a graduation battle", () => {
     const chapters = y7();
     const save = fresh(["Y7"]);
     expect(isChapterUnlocked(save, chapters[0]!)).toBe(true);
@@ -296,17 +296,17 @@ describe("yilin grade 7 catalog", () => {
     const grade7Only = markCleared(fresh(), chapters.map((chapter) => chapter.id));
     expect(graduationBossReady(grade7Only)).toBe(false);
     expect(graduationBossReady(fresh())).toBe(false);
-    expect(isClassSelectable("inventor", { examProgress: { exam_g7_s1_final: { cleared: true } } })).toBe(false);
-    expect(isClassSelectable("inventor", { examProgress: { exam_g7_s2_final: { cleared: true } } })).toBe(false);
+    expect(isClassSelectable("inventor", { examProgress: { exam_g7_s1_final: { cleared: true } } })).toBe(true);
+    expect(isClassSelectable("inventor", { examProgress: { exam_g7_s2_final: { cleared: true } } })).toBe(true);
     expect(isClassSelectable("inventor", { examProgress: { exam_g3_s1_final: { cleared: true } } })).toBe(true);
-    expect(inventorFinalExamIds()).toHaveLength(8);
-    expect(inventorFinalExamIds()).not.toContain("exam_g7_s2_final");
+    expect(inventorFinalExamIds()).toHaveLength(10);
+    expect(inventorFinalExamIds()).toContain("exam_g7_s2_final");
     const filled = backfillInventorRecord({
       ...fresh(),
       examProgress: { exam_g7_s2_final: { cleared: true, clearedAt: START } },
     });
-    expect(filled.unlockedClassIds ?? []).not.toContain("inventor");
-    expect(filled.inventorUnlockedBy).toBeUndefined();
+    expect(filled.unlockedClassIds ?? []).toContain("inventor");
+    expect(filled.inventorUnlockedBy).toBe("exam_g7_s2_final");
   });
 
   it("opens grade 7 beside elementary, and a parent can turn either pack off", () => {
