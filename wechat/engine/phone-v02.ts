@@ -1448,6 +1448,31 @@ function lockLines(text: string): string[] {
   return [text];
 }
 
+/**
+ * 立绘框：按原图宽高比等比缩放到 area 里，底边贴住 area 底边，水平居中。
+ * 原来的写法是给死一个框（64×46 / 96×92），绘制时直接拉伸到框大小，
+ * 而六张职业立绘的宽高比在 0.47–0.74 之间，所以每个人都变形。
+ */
+function fitPortrait(node: GameNode, area: { x: number; y: number; w: number; h: number }): { x: number; y: number; w: number; h: number } {
+  const art = node as GameNode & { texture?: string; frame?: string };
+  const host = node.scene as {
+    textures?: { get: (key: string) => { missing?: boolean; frameRect?: (frame: string) => { w?: number; h?: number } | null } };
+  };
+  const texture = art.texture ? host.textures?.get(art.texture) : undefined;
+  const rect = texture && !texture.missing ? texture.frameRect?.(art.frame ?? "") : null;
+  const fw = Number(rect?.w ?? 0);
+  const fh = Number(rect?.h ?? 0);
+  // 拿不到图集时退回 0.62（六张的平均比例），至少不会拉成横条。
+  const ratio = fw > 0 && fh > 0 ? fw / fh : 0.62;
+  let w = area.w;
+  let h = w / ratio;
+  if (h > area.h) {
+    h = area.h;
+    w = h * ratio;
+  }
+  return { x: area.x + (area.w - w) / 2, y: area.y + area.h - h, w, h };
+}
+
 function layoutCreate(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const s = scaler(ctx.view);
   const captions: PhoneCaption[] = [];
@@ -1510,8 +1535,12 @@ function layoutCreate(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     const locked = Boolean(lock) || title?.text === "藏起来的职业";
     const selected = Math.abs(card.node.x - selectedX) < 80;
     if (title) {
+      // 原来：名字压在立绘腰上（+52），下面还排着简介、天赋、起始卡三行。
+      // 现在：名字贴到卡片底部，上面整块留给立绘；锁住的卡没有立绘，标题留在顶部。
+      // 为什么：手机卡片只有 152×120，挤进四行字以后立绘被塞成 64×46 的扁条。
       face(title, FONT_TITLE, INK, "");
-      place(title, { x: box.x, y: box.y + (locked ? 31 : 52) * s.sy, w: box.w, h: 18 * s.sy }, 15, true);
+      const titleY = locked ? box.y + 26 * s.sy : box.y + box.h - 26 * s.sy;
+      place(title, { x: box.x, y: titleY, w: box.w, h: 18 * s.sy }, locked ? 15 : 16, true);
     }
     if (locked && lock) {
       const lines = lockLines(lock.text);
@@ -1522,16 +1551,13 @@ function layoutCreate(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
       if (styled.style) styled.style.lineSpacing = 4;
       for (const extra of texts) if (extra !== title && extra !== lock) hide(extra);
     } else {
-      const short = title ? CARD_SHORT[title.text] : undefined;
-      if (short) {
-        captions.push({ text: short, x: box.x, y: box.y + 72 * s.sy, w: box.w, h: 16 * s.sy, color: MUTED, font: 14, family: FONT_BODY, weight: "500" });
-      }
-      if (starter) {
-        face(starter, FONT_BODY, TEAL, "600");
-        place(starter, { x: box.x, y: box.y + 92 * s.sy, w: box.w, h: 16 * s.sy }, 14, true);
-      }
       const sheet = sheets.find((node) => Math.abs(node.x - card.node.x) < 80 && !/locked/i.test(String((node as GameNode & { texture?: string }).texture ?? "")));
-      if (sheet) portraits.push({ node: sheet, box: { x: box.x + 44 * s.sx, y: box.y + 2 * s.sy, w: 64 * s.sx, h: 46 * s.sy } });
+      // 原来：立绘固定塞进 64×46 的框，pushImage 直接拉伸，人就被压扁了。
+      // 现在：按原图宽高比缩放到名字上方那块区域，底边贴住名字，水平居中。
+      // 为什么：六张职业立绘的宽高比从 0.47（治愈师）到 0.74（战士）不等，固定框必然变形。
+      if (sheet) {
+        portraits.push({ node: sheet, box: fitPortrait(sheet, { x: box.x + 8 * s.sx, y: box.y + 4 * s.sy, w: box.w - 16 * s.sx, h: box.h - 34 * s.sy }) });
+      }
       if (selected) {
         rings.push(box);
         previewName = title?.text ?? "";
@@ -1539,14 +1565,9 @@ function layoutCreate(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
         previewTalent = talent;
         previewStarter = starter?.text ?? "";
         previewSheet = sheet ?? null;
-      } else {
-        if (blurb) hide(blurb);
-        if (talent) hide(talent);
       }
-      for (const extra of texts) {
-        if (extra === title || extra === starter || extra === blurb || extra === talent) continue;
-        hide(extra);
-      }
+      // 卡片里只留角色和名字；简介、天赋、起始卡统一挪到右边预览，只在选中的那张出现。
+      for (const extra of texts) if (extra !== title) hide(extra);
     }
   });
   const preview = s.box(536, 8, 260, 208);
@@ -1554,7 +1575,8 @@ function layoutCreate(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   if (previewName) {
     captions.push({ text: previewName, x: preview.x, y: preview.y + 108 * s.sy, w: preview.w, h: 22 * s.sy, color: INK, font: 18, family: FONT_TITLE, weight: "" });
   }
-  if (previewSheet) portraits.push({ node: previewSheet, box: s.box(618, 18, 96, 92) });
+  // 预览里的立绘同样按原图比例（原来 96×92 也会把瘦高的法师拉宽）。
+  if (previewSheet) portraits.push({ node: previewSheet, box: fitPortrait(previewSheet, s.box(556, 12, 220, 90)) });
   const longLines = [previewBlurb, previewTalent].filter((unit): unit is PhoneUnit => Boolean(unit));
   longLines.forEach((unit, index) => {
     face(unit, FONT_BODY, INK, "500");
