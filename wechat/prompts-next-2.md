@@ -330,3 +330,24 @@ assets__chapter__forest__v0.1__manifest.json.png
    外加前两道选择题的 `texts` / `hits` 快照，证明没被改坏。
 4. `npm run check:wechat` 的完整输出（末尾 `check OK` 若干行 + `scene-smoke 18/18`）。
 5. 每条任务的提交信息分开，不要把 P5 和 P3 混成一个 commit。
+
+---
+
+## 补记（2026-12-04，`337a1a0` / `36453f9` / `738122e` / `1962373`）
+
+上表里「tsc 251 error、未接 CI」已经过期，`scene-smoke 18/18` 也是。
+
+| 项 | 现在 |
+| --- | --- |
+| `tsc -p wechat/tsconfig.wechat.json` | **0 error**（33 → 0），且已进 `check:wechat`，位置在 `build-lib` 之后、`check-engine` 之前 |
+| `tsc -p tsconfig.json`（网页/tests） | 0 error |
+| `scene-smoke` | **22/22**：新增 `exam-battle/spelling`、`/results`、`/intermission`、`/notice` 四行 |
+| `npm run check:wechat` | 退出 0（多了一条 10 秒左右的 tsc） |
+
+- **P3 收尾**：`TS2550` 那 9 条是 `String.replaceAll`，需要 Chrome 85 / iOS 13.4。改成 `split().join()`，不抬 `lib` —— 抬 `lib` 只是让编译器闭嘴，旧 WebView 上照样抛。
+  其余 24 条是 `strict` 下的 `undefined`、隐式 `any`、facade 缺成员；`wechat/types/phaser-wechat.d.ts` 补了 `Scene.scene` 与 `Container.setAlpha` 两个具名成员，没有扩大 `any`。
+- **顺手修掉一个静默 bug**：`paint.ts` 里 `markBox(host.outer, 0)` 参数写反了（`markBox(grid, box, value)`），循环一步都不跑，等于没清 host 外框；是 `WorldRect` 不是 `Occupancy` 才被 tsc 抓出来。改完 `w8-chain` / `w7-smoke` 的数字没动，说明它一直是空转。
+- **仓库自己的测试**：`npm test` 里 4 条超时（`answer-reveal-words`、`distractor-fill`、`near-synonym-scan` ×2）是这台机器 90 个 worker 抢 CPU 造成的，`bd0726b` 上同样复现，单跑加长 timeout 全过。
+  `desktop/protocol-path` 是 macOS 的 `/var` → `/private/var` 符号链接，已在 `1962373` 改成两边都过 `realpathSync`。
+- **考试画面为什么进 smoke**：`layoutExam` 现在是按文案认浮层的（`examOverlayKind`），改一句文案就可能静默失效；这四行把「槽位 12 个 48px 且在 232–330」「两个按钮 168×46 贴底 296」「最后一行不压按钮」都钉住了。验证过闸真的会响：把槽位改成 41px，`spelling` 那行立刻红（21/22）。
+- **仍未做**：P0 真机闸门、P4 正常模式 `loadSubpackage`；这两条只能是真机。
