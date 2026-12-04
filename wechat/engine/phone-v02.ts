@@ -2707,14 +2707,18 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
   // 原来：题面只认「意思」「？」「怎么说」「?」。拼写题「用键盘拼出…」一个都没有，面板、槽位和血条整块跳过。
   // 现在：kind === "spelling" 单独一支。这一支自己声明 captions，写下题面、完成键提示和槽位，血条、守护者和头像仍用原来的位置。
   // 为什么：再往关键字里加词会把别的句子卷进来。已输入的字母在 bundle 的 spell-input 上，页面里的 document 没有这个字段。
-  const spellQuestion = (ctx.scene as { state?: { question?: { kind?: string; prompt?: string; answer?: string } } }).state?.question;
+  const spellQuestion = (ctx.scene as { state?: { question?: { kind?: string; prompt?: string; answer?: string; hint?: string | null } } }).state?.question;
   if (spellQuestion?.kind === "spelling") {
     const captions: PhoneCaption[] = [];
     chrome.push({ frame: "panel_parchment", box: s.box(56, 228, 732, 126) });
     const stem = s.box(80, 240, 680, 28);
     captions.push({ text: spellQuestion.prompt ?? "", x: stem.x, y: stem.y, w: stem.w, h: stem.h, color: INK, font: 18, family: FONT_BODY });
-    const hint = s.box(80, 272, 680, 24);
-    captions.push({ text: "拼好后点键盘上的「完成」", x: hint.x, y: hint.y, w: hint.w, h: hint.h, color: "#46363A", font: 14, family: FONT_BODY });
+    const tip = s.box(80, 272, 680, 24);
+    // 原来：这一行写死成「拼好后点键盘上的「完成」」，题面里的「连字符和撇号要原样输入。」跟着整句一起被藏掉。
+    // 现在：把题目自带的 hint 接在同一行后面。hard-working、ice-skate、o'clock、T-shirt、ping-pong 才看得到规则。
+    // 为什么：hint 只在这一题有值时存在，空格和槽位都不用动，面板也不会被撑高。
+    const mark = spellQuestion.hint ? ` · ${spellQuestion.hint}` : "";
+    captions.push({ text: `拼好后点键盘上的「完成」${mark}`, x: tip.x, y: tip.y, w: tip.w, h: tip.h, color: "#46363A", font: 14, family: FONT_BODY });
     const typed = spellInputValue();
     const answer = spellQuestion.answer ?? "";
     const slotText = Array.from(answer).map((ch, index) => {
@@ -2826,7 +2830,11 @@ function placeExamAvatar(ctx: PhoneContext, s: ReturnType<typeof scaler>, intro:
     image.h = 0;
     image.placed = true;
   }
-  return [{ node, box: intro ? s.box(16, 240, 80, 112) : s.box(16, 48, 72, 100) }];
+  // 原来：出题时把玩家贴在 16,48 的 72×100 格子里，头顶着「期中挑战」，脚悬在半空的相框上，整个人贴着左框。
+  // 现在：和守护者同一条地面线。脚 y=218，x 从 72 起，104×146（和旧格同是 0.72 比例，只放大和挪位）。
+  // 为什么：守护者是 620,70,150,148，脚在 218；玩家站在同一条线上才像在同一个房间里对战。
+  //       顶边 72 压在玩家血条（48–64）下面，不挡「第 N 题」和血条。
+  return [{ node, box: intro ? s.box(16, 240, 80, 112) : s.box(72, 72, 104, 146) }];
 }
 
 /**

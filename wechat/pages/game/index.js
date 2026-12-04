@@ -466,9 +466,14 @@ Page({
   // 为什么：ExamBattleScene 的 submitSpelling 只听这个 submit。场景自己不会通知页面，不重画的话槽位和下一步都停在旧画面。
   onSpellConfirm() {
     if (!this._port) return;
+    const value = this.data.spellValue || "";
+    // 原来：空着点「完成」也派发 submit。考试拼写题会把这一题判错、扣血、跳到下一题。
+    // 现在：没有字母就直接忽略，键盘和焦点都留在原地。
+    // 为什么：空白不是答案，孩子只是先按了完成看提示。
+    if (!value.trim()) return;
     const field = this._port.field ? this._port.field("spell-input") : null;
     const form = this._port.field ? this._port.field("spell-form") : null;
-    if (field) field.value = this.data.spellValue || "";
+    if (field) field.value = value;
     if (form && typeof form.dispatch === "function") form.dispatch("submit");
     this.draw();
   },
