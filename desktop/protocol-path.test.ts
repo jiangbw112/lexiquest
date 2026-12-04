@@ -35,8 +35,11 @@ describe("app protocol paths", () => {
     const { root } = makeWebRoot();
     const page = classifyAppPath(root, "/index.html");
     expect(page.status).toBe(200);
-    expect(page.file).toBe(path.join(root, "index.html"));
-    expect(classifyAppPath(root, "/").file).toBe(path.join(root, "index.html"));
+    // classifyAppPath 返回的是 realpath（挡符号链接逃逸），macOS 的 TMPDIR 本身是
+    // /var → /private/var 的符号链接，所以期望值也要先过一遍 realpath 才比得平。
+    const served = fs.realpathSync(path.join(root, "index.html"));
+    expect(page.file).toBe(served);
+    expect(classifyAppPath(root, "/").file).toBe(served);
     expect(classifyAppPath(root, "/assets/../index.html").status).toBe(200);
   });
 
