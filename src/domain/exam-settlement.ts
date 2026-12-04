@@ -215,7 +215,7 @@ export function backfillInventorRecord(save: SaveData): SaveData {
 }
 
 function earliestFinal(save: SaveData): { id: string; clearedAt?: number } | null {
-  const finals = [...inventorFinalExamIds()];
+  const finals = [...inventorFinalExamIds(save)];
   const found = finals.filter((id) => save.examProgress?.[id]?.cleared === true);
   if (found.length === 0) return null;
   const dated = found
@@ -298,7 +298,7 @@ export function settleExamAttempt(
   const afterLevel = levelFromXp(xp).level;
   const clearing = input.phaseNo === exam.phases && prior?.cleared !== true;
   const wasFinal = hasClearedAnyFinal(save);
-  const opensInventor = exam.kind === "final" && inventorFinalExamIds().includes(exam.id);
+  const opensInventor = exam.kind === "final" && inventorFinalExamIds(save).includes(exam.id);
   let next = writeEntry({ ...save, xp }, exam, prior, {
     session,
     phaseLosses: { ...(prior?.phaseLosses ?? {}), [String(input.phaseNo)]: 0 },

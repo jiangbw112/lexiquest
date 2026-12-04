@@ -1,12 +1,13 @@
 import { CLASS_IDS } from "./classes";
 import { inventorUnlockConfigured } from "./content/registry";
-import { isCleared, type ClearSave } from "./clearance";
 import { hasClearedAnyFinal } from "./exams";
-import { finalExamIds } from "./titles";
-import type { ClassId } from "./types";
+import type { ClearSave } from "./clearance";
+import type { ClassId, GradeScope } from "./types";
 
 /**
  * Source literal for the final-exam build. Nothing at runtime may set it.
+ * A final of a pack the child currently has open unlocks inventor.
+ * A closed pack's finals do not. Graduation progress does not.
  * Selection reads examProgress through hasClearedAnyFinal, not the reserved fields.
  */
 export const INVENTOR_UNLOCK_ENABLED = true as const;
@@ -28,20 +29,23 @@ export const INVENTOR_UNLOCK_LATER = "等会儿";
 
 export interface ClassUnlockSave extends ClearSave {
   unlockedClassIds?: readonly string[];
+  selectedGrades?: readonly string[];
+  gradeScope?: GradeScope;
 }
 
 /**
- * A final-exam clear, or a grant already stored on the save.
+ * A final of an open pack, or a grant already stored on the save.
  * This does not write the save. Selectability still reads hasClearedAnyFinal.
+ * Stored unlockedClassIds alone do not make the class selectable.
  */
 export function inventorEarnedByClear(save: ClassUnlockSave | null | undefined): boolean {
   if (!save) return false;
   if (save.unlockedClassIds?.includes("inventor") === true) return true;
-  return finalExamIds().some((examId) => isCleared(save, { kind: "exam", examId }));
+  return hasClearedAnyFinal(save);
 }
 
 /**
- * Inventor is selectable only after a whitelist final is cleared.
+ * Inventor is selectable only after a final of an open pack is cleared.
  * The other five classes are always open. The constant is not a runtime switch.
  */
 export function isClassSelectable(id: ClassId, save: ClassUnlockSave | null | undefined): boolean {

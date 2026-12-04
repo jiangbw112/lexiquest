@@ -93,7 +93,7 @@ export type TitleGrantSource = "bossFirstClear" | "level" | "legacyTitle";
 export type TitleSourceRule =
   | { kind: "level"; minLevel: number }
   | { kind: "examPrefix"; bossId: string }
-  | { kind: "anyMid" | "anyFinal" | "graduation" };
+  | { kind: "anyMid" | "anyFinal" | "graduation" | "juniorGraduation" };
 
 export interface TitleDef {
   id: string;

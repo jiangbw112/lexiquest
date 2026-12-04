@@ -606,10 +606,13 @@ describe("exam bosses", () => {
     expect(claimExamLock(store, "profile", "tab-a", 1_000, "token-a2")).toBe("token-a2");
   });
 
-  it("unlocks inventor from any whitelist final and backfills without a receipt", () => {
+  it("unlocks inventor from any final of an open pack and backfills without a receipt", () => {
     const finals = [...inventorFinalExamIds()];
-    expect(finals).toHaveLength(8);
-    expect(isClassSelectable("inventor", { examProgress: { exam_g7_s2_final: { cleared: true } } })).toBe(false);
+    expect(finals).toHaveLength(10);
+    expect(finals).toContain("exam_g7_s2_final");
+    expect(isClassSelectable("inventor", { examProgress: { exam_g7_s2_final: { cleared: true } } })).toBe(true);
+    const elementaryOnly = fresh();
+    expect(isClassSelectable("inventor", { ...elementaryOnly, examProgress: { exam_g7_s2_final: { cleared: true } } })).toBe(false);
     for (const id of finals) {
       expect(isClassSelectable("inventor", { examProgress: { [id]: { cleared: true } } })).toBe(true);
     }

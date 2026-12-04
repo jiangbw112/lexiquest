@@ -7,8 +7,9 @@ import { uiLabel } from "../ui-label";
 /**
  * Built-in packs. Add a later pack to this list and set enabled.
  * Elementary and the Yilin grade 7 year are both enabled. Grade 7 has its
- * own word list, chapters, and exams. It has no graduation boss and it does
- * not unlock inventor. Tests can install another pack in place of this list.
+ * own word list, chapters, and exams. It has no graduation boss.
+ * A final of a pack the child currently has open counts toward inventor.
+ * Tests can install another pack in place of this list.
  */
 const BUILTIN: readonly ContentPack[] = [
   elementaryFile as ContentPack,
@@ -115,8 +116,21 @@ export function defaultOpenGradeIds(): string[] {
   return resolveOpenGradeIds(autoGradeScope());
 }
 
+/** The level-2 505 bridge. Optional, and not part of the default word pool. */
+export function isCurriculumBridgePack(pack: Pick<ContentPack, "role">): boolean {
+  return pack.role === "curriculum-l2-505";
+}
+
+/** Selectable grades that open with a new child. The bridge is left off. */
+export function defaultPoolGradeIds(): string[] {
+  return enabledGradeIds().filter((id) => {
+    const pack = packForGrade(id);
+    return !pack || !isCurriculumBridgePack(pack);
+  });
+}
+
 export function resolveOpenGradeIds(scope: GradeScope | undefined): string[] {
-  if (!scope || scope.mode === "auto") return enabledGradeIds();
+  if (!scope || scope.mode === "auto") return defaultPoolGradeIds();
   const closed = new Set(scope.closedPackIds);
   const open = new Set(scope.openGradeIds);
   const ids: string[] = [];
@@ -130,16 +144,25 @@ export function resolveOpenGradeIds(scope: GradeScope | undefined): string[] {
   return ids;
 }
 
-/** Parent checkboxes, or an explicit create list. A full open set stays on auto. */
+/**
+ * Parent checkboxes, or an explicit create list. A full open set of the
+ * default pool stays on auto. Leaving the bridge off is that default.
+ * Choosing the bridge is a restriction that adds it.
+ */
 export function scopeForGradeIds(ids: readonly string[]): GradeScope {
   const wanted = new Set(ids);
   const openGradeIds: string[] = [];
   const closedPackIds: string[] = [];
+  const bridgeGradeIds: string[] = [];
   let narrowed = false;
   for (const pack of enabledContentPacks()) {
     const selectable = pack.grades.filter((grade) => grade.selectable);
     if (selectable.length === 0) continue;
     const kept = selectable.filter((grade) => wanted.has(grade.id));
+    if (isCurriculumBridgePack(pack)) {
+      for (const grade of kept) bridgeGradeIds.push(grade.id);
+      continue;
+    }
     if (kept.length === 0) {
       closedPackIds.push(pack.id);
       narrowed = true;
@@ -148,8 +171,43 @@ export function scopeForGradeIds(ids: readonly string[]): GradeScope {
     if (kept.length !== selectable.length) narrowed = true;
     for (const grade of kept) openGradeIds.push(grade.id);
   }
-  if (!narrowed) return autoGradeScope();
-  return { mode: "restricted", closedPackIds, openGradeIds };
+  if (!narrowed && bridgeGradeIds.length === 0) return autoGradeScope();
+  return { mode: "restricted", closedPackIds, openGradeIds: [...openGradeIds, ...bridgeGradeIds] };
+}
+
+export interface PackScopeSave {
+  selectedGrades?: readonly string[];
+  gradeScope?: GradeScope;
+}
+
+function defaultOpenPacks(): ContentPack[] {
+  return enabledContentPacks().filter((pack) => !isCurriculumBridgePack(pack));
+}
+
+function packsInScope(scope: GradeScope): ContentPack[] {
+  const closed = new Set(scope.closedPackIds);
+  const open = new Set(scope.openGradeIds);
+  return enabledContentPacks().filter((pack) => {
+    if (closed.has(pack.id)) return false;
+    return pack.grades.some((grade) => grade.selectable && open.has(grade.id));
+  });
+}
+
+/**
+ * Packs the child currently has open.
+ * auto, or a save with no scope and no grade list, opens every enabled pack
+ * except the level-2 bridge. A restricted scope drops closed packs.
+ * A listed grade set with no scope is read the same way as a parent choice.
+ */
+export function openContentPacks(save: PackScopeSave | null | undefined): readonly ContentPack[] {
+  if (save?.gradeScope?.mode === "restricted") return packsInScope(save.gradeScope);
+  if (save?.gradeScope?.mode === "auto") return defaultOpenPacks();
+  if (save?.selectedGrades) {
+    const scope = scopeForGradeIds(save.selectedGrades);
+    if (scope.mode === "auto") return defaultOpenPacks();
+    return packsInScope(scope);
+  }
+  return defaultOpenPacks();
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -183,8 +241,7 @@ export function packForGrade(id: string): ContentPack | undefined {
   return installedContentPacks().find((pack) => pack.grades.some((grade) => grade.id === id));
 }
 
+/** True when an enabled pack has a final. Which finals count depends on the child's open packs. */
 export function inventorUnlockConfigured(): boolean {
-  return enabledContentPacks().some((pack) =>
-    pack.classUnlocks.some((rule) => rule.classId === "inventor" && rule.requires === "any-final-exam-boss"),
-  );
+  return enabledContentPacks().some((pack) => pack.exams.some((exam) => exam.kind === "final"));
 }
