@@ -5,7 +5,7 @@
       "key": "create:grades",
       "active": "create",
       "nodes": 50,
-      "texts": 29,
+      "texts": 19,
       "font": 14
     },
     {
@@ -33,7 +33,7 @@
       "key": "create",
       "active": "create",
       "nodes": 50,
-      "texts": 29,
+      "texts": 19,
       "font": 14
     },
     {
