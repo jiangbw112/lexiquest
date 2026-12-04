@@ -1421,11 +1421,13 @@ function layoutGrades(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   }
   let y = s.box(0, 78, 0, 0).y;
   for (const unit of ctx.units.filter((item) => !item.onPaper && !item.interactive && item.text.trim()).sort((a, b) => a.designY - b.designY)) {
-    const chosen = unit.text.includes("已选") || unit.text.includes("至少要选");
+    const chosen = unit.text.includes("已选") || unit.text.includes("至少选");
     // 原来：这一行是深青 #1F6F64 的 14px 字，直接压在村子草地的绿色上，几乎看不清。
     // 现在：垫一块奶油色纸片，字改成 INK；「至少要选」那种提示还是暖红。
     // 为什么：草地是会变色的底图，不能靠运气选颜色，只能给字一个固定的底。
-    ink(unit, chosen ? (unit.text.includes("至少要选") ? "#834735" : INK) : "#46363A");
+    // 「至少选一个年级」是提示，不是标签：红字留在纸片上，位置和「已选」同一行。
+    const notice = chosen && unit.text.includes("至少选");
+    ink(unit, notice ? "#834735" : chosen ? INK : "#46363A");
     // 句号会被挤到第二行单独占一行，纸片也跟着变高。这一行只是标签，去掉句末标点。
     if (chosen) unit.text = unit.text.replace(/[。.]\s*$/, "");
     const width = textWidth(ctx, unit.text, 14);
