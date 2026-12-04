@@ -2757,7 +2757,9 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
     const barH = 16 * s.sy;
     parkBar(bars, s.box(108, 0, 0, 0).x, hudY + 4 * s.sy, 150 * s.sx, barH, life.player, "teal", s.box(0, 68, 0, 0).y);
     parkBar(bars, s.box(620, 0, 0, 0).x, s.box(0, 50, 0, 0).y, 110 * s.sx, barH, life.enemy, "coral", s.box(0, 70, 0, 0).y);
-    placeBoss(ctx, life.enemy != null ? s.box(620, 70, 150, 148) : s.box(620, 48, 160, 170));
+    // 守护者也对在它自己的血条下面：血条 620 起、110 宽（中心 675），150 宽的身体从 600 起才居中。
+    // 玩家那一侧同理（血条 108 起、150 宽，见 placeExamAvatar）。两边同一条地面线，各自对各自的血条。
+    placeBoss(ctx, life.enemy != null ? s.box(600, 70, 150, 148) : s.box(620, 48, 160, 170));
     const portraits = placeExamAvatar(ctx, s, false);
     return {
       hero: placeHero(ctx, s.box(150, 190, 0, 0).x, s.box(0, 190, 0, 0).y, 120 * s.sy),
@@ -2816,7 +2818,7 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
     parkBar(bars, s.box(108, 0, 0, 0).x, hudY + 4 * s.sy, 150 * s.sx, barH, life.player, "teal", s.box(0, 68, 0, 0).y);
     parkBar(bars, s.box(620, 0, 0, 0).x, s.box(0, 50, 0, 0).y, 110 * s.sx, barH, life.enemy, "coral", s.box(0, 70, 0, 0).y);
   }
-  placeBoss(ctx, prompt && life.enemy != null ? s.box(620, 70, 150, 148) : s.box(620, 48, 160, 170));
+  placeBoss(ctx, prompt && life.enemy != null ? s.box(600, 70, 150, 148) : s.box(620, 48, 160, 170));
   const portraits = placeExamAvatar(ctx, s, false);
   return { hero: placeHero(ctx, s.box(150, 190, 0, 0).x, s.box(0, 190, 0, 0).y, 120 * s.sy), skipMasks: true, chrome, bars, captions, portraits, skipSheets: portraits.map((item) => item.node) };
 }
@@ -2831,10 +2833,10 @@ function placeExamAvatar(ctx: PhoneContext, s: ReturnType<typeof scaler>, intro:
     image.placed = true;
   }
   // 原来：出题时把玩家贴在 16,48 的 72×100 格子里，头顶着「期中挑战」，脚悬在半空的相框上，整个人贴着左框。
-  // 现在：和守护者同一条地面线。脚 y=218，x 从 72 起，104×146（和旧格同是 0.72 比例，只放大和挪位）。
-  // 为什么：守护者是 620,70,150,148，脚在 218；玩家站在同一条线上才像在同一个房间里对战。
-  //       顶边 72 压在玩家血条（48–64）下面，不挡「第 N 题」和血条。
-  return [{ node, box: intro ? s.box(16, 240, 80, 112) : s.box(72, 72, 104, 146) }];
+  // 现在：和守护者同一条地面线，并且横向对在玩家血条正下方。脚 y=218，104×146（和旧格同是 0.72 比例）。
+  // 为什么：玩家血条是 parkBar 从 108 起、150 宽，中心 183；183-52=131 起，104 宽的人才正好居中。
+  //       顶边 72 压在血条（48–64）下面，不挡「第 N 题」和血条。
+  return [{ node, box: intro ? s.box(16, 240, 80, 112) : s.box(131, 72, 104, 146) }];
 }
 
 /**

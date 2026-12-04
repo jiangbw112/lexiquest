@@ -413,16 +413,28 @@ class ContainerNode extends GameNode {
 
 class RectangleNode extends GameNode {
   fillColor = 0xffffff;
-  constructor(scene: unknown, x: number, y: number, width: number, height: number, fill?: number) {
+  // 原来：第六个参数（fillAlpha）被扔掉，结算/技能/考试的整屏压暗都按 1 画成实心。
+  // 现在：存下来，绘制时和 node.alpha 相乘。
+  // 为什么：Phaser 的 add.rectangle(x,y,w,h,color,alpha) 里 alpha 是图形自己的填充透明度，
+  //       和 GameObject.alpha 是两层，两者都要算。
+  fillAlpha = 1;
+  constructor(scene: unknown, x: number, y: number, width: number, height: number, fill?: number, alpha?: number) {
     super("rectangle", scene, x, y);
     this.originX = 0.5;
     this.originY = 0.5;
     this.width = width;
     this.height = height;
     if (typeof fill === "number") this.fillColor = fill;
+    this.setFillAlpha(typeof alpha === "number" ? alpha : 1);
   }
-  setFillStyle(color: number): this {
+  setFillStyle(color: number, alpha?: number): this {
     this.fillColor = color;
+    if (typeof alpha === "number") this.setFillAlpha(alpha);
+    return this;
+  }
+
+  setFillAlpha(alpha: number): this {
+    this.fillAlpha = Math.max(0, Math.min(1, alpha));
     return this;
   }
 
@@ -562,7 +574,7 @@ export class RuntimeScene {
       text: (x, y, text, style) => addNode(new GameText(this, x, y, text, style)),
       image: (x, y, key, frame) => addNode(new ImageNode(this, x, y, key, frame, "image")),
       sprite: (x, y, key, frame) => addNode(new SpriteNode(this, x, y, key, frame)),
-      rectangle: (x, y, width, height, fill) => addNode(new RectangleNode(this, x, y, width, height, fill)),
+      rectangle: (x, y, width, height, fill, alpha) => addNode(new RectangleNode(this, x, y, width, height, fill, alpha)),
       container: (x = 0, y = 0, children?: GameNode[]) => {
         // 原来：container(x, y, children) 把子节点留在场景根上，按钮字和热区被拆开。
         // 现在：传入的子节点从场景列表挪进容器，父级就是这个热区。
@@ -592,8 +604,18 @@ export class RuntimeScene {
       // 为什么：结算的 init 要这份 view。不传就会在读 won 时抛错。
       launch: (key: string, data?: unknown) => this.game.start(key, data),
       pause: () => undefined,
-      stop: () => this.shutdown(),
-      isActive: () => this.game.active() === this,
+      // 原来：参数被丢掉。结算页点「继续」时 this.scene.stop("battle") 关掉的是结算页自己，
+      //       同一个 shutdown 跑两遍（这里一次、start() 里再一次），事件和计时器都被清了两趟。
+      // 现在：名字对不上当前场景就不关；不给名字才关自己，和 Phaser 的语义一致。
+      // 为什么：宿主同时只有一个场景，"battle" 在结算页里本来就已经不在了，这里应该是空操作。
+      stop: (key?: string) => {
+        if (key && key !== this.key) return;
+        this.shutdown();
+      },
+      // 原来：忽略 key，任何场景问 isActive("battle") 都得到 true。
+      // 现在：带上 key 时只认当前场景自己的名字。
+      // 为什么：Phaser 用它在异步回调里判断目标场景还在不在。
+      isActive: (key?: string) => this.game.active() === this && (!key || key === this.key),
       // 原来：类型上没有 isPaused，战斗的按键处理一调用就会在类型和运行时两边失败。
       // 现在：这个宿主同时只有一个场景，暂停永远是 false。
       // 为什么：Phaser 用它挡住暂停中的键盘。这里没有暂停栈，不能假装已经暂停。

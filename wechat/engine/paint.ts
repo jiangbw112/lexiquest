@@ -68,7 +68,7 @@ export interface FramePlan {
   texts: PaintBox[];
   hits: PaintBox[];
   images: DrawImageOp[];
-  fills: Array<{ x: number; y: number; w: number; h: number; color: number; node?: GameNode; role?: "sheet" }>;
+  fills: Array<{ x: number; y: number; w: number; h: number; color: number; alpha?: number; node?: GameNode; role?: "sheet" }>;
   minFont: number;
   minHit: number;
   minGap: number | null;
@@ -420,7 +420,7 @@ function placeUnits(
   view: ViewBox,
   scene: { children: { list: GameNode[] } } | null,
   plates: Plate[],
-  fills: Array<{ x: number; y: number; w: number; h: number; color: number; node?: GameNode; role?: "sheet" }>,
+  fills: Array<{ x: number; y: number; w: number; h: number; color: number; alpha?: number; node?: GameNode; role?: "sheet" }>,
   measure: MeasureText | undefined,
   options?: LayoutOptions,
 ): void {
@@ -1225,10 +1225,11 @@ function sliceDest(width: number, height: number, insets: { left: number; right:
   return parts;
 }
 
-function emitArt(images: DrawImageOp[], fills: Array<{ x: number; y: number; w: number; h: number; color: number; node?: GameNode }>, node: GameNode, dest: { x: number; y: number; w: number; h: number }): void {
+function emitArt(images: DrawImageOp[], fills: Array<{ x: number; y: number; w: number; h: number; color: number; alpha?: number; node?: GameNode }>, node: GameNode, dest: { x: number; y: number; w: number; h: number }): void {
   if (node.type === "rectangle") {
     const fill = (node as GameNode & { fillColor?: number }).fillColor;
-    fills.push({ ...dest, color: typeof fill === "number" ? fill : 0xc9a06a, node });
+    const own = (node as GameNode & { fillAlpha?: number }).fillAlpha;
+    fills.push({ ...dest, color: typeof fill === "number" ? fill : 0xc9a06a, alpha: rectAlpha(node, own), node });
     return;
   }
   if (node.type === "nineslice") {
@@ -1993,6 +1994,30 @@ function hex(color: number): string {
   return `#${(color >>> 0).toString(16).padStart(6, "0").slice(-6)}`;
 }
 
+/**
+ * 矩形的实际填充透明度：图形自己的 fillAlpha 乘 GameObject.alpha。
+ * 原来：两者都不看，add.rectangle 的第六个参数被丢掉，整屏压暗全按实心画。
+ */
+function rectAlpha(node: GameNode, own?: number): number {
+  const fill = typeof own === "number" ? own : 1;
+  const object = typeof node.alpha === "number" ? node.alpha : 1;
+  return Math.max(0, Math.min(1, fill * object));
+}
+
+/** 画一块填充。半透明时借 save/restore 临时降 alpha，不留给后面的绘制。 */
+function paintFill(ctx: PaintContext, color: number, x: number, y: number, w: number, h: number, alpha?: number): void {
+  const a = alpha == null ? 1 : Math.max(0, Math.min(1, alpha));
+  ctx.fillStyle = hex(color);
+  if (a >= 1 || !ctx.save || !ctx.restore || !("globalAlpha" in ctx)) {
+    ctx.fillRect(x, y, w, h);
+    return;
+  }
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.fillRect(x, y, w, h);
+  ctx.restore();
+}
+
 function noteMissingBitmap(url: string): void {
   const host = globalThis as { __LEXI_IMAGE_REQUESTS__?: string[] };
   const bag = host.__LEXI_IMAGE_REQUESTS__ ?? (host.__LEXI_IMAGE_REQUESTS__ = []);
@@ -2173,8 +2198,9 @@ function drawLocal(ctx: PaintContext, node: GameNode): void {
   }
   if (node.type === "rectangle") {
     const fill = (node as GameNode & { fillColor?: number }).fillColor;
-    ctx.fillStyle = hex(typeof fill === "number" ? fill : 0xc9a06a);
-    ctx.fillRect(-node.originX * node.width, -node.originY * node.height, node.width, node.height);
+    const own = (node as GameNode & { fillAlpha?: number }).fillAlpha;
+    // 这一支的调用方已经把 node.alpha 设进 globalAlpha，这里只补图形自己的 fillAlpha。
+    paintFill(ctx, typeof fill === "number" ? fill : 0xc9a06a, -node.originX * node.width, -node.originY * node.height, node.width, node.height, typeof own === "number" ? own : 1);
     return;
   }
   if (node.type === "text") {
@@ -2304,9 +2330,8 @@ function paintItems(ctx: PaintContext, plan: FramePlan): void {
     if (item.onPaper) continue;
     if (sheetCovers(item)) continue;
     if (item.kind === "rectangle" || (item.interactive && !plan.images.some((op) => op.x >= item.x && op.x < item.x + item.w && op.y >= item.y && op.y < item.y + item.h))) {
-      const fill = (item.node as GameNode & { fillColor?: number }).fillColor;
-      ctx.fillStyle = hex(typeof fill === "number" ? fill : 0xc9a06a);
-      ctx.fillRect(item.x, item.y, item.w, item.h);
+      const node = item.node as GameNode & { fillColor?: number; fillAlpha?: number };
+      paintFill(ctx, typeof node.fillColor === "number" ? node.fillColor : 0xc9a06a, item.x, item.y, item.w, item.h, rectAlpha(item.node, node.fillAlpha));
     }
   }
   for (const item of plan.items) {
@@ -2380,14 +2405,12 @@ export function paintFrame(scene: { children: { list: GameNode[] } } | null, ctx
   const before = <T extends { node?: GameNode }>(op: T) => !scene || sceneIndex(scene, op.node) <= maskAt;
   const sheet = (fill: { role?: "sheet" }) => fill.role === "sheet";
   for (const fill of plan.fills.filter((fill) => before(fill) && !sheet(fill))) {
-    ctx.fillStyle = hex(fill.color);
-    ctx.fillRect(fill.x, fill.y, fill.w, fill.h);
+    paintFill(ctx, fill.color, fill.x, fill.y, fill.w, fill.h, fill.alpha);
   }
   for (const op of plan.images.filter(before)) paintImage(ctx, op);
   if (scene) paintMaskedTrees(scene, ctx, view);
   for (const fill of plan.fills.filter((op) => !before(op) && !sheet(op))) {
-    ctx.fillStyle = hex(fill.color);
-    ctx.fillRect(fill.x, fill.y, fill.w, fill.h);
+    paintFill(ctx, fill.color, fill.x, fill.y, fill.w, fill.h, fill.alpha);
   }
   for (const op of plan.images.filter((op) => !before(op))) paintImage(ctx, op);
   // 原来：衣柜镜子的拱和图是在遮罩之后画的，角色先画就被拱心盖住。
@@ -2395,8 +2418,7 @@ export function paintFrame(scene: { children: { list: GameNode[] } } | null, ctx
   // 为什么：拱心不是透明的。角色要站在镜子里，不能留在拱的后面。
   if (scene) paintCharacters(scene, ctx, view);
   for (const fill of plan.fills.filter(sheet)) {
-    ctx.fillStyle = hex(fill.color);
-    ctx.fillRect(fill.x, fill.y, fill.w, fill.h);
+    paintFill(ctx, fill.color, fill.x, fill.y, fill.w, fill.h, fill.alpha);
   }
   if (scene) paintPhoneRings(scene, ctx);
   if (scene) paintPhoneMarks(scene, ctx);
