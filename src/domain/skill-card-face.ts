@@ -90,5 +90,5 @@ export function skillOrderFrame(order: number): string {
 
 export function skillIconFrame(skillId: string): string {
   if (skillId.endsWith("-base") || skillId.startsWith("basic-")) return "skill_base";
-  return `skill_${skillId.replaceAll("-", "_")}`;
+  return `skill_${skillId.split("-").join("_")}`;
 }

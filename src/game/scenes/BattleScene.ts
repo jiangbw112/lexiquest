@@ -475,7 +475,7 @@ export class BattleScene extends Phaser.Scene {
   private floaterLabels(): string[] {
     const layer = this.floaterLayer;
     if (!layer) return [];
-    return layer.list.flatMap((child) => {
+    return layer.list.flatMap((child: Phaser.GameObjects.GameObject) => {
       if (!("text" in child)) return [];
       const text = (child as { text?: string }).text;
       return text ? [text] : [];
@@ -683,13 +683,17 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private ensureFloaterLayer(): Phaser.GameObjects.Container {
-    if (!this.floaterLayer?.scene) {
-      this.floaterLayer = this.add.container(0, 0);
-      this.floaterLayer.setName(FLOATER_LAYER_NAME);
-      this.floaterLayer.setDepth(4000);
-      this.floaterLayer.setScrollFactor(0);
-    }
-    return this.floaterLayer;
+    // 原来：先赋给 this.floaterLayer，再连着四次读这个可选字段，类型上是「可能 undefined」，加 ! 只是捂住。
+    // 现在：建好的容器先落在局部变量里，字段只在最后写一次。
+    // 为什么：这样返回的就是刚建的那个容器，行为不变，也不需要断言。
+    const existing = this.floaterLayer;
+    if (existing?.scene) return existing;
+    const created = this.add.container(0, 0);
+    created.setName(FLOATER_LAYER_NAME);
+    created.setDepth(4000);
+    created.setScrollFactor(0);
+    this.floaterLayer = created;
+    return created;
   }
 
   private clearExceptFloaters(): void {

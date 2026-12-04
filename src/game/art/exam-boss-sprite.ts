@@ -21,7 +21,7 @@ export function placeExamLayer(sprite: Phaser.GameObjects.Sprite): void {
 
 function frameNames(scene: Phaser.Scene, key: string, pose: ExamPose | null): string[] {
   if (!scene.textures.exists(key)) return [];
-  return scene.textures.get(key).getFrameNames().filter((name) => {
+  return scene.textures.get(key).getFrameNames().filter((name: string) => {
     if (name === "__BASE") return false;
     return pose === null || name.includes(`_${pose}_`);
   }).sort();

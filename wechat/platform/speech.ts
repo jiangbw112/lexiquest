@@ -53,7 +53,8 @@ export function browserSpeaker(): WordSpeaker {
         (result as Promise<{ ok: boolean; reason: string }>).then(report);
         return;
       }
-      report(result);
+      // then 分支已经返回，剩下的一定是结果对象；联合类型不会因为那次判空自动收窄。
+      report(result as { ok: boolean; reason: string });
     },
     cancel() {
       stopWordAudio();

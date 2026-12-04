@@ -130,9 +130,9 @@ export class ClassTopSprite {
     if (this.scene.textures.exists("cls:wreath")) {
       const dir = this.drawDir;
       this.wreathBack = this.scene.add.sprite(0, 0, "cls:wreath", `top_forestWreath_cosHeadBack_${dir}`).setOrigin(0.5, 0.5);
-      this.wreathBack.setDepth(57);
+      this.wreathBack?.setDepth(57);
       this.wreathFront = this.scene.add.sprite(0, 0, "cls:wreath", `top_forestWreath_cosHead_${dir}`).setOrigin(0.5, 0.5);
-      this.wreathFront.setDepth(65);
+      this.wreathFront?.setDepth(65);
       this.layers.add(this.wreathBack);
       this.layers.add(this.wreathFront);
     }

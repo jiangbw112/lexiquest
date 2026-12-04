@@ -1026,7 +1026,10 @@ function placeUnits(
     if (host) missed.push(...shelfSome(host.inner, rest, obstacles));
     else missed.push(...rest);
     if (host) {
-      markBox(host.outer, 0);
+      // 原来：参数写反了，markBox 把 host.outer 当成网格、把 0 当成矩形，循环一步都不跑，等于没清。
+      // 现在：先清 host 的外框，再由下面几行按内容重新占位。
+      // 为什么：TypeScript 报 WorldRect 不是 Occupancy 才露出来，运行时一直是静默空转。
+      markBox(grid, host.outer, 0);
       for (const unit of copy) {
         if (!unit.onPaper) continue;
         markBox(grid, { x: unit.x - UI_GAP, y: unit.y - UI_GAP, w: unit.w + UI_GAP * 2, h: unit.h + UI_GAP * 2 });

@@ -199,9 +199,9 @@ export class ClassSideSprite {
   private addWreath(scene: Phaser.Scene): void {
     if (!scene.textures.exists("cls:wreath")) return;
     this.wreathBack = scene.add.sprite(0, 0, "cls:wreath", "char_forestWreath_cosHeadBack_e").setOrigin(0.5, 0.5);
-    this.wreathBack.setDepth(57);
+    this.wreathBack?.setDepth(57);
     this.wreathFront = scene.add.sprite(0, 0, "cls:wreath", "char_forestWreath_cosHead_e").setOrigin(0.5, 0.5);
-    this.wreathFront.setDepth(65);
+    this.wreathFront?.setDepth(65);
     this.root.add(this.wreathBack);
     this.root.add(this.wreathFront);
   }

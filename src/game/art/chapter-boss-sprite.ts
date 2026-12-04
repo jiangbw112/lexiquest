@@ -21,7 +21,7 @@ export function queueChapterBoss(scene: Phaser.Scene, bossId: string): void {
 function poseFrames(scene: Phaser.Scene, bossId: string, pose: ChapterBossPose): string[] {
   const key = chapterBossTextureKey(bossId, pose);
   if (!scene.textures.exists(key)) return [];
-  return scene.textures.get(key).getFrameNames().filter((name) => name !== "__BASE").sort();
+  return scene.textures.get(key).getFrameNames().filter((name: string) => name !== "__BASE").sort();
 }
 
 function ensurePose(scene: Phaser.Scene, bossId: string, pose: ChapterBossPose): void {

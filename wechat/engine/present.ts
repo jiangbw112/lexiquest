@@ -128,7 +128,7 @@ function presentGuide(scene: PadScene): void {
   const error = pinNode("pin-error");
   const confirmLabel = pinNode("pin-confirm-label");
   const titleText = title?.textContent || "先设一个家长密码";
-  const showAgain = titleText.includes("先设") || (confirmLabel ? !confirmLabel.classList.contains("hidden") : false);
+  const showAgain = titleText.includes("先设") || (confirmLabel?.classList ? !confirmLabel.classList.contains("hidden") : false);
   let focus: "pin" | "again" = "pin";
   const ink = "#3B2A20";
   const label = (name: string, text: string, y: number) => {

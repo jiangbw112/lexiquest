@@ -190,15 +190,18 @@ export function phoneLayoutOf(scene: object): PhoneLayout | null {
   return cameras.get(scene) ?? null;
 }
 
+// 原来：这些替换用 `String.prototype.replaceAll`，它要 Chrome 85 / iOS 13.4 以上。
+// 现在：`split().join()` 做同一件事，ES5 就有。
+// 为什么：家长那台旧安卓的 WebView 拿不到 replaceAll 就是运行时抛错，不是排版问题。
 export function wechatCopy(text: string): string {
   if (text === "数据只保存在这台电脑") return "数据保存在当前设备";
-  if (text.includes("这一台电脑")) return text.replaceAll("这一台电脑", "这台设备");
-  if (text.includes("这台电脑")) return text.replaceAll("这台电脑", "这台设备");
-  if (text.includes("把电脑交给")) return text.replaceAll("把电脑交给", "把设备交给");
-  if (text.includes("电脑会读出")) return text.replaceAll("电脑会读出", "设备会读出");
+  if (text.includes("这一台电脑")) return text.split("这一台电脑").join("这台设备");
+  if (text.includes("这台电脑")) return text.split("这台电脑").join("这台设备");
+  if (text.includes("把电脑交给")) return text.split("把电脑交给").join("把设备交给");
+  if (text.includes("电脑会读出")) return text.split("电脑会读出").join("设备会读出");
   if (text.includes("键盘 3、4、5、6")) return "";
   if (text.startsWith("Enter 出发")) return text.replace(/^Enter 出发。/, "");
-  if (text.includes("或按 Enter")) return text.replaceAll("或按 Enter", "").replace(/\s{2,}/g, " ").trim();
+  if (text.includes("或按 Enter")) return text.split("或按 Enter").join("").replace(/\s{2,}/g, " ").trim();
   if (text.includes("键盘 1")) return "";
   const place = text.match(/^(学堂|对战|词卡册|复习桌|技能|衣柜|同机练习|给家长) \d$/);
   if (place) return place[1];
@@ -214,7 +217,7 @@ export function wechatCopy(text: string): string {
   if (text.includes("新的冒险从选年级")) return text.replace("新的冒险从选年级开始", "先选年级");
   if (text === "新的冒险") return "重新开始";
   if (text === "开始冒险") return "继续学习";
-  if (text.includes("继续冒险")) return text.replaceAll("继续冒险", "继续学习");
+  if (text.includes("继续冒险")) return text.split("继续冒险").join("继续学习");
   if (text === "键盘拼写") return "拼一拼";
   if (text === "期中守护者" || text === "期中练习") return "期中挑战";
   if (/^第\s*\d+\s*段$/.test(text)) return "";

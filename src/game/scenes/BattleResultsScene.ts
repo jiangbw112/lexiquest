@@ -51,6 +51,7 @@ export class BattleResultsScene extends Phaser.Scene {
   private settled = false;
   private buttons: Phaser.GameObjects.Container[] = [];
   private skipHint?: Phaser.GameObjects.Text;
+  // 推进入口的不只是 Container，Graphics/Text/Image 也走这条路，所以这里必须是结构类型。
   private finishing: { setAlpha: (alpha: number) => unknown }[] = [];
   private xpFills: {
     leaf: Phaser.GameObjects.NineSlice;

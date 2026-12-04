@@ -2138,7 +2138,7 @@ function wonBattle(ctx: PhoneContext): boolean {
 
 function skillFrame(id: string): string {
   if (id.endsWith("-base") || id.startsWith("basic-")) return "skill_base";
-  return `skill_${id.replaceAll("-", "_")}`;
+  return `skill_${id.split("-").join("_")}`;
 }
 
 function face(unit: PhoneUnit, family: string, color: string, weight = ""): void {
@@ -2368,9 +2368,9 @@ function layoutVictory(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     const from = Math.round(card.from ?? 1);
     const to = Math.round(card.to ?? from);
     addRow({
-      id: card.id || card.name,
+      id: card.id || card.name || "",
       label: `${card.name} ★${from}→★${to}`,
-      image: card.id ? take((image) => frameOf(image) === skillFrame(card.id || "") && textureOf(image) === "atlas_skills") : null,
+      image: card.id ? take((image) => frameOf(image) === skillFrame(card.id || "") && textureOf(image) === "atlas_skills") ?? null : null,
     });
   }
   for (const item of items) {

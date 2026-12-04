@@ -15,10 +15,18 @@ declare namespace Phaser {
   const AUTO: number;
   const HEADLESS: number;
   const VERSION: string;
-  class Scene extends PhaserLoose {}
+  class Scene extends PhaserLoose {
+    // 原来：Scene 只有一条索引签名，`redirectUngraded(this, save)` 因为「没有 scene 这个具名属性」过不了检查。
+    // 现在：把 scene 写成至少带 start 的对象，其余成员仍是 any。
+    // 为什么：场景里还要 `this.scene.restart/pause`，具名部分只锁 grade-route 真正依赖的那一个调用。
+    scene: { start: (key: string, data?: object) => unknown; [key: string]: any };
+  }
   class Game extends PhaserLoose {}
   namespace GameObjects {
-    class Container extends PhaserLoose {}
+    class Container extends PhaserLoose {
+      // 结算页的渐隐列表收的是 `{ setAlpha }` 结构，facade 只给索引签名就对不上。
+      setAlpha: (alpha: number) => unknown;
+    }
     class GameObject extends PhaserLoose {}
     class Graphics extends PhaserLoose {}
     class Image extends PhaserLoose {}

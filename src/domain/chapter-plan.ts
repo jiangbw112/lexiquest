@@ -564,7 +564,7 @@ export function stageCombatFor(chapter: PlayChapter, stage: ForestStage, classId
   const phases = stage.type === "boss" && combat.phases
     ? combat.phases.map((phase) => ({
         hp: phase.hp,
-        note: phase.note.replaceAll(PROVISIONAL.chapterEnding.bossName, enemyName),
+        note: phase.note.split(PROVISIONAL.chapterEnding.bossName).join(enemyName),
       }))
     : combat.phases;
   return { ...combat, encounterId, enemyName, sprite, phases };

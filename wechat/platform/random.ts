@@ -99,7 +99,10 @@ export function installRandomPolyfill(): void {
   const current = globalThis.crypto;
   if (current && typeof current.getRandomValues === "function" && !nativeGet) {
     const bound = current.getRandomValues.bind(current);
-    nativeGet = (bytes) => bound(bytes);
+    // 原来：`bind` 出来的是 (ArrayBufferView) => ArrayBufferView，赋给 (Uint8Array) => Uint8Array 过不了检查。
+    // 现在：只在类型上收窄一次，运行时还是同一个函数、同一个数组。
+    // 为什么：TS 5.7 起 Uint8Array 带 buffer 泛型，ArrayBufferLike 不再等于 ArrayBuffer。
+    nativeGet = (bytes) => bound(bytes as unknown as ArrayBufferView<ArrayBuffer>) as Uint8Array;
   }
   if (current && typeof current.randomUUID === "function" && typeof current.getRandomValues === "function") return;
   Object.defineProperty(globalThis, "crypto", { configurable: true, value: createCryptoRandom() });
