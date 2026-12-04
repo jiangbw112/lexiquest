@@ -1,0 +1,26 @@
+{
+  "scene": "learn",
+  "phase": "spell",
+  "size": "844x390",
+  "source": "wechat devtools automation (miniprogram-automator on ws://127.0.0.1:9420)",
+  "not": "not a phone, not the web build",
+  "route": [
+    "profiles: 选这个 -> title",
+    "title: 继续学习 -> overworld",
+    "overworld: 学堂 -> learn/study（say）",
+    "study: 选意思 -> learn/quiz（「v. 说」用英语怎么说？）",
+    "quiz: 点 say -> 答对，本关 13/29 -> 14/29，今日 0/5 -> 1/5，下一词 share（动词 · 三年级 · 要会拼）",
+    "study: 拼一拼 -> learn/spell"
+  ],
+  "checked": [
+    "learn/spell 的槽位数等于词长：share 5 格、smile 5 格，都是 48px 的 well（与考试同一套 spellSlotLetters）",
+    "空值点「完成」不推进：仍停在 learn/spell（onSpellConfirm 的空串守卫在学堂这条路上同样生效）",
+    "填 s/m/i 三个字母后，字母居中落在前三格里，后两格保持空框",
+    "拼对 share 点「完成」：本关 14/29 -> 15/29，今日 1/5 -> 2/5，自动进入下一词 smile"
+  ],
+  "shots": {
+    "empty": "learn-spell-empty-844x390.png",
+    "partial": "learn-spell-partial-844x390.png"
+  },
+  "note": "顶部红字是调试构建的状态带（wx.loadSubpackage 在本会话里是 undefined），不是排版问题。"
+}
