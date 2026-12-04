@@ -2013,7 +2013,9 @@ function paintFill(ctx: PaintContext, color: number, x: number, y: number, w: nu
     return;
   }
   ctx.save();
-  ctx.globalAlpha = a;
+  // 乘上已经生效的 alpha：遮罩树里 paintTree 先把 node.alpha 放进了 globalAlpha，这里再乘 fillAlpha。
+  const outer = typeof ctx.globalAlpha === "number" ? ctx.globalAlpha : 1;
+  ctx.globalAlpha = Math.max(0, Math.min(1, outer * a));
   ctx.fillRect(x, y, w, h);
   ctx.restore();
 }
