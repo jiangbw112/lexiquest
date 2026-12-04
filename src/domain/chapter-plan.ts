@@ -1,7 +1,9 @@
 import { isChapterExtra, wordById } from "./catalog";
 import { chapterBossDisplayName, chapterBossId } from "./chapter-bosses";
 import { chapterMinion } from "./chapter-scenes";
+import type { ContentPack } from "./content/types";
 import { ELEMENTARY_PACK, YILIN_GRADE7_PACK, enabledContentPacks, enabledGradeIds } from "./content/registry";
+import { JUNIOR_GRAD_PROGRESS_KEY, PRIMARY_GRAD_PROGRESS_KEY, juniorCoverageReport } from "./junior-graduation";
 import yilinChapterFile from "./chapters/yilin_g7_chapters_v1.json";
 import { PROVISIONAL } from "./provisional";
 import { badgeTone } from "./review";
@@ -407,17 +409,81 @@ export function allGradeChapters(): PlayChapter[] {
 }
 
 /**
- * A pack's graduation boss opens only after every chapter in that pack is cleared.
- * Forest wins do not count. A pack with no graduation boss does not open one.
+ * One pack's own chapters, all cleared, and the count matches the pack.
+ * Forest wins, exams, and the other track do not count.
+ * An empty chapter list never counts, so a missing word list cannot pass.
  */
+function packChaptersCleared(save: SaveData, pack: ContentPack): boolean {
+  const graduation = pack.graduation;
+  if (!graduation || graduation.requires !== "all-pack-chapters" || graduation.chapterCount <= 0) return false;
+  const chapters = pack.grades.flatMap((grade) => gradeChapters(grade.id));
+  if (chapters.length !== graduation.chapterCount) return false;
+  return chapters.every((chapter) => isCleared(save, { kind: "chapter", chapterId: chapter.id }));
+}
+
+/**
+ * Primary graduation only. The pack is the one whose key is grad_primary.
+ * Junior progress is not a gate, and a junior graduation block on another
+ * enabled pack must not hold this closed. Do not fold every graduating pack
+ * into one every() check.
+ */
+export function primaryGraduationReady(save: SaveData): boolean {
+  const pack = enabledContentPacks().find((item) => item.graduation?.bossId === PRIMARY_GRAD_PROGRESS_KEY);
+  if (!pack) return false;
+  return packChaptersCleared(save, pack);
+}
+
+/** Primary track. Callers that mean the lighthouse keep this name. */
 export function graduationBossReady(save: SaveData): boolean {
-  const graduating = enabledContentPacks().filter((pack) => pack.graduation?.requires === "all-pack-chapters");
-  if (graduating.length === 0) return false;
-  return graduating.every((pack) => {
-    const chapters = pack.grades.flatMap((grade) => gradeChapters(grade.id));
-    const expected = pack.graduation?.chapterCount ?? -1;
-    return chapters.length === expected && chapters.every((chapter) => isCleared(save, { kind: "chapter", chapterId: chapter.id }));
-  });
+  return primaryGraduationReady(save);
+}
+
+export interface JuniorGraduationState {
+  entryVisible: boolean;
+  ready: boolean;
+  /** Primary clearance is not read. This stays false. */
+  blockedByPrimary: boolean;
+  reason: "coverage-incomplete" | "chapters-open" | "ready";
+  requiredPackIds: readonly string[];
+  missingEstimates: readonly number[];
+}
+
+/**
+ * Junior track. Countable packs come from the installed list, including a
+ * year the parent turned off. Primary clearance is not consulted.
+ * The entry stays hidden until coverage is complete. This build is not.
+ */
+export function juniorGraduationState(save: SaveData): JuniorGraduationState {
+  const report = juniorCoverageReport();
+  if (!report.complete) {
+    return {
+      entryVisible: false,
+      ready: false,
+      blockedByPrimary: false,
+      reason: "coverage-incomplete",
+      requiredPackIds: report.countablePackIds,
+      missingEstimates: report.missingEstimates,
+    };
+  }
+  const ready = report.packs.every((pack) => packChaptersCleared(save, pack));
+  return {
+    entryVisible: true,
+    ready,
+    blockedByPrimary: false,
+    reason: ready ? "ready" : "chapters-open",
+    requiredPackIds: report.countablePackIds,
+    missingEstimates: [],
+  };
+}
+
+export function juniorGraduationReady(save: SaveData): boolean {
+  return juniorGraduationState(save).ready;
+}
+
+/** The only junior entry list. Empty unless coverage is legally complete. No ship id, no map node. */
+export function juniorGraduationEntries(save: SaveData): readonly { progressKey: typeof JUNIOR_GRAD_PROGRESS_KEY }[] {
+  if (!juniorGraduationState(save).entryVisible) return [];
+  return [{ progressKey: JUNIOR_GRAD_PROGRESS_KEY }];
 }
 
 export function isChapterCleared(save: SaveData, chapter: PlayChapter): boolean {

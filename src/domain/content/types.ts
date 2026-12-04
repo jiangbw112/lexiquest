@@ -3,6 +3,8 @@
  * exams, and the graduation boss. The software does not keep its own grade list.
  * A later pack can be enabled on its own. yilin-grade7-pack.json is the
  * grade 7 year. It has its own word list and no graduation boss.
+ * Primary and junior graduation are separate tracks. A null graduation
+ * does not open either one.
  */
 export interface PackExamArt {
   badgeHex: string;
@@ -43,6 +45,11 @@ export interface PackGraduation {
 
 export interface PackClassUnlock {
   classId: "inventor";
+  /**
+   * Older packs recorded this note. Inventor no longer reads it.
+   * Any final of a pack the child currently has open counts.
+   * A closed pack's finals do not. Graduation does not.
+   */
   requires: "any-final-exam-boss";
 }
 
@@ -78,8 +85,18 @@ export interface ContentPack {
     inGrade: "previous-chapter-cleared";
   };
   exams: PackExam[];
-  /** Null means this pack has no graduation boss. */
+  /**
+   * Null means this pack has no graduation boss.
+   * Grade 7 stays null until every countable junior pack is written.
+   * Do not put a placeholder id here to pretend junior graduation is open.
+   */
   graduation: PackGraduation | null;
+  /**
+   * curriculum-l2-505 is the optional level-2 bridge.
+   * It is not a graduation gate and it stays out of the default word pool.
+   * This batch does not ship that pack. Absent on every pack that is not the bridge.
+   */
+  role?: "curriculum-l2-505";
   classUnlocks: PackClassUnlock[];
   chapterFile: PackChapterFile | null;
 }

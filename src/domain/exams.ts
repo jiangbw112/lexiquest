@@ -1,10 +1,12 @@
 /**
  * Midterm and final exams come from enabled content packs.
  * The elementary pack has fifteen ids and no grade-6 semester-2 midterm.
- * Grade 7 adds four exams. They do not count toward inventor.
+ * Grade 7 adds four exams. Any final of a pack the child currently has open
+ * counts toward inventor. A closed pack's finals do not. A midterm does not.
+ * Passing an exam does not open graduation.
  * Positions are that pack's table, not a runtime half-count.
  */
-import { enabledContentPacks, gradeLabel } from "./content/registry";
+import { enabledContentPacks, gradeLabel, openContentPacks, type PackScopeSave } from "./content/registry";
 import { gradeChapters, isChapterCleared } from "./chapter-plan";
 import { PROVISIONAL } from "./provisional";
 import type { ClassId, GradeBand, SaveData } from "./types";
@@ -57,12 +59,15 @@ export function finalExamIds(): readonly string[] {
   return exams().filter((exam) => exam.kind === "final").map((exam) => exam.id);
 }
 
-/** Finals that open inventor. A pack counts only when it lists that class unlock. */
-export function inventorFinalExamIds(): readonly string[] {
+/**
+ * Finals that open inventor: every final on a pack this child has open.
+ * No scope means the default open set. Graduation ids are not exams.
+ */
+export function inventorFinalExamIds(save?: PackScopeSave | null): readonly string[] {
+  const open = new Set(openContentPacks(save).map((pack) => pack.id));
   const ids: string[] = [];
   for (const pack of enabledContentPacks()) {
-    const opens = pack.classUnlocks.some((item) => item.classId === "inventor" && item.requires === "any-final-exam-boss");
-    if (!opens) continue;
+    if (!open.has(pack.id)) continue;
     for (const exam of pack.exams) {
       if (exam.kind === "final") ids.push(exam.id);
     }
@@ -152,8 +157,10 @@ export function examNodeStatus(save: SaveData, exam: ExamDef): ExamNodeStatus {
   return "locked";
 }
 
-export function hasClearedAnyFinal(save: { examProgress?: Record<string, { cleared?: boolean } | undefined> } | null | undefined): boolean {
-  return inventorFinalExamIds().some((id) => save?.examProgress?.[id]?.cleared === true);
+export function hasClearedAnyFinal(save: (PackScopeSave & {
+  examProgress?: Record<string, { cleared?: boolean } | undefined>;
+}) | null | undefined): boolean {
+  return inventorFinalExamIds(save).some((id) => save?.examProgress?.[id]?.cleared === true);
 }
 
 export function examIntroParts(open: boolean): { hud: boolean; phase: boolean; question: boolean; answers: boolean } {

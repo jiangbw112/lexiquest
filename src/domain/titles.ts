@@ -5,6 +5,7 @@
  */
 import { isCleared } from "./clearance";
 import { ELEMENTARY_PACK } from "./content/registry";
+import { JUNIOR_GRAD_PROGRESS_KEY, PRIMARY_GRAD_PROGRESS_KEY, juniorGraduationEntryOpen } from "./junior-graduation";
 import catalogFile from "./title-parts.json";
 import type {
   SaveData,
@@ -45,6 +46,15 @@ interface CatalogFile {
     prefixJoin: "de" | "direct";
     suffixId: string;
     suffix: string;
+  };
+  juniorGraduation: {
+    progressKey: string;
+    prefixId: string;
+    prefix: string;
+    prefixJoin: "de" | "direct";
+    suffixId: string;
+    suffix: string;
+    claim: string;
   };
   sharedSuffixes: {
     anyMid: { id: string; text: string };
@@ -97,6 +107,7 @@ function buildCatalog(file: CatalogFile): { parts: TitleDef[]; examIds: string[]
   add(def(file.sharedSuffixes.anyMid.id, "suffix", file.sharedSuffixes.anyMid.text, { kind: "anyMid" }));
   add(def(file.sharedSuffixes.anyFinal.id, "suffix", file.sharedSuffixes.anyFinal.text, { kind: "anyFinal" }));
   if (file.graduation.bossId !== GRADUATION_BOSS_ID) throw new Error("Bad graduation boss id");
+  if (GRADUATION_BOSS_ID !== PRIMARY_GRAD_PROGRESS_KEY) throw new Error("primary graduation key");
   add(def(
     file.graduation.prefixId,
     "prefix",
@@ -105,6 +116,17 @@ function buildCatalog(file: CatalogFile): { parts: TitleDef[]; examIds: string[]
     file.graduation.prefixJoin,
   ));
   add(def(file.graduation.suffixId, "suffix", file.graduation.suffix, { kind: "graduation" }));
+  const junior = file.juniorGraduation;
+  if (junior.progressKey !== JUNIOR_GRAD_PROGRESS_KEY) throw new Error("junior graduation progress key");
+  if (!junior.claim) throw new Error("junior graduation claim");
+  add(def(
+    junior.prefixId,
+    "prefix",
+    junior.prefix,
+    { kind: "examPrefix", bossId: junior.progressKey },
+    junior.prefixJoin,
+  ));
+  add(def(junior.suffixId, "suffix", junior.suffix, { kind: "juniorGraduation" }));
   return { parts, examIds, levels };
 }
 
@@ -168,7 +190,11 @@ export function configuredPartIds(sourceKey: string): readonly string[] | null {
 export function isLiveTitleSource(sourceKey: string): boolean {
   if (levelNumber(sourceKey) !== null) return configuredPartIds(sourceKey) !== null;
   const bossId = bossIdFromKey(sourceKey);
-  return bossId !== null && bossId !== GRADUATION_BOSS_ID && configuredPartIds(sourceKey) !== null;
+  if (bossId === null || bossId === GRADUATION_BOSS_ID) return false;
+  if (bossId === JUNIOR_GRAD_PROGRESS_KEY) {
+    return juniorGraduationEntryOpen() && configuredPartIds(sourceKey) !== null;
+  }
+  return configuredPartIds(sourceKey) !== null;
 }
 
 function levelNumber(sourceKey: string): number | null {
@@ -182,7 +208,9 @@ function bossIdFromKey(sourceKey: string): string | null {
   const match = /^boss:(.+):firstClear$/.exec(sourceKey);
   if (!match) return null;
   const bossId = match[1] ?? "";
-  if (MID_IDS.has(bossId) || FINAL_IDS.has(bossId) || bossId === GRADUATION_BOSS_ID) return bossId;
+  if (MID_IDS.has(bossId) || FINAL_IDS.has(bossId) || bossId === GRADUATION_BOSS_ID || bossId === JUNIOR_GRAD_PROGRESS_KEY) {
+    return bossId;
+  }
   return null;
 }
 
@@ -195,7 +223,15 @@ function levelPair(level: number): { prefix: TitleDef; suffix: TitleDef } | null
 
 function bossPair(bossId: string): { prefix: TitleDef; suffix: TitleDef } | null {
   const prefix = TITLE_PARTS.find((row) => row.sourceRule.kind === "examPrefix" && row.sourceRule.bossId === bossId);
-  const suffixKind = MID_IDS.has(bossId) ? "anyMid" : FINAL_IDS.has(bossId) ? "anyFinal" : bossId === GRADUATION_BOSS_ID ? "graduation" : null;
+  const suffixKind = MID_IDS.has(bossId)
+    ? "anyMid"
+    : FINAL_IDS.has(bossId)
+      ? "anyFinal"
+      : bossId === GRADUATION_BOSS_ID
+        ? "graduation"
+        : bossId === JUNIOR_GRAD_PROGRESS_KEY
+          ? "juniorGraduation"
+          : null;
   const suffix = suffixKind ? TITLE_PARTS.find((row) => row.sourceRule.kind === suffixKind) : undefined;
   return prefix && suffix ? { prefix, suffix } : null;
 }

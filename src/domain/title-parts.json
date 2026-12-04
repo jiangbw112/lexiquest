@@ -43,6 +43,15 @@
     "suffixId": "s_044",
     "suffix": "毕业生"
   },
+  "juniorGraduation": {
+    "progressKey": "grad_junior",
+    "prefixId": "p_076",
+    "prefix": "扬帆",
+    "prefixJoin": "de",
+    "suffixId": "s_045",
+    "suffix": "初中毕业生",
+    "claim": "你完成了初中毕业挑战！"
+  },
   "sharedSuffixes": {
     "anyMid": { "id": "s_042", "text": "半程勇者" },
     "anyFinal": { "id": "s_043", "text": "学期英雄" }

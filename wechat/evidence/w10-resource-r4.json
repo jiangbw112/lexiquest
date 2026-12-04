@@ -1,6 +1,6 @@
 {
   "source": "filesystem. Not an IDE upload size.",
-  "mainBytes": 1817858,
+  "mainBytes": 1821362,
   "subpackages": {
     "packages/art-ui": 1433844,
     "packages/art-world": 304151,
@@ -23,7 +23,7 @@
     "packages/art-extra-16": 416011,
     "packages/art-json": 1204347
   },
-  "importableBytes": 20764314,
+  "importableBytes": 20767818,
   "packedFontBytes": 999596,
   "packedFontFiles": 12,
   "packedMp3": 0,
