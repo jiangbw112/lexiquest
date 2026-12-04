@@ -127,6 +127,84 @@
       "nodes": 5,
       "failures": 337,
       "payload": "none"
+    },
+    {
+      "key": "exam-battle/spelling",
+      "ok": true,
+      "nodes": 3,
+      "failures": 362,
+      "payload": "exam save: pep_g3_01/02 cleared + exam_g3_s1_mid words",
+      "checks": [
+        "ok 题面画在纸心里 (y 232–260)",
+        "ok hint 接在「完成」提示同一行",
+        "ok hard-working 十二个槽位",
+        "ok 槽位 48px 且不压纸边 (276–330)",
+        "ok 没有溢出/压字"
+      ],
+      "metrics": {
+        "slots": 12,
+        "slot": 48,
+        "stemY": 232,
+        "texts": 4
+      }
+    },
+    {
+      "key": "exam-battle/results",
+      "ok": true,
+      "nodes": 3,
+      "failures": 386,
+      "payload": "exam save: pep_g3_01/02 cleared + exam_g3_s1_mid words",
+      "checks": [
+        "ok 经验行画出来",
+        "ok 称号收下提示画出来",
+        "ok 两个 168x46 按钮贴底 296",
+        "ok 最后一行不压按钮",
+        "ok 没有溢出/压字"
+      ],
+      "metrics": {
+        "rows": 6,
+        "buttons": [
+          "现在戴上|168x46@245,296",
+          "先收好|168x46@431,296"
+        ]
+      }
+    },
+    {
+      "key": "exam-battle/intermission",
+      "ok": true,
+      "nodes": 3,
+      "failures": 410,
+      "payload": "exam save: pep_g3_01/02 cleared + exam_g3_s1_mid words",
+      "checks": [
+        "ok 休息一下画出来",
+        "ok 至少一个 168x46 按钮贴底 296",
+        "ok 没有溢出/压字"
+      ],
+      "metrics": {
+        "rows": 2,
+        "buttons": [
+          "继续|168x46@245,296",
+          "休息一下|168x46@431,296"
+        ]
+      }
+    },
+    {
+      "key": "exam-battle/notice",
+      "ok": true,
+      "nodes": 3,
+      "failures": 434,
+      "payload": "exam save: pep_g3_01/02 cleared + exam_g3_s1_mid words",
+      "checks": [
+        "ok 提示画出来",
+        "ok 回地图按钮可点",
+        "ok 没有溢出/压字"
+      ],
+      "metrics": {
+        "rows": 2,
+        "buttons": [
+          "回地图|168x46@338,296"
+        ]
+      }
     }
   ]
 }

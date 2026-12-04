@@ -1,5 +1,5 @@
 import { screenFontPx, screenToWorld, UI_GAP, UI_HIT, worldOffset, worldScale, worldToScreen, type ViewBox } from "./coords";
-import { composePhone, coverBox, coverFocusFor, isBackdrop, phoneLayoutOf, rememberPhone, rewriteSceneCopy, usesPhone, type PhoneChrome, type PhoneUnit } from "./phone";
+import { composePhone, coverBox, coverFocusFor, isBackdrop, phoneLayoutOf, rememberPhone, rewriteSceneCopy, usesPhone, type PhoneChrome, type PhoneMark, type PhoneUnit } from "./phone";
 import { prepareExamFailShare } from "./present";
 import { glyphTexture, noteGlyphFallback, type GlyphSpec } from "./glyph";
 import { displayBox, type GameNode } from "./node";
@@ -77,6 +77,10 @@ export interface FramePlan {
   overlap: number;
   overlapLabels: string[];
   measured: boolean;
+  // 原来：槽位（`marks`，白色圆角格 + 描边）只在 paintFrame 里被读，排完就丢了。
+  // 现在：layoutFrame 也把它们带出来，Node 侧的检查才看得见「槽位到底有没有画」。
+  // 为什么：拼写题当初的故障就是整块没画，光断言 texts 看不出槽位数量对不上。
+  marks: PhoneMark[];
 }
 
 export interface InkBox {
@@ -1987,6 +1991,7 @@ export function layoutFrame(scene: { children: { list: GameNode[] } } | null, vi
     overlap,
     overlapLabels,
     measured: Boolean(measure),
+    marks: phone?.marks ?? [],
   };
 }
 
