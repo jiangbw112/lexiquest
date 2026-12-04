@@ -351,3 +351,13 @@ assets__chapter__forest__v0.1__manifest.json.png
   `desktop/protocol-path` 是 macOS 的 `/var` → `/private/var` 符号链接，已在 `1962373` 改成两边都过 `realpathSync`。
 - **考试画面为什么进 smoke**：`layoutExam` 现在是按文案认浮层的（`examOverlayKind`），改一句文案就可能静默失效；这四行把「槽位 12 个 48px 且在 232–330」「两个按钮 168×46 贴底 296」「最后一行不压按钮」都钉住了。验证过闸真的会响：把槽位改成 41px，`spelling` 那行立刻红（21/22）。
 - **仍未做**：P0 真机闸门、P4 正常模式 `loadSubpackage`；这两条只能是真机。
+
+## 补记之二（2026-12-04，像素差与 learn 拼写）
+
+- **W7「web 像素差」不再是未验证**：`npm run build` 能出 dist（36 MB，boot 3,403,657 B / 预算 4 MB），`wechat/tools/visual-diff.mjs` 从「写一份 NOT-CAPTURED 退 2」改成真拍真比。
+  网页侧自己起静态服务、用 Chrome 打开 dist；小程序侧读开发者工具导出的 PNG。两边归一到 844×390，跳顶部 26px 的调试状态带。
+  先选角色（空存档）这一屏：**83.5% 像素不同**（256,561 / 307,216），连跑两次同数；16×8 网格平均色距 158、80/128 格超 90。
+  **这个数不能当门槛**：网页 16:10 信箱适配（844 视口里画布 624×390，左右各 110 深绿边），小程序是左对齐纸卡的手机版式，背景按 2.16 与 1.6 分别 cover，裁切不同。它只能当回归基线。
+- **附带量到一件更有用的事**：包里同名图与网页原图**逐字节一致 88 张、0 张不同**（217 张在包里没有同名文件，多数已打进图集，例如 bosses 的单帧）。所以「图没被重压/裁坏」是实锤，版式不同是另一回事。
+- **learn「拼一拼」实跑完了**：`profiles → title → overworld → 学堂 → 选意思`，答对后词换成 `share`（要会拼），`拼一拼` 进 `learn/spell`：五格 48px well，空值点完成不推进，填 `s m i` 字母居中，拼对后 `本关 14/29 → 15/29`、`今日 1/5 → 2/5`、自动下一词 `smile`。证据 `wechat/evidence/w7/learn-spell-run.json` + 两张 844×390 图。
+- 仍只有真机能做：P0 真机闸门、P4 正常模式 `loadSubpackage`（本会话 `wx.loadSubpackage` 是 undefined，顶部红字就是它）。

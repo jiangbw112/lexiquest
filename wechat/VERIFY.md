@@ -29,7 +29,7 @@
 | W6 场景重排到 14px | 未完成 | evidence/w6-layout.log | Node | 844×390 上 18px 设计字约为 8.78 |
 | W6 输入法 | 未验证 | pages/game/index.wxml | 无 | 原生 input 默认不显示 |
 | W7 四个场景进入 | 未完成 | evidence/w7-scene-smoke.log | Node | `node wechat/tools/scene-smoke.cjs` |
-| W7 像素差 | 未完成 | evidence/w7/NOT-CAPTURED.json | 无 | `node wechat/tools/visual-diff.mjs` 退出码 2 |
+| W7 像素差 | 已拍、已比；只能当基线，不能当门槛 | evidence/w7/pixel-diff.json、evidence/w7/pixel-diff-profiles-844x390.png | Chrome（网页）+ 开发者工具截图（小程序） | `npm run build && node wechat/tools/visual-diff.mjs` |
 | W8 其余场景 | 未完成 | evidence/w7-scene-smoke.json | Node | 多个场景 `create()` 后节点数为 0 |
 | W9 存档往返 | 通过 | evidence/w9-save.log | Node | `node wechat/tools/check-save.cjs` |
 | W9 微信文案分支 | 未完成 | src/domain/host-copy.ts 未改 | 无 | 不能改 src |
@@ -121,7 +121,7 @@
 - 字体：public 里 12 个 woff2。包内字体文件 0。没有转换成 TTF/WOFF，也没有调用 `wx.loadFontFace`。
 - 图：public 图片 297。包内图片只有 `assets/atlas/skeleton-atlas.png`（383 字节，P0.6 骨架）。温色图集 PNG 和 webp 不在小程序包里。13 份图集 JSON 在 `wechat/assets/atlas-json/index.js`。
 - 没有新增分包页。磁盘可分发树低于 2MB，所以没有为了过 2MB 去拆包。
-- `visual-diff` 仍无截图。`evidence/w7/NOT-CAPTURED.json` 继续有效。这一项是未验证。
+- `visual-diff` 现在有对照图了（2026-12-04，见文末「web 像素差」）。整屏差 83.5%，差在版式；包里那批图与网页原图逐字节一致。这一项到此为止不再标「未验证」，但也不能当移植门槛。
 
 ### 真实 IDE 待验
 
@@ -759,3 +759,38 @@ TS2532 的 7 条是 Phaser.Scene 能检查之后才露出来的（角色花环�
 | packages/art-json | 1,204,347 | 1,204,347 |
 
 20,761,063 仍低于 20,971,520，余 210,457。涨的是主包里的 `lib/game.cjs.js`（拼写题布局和 `isPaused` / `displayWidth`）、考试页的 `index.js` / `index.wxml`，以及 `tsconfig.wechat.json`。`art-json` 没进 `BOOT_PACKS`。
+
+## web 像素差（2026-12-04，`visual-diff.mjs` 重写）
+
+原来这一项卡在「仓库没有 `dist/`」，脚本只写 `NOT-CAPTURED.json` 退 2。现在 `npm run build` 能出 dist（36 MB，boot 3,403,657 B，低于 4 MB 预算），对照就真跑了：
+
+| 项 | 数 |
+| --- | --- |
+| 场景 | 先选角色（两边都是空存档：`还没有角色。`） |
+| 尺寸 | 844×390，跳过顶部 26px（调试构建那条红字状态带） |
+| 逐像素不同 | 256,561 / 307,216 = **83.5%**（三通道差之和 > 60 记为不同） |
+| 16×8 网格平均色距 | 158；80/128 格超过 90 |
+| 包内图与网页原图 | 同名 **88 张逐字节一致，0 张不同**，217 张在包里找不到同名文件（多半已打进图集，例如 bosses 的单帧） |
+
+**83.5% 不能当门槛，原因是版式本来就是两套：**
+
+- 网页是 1280×800 设计稿，按 16:10 信箱式适配，844×390 视口里画布只有 **624×390**（左右各留 110 的深绿边）；脚本另拍一张把画布 `!important` 拉满视口，几何才同框，信箱那张也留在 `web-profiles-844x390-boxed.png`。
+- 小程序是 844×390 的手机版式：`先选角色` 起一张左对齐的羊皮纸卡（56..1011），两个按钮贴左下；网页是把标题、空态、两个按钮居中排在草地上。
+- 背景图按不同比例 cover（2.16 对 1.6），裁切位置不同，于是整屏几乎每个像素都在差。真正能说明「图没被改坏」的是上表最后一行：同名图逐字节一致。
+
+两次连跑数字相同（83.5%，256,561），所以它是个可用的**回归基线**：以后改这一屏，跑一次就知道动了多少，再打开三联图 `pixel-diff-profiles-844x390.png` 看红点落在哪。
+
+复现要两步，因为小程序侧只能由开发者工具出图：
+
+1. 开发者工具里 `node _run/snap.cjs` 那条路（`wx.canvasToTempFilePath` → base64 → 落盘），存成 `wechat/evidence/w7/wechat-profiles-844x390.png`；
+2. `npm run build && node wechat/tools/visual-diff.mjs`（`--scene`、`--size`、`--wechat` 可换）。
+
+缺任一侧的图时脚本仍退 2 并写 `NOT-CAPTURED.json`，所以没有开发者工具的机器上不会假通过。
+
+### 同一轮：learn「拼一拼」实跑
+
+`evidence/w7/learn-spell-run.json` 记了整条路径（profiles → title → overworld → 学堂 → 选意思 → 答对 → 拼一拼）。要点：
+
+- `learn` 的拼写阶段和考试共用 `spellSlotLetters`：`share` 五格、`smile` 五格，都是 48px 的 well。
+- 空值点「完成」不推进，停在本阶段；填 `s` `m` `i` 后字母居中落在前三格；拼对 `share` 后 `本关 14/29 → 15/29`、`今日 1/5 → 2/5`，自动进下一词 `smile`。
+- 图：`evidence/w7/learn-spell-empty-844x390.png`、`evidence/w7/learn-spell-partial-844x390.png`。开发者工具，不是真机。
