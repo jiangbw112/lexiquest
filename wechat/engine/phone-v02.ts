@@ -2692,6 +2692,125 @@ function placeBoss(ctx: PhoneContext, box: Box): void {
   }
 }
 
+/**
+ * 原来：考试打完以后的三块画面（胜利结算、休息一下、称号换好啦）没有手机排法。
+ *       layoutExam 只认开场、题面和守护者，结算的标题、经验行、新称号全被
+ *       「长度 > 22 或设计稿 y > 180」那条 HUD 规则藏掉，只剩「要戴上这个称号？」一行，
+ *       两个按钮的热区还留在上一题的位置（76,278 / 252,278）。失败那条更糟：
+ *       notice("休息一下") 是居中的一行字加一个「回地图」，字被藏掉，屏幕上只剩一个看不见的按钮。
+ * 现在：三块画面共用一张 844×390 的羊皮纸对话框：标题、经验/称号行、提示按内容高度居中，
+ *       按钮固定贴底排成一行（第一个是主按钮，第二个是次按钮）。
+ * 为什么：这三块本质上是同一件事——一件事一句话加一两个出口，没必要各写一套坐标。
+ */
+type ExamOverlay = "results" | "wear" | "notice";
+
+function examOverlayKind(ctx: PhoneContext): ExamOverlay | null {
+  const texts = ctx.units.filter((unit) => !unit.interactive && unit.text.trim());
+  if (texts.some((unit) => /完成啦|称号收好|又完成一次挑战/.test(unit.text))) return "results";
+  if (texts.some((unit) => /称号换好/.test(unit.text))) return "wear";
+  if (texts.some((unit) => /^休息一下$|记录对不上|还没存好|没有可用题目/.test(unit.text.trim()))) return "notice";
+  return null;
+}
+
+function layoutExamDialog(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
+  const s = scaler(ctx.view);
+  const left = 108;
+  const width = 628;
+  const inner = width - 56;
+  chrome.push({ frame: "panel_parchment", box: s.box(left, 26, width, 338) });
+  // 结算时 wipe() 已经把打架的东西清掉了，但贴图节点还挂在场景上（守护者、背景、角色纸片），
+  // 不藏就会像截图里那样有一张卷轴怪浮在右上角。背景整屏的底纹留着无所谓，暗色底罩会盖住它。
+  for (const image of ctx.images) {
+    image.w = 0;
+    image.h = 0;
+    image.placed = true;
+  }
+
+  const buttons = ctx.units.filter((unit) => unit.interactive && unit.text.trim());
+  const btnW = 168;
+  const btnGap = 18;
+  const rowW = buttons.length * btnW + Math.max(0, buttons.length - 1) * btnGap;
+  const rowLeft = left + (width - rowW) / 2;
+  buttons.forEach((unit, index) => {
+    const box = s.box(rowLeft + index * (btnW + btnGap), 296, btnW, 46);
+    place(unit, box, 17, true);
+    face(unit, FONT_TITLE, INK, "");
+    chrome.push({ frame: index === 0 ? "btn_primary_normal" : "btn_secondary_normal", box });
+  });
+
+  const fitFont = (text: string, base: number, weight: string): number => {
+    let font = base;
+    while (font > 12) {
+      const wide = ctx.measure ? ctx.measure(text, font, weight, FONT_BODY) : text.length * font;
+      if (wide <= inner) break;
+      font -= 1;
+    }
+    return font;
+  };
+  const rows: Array<{ unit: PhoneUnit; font: number; color: string; weight: string }> = [];
+  const texts = ctx.units.filter((unit) => !unit.interactive && unit.text.trim()).sort((a, b) => a.designY - b.designY);
+  for (const unit of texts) {
+    const text = unit.text.trim();
+    if (/完成啦|称号换好|^休息一下$/.test(text)) rows.push({ unit, font: fitFont(text, 26, "700"), color: INK, weight: "700" });
+    else if (/经验/.test(text)) rows.push({ unit, font: fitFont(text, 18, "700"), color: "#2F6F63", weight: "700" });
+    else if (/要戴上/.test(text)) rows.push({ unit, font: fitFont(text, 16, ""), color: "#6B4A2A", weight: "" });
+    else rows.push({ unit, font: fitFont(text, 19, "700"), color: "#8A5A12", weight: "700" });
+  }
+  const ROW_GAP = 9;
+  const sum = rows.reduce((total, row) => total + row.font, 0);
+  const top = 46;
+  const bottom = 288;
+  // 一次考试可能收下四五个新称号（前缀 + 后缀 + 本段新件），固定 9px 行距会把最后一行怼到按钮上。
+  // 行距按剩余高度收，最多收到 4px；再挤就让它自己顶出去，不去缩字。
+  const gap = rows.length > 1 ? Math.max(4, Math.min(ROW_GAP, Math.floor((bottom - top - sum) / (rows.length - 1)))) : 0;
+  const total = sum + gap * Math.max(0, rows.length - 1);
+  let y = top + Math.max(0, (bottom - top - total) / 2);
+  for (const row of rows) {
+    place(row.unit, { x: (left + 28) * s.sx, y: Math.round(y), w: inner * s.sx, h: Math.round(row.font) }, row.font, true);
+    face(row.unit, FONT_BODY, row.color, row.weight);
+    y += row.font + gap;
+  }
+  return { hero: null, skipMasks: true, chrome, skipSheets: characterSheets(ctx.scene) };
+}
+
+/** 题面、血条和「第 N 题」的公共尾巴：拼写题和选择题原来各抄了一份，改一处忘另一处。 */
+function examHud(
+  ctx: PhoneContext,
+  s: ReturnType<typeof scaler>,
+  options: { nameQuestion: boolean; bars: boolean },
+): { captions: PhoneCaption[]; bars: PhoneBar[]; life: { asked: number | null; player: number | null; enemy: number | null } } {
+  const captions: PhoneCaption[] = [];
+  const life = lifeReadout(ctx.scene);
+  let hudY = s.box(0, 22, 0, 0).y;
+  let named = false;
+  for (const unit of ctx.units) {
+    if (unit.onPaper || unit.interactive || !unit.text.trim()) continue;
+    if (unit.text.length > 22 || unit.designY > 180) {
+      hide(unit);
+      continue;
+    }
+    if (options.nameQuestion && life.asked != null && !named && unit.designX < 500 && !/[？?]/.test(unit.text)) {
+      unit.text = `${unit.text} · 第${life.asked}题`;
+      unit.lines = [unit.text];
+      named = true;
+    }
+    ink(unit);
+    hudY = write(ctx, unit, s.box(108, 0, 0, 0).x, hudY, s.box(0, 0, 220, 0).w, 14);
+  }
+  if (options.nameQuestion && life.asked != null && !named) {
+    const tag = { x: s.box(108, 0, 0, 0).x, y: hudY, w: 140 * s.sx, h: 22 * s.sy };
+    captions.push({ text: `第${life.asked}题`, x: tag.x, y: tag.y, w: tag.w, h: tag.h, color: "#3B2A20", font: 14 });
+    hudY = tag.y + tag.h;
+  }
+  const bars: PhoneBar[] = [];
+  if (options.bars) {
+    const barH = 16 * s.sy;
+    parkBar(bars, s.box(108, 0, 0, 0).x, hudY + 4 * s.sy, 150 * s.sx, barH, life.player, "teal", s.box(0, 68, 0, 0).y);
+    parkBar(bars, s.box(620, 0, 0, 0).x, s.box(0, 50, 0, 0).y, 110 * s.sx, barH, life.enemy, "coral", s.box(0, 70, 0, 0).y);
+  }
+  return { captions, bars, life };
+}
+
 function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit | null): PhoneLayout {
   const s = scaler(ctx.view);
   if (intro) {
@@ -2714,6 +2833,8 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
     return { hero: placeHero(ctx, s.box(180, 220, 0, 0).x, s.box(0, 220, 0, 0).y, 130 * s.sy), skipMasks: true, chrome, portraits, skipSheets: portraits.map((item) => item.node) };
   }
   const attackEarly = ctx.units.find((unit) => unit.interactive && unit.text === "攻击");
+  const overlay = examOverlayKind(ctx);
+  if (overlay && !attackEarly) return layoutExamDialog(ctx, chrome);
   const promptEarly = ctx.units.find((unit) => !unit.interactive && (unit.text.includes("意思") || unit.text.includes("？") || unit.text.includes("怎么说") || unit.text.includes("?")));
   const blocked = ctx.units.find((unit) => !unit.interactive && /守护者|没有可用|先打败/.test(unit.text));
   if (!attackEarly && !promptEarly && blocked) {
@@ -2803,43 +2924,18 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
     for (const unit of ctx.units) {
       if (!unit.interactive && (unit.text.includes("用键盘拼出") || unit.text.includes("然后 Enter") || unit.text.includes("输入框"))) hide(unit);
     }
-    const life = lifeReadout(ctx.scene);
-    let hudY = s.box(0, 22, 0, 0).y;
-    let named = false;
-    for (const unit of ctx.units) {
-      if (unit.onPaper || unit.interactive || !unit.text.trim()) continue;
-      if (unit.text.length > 22 || unit.designY > 180) {
-        hide(unit);
-        continue;
-      }
-      if (life.asked != null && !named && unit.designX < 500 && !/[？?]/.test(unit.text)) {
-        unit.text = `${unit.text} · 第${life.asked}题`;
-        unit.lines = [unit.text];
-        named = true;
-      }
-      ink(unit);
-      hudY = write(ctx, unit, s.box(108, 0, 0, 0).x, hudY, s.box(0, 0, 220, 0).w, 14);
-    }
-    if (life.asked != null && !named) {
-      const tag = { x: s.box(108, 0, 0, 0).x, y: hudY, w: 140 * s.sx, h: 22 * s.sy };
-      captions.push({ text: `第${life.asked}题`, x: tag.x, y: tag.y, w: tag.w, h: tag.h, color: "#3B2A20", font: 14 });
-      hudY = tag.y + tag.h;
-    }
-    const bars: PhoneBar[] = [];
-    const barH = 16 * s.sy;
-    parkBar(bars, s.box(108, 0, 0, 0).x, hudY + 4 * s.sy, 150 * s.sx, barH, life.player, "teal", s.box(0, 68, 0, 0).y);
-    parkBar(bars, s.box(620, 0, 0, 0).x, s.box(0, 50, 0, 0).y, 110 * s.sx, barH, life.enemy, "coral", s.box(0, 70, 0, 0).y);
+    const hud = examHud(ctx, s, { nameQuestion: true, bars: true });
     // 守护者也对在它自己的血条下面：血条 620 起、110 宽（中心 675），150 宽的身体从 600 起才居中。
     // 玩家那一侧同理（血条 108 起、150 宽，见 placeExamAvatar）。两边同一条地面线，各自对各自的血条。
-    placeBoss(ctx, life.enemy != null ? s.box(600, 70, 150, 148) : s.box(620, 48, 160, 170));
+    placeBoss(ctx, hud.life.enemy != null ? s.box(600, 70, 150, 148) : s.box(620, 48, 160, 170));
     const portraits = placeExamAvatar(ctx, s, false);
     return {
       hero: placeHero(ctx, s.box(150, 190, 0, 0).x, s.box(0, 190, 0, 0).y, 120 * s.sy),
       skipMasks: true,
       chrome,
-      bars,
+      bars: hud.bars,
       marks,
-      captions,
+      captions: captions.concat(hud.captions),
       portraits,
       skipSheets: portraits.map((item) => item.node),
     };
@@ -2862,38 +2958,10 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
     place(attack, box, 18, true);
     chrome.push({ frame: "btn_primary_normal", box });
   }
-  const life = lifeReadout(ctx.scene);
-  const captions: PhoneCaption[] = [];
-  let hudY = s.box(0, 22, 0, 0).y;
-  let named = false;
-  for (const unit of ctx.units) {
-    if (unit.onPaper || unit.interactive || !unit.text.trim()) continue;
-    if (unit.text.length > 22 || unit.designY > 180) {
-      hide(unit);
-      continue;
-    }
-    if (prompt && life.asked != null && !named && unit.designX < 500 && !/[？?]/.test(unit.text)) {
-      unit.text = `${unit.text} · 第${life.asked}题`;
-      unit.lines = [unit.text];
-      named = true;
-    }
-    ink(unit);
-    hudY = write(ctx, unit, s.box(108, 0, 0, 0).x, hudY, s.box(0, 0, 220, 0).w, 14);
-  }
-  if (prompt && life.asked != null && !named) {
-    const tag = { x: s.box(108, 0, 0, 0).x, y: hudY, w: 140 * s.sx, h: 22 * s.sy };
-    captions.push({ text: `第${life.asked}题`, x: tag.x, y: tag.y, w: tag.w, h: tag.h, color: "#3B2A20", font: 14 });
-    hudY = tag.y + tag.h;
-  }
-  const bars: PhoneBar[] = [];
-  if (prompt) {
-    const barH = 16 * s.sy;
-    parkBar(bars, s.box(108, 0, 0, 0).x, hudY + 4 * s.sy, 150 * s.sx, barH, life.player, "teal", s.box(0, 68, 0, 0).y);
-    parkBar(bars, s.box(620, 0, 0, 0).x, s.box(0, 50, 0, 0).y, 110 * s.sx, barH, life.enemy, "coral", s.box(0, 70, 0, 0).y);
-  }
-  placeBoss(ctx, prompt && life.enemy != null ? s.box(600, 70, 150, 148) : s.box(620, 48, 160, 170));
+  const hud = examHud(ctx, s, { nameQuestion: Boolean(prompt), bars: Boolean(prompt) });
+  placeBoss(ctx, prompt && hud.life.enemy != null ? s.box(600, 70, 150, 148) : s.box(620, 48, 160, 170));
   const portraits = placeExamAvatar(ctx, s, false);
-  return { hero: placeHero(ctx, s.box(150, 190, 0, 0).x, s.box(0, 190, 0, 0).y, 120 * s.sy), skipMasks: true, chrome, bars, captions, portraits, skipSheets: portraits.map((item) => item.node) };
+  return { hero: placeHero(ctx, s.box(150, 190, 0, 0).x, s.box(0, 190, 0, 0).y, 120 * s.sy), skipMasks: true, chrome, bars: hud.bars, captions: hud.captions, portraits, skipSheets: portraits.map((item) => item.node) };
 }
 
 function placeExamAvatar(ctx: PhoneContext, s: ReturnType<typeof scaler>, intro: boolean): PhonePortrait[] {
