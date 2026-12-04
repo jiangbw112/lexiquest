@@ -1421,14 +1421,24 @@ function layoutGrades(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   }
   let y = s.box(0, 78, 0, 0).y;
   for (const unit of ctx.units.filter((item) => !item.onPaper && !item.interactive && item.text.trim()).sort((a, b) => a.designY - b.designY)) {
-    ink(unit, unit.text.includes("已选") ? "#1F6F64" : "#46363A");
+    const chosen = unit.text.includes("已选") || unit.text.includes("至少要选");
+    // 原来：这一行是深青 #1F6F64 的 14px 字，直接压在村子草地的绿色上，几乎看不清。
+    // 现在：垫一块奶油色纸片，字改成 INK；「至少要选」那种提示还是暖红。
+    // 为什么：草地是会变色的底图，不能靠运气选颜色，只能给字一个固定的底。
+    ink(unit, chosen ? (unit.text.includes("至少要选") ? "#834735" : INK) : "#46363A");
+    // 句号会被挤到第二行单独占一行，纸片也跟着变高。这一行只是标签，去掉句末标点。
+    if (chosen) unit.text = unit.text.replace(/[。.]\s*$/, "");
     const width = textWidth(ctx, unit.text, 14);
     unit.fontPx = 14;
-    ctx.fitText(unit, Math.min(s.box(0, 0, 520, 0).w, Math.max(width, 40)));
+    ctx.fitText(unit, Math.min(s.box(0, 0, 520, 0).w, Math.max(width + 8, 40)));
     unit.x = (ctx.view.w - unit.w) / 2;
-    unit.y = unit.text.includes("已选") ? s.box(0, 320, 0, 0).y : y;
+    unit.y = chosen ? s.box(0, 314, 0, 0).y : y;
+    if (chosen) {
+      const padX = 18 * s.sx;
+      chrome.push({ frame: "panel_parchment", box: { x: unit.x - padX, y: unit.y - 7 * s.sy, w: unit.w + padX * 2, h: unit.h + 14 * s.sy } });
+    }
     unit.onPaper = true;
-    if (!unit.text.includes("已选")) y += unit.h + 6 * s.sy;
+    if (!chosen) y += unit.h + 6 * s.sy;
   }
   return { hero: null, skipMasks: true, chrome };
 }
@@ -2732,10 +2742,14 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
   const spellQuestion = (ctx.scene as { state?: { question?: { kind?: string; prompt?: string; answer?: string; hint?: string | null } } }).state?.question;
   if (spellQuestion?.kind === "spelling") {
     const captions: PhoneCaption[] = [];
-    chrome.push({ frame: "panel_parchment", box: s.box(56, 228, 732, 126) });
-    const stem = s.box(80, 240, 680, 28);
+    const marks: PhoneMark[] = [];
+    // 纸心其实只有 232–330（上下各一圈约 20px 描边），48px 槽位要求上沿多让 4px。
+    chrome.push({ frame: "panel_parchment", box: s.box(56, 224, 732, 130) });
+    // 48px 槽位比原来的 18px 高一行，纸心只有 232–330，整块往上收：题面 232、提示 256、槽位 276–324。
+    // 为什么：panel_parchment 上下各有一圈约 20px 的描边，字放进描边上会被压住。
+    const stem = s.box(80, 232, 680, 22);
     captions.push({ text: spellQuestion.prompt ?? "", x: stem.x, y: stem.y, w: stem.w, h: stem.h, color: INK, font: 18, family: FONT_BODY });
-    const tip = s.box(80, 272, 680, 24);
+    const tip = s.box(80, 256, 680, 18);
     // 原来：这一行写死成「拼好后点键盘上的「完成」」，题面里的「连字符和撇号要原样输入。」跟着整句一起被藏掉。
     // 现在：把题目自带的 hint 接在同一行后面。hard-working、ice-skate、o'clock、T-shirt、ping-pong 才看得到规则。
     // 为什么：hint 只在这一题有值时存在，空格和槽位都不用动，面板也不会被撑高。
@@ -2743,13 +2757,47 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
     captions.push({ text: `拼好后点键盘上的「完成」${mark}`, x: tip.x, y: tip.y, w: tip.w, h: tip.h, color: "#46363A", font: 14, family: FONT_BODY });
     const typed = spellInputValue();
     const answer = spellQuestion.answer ?? "";
-    const slotText = Array.from(answer).map((ch, index) => {
-      if (ch === " ") return " ";
-      const got = Array.from(typed)[index] ?? "";
-      return got && got !== " " ? got : "_";
-    }).join(" ");
-    const slots = s.box(80, 300, 680, 36);
-    captions.push({ text: slotText || "_", x: slots.x, y: slots.y, w: slots.w, h: slots.h, color: INK, font: 18, family: FONT_LATIN });
+    // 原来：整行拼成 `_ _ _ _` 用一行 18px 字画，看着不像格子，打进去的字母也没处对。
+    // 现在：和学堂同一套 48px 圆角槽位（奶油底 + 木色描边，字母 36px）。
+    // 为什么：考试和学堂是同一个打字行为，槽位样式不该两套；长单词按可用宽度等比缩小，最小 20。
+    const letters = spellSlotLetters(answer);
+    const room = 684;
+    let slot = 48;
+    let gap = 8;
+    if (letters.length && letters.length * slot + Math.max(0, letters.length - 1) * gap > room) {
+      gap = 4;
+      slot = Math.max(20, Math.floor((room - Math.max(0, letters.length - 1) * gap) / letters.length));
+    }
+    const rowW = letters.length * slot + Math.max(0, letters.length - 1) * gap;
+    const rowLeft = 80 + (room - rowW) / 2;
+    const rowTop = 276;
+    letters.forEach((letter, index) => {
+      const box = s.box(rowLeft + index * (slot + gap), rowTop, slot, slot);
+      marks.push({
+        kind: "well",
+        x: box.x,
+        y: box.y,
+        w: box.w,
+        h: box.h,
+        radius: 10 * Math.min(s.sx, s.sy),
+        fill: "#F6E6C4",
+        stroke: WOOD,
+        strokeWidth: Math.max(2, 2 * Math.min(s.sx, s.sy)),
+      });
+      const got = typed.toLowerCase()[letter.index] ?? "";
+      if (!got || got === " ") return;
+      captions.push({
+        text: got,
+        x: box.x,
+        y: box.y,
+        w: box.w,
+        h: box.h,
+        color: INK,
+        font: slot >= 48 ? 36 : Math.max(14, Math.round(slot * 0.72)),
+        family: FONT_LATIN,
+        weight: "800",
+      });
+    });
     for (const unit of ctx.units) {
       if (!unit.interactive && (unit.text.includes("用键盘拼出") || unit.text.includes("然后 Enter") || unit.text.includes("输入框"))) hide(unit);
     }
@@ -2788,6 +2836,7 @@ function layoutExam(ctx: PhoneContext, chrome: PhoneChrome[], intro: PhoneUnit |
       skipMasks: true,
       chrome,
       bars,
+      marks,
       captions,
       portraits,
       skipSheets: portraits.map((item) => item.node),
