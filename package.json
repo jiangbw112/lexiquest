@@ -1,7 +1,7 @@
 {
   "name": "lexiquest",
   "private": true,
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "词境冒险 LexiQuest",
   "author": {
     "name": "LexiQuest"
