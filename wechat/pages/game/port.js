@@ -66,35 +66,34 @@ function attach(canvas, view) {
   let decoding = 0;
   let sceneKey = "";
   let sceneReady = true;
-  // 原来：图集文本（assets/exam、assets/classes、assets/chapter）只从 art-json 分包读，
-  //       但没有任何代码下载这个分包，真机上读不到 → 图集帧不注册 → 考试入口和守护者不画。
-  // 现在：进游戏页先 ensure(["art-json"])；文本包没到位时先画「载入中」，场景等包到了再 start。
-  // 为什么：readAsset 是同步的，场景一 start 就定了缺不缺文本，之后再下载也补不回纹理。
-  let atlasReady = true;
+  // 原来：图集文本只从 art-json 读，但没人下载它；图片分包是 syncScene 里顺手 ensure，不等完成就开画。
+  // 现在：有 wx.loadSubpackage 时，场景要的分包（含 art-json）先下载完，必要时打开占位页再返回，然后才 start、才解码、才画。
+  // 为什么：readAsset 是同步的，createImage 失败会被记成永久失败。分包没挂上就画，村子只剩绿底和木框。
   let queuedStart = null;
+  let packToken = 0;
 
-  function ensureAtlasText() {
-    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
-    const host = typeof wx === "undefined" ? null : wx;
-    // Node 和没有 loadSubpackage 的自动化会话保持原样：没有下载能力，就别拦场景。
-    if (typeof ensure !== "function" || !host || typeof host.loadSubpackage !== "function") return;
-    if (typeof ensure.done === "function" && ensure.done("art-json")) return;
-    atlasReady = false;
-    Promise.resolve(ensure(["art-json"])).then((rows) => {
-      for (const row of rows || []) if (!row.ok) runtime.failures.push(`atlas text pack: ${row.reason || row.name}`);
-      atlasReady = true;
-      const next = queuedStart;
-      queuedStart = null;
-      if (next) runtime.start(next.key, next.data);
-    });
+  function wxHost() {
+    if (typeof wx !== "undefined" && wx) return wx;
+    return globalThis.wx || null;
   }
-  ensureAtlasText();
+
+  function gateActive() {
+    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+    const host = wxHost();
+    // Node 和没有 loadSubpackage 的自动化会话保持原样：没有下载能力，就别拦场景。
+    return typeof ensure === "function" && Boolean(host && typeof host.loadSubpackage === "function");
+  }
+
+  // 原来：进页面就 ensure(["art-json"])，只挡住 port.start 的三个文本场景，图片分包不等。
+  // 现在：有下载能力时先把文本包排进队列。真正开画前由 beginScene 等这个场景要的全部分包。
+  if (gateActive()) globalThis.__LEXI_ENSURE_PACKS__(["art-json"]);
   // 原来：press 不传量宽函数，命中框按估算宽度重排，和画出来的位置对不上（学堂章节卡点不中）。
   // 现在：paint 时留一份 ctx 量宽，press / hold / release 复用同一份。
   let lastMeasure = null;
   const inflight = new Map();
   const decodeQueue = [];
   const decodeFailed = new Set();
+  const pageRetried = new Set();
 
   function bitmapTable() {
     return globalThis.__LEXI_IMAGE_BITMAPS__ || (globalThis.__LEXI_IMAGE_BITMAPS__ = {});
@@ -142,6 +141,19 @@ function attach(canvas, view) {
           finish(true);
         };
         image.onerror = () => {
+          const pack = packagesFor([url])[0] || "";
+          const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+          // 原来：分包还没挂上就解码失败，这个地址再也不试，场景照样开画。
+          // 现在：这个分包还没走过占位页时，先打开页面再解一次。
+          // 为什么：loadSubpackage 的 success 在有的真机上不会让 createImage 读到分包里的图。
+          if (gateActive() && pack && ensure && typeof ensure.reenter === "function" && ensure.via(pack) !== "page" && !pageRetried.has(url)) {
+            pageRetried.add(url);
+            decoding -= 1;
+            inflight.delete(url);
+            pumpDecode();
+            Promise.resolve(ensure.reenter([pack])).then(() => decodeUrl(url, keep).then((ok) => resolve(ok)));
+            return;
+          }
           decodeFailed.add(url);
           runtime.failures.push(`image decode failed: ${url}`);
           finish(false);
@@ -184,6 +196,45 @@ function attach(canvas, view) {
     return names;
   }
 
+  function scenePacks(key) {
+    const urls = assetPlan.byScene && assetPlan.byScene[key] ? assetPlan.byScene[key] : [];
+    const names = packagesFor(urls);
+    if (ATLAS_TEXT_SCENES.has(key) && !names.includes("art-json")) names.push("art-json");
+    return names;
+  }
+
+  function packsReady(names) {
+    if (!gateActive()) return true;
+    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+    if (typeof ensure.done !== "function") return false;
+    return names.every((name) => ensure.done(name));
+  }
+
+  function awaitPacks(names) {
+    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+    if (typeof ensure !== "function") return Promise.resolve([]);
+    const missing = typeof ensure.done === "function" ? names.filter((name) => !ensure.done(name)) : names.slice();
+    if (!missing.length) return Promise.resolve([]);
+    const run = typeof ensure.expose === "function" ? ensure.expose(missing) : ensure(missing);
+    return Promise.resolve(run);
+  }
+
+  function loadingFrame(ctx, frame) {
+    if (ctx && ctx.fillRect && ctx.fillText) {
+      ctx.fillStyle = "#143d2c";
+      ctx.fillRect(0, 0, frame.w, frame.h);
+      ctx.fillStyle = "#fff6e4";
+      ctx.font = "16px sans-serif";
+      ctx.textBaseline = "top";
+      ctx.fillText("载入中", 24, 48);
+    }
+    return { hits: [], texts: [{ text: "载入中", x: 24, y: 48 }], minFont: 16, minHit: 0, minGap: null };
+  }
+
+  function blocksInput() {
+    return Boolean(queuedStart) || (gateActive() && !sceneReady);
+  }
+
   function drawRequests() {
     const bag = globalThis.__LEXI_IMAGE_REQUESTS__;
     const urls = Array.isArray(bag) ? bag.splice(0, bag.length) : [];
@@ -195,12 +246,7 @@ function attach(canvas, view) {
     return list;
   }
 
-  function syncScene() {
-    const scene = runtime.active();
-    const key = scene && scene.key ? scene.key : "";
-    if (!key || key === sceneKey) return;
-    sceneKey = key;
-    const urls = assetPlan.byScene && assetPlan.byScene[key] ? assetPlan.byScene[key] : [];
+  function acceptDecode(key, urls) {
     if (!canDecode()) {
       sceneReady = true;
       return;
@@ -211,9 +257,59 @@ function attach(canvas, view) {
     job.pending.then(() => {
       if (sceneKey === token) sceneReady = true;
     });
-    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
-    if (typeof ensure === "function") ensure(packagesFor(urls));
   }
+
+  function syncScene() {
+    const scene = runtime.active();
+    const key = scene && scene.key ? scene.key : "";
+    if (!key || key === sceneKey) return;
+    sceneKey = key;
+    const urls = assetPlan.byScene && assetPlan.byScene[key] ? assetPlan.byScene[key] : [];
+    if (gateActive() && !packsReady(scenePacks(key))) {
+      sceneReady = false;
+      const token = key;
+      awaitPacks(scenePacks(key)).then(() => {
+        if (sceneKey !== token) return;
+        acceptDecode(key, urls);
+      });
+      return;
+    }
+    if (!gateActive()) {
+      const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+      if (typeof ensure === "function") ensure(packagesFor(urls));
+    }
+    acceptDecode(key, urls);
+  }
+
+  const rawStart = runtime.start.bind(runtime);
+  function beginScene(key, data, attempt) {
+    const tries = attempt || 0;
+    if (!gateActive() || packsReady(scenePacks(key))) {
+      packToken += 1;
+      queuedStart = null;
+      return rawStart(key, data);
+    }
+    const token = ++packToken;
+    queuedStart = { key, data };
+    sceneReady = false;
+    awaitPacks(scenePacks(key)).then(() => {
+      if (token !== packToken) return;
+      const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+      const blocked = typeof ensure.done === "function" && !packsReady(scenePacks(key));
+      if (blocked && tries < 2) {
+        setTimeout(() => {
+          if (token !== packToken || !queuedStart || queuedStart.key !== key) return;
+          beginScene(key, data, tries + 1);
+        }, 350);
+        return;
+      }
+      if (blocked || !queuedStart || queuedStart.key !== key) return;
+      queuedStart = null;
+      rawStart(key, data);
+    });
+    return runtime.active();
+  }
+  runtime.start = beginScene;
   if (view && view.route === "practice") {
     practice = game.openPractice(view.now);
     route = "learn";
@@ -243,16 +339,20 @@ function attach(canvas, view) {
         }
         return 0;
       }
-      return ensureAssets(assetPlan.base || []).count;
+      const urls = assetPlan.base || [];
+      if (!gateActive()) return ensureAssets(urls).count;
+      const readyUrls = urls.filter((url) => packsReady(packagesFor([url])));
+      const later = urls.filter((url) => readyUrls.indexOf(url) < 0);
+      if (later.length) {
+        const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+        if (typeof ensure === "function") ensure(packagesFor(later));
+      }
+      return ensureAssets(readyUrls).count;
     },
     ensureAssets(urls) {
       return ensureAssets(urls);
     },
     start(key, data) {
-      if (!atlasReady && ATLAS_TEXT_SCENES.has(key)) {
-        queuedStart = { key, data };
-        return runtime.active();
-      }
       return runtime.start(key, data);
     },
     step(delta) {
@@ -260,45 +360,57 @@ function attach(canvas, view) {
       if (scene && typeof scene.update === "function") scene.update(0, delta);
     },
     paint(ctx, next) {
-      syncScene();
       const frame = box(next || view);
-      if (queuedStart || (canDecode() && !sceneReady)) {
-        if (ctx && ctx.fillRect && ctx.fillText) {
-          ctx.fillStyle = "#143d2c";
-          ctx.fillRect(0, 0, frame.w, frame.h);
-          ctx.fillStyle = "#fff6e4";
-          ctx.font = "16px sans-serif";
-          ctx.textBaseline = "top";
-          ctx.fillText("载入中", 24, 48);
-        }
-        return { hits: [], texts: [{ text: "载入中", x: 24, y: 48 }], minFont: 16, minHit: 0, minGap: null };
+      // 分包在开始之后才变为可读（占位页返回，或状态带重试）时，这一帧再进场景。
+      if (queuedStart && packsReady(scenePacks(queuedStart.key))) {
+        const nextScene = queuedStart;
+        queuedStart = null;
+        packToken += 1;
+        rawStart(nextScene.key, nextScene.data);
       }
+      if (queuedStart) return loadingFrame(ctx, frame);
+      syncScene();
+      if (canDecode() && !sceneReady) return loadingFrame(ctx, frame);
       lastMeasure = game.measureFromContext ? game.measureFromContext(ctx) : null;
       const shown = game.paintFrame(runtime.active(), ctx, frame, lastMeasure || undefined);
       // 原来：场景计划没列出的图，画的时候直接跳过。
-      // 现在：这一帧真的要点的打包图，不在位图表里就补一次解码。
+      // 现在：这一帧真的要点的打包图，不在位图表里就补一次解码。分包还没好就盖上「载入中」，不留半张村子。
       // 为什么：更高年级的期中、期末和发明家图可能要到开画才知道地址。
       const needed = drawRequests();
       if (needed.length) {
         const scene = runtime.active();
         const key = scene && scene.key ? scene.key : sceneKey;
         const planned = assetPlan.byScene && assetPlan.byScene[key] ? assetPlan.byScene[key] : [];
+        const packs = packagesFor(needed);
+        if (gateActive() && !packsReady(packs)) {
+          sceneReady = false;
+          const token = sceneKey;
+          awaitPacks(packs).then(() => {
+            if (sceneKey !== token) return;
+            acceptDecode(key, planned.concat(needed));
+          });
+          return loadingFrame(ctx, frame);
+        }
         const job = ensureAssets(planned.concat(needed));
         sceneReady = job.ready;
         const token = sceneKey;
         job.pending.then(() => {
           if (sceneKey === token) sceneReady = true;
         });
+        if (!sceneReady) return loadingFrame(ctx, frame);
       }
       return shown;
     },
     press(x, y, next) {
+      if (blocksInput()) return [];
       return game.pressFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
     },
     holdHelp(x, y, next) {
+      if (blocksInput()) return false;
       return game.holdFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
     },
     releaseHelp(x, y, next) {
+      if (blocksInput()) return false;
       return game.releaseFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
     },
     cancelHelp() {

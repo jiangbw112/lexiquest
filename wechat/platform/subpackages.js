@@ -1,62 +1,173 @@
 // 标题页、年级页和启动页会用到 art-world（bg_home、logo）。
 // preloadRule 原来只有 art-ui 和 fonts。启动列表保留 art-world，所以 app.json 的 preload 也加上它。
 const BOOT_PACKS = ["art-ui", "art-world", "fonts"];
+const FONT_SAMPLE = "packages/fonts/NotoSansSC-Regular-core.ttf";
+// 真机截图上的原句。仓库里原先没有这句；加载失败时用它说明「必须打开分包页面」。
+const PAGE_ONLY = "mini programs download a pack only by opening a page inside it";
 
 function pushFailure(reason) {
   const bag = globalThis.__LEXI_SUBPACKAGE__ || (globalThis.__LEXI_SUBPACKAGE__ = []);
-  bag.push(reason);
+  if (!bag.includes(reason)) bag.push(reason);
+}
+
+function uniqueNames(names) {
+  const list = [];
+  for (const name of names || []) {
+    if (name && !list.includes(name)) list.push(name);
+  }
+  return list;
+}
+
+let samples = null;
+
+function rememberSample(rel) {
+  const parts = String(rel || "").split("/");
+  if (parts[0] !== "packages" || !parts[1] || samples[parts[1]]) return;
+  samples[parts[1]] = String(rel);
+}
+
+function sampleFor(name) {
+  if (!samples) {
+    samples = Object.create(null);
+    const packedImages = require("../packages/art-index.js");
+    for (const rel of Object.values(packedImages)) rememberSample(rel);
+    const packedJson = require("../packages/art-json-index.js");
+    for (const rel of Object.values(packedJson)) rememberSample(rel);
+    if (!samples.fonts) samples.fonts = FONT_SAMPLE;
+  }
+  return samples[name] || "";
+}
+
+function fileSystem(host) {
+  if (!host || typeof host.getFileSystemManager !== "function") return null;
+  const fsm = host.getFileSystemManager();
+  if (!fsm || typeof fsm.accessSync !== "function") return null;
+  return fsm;
+}
+
+function resourcesReady(host, name) {
+  const fsm = fileSystem(host);
+  if (!fsm) return true;
+  const sample = sampleFor(name);
+  if (!sample) return true;
+  const path = sample.charAt(0) === "/" ? sample : `/${sample}`;
+  try {
+    fsm.accessSync(path);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function createEnsurePacks(host) {
   const done = new Set();
+  const via = new Map();
   const inflight = new Map();
+  const opening = new Map();
   let active = 0;
   const queue = [];
+  let pageChain = Promise.resolve();
 
   function pump() {
     while (active < 3 && queue.length) queue.shift()();
   }
 
-  function loadOne(name) {
-    if (done.has(name)) return Promise.resolve({ name, ok: true, cached: true });
+  function markDone(name, how) {
+    done.add(name);
+    via.set(name, how);
+  }
+
+  function openHoldPage(name) {
+    return new Promise((resolve) => {
+      if (!host || typeof host.navigateTo !== "function") {
+        resolve(false);
+        return;
+      }
+      let settled = false;
+      const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        if (globalThis.__LEXI_PACK_PAGE_BACK__ === onBack) globalThis.__LEXI_PACK_PAGE_BACK__ = null;
+        resolve(ok);
+      };
+      const onBack = (ok) => finish(ok !== false);
+      globalThis.__LEXI_PACK_PAGE_BACK__ = onBack;
+      try {
+        host.navigateTo({
+          url: `/packages/${name}/pages/hold/index`,
+          fail() {
+            finish(false);
+          },
+        });
+      } catch {
+        finish(false);
+      }
+    });
+  }
+
+  function openHoldPageQueued(name) {
+    const run = pageChain.then(() => openHoldPage(name));
+    pageChain = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  }
+
+  function pageFailure(name) {
+    const reason = `subpackage ${name} not preloaded: ${PAGE_ONLY}`;
+    pushFailure(reason);
+    return { name, ok: false, reason };
+  }
+
+  function openAndMark(name) {
+    if (via.get(name) === "page" && done.has(name)) return Promise.resolve({ name, ok: true, cached: true, via: "page" });
+    return openHoldPageQueued(name).then((opened) => {
+      if (!opened) return pageFailure(name);
+      // 页面已经打开并返回。这就是这台机器下载分包的方式。
+      // 样例文件仍读不到时（预览包丢掉了 webp）也记成已进入，避免来回跳页。
+      markDone(name, "page");
+      return { name, ok: true, via: "page", file: resourcesReady(host, name) };
+    });
+  }
+
+  function settleLoad(name) {
+    if (done.has(name)) return Promise.resolve({ name, ok: true, cached: true, via: via.get(name) || "load" });
     if (inflight.has(name)) return inflight.get(name);
     const task = new Promise((resolve) => {
       queue.push(() => {
         active += 1;
-        if (!host || typeof host.loadSubpackage !== "function") {
-          active -= 1;
-          inflight.delete(name);
-          const reason = `subpackage ${name} failed: wx.loadSubpackage is not available`;
-          pushFailure(reason);
-          pump();
-          resolve({ name, ok: false, reason });
-          return;
-        }
-        let settled = false;
         const finish = (row) => {
-          if (settled) return;
-          settled = true;
           active -= 1;
           if (!row.ok) inflight.delete(name);
-          else done.add(name);
           pump();
           resolve(row);
         };
+        if (!host || typeof host.loadSubpackage !== "function") {
+          const reason = `subpackage ${name} failed: wx.loadSubpackage is not available`;
+          pushFailure(reason);
+          finish({ name, ok: false, reason });
+          return;
+        }
         try {
           host.loadSubpackage({
             name,
             success() {
-              finish({ name, ok: true });
+              if (resourcesReady(host, name)) {
+                markDone(name, "load");
+                finish({ name, ok: true, via: "load" });
+                return;
+              }
+              // 下载回调到了，包内文件仍不可读。留给 expose 去打开占位页，这里先不要刷红字。
+              finish({ name, ok: false, loaded: true, reason: `subpackage ${name} not preloaded: ${PAGE_ONLY}` });
             },
             fail(err) {
               const reason = `subpackage ${name} failed: ${err && err.errMsg ? err.errMsg : "loadSubpackage failed"}`;
-              pushFailure(reason);
               finish({ name, ok: false, reason });
             },
           });
         } catch (err) {
           const reason = `subpackage ${name} failed: ${err && err.message ? err.message : "loadSubpackage failed"}`;
-          pushFailure(reason);
           finish({ name, ok: false, reason });
         }
       });
@@ -66,11 +177,24 @@ function createEnsurePacks(host) {
     return task;
   }
 
-  return function ensurePacks(names) {
-    const list = [];
-    for (const name of names || []) {
-      if (name && !list.includes(name)) list.push(name);
-    }
+  function exposeOne(name) {
+    if (via.get(name) === "page" && done.has(name)) return Promise.resolve({ name, ok: true, cached: true, via: "page" });
+    if (opening.has(name)) return opening.get(name);
+    const task = settleLoad(name)
+      .then(() => {
+        if (done.has(name) && resourcesReady(host, name)) return { name, ok: true, cached: true, via: via.get(name) || "load" };
+        return openAndMark(name);
+      })
+      .then((row) => {
+        if (!row.ok) opening.delete(name);
+        return row;
+      });
+    opening.set(name, task);
+    return task;
+  }
+
+  function ensurePacks(names) {
+    const list = uniqueNames(names);
     // 原来：每个分包各记一条 "wx.loadSubpackage is not available"，页面上刷成一片红。
     // 现在：API 本身缺失只记一条，说明"这台运行环境不能预下载分包"，不点名 20 个分包。
     // 为什么：开发者工具的自动化会话没有这个 API，真机有；按分包报错会盖住真正要看的失败。
@@ -78,12 +202,26 @@ function createEnsurePacks(host) {
       if (list.length) pushFailure("subpackage preload unavailable: wx.loadSubpackage is missing");
       return Promise.all(list.map((name) => Promise.resolve({ name, ok: false, reason: "loadSubpackage missing" })));
     }
-    return Promise.all(list.map(loadOne));
-  };
+    return Promise.all(list.map(settleLoad));
+  }
 
-  // 让调用方能同步问一句「这个分包已经下载好了吗」，不用先发一个必然 resolve 的 Promise。
-  // 为什么：图集文本是同步读的，场景一起就必须拿到文本；同步查到已下载才能不起「载入中」这一帧。
-  return Object.defineProperty(ensurePacks, "done", { value: (name) => done.has(name) });
+  // 原来：done 写在 return 后面，调用方永远拿不到。
+  // 现在：挂在函数上。true 表示这个分包的资源已经可以读，或者已经打开过它的占位页。
+  ensurePacks.done = (name) => done.has(name);
+  ensurePacks.via = (name) => via.get(name) || "";
+  ensurePacks.expose = (names) => {
+    const list = uniqueNames(names);
+    if (!host || typeof host.loadSubpackage !== "function") {
+      return Promise.all(list.map((name) => openAndMark(name)));
+    }
+    return Promise.all(list.map(exposeOne));
+  };
+  // 解码失败时再进一次占位页。已经走过页面的分包不重复跳。
+  ensurePacks.reenter = (names) => {
+    const list = uniqueNames(names).filter((name) => via.get(name) !== "page");
+    return list.reduce((chain, name) => chain.then((rows) => openAndMark(name).then((row) => rows.concat([row]))), Promise.resolve([]));
+  };
+  return ensurePacks;
 }
 
-module.exports = { BOOT_PACKS, createEnsurePacks };
+module.exports = { BOOT_PACKS, createEnsurePacks, PAGE_ONLY };

@@ -1,1 +1,1 @@
-.hold { color: #17352a; font-size: 16px; padding: 24px; }
+page, .hold { background: #143d2c; min-height: 100%; }
