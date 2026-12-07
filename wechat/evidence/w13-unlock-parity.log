@@ -1,0 +1,3 @@
+check-save: createSave writeSave loadSave roundtrip
+source: Node localStorage polyfill or host localStorage. Not wx storage and not a second process.
+check-save: 1.0.9 inventor gate reads only the grades still open (7 cases, plus a save roundtrip)

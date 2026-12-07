@@ -794,3 +794,53 @@ TS2532 的 7 条是 Phaser.Scene 能检查之后才露出来的（角色花环�
 - `learn` 的拼写阶段和考试共用 `spellSlotLetters`：`share` 五格、`smile` 五格，都是 48px 的 well。
 - 空值点「完成」不推进，停在本阶段；填 `s` `m` `i` 后字母居中落在前三格；拼对 `share` 后 `本关 14/29 → 15/29`、`今日 1/5 → 2/5`，自动进下一词 `smile`。
 - 图：`evidence/w7/learn-spell-empty-844x390.png`、`evidence/w7/learn-spell-partial-844x390.png`。开发者工具，不是真机。
+
+## 1.0.9 同步（2026-12-07，基线 5cb631c）
+
+`git pull` 到 `5cb631c`（tag `v1.0.9`，五个提交）。这一轮没有改小程序版式：上游把「初中毕业」从小灯塔那一关里拆出来，又改了发明家的解锁口径，两条都在域里，场景文件是同一份，所以画面不需要跟。做的是在小程序**自己的包**上把新口径钉住。
+
+### 1. 上游改了什么
+
+- 初中毕业单独成线：`grad_primary`（小学灯塔）和 `grad_junior` 互不当闸，以前那段「所有带毕业块的包 `every()`」已经换成 `primaryGraduationReady`。毕业入口要八下、九上、九下三份还没写的词表齐了才亮，这一版不亮（`juniorGraduationEntryOpen()` 恒 false）。
+- 称号目录多了「扬帆 / 初中毕业生」（`p_076` / `s_045`）。`isLiveTitleSource("boss:grad_junior:firstClear")` 返回 false，所以称号页仍是 **9** 个节点，不是 10 个。
+- 发明家的门从「任意一个学期期末」改成「当前还开着的年级里的期末」。关掉七年级后，七年级的两场期末不再算；期中一直不算；只把章节打完也不算。已经存下的 `unlockedClassIds` 本身不构成可选（C-12 case 4 原有约定没变）。
+- 新存档默认勾 `["G3","G4","G5","G6","Y7"]`；家长确认过、一个年级都没留的存档仍是空集。
+- 内容包多了可选的 `role: "curriculum-l2-505"` 桥接包：不进默认词池，也不进毕业闸。这一版没有这个包，所以现有年级列表不变。
+
+### 2. 在小程序自己的包上核对
+
+`evidence/w13-unlock-parity.log`，`node wechat/tools/check-save.cjs`。脚本读的是 `wechat/lib/domain.cjs.js`，不是 `src/` 源码：
+
+| 局面 | 发明家 |
+| --- | --- |
+| 默认五个年级 + 七年级期末 | 选得 |
+| 关掉七年级 + 七年级期末 | 选不得 |
+| 关掉七年级 + 三年级期末 | 选得 |
+| 只开七年级 + 三年级期末 | 选不得 |
+| 关掉七年级 + 七年级期中 | 选不得 |
+| 只有 `unlockedClassIds: ["inventor"]`、没有期末记录 | 选不得 |
+| 写盘再读回（关掉七年级 + 七年级期末） | 选不得；`selectedGrades` 仍是 `G3..G6` |
+
+最后一行是这次特意加的：存档迁移会用 `gradeScope` 重算 `selectedGrades`，scope 一丢，门就退回「所有期末都算」，网页的 vitest 看不出来。
+
+`check-save.cjs` 本来就在 `check:wechat` 链上，所以这七条进了门禁。闸真的会响：把第二行期望改成「选得」，脚本退 1；改回来复跑退 0。
+
+### 3. 体积与其余门禁
+
+| 项 | 数值 |
+| --- | --- |
+| 主包 | 1,817,858 → **1,821,362**（+3,504，新域代码） |
+| 可导入合计 | 20,764,314 → **20,767,818** |
+| 距 20,971,520 | 203,702 字节；30MB 个人主体线通过 |
+| `tsc -p wechat/tsconfig.wechat.json` | 0 error |
+| `scene-smoke` | 22/22（`title 9`、`create 50`、`grades 15` 都没动） |
+| `git diff --exit-code -- wechat/lib` | 干净：macOS 上重建的 `domain.cjs.js` / `game.cjs.js` 与提交的逐字节一致 |
+
+`evidence/w10-resource-r4.json` 上游已重算，`size-report --check` 对得上；`check-page-chain --check`、`scene-smoke --check` 也都对得上，说明这一版没有让任何一页的节点数漂移。
+
+### 4. 没做的
+
+- 初中毕业入口、扬帆楼船、四段战斗、称号发放：上游这批明确「不接」，小程序也不接。没有挂占位节点，也没有借考试背景。
+- 像素差仍只有「先选角色」一屏；首页、选年级、战斗、结算、收藏没拍。
+- P0 真机闸门、P4 正常模式 `loadSubpackage` 仍是未验证，这两条只能上真机。
+- `npm test` 在这台机器上仍有 4 条超时（`answer-reveal-words`、`distractor-fill`、`near-synonym-scan` ×2），单跑加长 timeout 全过；与 1.0.9 无关，是并行 worker 抢 CPU。

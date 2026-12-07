@@ -361,3 +361,13 @@ assets__chapter__forest__v0.1__manifest.json.png
 - **附带量到一件更有用的事**：包里同名图与网页原图**逐字节一致 88 张、0 张不同**（217 张在包里没有同名文件，多数已打进图集，例如 bosses 的单帧）。所以「图没被重压/裁坏」是实锤，版式不同是另一回事。
 - **learn「拼一拼」实跑完了**：`profiles → title → overworld → 学堂 → 选意思`，答对后词换成 `share`（要会拼），`拼一拼` 进 `learn/spell`：五格 48px well，空值点完成不推进，填 `s m i` 字母居中，拼对后 `本关 14/29 → 15/29`、`今日 1/5 → 2/5`、自动下一词 `smile`。证据 `wechat/evidence/w7/learn-spell-run.json` + 两张 844×390 图。
 - 仍只有真机能做：P0 真机闸门、P4 正常模式 `loadSubpackage`（本会话 `wx.loadSubpackage` 是 undefined，顶部红字就是它）。
+
+## 补记之三（2026-12-07，1.0.9 同步）
+
+`git pull` 到 `5cb631c`（tag `v1.0.9`）。这一版上游只动了域与文案，小程序版式不需要跟。
+
+- **初中毕业拆线**：`grad_primary` 与 `grad_junior` 互不当闸；`graduationBossReady` 现在只算小学灯塔（`primaryGraduationReady`）。称号目录多了「扬帆 / 初中毕业生」，但 `isLiveTitleSource` 对 `boss:grad_junior:firstClear` 返回 false，称号页仍是 9 个节点。上游这批明确不接毕业战斗，小程序也不接。
+- **发明家口径变了**：从「任意一个学期期末」改成「当前还开着的年级里的期末」。`hasClearedAnyFinal(save)` 现在读 `openContentPacks(save)`，所以要传整份存档；`CreateScene` 里的 `getSave()` 本来就是整份，页面不用改。
+- **新存档默认五个年级** `G3,G4,G5,G6,Y7`；`Y7` 是七年级的年级 id（不是 `G7`，写错会把两个包都关掉，等于谁都不开）。家长确认过、一个年级没留的存档仍是空集，这时发明家也锁着。
+- **闸门补了一条**：`wechat/tools/check-save.cjs` 现在钉住七种局面的发明家口径，外加一次「写盘再读回」。它在 `check:wechat` 链上，所以以后上游再改这条规则，小程序包会先红。证据 `evidence/w13-unlock-parity.log`；篡改验证过（改期望 → 退 1）。
+- 体积：主包 1,821,362（+3,504），可导入 20,767,818，距 20,971,520 还有 203,702；`w10-resource-r4.json` 上游已重算，`--check` 全对得上。
