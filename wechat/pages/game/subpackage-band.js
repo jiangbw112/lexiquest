@@ -16,13 +16,16 @@ function retrySubpackageOnce(state) {
   if (!state || state.used) return false;
   const line = firstSubpackageLine();
   if (!line) return false;
-  const match = /subpackage\s+(\S+)\s+failed/.exec(line);
+  const match = /subpackage\s+(\S+)\s+(?:failed|not preloaded)/.exec(line);
   const name = match ? match[1] : "";
   const bag = globalThis.__LEXI_SUBPACKAGE__;
   if (Array.isArray(bag)) bag.splice(0, bag.length);
   state.used = true;
   const ensure = globalThis.__LEXI_ENSURE_PACKS__;
-  if (name && typeof ensure === "function") ensure([name]);
+  if (name && typeof ensure === "function") {
+    if (typeof ensure.expose === "function") ensure.expose([name]);
+    else ensure([name]);
+  }
   return true;
 }
 

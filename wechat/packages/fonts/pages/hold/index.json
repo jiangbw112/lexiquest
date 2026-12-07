@@ -1,3 +1,6 @@
 {
-"navigationBarTitleText": "资源包"
+  "navigationBarTitleText": "资源包",
+  "navigationStyle": "custom",
+  "pageOrientation": "landscape",
+  "backgroundColor": "#143d2c"
 }

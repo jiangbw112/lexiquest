@@ -895,3 +895,51 @@ TS2532 的 7 条是 Phaser.Scene 能检查之后才露出来的（角色花环�
 - 开发者工具界面里「详情 → 本地设置 → 预览/上传时过滤无依赖文件」那个勾（CLI 只能改配置文件，点不到 UI）。
 - 换一个开发者工具版本，看是否仍然这样。
 - 「真机调试」是不是走同一条过滤（同一个上传管线，估计一样）。
+
+## 进场景前等分包（2026-12-07）
+
+先说结论：有 `wx.loadSubpackage` 时，村子、启动、标题和别的场景先等自己要的分包可读，再 `start`、再解码、再画。`loadSubpackage` 的 success 之后文件仍读不到，就打开该分包的占位页再返回游戏页。分包没好时画面只有「载入中」，不画半张村子。
+
+**这一轮不是 P0.6 通过。** 没有真机，也没有微信开发者工具。下面的检查都在 Node 里。
+
+### 1. 截图上的那句红字
+
+`subpackage art-extra-15 not preloaded: mini programs download a pack only by opening a page inside it` 在 `282bb482` 的源码和 `wechat/lib` 两个包里都搜不到。这句现在只在占位页打不开时写进失败行。状态带点这一行会再走一次 `expose`。
+
+### 2. 原先为什么是绿底加木框
+
+- `app.json` 的 `preloadRule["pages/game/index"].packages` 仍是 `art-ui`、`art-world`、`fonts`。`BOOT_PACKS` 同样这三个。没有把 `art-extra-*` 加进启动预载。
+- `asset-plan` 的 `base[0]` 是 `assets/atlases/actors.png`，打包成 `packages/art-extra-15/assets__atlases__actors.webp`。overworld 还要 `art-extra-01`、`02`、`04`、`09`，外加已经预载的 `art-ui`、`art-world`。村子背景 `bg_village_2x.webp` 和 `atlas_village.webp` 在 `art-ui` 里，是 webp。
+- 原先 `syncScene` 只是 `ensure(packagesFor(urls))`，不等完成就 `start`。`armImages` 立刻解码 base；解码失败记进 `decodeFailed`，场景照样变成可画。页面底色是 `app.json` 的 `#143d2c`，木框是界面框，图没挂上。
+- `ensure.done` 写在 `return` 后面，调用方拿不到。
+
+### 3. 现在怎么等
+
+- `ensure(names)` 只调 `loadSubpackage`（并发 3）。有 `getFileSystemManager().accessSync` 时，抽查该包一条真实文件（图集索引或 `art-json` 索引的第一条；字体包抽 `NotoSansSC-Regular-core.ttf`）。读得到才 `done("load")`。读不到不记红字，留给占位页。没有 `accessSync` 时仍信任 success，避免没有文件系统的检查被卡住。
+- `ensure.expose(names)`：还不可读就 `navigateTo` `/packages/<name>/pages/hold/index`，一次一个。占位页 `onReady` 在栈深不是 1 时 `navigateBack`，`onUnload` 叫醒等待方。返回后记 `done("page")`。样例文件仍不在（预览包丢掉 webp）也记成已进入，避免来回跳页。`navigateTo` 失败才写入上面那句红字，并且 `done` 保持 false。
+- `ensure.reenter(names)`：`createImage` 失败、且这个包还没走过占位页时，再打开一次。每个地址只试一次。
+- `port.js` 把 `runtime.start` 包了一层。有 `loadSubpackage` 时，场景分包没好就停在「载入中」，点击无效。好了再 `start`，这一场景的图解码完再画。`stages`、`battle`、`exam-battle` 额外等 `art-json`，因为图集文本是同步读的。没有 `loadSubpackage` 的 Node 和自动化会话不拦场景。
+- `app.js` 启动仍只 `ensure(BOOT_PACKS)`，不在 `onLaunch` 里 `navigateTo`。
+- 占位页：自定义导航、横屏、底色 `#143d2c`、空 view。打开时不转方向，也不再显示「资源分包，不是游戏页。」
+
+### 4. 这一轮的检查
+
+| 项 | 结果 |
+| --- | --- |
+| `check-scene-packs.cjs` | 启动和 overworld 在 `art-extra-15` 的占位页返回前只画「载入中」；打开了 `art-extra-15`、`02`、`04`、`01`。没有存档时 overworld 会转到 profiles，这是原有行为。 |
+| `check-subpackage-band.cjs` | 去重、并发 3、状态带重试一次；探针失败不刷红字，`expose` 打开 hold；没有 `navigateTo` 时写入那句红字且 `done` 为 false。 |
+| `check-asset-plan.cjs` | base 17，并集 283；懒加载 `armImages` 17。 |
+| `check-page-chain.cjs --check` | `evidence/w8-chain-r2.json` 对得上。 |
+| `tsc -p wechat/tsconfig.wechat.json` | 0 error |
+| `scene-smoke --check` | 22/22，`evidence/w7-scene-smoke.json` 对得上。 |
+| `git diff --exit-code -- wechat/lib` | 干净。 |
+| `npm run check:wechat` | 通过。 |
+| `npm test` | 91 个文件，669 通过，1 跳过。这台机器原先没有 `fontTools`，装上 `fonttools` 和 `brotli` 之后复跑。 |
+
+主包 1,821,362 → **1,832,094**。可导入合计 20,767,818 → **20,780,990**。距 2,097,152 还有 265,058；距 20,971,520 还有 190,530。30MB 个人主体线通过。IDE 上传体积未验证。数字以 `evidence/w10-resource-r4.json` 为准。
+
+### 5. 还没验证，也不能拿预览包当证据
+
+- 上一节说的 `cli preview` 会丢掉全部 `.webp` 和 `.ttf`。这一轮**没有**改那条管线。预览包里的村子背景、村子图集、角色图集都是 webp，扫码仍然缺图。预览包不能当画面证据，也不能当 `loadSubpackage` 时序证据。
+- 占位页返回后如果样例文件仍不在，这一轮会停止跳页，缺图变成已有的 `image decode failed` 红字。那是预览包丢文件，不是「分包还没好」。
+- 真机上 `loadSubpackage` 的 success 会不会让 `accessSync` / `createImage` 读到分包文件，这里没有设备，不能下结论。P0.6 仍未通过。
