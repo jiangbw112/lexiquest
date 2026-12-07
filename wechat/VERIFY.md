@@ -844,3 +844,54 @@ TS2532 的 7 条是 Phaser.Scene 能检查之后才露出来的（角色花环�
 - 像素差仍只有「先选角色」一屏；首页、选年级、战斗、结算、收藏没拍。
 - P0 真机闸门、P4 正常模式 `loadSubpackage` 仍是未验证，这两条只能上真机。
 - `npm test` 在这台机器上仍有 4 条超时（`answer-reveal-words`、`distractor-fill`、`near-synonym-scan` ×2），单跑加长 timeout 全过；与 1.0.9 无关，是并行 worker 抢 CPU。
+
+## 真机：预览包会丢 webp 与 ttf（2026-12-07）
+
+先说结论：**这台机器上 `cli preview` 打出来的包，一个 `.webp`、一个 `.ttf` 都没有。** 所以现在扫码上真机，会看到缺图缺字的界面；P0 那条「守护者头像有没有画出来」在这种包上一定失败，而且原因不在我们。
+
+### 1. 现象
+
+同一份 `wechat/`（磁盘 20,767,818 字节），`cli preview --info-output` 报的总量是 **4,879,029**，差出来的约 15.9MB 基本就是 webp 加 ttf：
+
+| 类型 | 文件数 | 字节 | 预览包里 |
+| --- | --- | --- | --- |
+| `.webp` | 235 | 14,864,508 | 全部不在 |
+| `.ttf` | 12 | 999,596 | 全部不在 |
+| `.png` | 226 | 3,074,835 | 全部在 |
+
+分包一级更直观：
+
+| 分包 | 磁盘 | 预览报 |
+| --- | --- | --- |
+| `packages/art-extra-03` | 964,972（6 张 webp） | **188**（就是 4 个空页面文件） |
+| `packages/art-ui` | png 715,155 + webp 718,294 | 715,343（只有 png） |
+| `packages/fonts` | 999,596（12 个 ttf） | **188** |
+| `packages/art-json` | png 1,203,952（JSON 改名成 .png） | 1,204,140 |
+
+`packages/art-index.js` 的 302 条映射里有 **235 条指向 `.webp`**，也就是说手机上会少 235 张图，外加全部字体。
+
+### 2. 不是这个仓库的配置
+
+另建一个 30 行的最小工程（一个 page + 一个分包，分包里只放 1 个 png、2 个 webp、1 个 ttf，`packOptions.ignore` 为空），`cli preview` 报 `pkg` = **321,165**，正好等于那张 png 加页面文件；webp 与 ttf 同样不见。所以是这条预览/上传管线按扩展名过滤，不是我们的 `ignore`/`include`，也不是「哪张图没被引用」。
+
+试过但无效（每次都跑了 `--info-output` 核对）：
+
+- `setting.ignoreUploadUnusedFiles: false`：无变化。
+- `setting.ignoreDevUnusedFiles: false`：主包 +21,233 字节，分包无变化。
+- 两个开关一起写进 `project.private.config.json`：无变化，倒是那个 261 字节的文件被塞进了主包。
+- `packOptions.include` 写后缀 `.webp/.png/.ttf`：主包涨到 **35,725KB**，直接被拒（`main package source size 35725KB exceed max limit 2048KB`）——说明 include 只会把文件塞主包，不回分包。
+- `packOptions.include` 只写 `.webp/.ttf`、或 `folder: "packages"`：无变化。
+- 在最小工程里 `include: folder "pkg"`：`pkg` 仍是 321,165。
+
+### 3. 对真机的意思
+
+- **画面验收不要用这种包**：会缺 235/302 张图和全部字体。
+- **API 结论也别从这里取**：一个连图都没带的包，`loadSubpackage` 的耗时、闪帧都没有意义。
+- 自检办法：每次预览都加 `--info-output`，看 `packages.art-extra-*` 是否还是 188、`fonts` 是否还是 188。是，就说明包不完整，先修工具链再扫码。
+- 原始数字：`evidence/w13-preview-package.json`。
+
+### 4. 还没试的
+
+- 开发者工具界面里「详情 → 本地设置 → 预览/上传时过滤无依赖文件」那个勾（CLI 只能改配置文件，点不到 UI）。
+- 换一个开发者工具版本，看是否仍然这样。
+- 「真机调试」是不是走同一条过滤（同一个上传管线，估计一样）。

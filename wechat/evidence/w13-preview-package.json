@@ -1,0 +1,66 @@
+{
+  "what": "cli preview package sizes on this machine, compared with the disk tree",
+  "when": "2026-12-07",
+  "devtools": "2.02.2611301",
+  "project": "wechat/, appid wx63db876009dfe905, libVersion 3.7.9",
+  "source": "WeChat DevTools cli preview --info-output. Not an IDE upload, not a phone.",
+  "disk": {
+    "importableBytes": 20767818,
+    "webp": { "files": 235, "bytes": 14864508 },
+    "ttf": { "files": 12, "bytes": 999596 },
+    "png": { "files": 226, "bytes": 3074835 }
+  },
+  "previewRun": {
+    "total": 4879029,
+    "main": 1800817,
+    "packages": {
+      "art-extra-01": 188,
+      "art-extra-02": 188,
+      "art-extra-03": 188,
+      "art-extra-04": 188,
+      "art-extra-05": 193213,
+      "art-extra-06": 188,
+      "art-extra-07": 188,
+      "art-extra-08": 188,
+      "art-extra-09": 188,
+      "art-extra-10": 188,
+      "art-extra-11": 188,
+      "art-extra-12": 188,
+      "art-extra-13": 188,
+      "art-extra-14": 188,
+      "art-extra-15": 540764,
+      "art-extra-16": 391754,
+      "art-json": 1204140,
+      "art-ui": 715343,
+      "art-world": 30366,
+      "fonts": 188
+    }
+  },
+  "readings": {
+    "art-extra-03": "disk 964972 (6 webp) -> 188, the four empty page files only",
+    "art-ui": "disk png 715155 + webp 718294 -> 715343, png only",
+    "fonts": "disk 999596 (12 ttf) -> 188",
+    "art-index": "packages/art-index.js has 302 entries, 235 of them point at .webp"
+  },
+  "probeProject": {
+    "what": "30-line throwaway project: one page, one subpackage, pkg holds a.webp, b.webp, c.png, d.ttf, packOptions.ignore empty",
+    "total": 321437,
+    "main": 272,
+    "pkg": 321165,
+    "pkgDisk": { "a.webp": 115380, "b.webp": 272136, "c.png": 321116, "d.ttf": 77912 }
+  },
+  "configAttempts": [
+    { "change": "setting.ignoreUploadUnusedFiles = false", "in": "project.config.json", "result": "no change" },
+    { "change": "setting.ignoreDevUnusedFiles = false", "in": "project.config.json", "result": "main +21233 bytes, subpackages unchanged" },
+    { "change": "both flags off", "in": "project.private.config.json", "result": "no change, and the 261-byte file was packed into main" },
+    { "change": "packOptions.include suffix .webp .png .ttf", "in": "project.config.json", "result": "rejected: main package source size 35725KB exceed max limit 2048KB" },
+    { "change": "packOptions.include suffix .webp .ttf", "in": "project.config.json", "result": "no change" },
+    { "change": "packOptions.include folder packages", "in": "project.config.json", "result": "no change" },
+    { "change": "packOptions.include folder pkg (probe project)", "in": "probe project.config.json", "result": "no change: pkg 321165, main +47088" }
+  ],
+  "notTried": [
+    "the DevTools UI checkbox 详情 -> 本地设置 -> 预览/上传时过滤无依赖文件",
+    "another DevTools version",
+    "whether 真机调试 uses the same filter"
+  ]
+}
