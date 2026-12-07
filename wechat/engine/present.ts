@@ -1,3 +1,4 @@
+import { shellCopy } from "../platform/host-copy";
 import { wordsForResults } from "../../src/domain/battle-results";
 import { CATALOG_WORDS, gradeBands, posGloss, wordById } from "../../src/domain/catalog";
 import { assessLearnSelection } from "../../src/domain/chapter-route";
@@ -787,6 +788,79 @@ function showResultButtons(scene: PadScene): void {
   for (const node of scene.children.list) visit(node);
 }
 
+const PROFILE_PIN_NAMES = ["pin:title", "pin:note", "pin:error", "pin:field", "pin:again", "pin:challenge", "pin:cooldown", "pin:ok", "pin:forgot"];
+
+function dropProfilePin(scene: PadScene): void {
+  scene.children.list = scene.children.list.filter((node) => !PROFILE_PIN_NAMES.includes(node.name));
+}
+
+/**
+ * 原来：读不了的角色按下后，家长密码只写在宿主表单上，横屏画布看不见。
+ * 现在：表单打开时把同一张表画进画布。确认仍提交 #pin-form，忘记密码仍点原来的按钮。
+ * 为什么：先选角色的删档仍走档案页自己的两步确认，不改那条顺序。
+ */
+function presentProfiles(scene: PadScene): void {
+  const refresh = () => {
+    dropProfilePin(scene);
+    const form = pinNode("pin-form");
+    if (!form?.classList?.contains("open")) return;
+    const title = pinNode("pin-title");
+    const error = pinNode("pin-error");
+    const confirmLabel = pinNode("pin-confirm-label");
+    const entry = pinNode("pin-entry");
+    const forgotBox = pinNode("pin-forgot");
+    const challenge = pinNode("pin-challenge");
+    const cooldown = pinNode("pin-cooldown");
+    const showEntry = entry?.classList ? !entry.classList.contains("hidden") : true;
+    const showAgain = confirmLabel?.classList ? !confirmLabel.classList.contains("hidden") : false;
+    const showChallenge = forgotBox?.classList ? !forgotBox.classList.contains("hidden") : false;
+    const ink = "#3B2A20";
+    const label = (name: string, text: string, color = ink) => {
+      const node = scene.add.text(0, 0, text, { fontFamily: '"Noto Sans SC", sans-serif', fontSize: "16px", color });
+      node.name = name;
+      return node;
+    };
+    label("pin:title", title?.textContent || "输入家长密码");
+    label("pin:note", shellCopy(false).pinNote);
+    if (showEntry) {
+      const field = label("pin:field", "密码", "#766758");
+      field.setInteractive();
+      field.on("pointerup", () => {
+        const input = pinNode("pin-input") as PinNode & { focus?: () => void };
+        (scene as PadScene & { __pinFocus?: string }).__pinFocus = "pin-input";
+        input?.focus?.();
+      });
+    }
+    if (showAgain) {
+      const again = label("pin:again", "再输入一次", "#766758");
+      again.setInteractive();
+      again.on("pointerup", () => {
+        const input = pinNode("pin-confirm") as PinNode & { focus?: () => void };
+        (scene as PadScene & { __pinFocus?: string }).__pinFocus = "pin-confirm";
+        input?.focus?.();
+      });
+    }
+    if (showChallenge) label("pin:challenge", challenge?.textContent || "");
+    if (error?.textContent) label("pin:error", error.textContent, "#A9432B");
+    if (cooldown?.textContent) label("pin:cooldown", cooldown.textContent);
+    const button = (name: string, text: string, onPress: () => void) => {
+      const node = scene.add.container(0, 0);
+      const face = scene.add.text(0, 0, text, { fontFamily: '"ZCOOL KuaiLe", "Noto Sans SC", sans-serif', fontSize: "16px", color: ink });
+      node.add(face);
+      node.setSize(168, 48);
+      node.setInteractive();
+      node.name = name;
+      node.on("pointerup", onPress);
+    };
+    button("pin:ok", "确认", () => submitForm(form));
+    const forgot = pinNode("pin-forgot-button");
+    button("pin:forgot", "忘记密码", () => forgot?.dispatch?.("click"));
+  };
+  wrapDraw(scene, refresh);
+  wrapNamed(scene, "renderPinForm", refresh);
+  refresh();
+}
+
 export function presentWechat(scene: PadScene): void {
   ensureAtlas(scene, "atlas_ui_core", "assets/warm/atlas/atlas_ui_core.png", "assets/warm/atlas/atlas_ui_core.json");
   ensureAtlas(scene, "atlas_battle", "assets/warm/atlas/atlas_battle.png", "assets/warm/atlas/atlas_battle.json");
@@ -795,6 +869,7 @@ export function presentWechat(scene: PadScene): void {
   if (scene.key === "stages") presentStages(scene);
   if (scene.key === "exam-battle") presentExam(scene);
   if (scene.key === "create") presentCreate(scene);
+  if (scene.key === "profiles") presentProfiles(scene);
   if (scene.key === "battle-results") {
     showResultButtons(scene);
     presentResults(scene);

@@ -12,7 +12,7 @@
       "key": "profiles",
       "active": "profiles",
       "nodes": 10,
-      "texts": 8,
+      "texts": 5,
       "font": 14
     },
     {
@@ -124,7 +124,7 @@
       "key": "boot",
       "active": "profiles",
       "nodes": 10,
-      "texts": 8,
+      "texts": 5,
       "font": 14
     }
   ]

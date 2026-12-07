@@ -194,6 +194,10 @@ export function phoneLayoutOf(scene: object): PhoneLayout | null {
 // 现在：`split().join()` 做同一件事，ES5 就有。
 // 为什么：家长那台旧安卓的 WebView 拿不到 replaceAll 就是运行时抛错，不是排版问题。
 export function wechatCopy(text: string): string {
+  // 先选角色的副文是宿主句。桌面写「这台电脑」，这里换成审定的「本机」，不能落到下面的「这台设备」。
+  if (text === "每次打开都先到这里。这台电脑最多 6 个角色。没有角色密码。") {
+    return "每次打开都先到这里。本机最多 6 个角色。没有角色密码。";
+  }
   if (text === "数据只保存在这台电脑") return "数据保存在当前设备";
   if (text.includes("这一台电脑")) return text.split("这一台电脑").join("这台设备");
   if (text.includes("这台电脑")) return text.split("这台电脑").join("这台设备");

@@ -1543,6 +1543,7 @@ const PHONE_SLICE: Record<string, { left: number; right: number; top: number; bo
   btn_secondary_pressed: { left: 32, right: 32, top: 30, bottom: 40 },
   btn_action_teal_normal: { left: 32, right: 32, top: 30, bottom: 40 },
   panel_parchment: { left: 40, right: 40, top: 40, bottom: 40 },
+  dialog: { left: 56, right: 56, top: 104, bottom: 56 },
   panel_wood: { left: 48, right: 48, top: 48, bottom: 48 },
   input_normal: { left: 40, right: 40, top: 40, bottom: 40 },
   option_normal: { left: 36, right: 36, top: 24, bottom: 24 },
