@@ -884,19 +884,28 @@ Page({
     ctx.font = `${band.debug.font}px sans-serif`;
     ctx.fillText(line, band.debug.x, y);
     // 真机美术的诊断行。放在调试行下面，因为 fillText 在真机上是通的（红字状态带已经证明）。
-    // img=已解码位图/本帧请求数，d=解码中/排队数（一直停在这里就是 onload/onerror 都没回调），
-    // draw=本帧真正画出的图数，ink=非底色像素/采样，fail=drawImage 抛错次数，
-    // ls=wx.loadSubpackage 的类型（f=有/u=没有），e=第一条绘制错误，ie=第一条图片错误。
+    // img=已解码位图/本帧要的图数，d=解码中/排队数，dr=本帧画成功的图数，in=非底色像素，
+    // f=drawImage 抛错数，tex=场景里注册的图集数，fs=启动包文件已在设备上的张数，req=本帧原始请求数。
+    // 为什么要 tex 和 req：img=0 有两种完全不同的原因 —— 图集文本没读进来（tex=0，没有帧名可查），
+    // 或者帧名有但位图解码失败（tex>0 且 req>0）。只看 img 一个数是分不开的。
     const bitmaps = globalThis.__LEXI_IMAGE_BITMAPS__ || {};
     const requests = globalThis.__LEXI_IMAGE_REQUESTS__ || [];
     const stats = globalThis.__LEXI_PAINT_STATS__ || null;
     const decode = globalThis.__LEXI_DECODE__ || null;
+    const fsProbe = globalThis.__LEXI_FS__ || null;
+    const tex = typeof globalThis.__LEXI_TEX__ === "number" ? globalThis.__LEXI_TEX__ : "-";
+    const req = typeof globalThis.__LEXI_REQ__ === "number" ? globalThis.__LEXI_REQ__ : "-";
     const loadSub = typeof wx !== "undefined" && wx ? typeof wx.loadSubpackage : "no-wx";
-    const paintErr = stats && stats.error ? String(stats.error).slice(0, 32) : "-";
-    const imgErr = globalThis.__LEXI_IMAGE_ERROR__ ? String(globalThis.__LEXI_IMAGE_ERROR__).slice(0, 44) : "-";
-    const art = `img=${Object.keys(bitmaps).length}/${requests.length} d=${decode ? decode.live : "-"}/${decode ? decode.queued : "-"} draw=${stats ? stats.drawn : "-"} ink=${this._inkNote || "-"} fail=${stats ? stats.failed : "-"} ls=${loadSub === "function" ? "f" : loadSub === "undefined" ? "u" : String(loadSub)} e=${paintErr} ie=${imgErr}`;
+    const paintErr = stats && stats.error ? String(stats.error).slice(0, 28) : "-";
+    const imgErr = globalThis.__LEXI_IMAGE_ERROR__ || globalThis.__LEXI_IMAGE_ERROR_EXTRA__ || "";
+    const art = `img=${Object.keys(bitmaps).length}/${requests.length} d=${decode ? decode.live : "-"}/${decode ? decode.queued : "-"} dr=${stats ? stats.drawn : "-"} in=${this._inkNote || "-"} f=${stats ? stats.failed : "-"} tex=${tex} fs=${fsProbe ? `${fsProbe.ok}/${fsProbe.total}` : "-"} req=${req} ls=${loadSub === "function" ? "f" : loadSub === "undefined" ? "u" : String(loadSub)} e=${paintErr}`;
     ctx.fillStyle = "#9fd9b8";
     ctx.font = `${band.debug.font}px sans-serif`;
     ctx.fillText(art, band.debug.x, y + band.debug.h);
+    // 第三条只放图片错误原文，避免和上面挤在一行被画布右边缘裁掉。
+    if (imgErr) {
+      ctx.fillStyle = "#ffd58a";
+      ctx.fillText(`ie=${imgErr}${fsProbe && fsProbe.missing && fsProbe.missing.length ? ` miss=${fsProbe.missing.join(",")}` : ""}`, band.debug.x, y + band.debug.h * 2);
+    }
   },
 });

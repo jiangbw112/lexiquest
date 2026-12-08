@@ -19,8 +19,29 @@ const DECODE_LIMIT = 4;
 // 真机上 image.src 指向包内路径时，可能既不 onload 也不 onerror（分包没下载、运行时禁止读包内文件）。
 // 队列会一直占着 4 个并发位，位图表永远是空的（真机诊断行 img=0），而且一条红字都没有。
 // 对策：超时就判定这条路走不通，改成读文件字节 + data URI 再试一次。
-const DECODE_TIMEOUT = 1500;
+// 一次解码最多等多久。真机上「既不 onload 也不 onerror」就是这么发现的；
+// 门禁会把它调到 120ms 以便在几秒内跑完重试窗口。
+function decodeTimeout() {
+  const override = globalThis.__LEXI_DECODE_TIMEOUT__;
+  return typeof override === "number" && override > 0 ? override : 1500;
+}
 const MAX_DATA_URI = 2000000;
+// 原来：一次解码失败就永久判死（decodeFailed）。
+// 现在：先当作「文件还没落到设备上」，隔 1.2s 再试，最多 6 次（≈7s）才判死。
+// 为什么：preloadRule 下载 1.4MB 的 art-ui 要几秒，armImages 在页面就绪那一刻就跑了，
+//       抢在分包落地之前解码 → 路径读不到 → 原本永久没有美术。真机 img=0 就是这个时序。
+// 每次用的时候现读，不缓存：门禁要先 require 本模块再调小这两个值，
+// 模块顶层求值的话改不动（require 有缓存）。
+function retryGap() {
+  const override = globalThis.__LEXI_RETRY_GAP__;
+  return typeof override === "number" && override > 0 ? override : 1200;
+}
+function maxTries() {
+  const override = globalThis.__LEXI_MAX_TRIES__;
+  return typeof override === "number" && override > 0 ? override : 6;
+}
+// 缺图时最多盖几秒「载入中」。超过就照画文字，图到了自然会补上，不把整页扣住。
+const STALL_LIMIT = 4000;
 // 微信上传白名单以外的后缀（webp / ttf）不会进包，解它只是占并发位、刷红字。
 const SHIPPABLE_IMAGE = /\.(png|jpe?g|gif|svg)$/i;
 // 这三个场景要读 art-json 里的图集文本（章节守护者、期中期末节点）。别的场景只用主包紧凑帧表。
@@ -106,6 +127,11 @@ function attach(canvas, view) {
   const decodeQueue = [];
   const decodeFailed = new Set();
   const pageRetried = new Set();
+  const decodeTries = new Map();
+  const decodeLastTry = new Map();
+  // 曾经在设备上读得到过的地址。用来区分「真解码失败」和「这个分包本来就不给下载」。
+  const everReadable = new Set();
+  let stallSince = 0;
 
   function bitmapTable() {
     return globalThis.__LEXI_IMAGE_BITMAPS__ || (globalThis.__LEXI_IMAGE_BITMAPS__ = {});
@@ -123,14 +149,73 @@ function attach(canvas, view) {
     return Boolean(rel && SHIPPABLE_IMAGE.test(rel));
   }
 
+  // 已知到不了手机的资源的备注：只留在全局里给诊断看，不画红字（和 scene.ts 的备注共用一个袋子）。
+  function noteUnshippedLine(line) {
+    const bag = globalThis.__LEXI_PACK_NOTE__ || (globalThis.__LEXI_PACK_NOTE__ = []);
+    if (!bag.includes(line)) bag.push(line);
+  }
+
   // 真机调试用：第一条图片错误原文。状态带的红字会被前三条挤掉，这个数直接画在调试行上。
+  // 原来：谁先报错就留谁。真机上第一个永远是 art-extra 里那张永远读不到的图，
+  //       于是 ie 永远指向无关资源。现在：启动包（main / art-ui / art-world / fonts）的错误优先。
   function noteImageError(url, why) {
-    if (globalThis.__LEXI_IMAGE_ERROR__) return;
-    globalThis.__LEXI_IMAGE_ERROR__ = `${url} :: ${why}`.slice(0, 140);
+    const name = String(url).split("/").pop();
+    const line = `${why} @ ${name}`.slice(0, 70);
+    const rel = packedImages[url] || url;
+    const parts = String(rel).split("/");
+    const pack = parts[0] === "packages" ? parts[1] : "main";
+    const important = pack === "main" || pack === "art-ui" || pack === "art-world" || pack === "fonts";
+    if (important) {
+      if (!globalThis.__LEXI_IMAGE_ERROR__) globalThis.__LEXI_IMAGE_ERROR__ = line;
+    } else if (!globalThis.__LEXI_IMAGE_ERROR_EXTRA__) {
+      globalThis.__LEXI_IMAGE_ERROR_EXTRA__ = line;
+    }
   }
 
   function syncDecodeStat() {
     globalThis.__LEXI_DECODE__ = { live: decoding, queued: decodeQueue.length };
+  }
+
+  // 包内文件在不在设备上。null = 这个运行环境没有 FileSystemManager（Node 门禁），不做判断。
+  function fileReadable(rel) {
+    try {
+      const host = typeof wx !== "undefined" && wx ? wx : globalThis.wx;
+      const fs = host && typeof host.getFileSystemManager === "function" ? host.getFileSystemManager() : null;
+      if (!fs) return null;
+      const path = `/${rel}`;
+      if (typeof fs.accessSync === "function") {
+        fs.accessSync(path);
+        return true;
+      }
+      if (typeof fs.statSync === "function") {
+        fs.statSync(path);
+        return true;
+      }
+      return null;
+    } catch (err) {
+      return false;
+    }
+  }
+  // scene.ts 用它判断图集文本「本来就到不了手机」，把红字降级成备注。
+  globalThis.__LEXI_FILE_READABLE__ = (rel) => fileReadable(rel);
+
+  // 启动包到底有没有落到设备上。真机这一条决定后面所有分支，所以单独探一次并留在全局里。
+  function probeBase() {
+    const urls = (assetPlan.base || []).filter(shippableImage);
+    const missing = [];
+    let ok = 0;
+    for (const url of urls) {
+      const rel = packedImages[url] || url;
+      if (fileReadable(rel)) ok += 1;
+      else {
+        const parts = String(rel).split("/");
+        const pack = parts[0] === "packages" ? parts[1] : "main";
+        if (!missing.includes(pack)) missing.push(pack);
+      }
+    }
+    const result = { ok, total: urls.length, missing: missing.slice(0, 3) };
+    globalThis.__LEXI_FS__ = result;
+    return result;
   }
 
   // 包内文件按字节读出来转 base64。子包下载完之后，这条路不受 createImage 路径解析影响。
@@ -181,18 +266,47 @@ function attach(canvas, view) {
       return Promise.resolve(false);
     }
     if (inflight.has(url)) return inflight.get(url);
+    const rel = packedImages[url] || url;
+    const tries = decodeTries.get(url) || 0;
+    if (tries >= maxTries()) {
+      // 只在这里判死：前面几条都是「还没到」的重试，不该刷满状态带。
+      // 红字只留给「文件确实在设备上、却解不出来」的那种；本来就不给下载的分包进备注。
+      decodeFailed.add(url);
+      if (everReadable.has(url)) {
+        if (!runtime.failures.some((line) => String(line) === `image decode failed: ${url}`)) {
+          runtime.failures.push(`image decode failed: ${url}`);
+        }
+      } else {
+        noteUnshippedLine(`image not on device: ${url}`);
+      }
+      return Promise.resolve(false);
+    }
+    const last = decodeLastTry.get(url) || 0;
+    const now = Date.now();
+    if (last && now - last < retryGap()) return Promise.resolve(false);
+    // 原来：读不到就永久判死。preload 晚到几百毫秒，整页美术就永久没有了。
+    // 现在：文件还没在设备上就只记一次“还没到”，隔一会儿再来，不占解码并发位。
+    const present = fileReadable(rel);
+    if (present === true) everReadable.add(url);
+    if (present === false) {
+      decodeTries.set(url, tries + 1);
+      decodeLastTry.set(url, now);
+      noteImageError(url, "not on device yet");
+      return Promise.resolve(false);
+    }
     const task = new Promise((resolve) => {
       decodeQueue.push(() => {
         decoding += 1;
+        decodeTries.set(url, (decodeTries.get(url) || 0) + 1);
+        decodeLastTry.set(url, Date.now());
         syncDecodeStat();
-        const rel = packedImages[url] || url;
         const image = decodeCanvas.createImage();
         let attempt = 0;
         let settled = false;
         let timer = 0;
         const arm = () => {
           if (timer) clearTimeout(timer);
-          timer = setTimeout(() => retry("no load event"), DECODE_TIMEOUT);
+          timer = setTimeout(() => retry("no load event"), decodeTimeout());
         };
         const done = (ok) => {
           if (settled) return;
@@ -222,8 +336,14 @@ function attach(canvas, view) {
             return;
           }
           noteImageError(url, why);
-          decodeFailed.add(url);
-          runtime.failures.push(`image decode failed: ${url}`);
+          // 原来：这里永久判死。现在：只有试满 MAX_TRIES 才判死，否则留给下一帧再来。
+          if ((decodeTries.get(url) || 0) >= maxTries()) {
+            decodeFailed.add(url);
+            // 原来：只要判死就上红字。真机上 art-extra-* 那 20 多张永远读不到的图会刷满状态带。
+            // 现在：只在「文件确实在设备上、却解码不出来」时报红字；本来就不给下载的走备注。
+            if (everReadable.has(url)) runtime.failures.push(`image decode failed: ${url}`);
+            else noteUnshippedLine(`image not on device: ${url}`);
+          }
           done(false);
         };
         const retry = (why) => {
@@ -324,12 +444,15 @@ function attach(canvas, view) {
   }
 
   function blocksInput() {
-    return Boolean(queuedStart) || (gateActive() && !sceneReady);
+    return Boolean(queuedStart) || (gateActive() && !sceneReady && !stalledTooLong());
   }
 
   function drawRequests() {
     const bag = globalThis.__LEXI_IMAGE_REQUESTS__;
     const urls = Array.isArray(bag) ? bag.splice(0, bag.length) : [];
+    // 先记原始条数再看过滤：页面读到的 req 若是 0，说明这一帧场景根本没画图节点
+    // （不是解码失败），那就得去查图集文本/帧名，而不是查解码。
+    globalThis.__LEXI_REQ__ = urls.length;
     const list = [];
     for (const url of urls) {
       if (!url || !shippableImage(url) || decodeFailed.has(url) || bitmapTable()[url] || list.includes(url)) continue;
@@ -345,10 +468,18 @@ function attach(canvas, view) {
     }
     const job = ensureAssets(urls);
     sceneReady = job.ready;
+    // 缺图时记下第一次“等图”的时刻。等超过 STALL_LIMIT 就不再盖「载入中」，
+    // 否则真机上一张读不到的图会把整页扣在载入界面，连文字都看不见。
+    stallSince = job.ready ? 0 : stallSince || Date.now();
     const token = key;
+    // 不再在这里清 stallSince：还有图没解出来时清了会让「载入中」一直闪。
     job.pending.then(() => {
       if (sceneKey === token) sceneReady = true;
     });
+  }
+
+  function stalledTooLong() {
+    return Boolean(stallSince) && Date.now() - stallSince > STALL_LIMIT;
   }
 
   function syncScene() {
@@ -356,6 +487,7 @@ function attach(canvas, view) {
     const key = scene && scene.key ? scene.key : "";
     if (!key || key === sceneKey) return;
     sceneKey = key;
+    stallSince = 0;
     const urls = assetPlan.byScene && assetPlan.byScene[key] ? assetPlan.byScene[key] : [];
     if (gateActive() && !packsReady(scenePacks(key))) {
       sceneReady = false;
@@ -432,6 +564,7 @@ function attach(canvas, view) {
         return 0;
       }
       const urls = assetPlan.base || [];
+      probeBase();
       if (!gateActive()) return ensureAssets(urls).count;
       const readyUrls = urls.filter((url) => packsReady(packagesFor([url])));
       const later = urls.filter((url) => readyUrls.indexOf(url) < 0);
@@ -462,7 +595,9 @@ function attach(canvas, view) {
       }
       if (queuedStart) return loadingFrame(ctx, frame);
       syncScene();
-      if (canDecode() && !sceneReady) return loadingFrame(ctx, frame);
+      // 缺图时先盖「载入中」，但最多 STALL_LIMIT 毫秒：图一直不来也要把文字画出来，
+      // 不然真机上会卡在载入界面，连诊断行都看不见。
+      if (canDecode() && !sceneReady && !stalledTooLong()) return loadingFrame(ctx, frame);
       lastMeasure = game.measureFromContext ? game.measureFromContext(ctx) : null;
       const shown = game.paintFrame(runtime.active(), ctx, frame, lastMeasure || undefined);
       // 原来：场景计划没列出的图，画的时候直接跳过。
@@ -485,11 +620,12 @@ function attach(canvas, view) {
         }
         const job = ensureAssets(planned.concat(needed));
         sceneReady = job.ready;
+        stallSince = job.ready ? 0 : stallSince || Date.now();
         const token = sceneKey;
         job.pending.then(() => {
           if (sceneKey === token) sceneReady = true;
         });
-        if (!sceneReady) return loadingFrame(ctx, frame);
+        if (!sceneReady && !stalledTooLong()) return loadingFrame(ctx, frame);
       }
       return shown;
     },

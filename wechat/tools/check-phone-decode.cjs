@@ -28,7 +28,7 @@ const SHIPPABLE = /\.(png|jpe?g|gif|svg)$/i;
 const shippable = Object.keys(packed).filter((url) => SHIPPABLE.test(String(packed[url] || "")));
 assert.ok(shippable.length > 0, "art-index 里一张可上传的图都没有，门禁本身失效");
 
-function makeCanvas(loadBehaviour) {
+function makeCanvas(loadBehaviour, ignoreData) {
   class FakeImage {
     constructor() {
       this.width = 0;
@@ -43,6 +43,8 @@ function makeCanvas(loadBehaviour) {
     set src(value) {
       this._src = String(value || "");
       if (this._src.startsWith("data:")) {
+        // ignoreData：连 data URI 也不回调，用来复刻「文件在设备上但这条解码路完全不通」。
+        if (ignoreData) return;
         setTimeout(() => {
           this.width = 32;
           this.height = 32;
@@ -72,7 +74,7 @@ function makeCanvas(loadBehaviour) {
 // 原来：真机这条路上两个回调都不来。现在：门禁按这个行为复刻，谁再写回「只等 onload」就会红。
 const deadPath = () => {};
 
-function freshPort(canvas, readFileSync) {
+function freshPort(canvas, readFileSync, present) {
   // port.js 是页面代码（不打包），每次要求一份新的模块状态。
   const modulePath = require.resolve(path.join(root, "pages/game/port.js"));
   delete require.cache[modulePath];
@@ -80,8 +82,15 @@ function freshPort(canvas, readFileSync) {
   globalThis.__LEXI_IMAGE_REQUESTS__ = [];
   globalThis.__LEXI_IMAGE_ERROR__ = "";
   globalThis.__LEXI_DECODE__ = null;
+  // present：true 表示包内文件确实在设备上（accessSync 通过）。默认不判存在，
+  // 让老用例保持「没有文件系统探测」的行为。
+  const accessSync = () => {
+    if (present === false) throw new Error("accessSync:fail no such file");
+  };
   globalThis.wx = {
     getFileSystemManager: () => ({
+      accessSync,
+      statSync: accessSync,
       readFileSync,
       // 字体那一路用异步 readFile 读 ttf；这里让它按"包内 ttf 读不到"失败，回落系统字体。
       readFile: (opts) => {
@@ -116,19 +125,46 @@ async function main() {
   const stat = globalThis.__LEXI_DECODE__ || {};
   assert.strictEqual(stat.live, 0, `解码队列还有 ${stat.live} 个没退出来`);
 
-  // 2) 两条路都死：读文件也失败 -> 必须记一条 image decode failed，不许静默吞。
-  const port2 = freshPort(makeCanvas(deadPath), () => "");
+  // 2) 两条路都死：读文件也失败 -> 重试窗口走完之后，每张图必须恰好一条 image decode failed。
+  //    原来：一次失败就永久判死。现在：先当「文件还没到设备」重试，试满 MAX_TRIES 才判死 ——
+  //    所以门禁要像页面那样反复驱动（真机上是每帧 paint 重新请求）。
+  globalThis.__LEXI_MAX_TRIES__ = 3;
+  globalThis.__LEXI_RETRY_GAP__ = 20;
+  globalThis.__LEXI_DECODE_TIMEOUT__ = 120;
+  const port2 = freshPort(makeCanvas(deadPath), () => "", false);
   const queued = port2.armImages(makeCanvas(deadPath));
   assert.ok(queued > 0, "死路这一场景 armImages 没排队");
-  await wait(4200);
+  for (let round = 0; round < 30; round += 1) {
+    await wait(150);
+    port2.ensureAssets(Object.keys(require(path.join(root, "packages/art-index.js"))).filter((url) => /\.(png|jpe?g)$/i.test(url)));
+  }
+  await wait(1500);
   const failures2 = (port2.runtime && port2.runtime.failures) || [];
   const dead = failures2.filter((line) => String(line).includes("image decode failed:"));
-  console.log(`dead end: queued ${queued} decodeFailures ${dead.length} bitmaps ${Object.keys(globalThis.__LEXI_IMAGE_BITMAPS__ || {}).length}`);
-  assert.strictEqual(
-    dead.length,
-    queued,
-    `两条路都走不通时应逐张记失败（${dead.length}/${queued}）—— 真机上又会是一片空白且无红字`,
-  );
+  const notes = (globalThis.__LEXI_PACK_NOTE__ || []).filter((line) => String(line).startsWith("image not on device:"));
+  console.log(`dead end: queued ${queued} redLines ${dead.length} notes ${notes.length}`);
+  // 这些分包本来就下不到手机（art-extra-*），判死也不该占红字位；只留备注。
+  assert.strictEqual(dead.length, 0, `文件根本没在设备上却刷了 ${dead.length} 条红字 —— 真机上状态带会被它们占满`);
+  assert.ok(notes.length >= queued, `没给「不在设备上」的图留备注（${notes.length}/${queued}）`);
+
+  // 3) 文件确实在设备上、但解码始终失败 -> 必须有一条红字，且同一张只记一条。
+  globalThis.__LEXI_PACK_NOTE__ = [];
+  const canvas3 = makeCanvas(deadPath, true);
+  const port3 = freshPort(canvas3, () => "iVBORw0KGgo=", true);
+  const queued3 = port3.armImages(canvas3);
+  // 只驱动 7 张：一次尝试要等两个 120ms 超时，71 张一轮就要 4 秒，跑不完重试窗口。
+  const small = shippable.slice(0, 7);
+  for (let round = 0; round < 40; round += 1) {
+    await wait(200);
+    port3.ensureAssets(small);
+  }
+  await wait(1500);
+  const failures3 = (port3.runtime && port3.runtime.failures) || [];
+  const broken = failures3.filter((line) => String(line).includes("image decode failed:"));
+  const uniq3 = new Set(broken.map((line) => String(line).split("image decode failed: ")[1]));
+  console.log(`present but broken: queued ${queued3} redLines ${broken.length} unique ${uniq3.size}`);
+  assert.ok(uniq3.size > 0, "文件在设备上却解不出来时一条红字都没有 —— 真机上又是一片空白且无红字");
+  assert.strictEqual(broken.length, uniq3.size, "同一张图记了多条 image decode failed —— 重试只在判死那次留一条");
 
   console.log("phone decode gate: a packed image loads even when src never calls back");
   console.log("source: Node with wx.getFileSystemManager + createImage that never fires onload/onerror.");

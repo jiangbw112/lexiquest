@@ -2452,6 +2452,10 @@ export function measureFromContext(ctx: PaintContext | null): MeasureText | unde
 export function paintFrame(scene: { children: { list: GameNode[] } } | null, ctx: PaintContext | null, view: ViewBox, measure?: MeasureText): FramePlan {
   const used: MeasureText | undefined = measureFromContext(ctx) ?? measure;
   const plan = layoutFrame(scene, view, used);
+  // 真机诊断用：当前场景注册了多少张图集/图片。tex=0 说明图集文本没读进来，
+  // 这时 img=0 不是解码失败，而是根本没有帧名可查 —— 两条路要分开修。
+  const store = (scene as { textures?: { count?: number } } | null)?.textures;
+  (globalThis as { __LEXI_TEX__?: number }).__LEXI_TEX__ = typeof store?.count === "number" ? store.count : 0;
   if (!ctx) return plan;
   const maskAt = scene ? firstMaskIndex(scene) : Number.POSITIVE_INFINITY;
   const before = <T extends { node?: GameNode }>(op: T) => !scene || sceneIndex(scene, op.node) <= maskAt;

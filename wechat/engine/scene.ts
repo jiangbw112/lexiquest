@@ -147,7 +147,7 @@ class Loader extends Emitter {
         // 现在：图本身就不在包里的（art-extra-*、webp）降级成备注，不占红字位。
         // 为什么：这些资源在真机上永远读不到，一行行红字只会把真正的 image decode failed 挤下去。
         if (!text) {
-          if (file.kind === "atlas" && imageUrl && !packed) noteUnshipped(`asset text missing: ${file.urls.join(" ")}`);
+          if (file.kind === "atlas" && imageUrl && !reachablePacked(packed)) noteUnshipped(`asset text missing: ${file.urls.join(" ")}`);
           else scene.game.failures.push(`asset text missing: ${file.urls.join(" ")}`);
         } else {
           try {
@@ -156,7 +156,7 @@ class Loader extends Emitter {
             scene.game.failures.push(`asset json failed: ${file.key} ${error instanceof Error ? error.message : ""}`);
           }
         }
-        if (file.kind === "atlas" && imageUrl && !packed) scene.game.failures.push(`atlas pixels not in package: ${imageUrl}`);
+        if (file.kind === "atlas" && imageUrl && !reachablePacked(packed)) noteUnshipped(`atlas pixels not in package: ${imageUrl}`);
       } else {
         const imageUrl = file.urls[0] ?? "";
         const packed = packedPath(imageUrl);
@@ -181,6 +181,20 @@ function packedPath(url: string): string {
   const reader = (globalThis as { __LEXI_PACKED_IMAGE__?: (url: string) => string | null }).__LEXI_PACKED_IMAGE__;
   if (!url || typeof reader !== "function") return "";
   return reader(url) || "";
+}
+
+/**
+ * 原来：只要映射表里有这个地址，就当它「到得了手机」。
+ * 现在：还要看后缀是不是上传白名单，以及文件此刻在不在设备上。
+ * 为什么：char_cos_* 那批图映射到 art-extra 的 .webp —— 映射存在，但包进不了手机，
+ *       `asset text missing` 于是每页刷三行红字，把真正的失败挤到第 2-5 页去。
+ */
+function reachablePacked(rel: string): boolean {
+  if (!rel) return false;
+  if (!/\.(png|jpe?g|gif|svg)$/i.test(rel)) return false;
+  const probe = (globalThis as { __LEXI_FILE_READABLE__?: (rel: string) => boolean | null }).__LEXI_FILE_READABLE__;
+  if (typeof probe !== "function") return true;
+  return probe(rel) !== false;
 }
 
 /** 已知到不了手机的资源的备注（不画红字，只留在全局里给诊断看）。 */
@@ -276,6 +290,10 @@ class TextureStore {
   }
   add(key: string, data: unknown, image: string, packed = ""): void {
     this.items.set(key, { key, data, image, packed: packed || packedPath(image) });
+  }
+  /** 已注册的图集/图片数量。真机上 tex=0 意味着图集文本没读进来（不是解码失败）。 */
+  get count(): number {
+    return this.items.size;
   }
 }
 
