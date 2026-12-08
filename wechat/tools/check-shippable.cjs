@@ -65,7 +65,15 @@ for (const url of classUrls) {
   if (!shippable(url)) failures.push(`角色图不可上传: ${url} -> ${packed[url] || "(不在 art-index)"}`);
 }
 
-// 3) 已知缺口只报数
+// 3) 场景背景 —— 关卡地图和战斗底图。缺一张就是整屏只剩一块底色。
+const usedUrls = new Set(plan.base);
+for (const urls of Object.values(plan.byScene || {})) for (const url of urls) usedUrls.add(url);
+const backgroundUrls = [...usedUrls].filter((url) => /bg_|background/.test(url)).sort();
+for (const url of backgroundUrls) {
+  if (!shippable(url)) failures.push(`场景背景不可上传: ${url} -> ${packed[url] || "(不在 art-index)"}`);
+}
+
+// 4) 已知缺口只报数
 const union = new Set(plan.base);
 for (const urls of Object.values(plan.byScene || {})) for (const url of urls) union.add(url);
 const planUrls = [...union].sort();
@@ -90,6 +98,7 @@ if (baseline) {
 
 console.log(`base ${plan.base.length}/${plan.base.length} 可上传`);
 console.log(`角色图 ${classUrls.length} 张，全部可上传=${classUrls.every(shippable)}`);
+console.log(`场景背景 ${backgroundUrls.length} 张，全部可上传=${backgroundUrls.every(shippable)}`);
 console.log(`计划内图 ${planUrls.length} 张，其中不可上传 ${unshippable.length} 张 ${(unshippableBytes / 1048576).toFixed(2)}MB`);
 const rows = [];
 for (const [key, urls] of Object.entries(plan.byScene || {})) {

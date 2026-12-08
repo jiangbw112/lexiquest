@@ -110,6 +110,12 @@ def main():
     # 现在：must-ship 集合写在这里，重新打包会自动重建，不再依赖某次手工提交。
     must_ship = set(plan.get("base", []))
     must_ship |= {url for url in index if url.startswith("assets/classes/")}
+    # 场景背景同理：关卡地图和战斗底图全是 .webp，真机上整屏只剩一块底色。
+    # 这些图没有透明通道，一律出 .jpg（实测 23 张 4.4MB，各分包仍 < 2MB）。
+    used = set(plan.get("base", []))
+    for urls in (plan.get("byScene") or {}).values():
+        used |= set(urls)
+    must_ship |= {url for url in used if "bg_" in url or "background" in url}
 
     ship_jobs = []
     webp_jobs = []

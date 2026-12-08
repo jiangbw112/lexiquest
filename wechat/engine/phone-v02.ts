@@ -6,6 +6,7 @@
 
 import type { GameNode } from "./node";
 import type { PhoneBar, PhoneCaption, PhoneChrome, PhoneContext, PhoneHero, PhoneImage, PhoneLayout, PhoneMark, PhonePortrait, PhoneUnit } from "./phone";
+import { framePlacementOf } from "./scene";
 import { spellHelpCovered, spellInputValue, spellSlotLetters } from "./spell-help";
 
 interface Box {
@@ -104,11 +105,12 @@ function worldPoint(node: GameNode): { x: number; y: number } {
   return { x, y };
 }
 
-function findActor(scene: PhoneContext["scene"]): GameNode | null {
+/** 第一个角色图层（cls: 开头、非立绘、非考试玩家）。 */
+function findActorSheet(scene: PhoneContext["scene"]): GameNode | null {
   let found: GameNode | null = null;
   const visit = (node: GameNode) => {
     const key = (node as GameNode & { texture?: string }).texture ?? "";
-    if (!found && key.startsWith("cls:") && !/portrait/i.test(key) && node.name !== "exam:player" && node.parent) found = node.parent;
+    if (!found && key.startsWith("cls:") && !/portrait/i.test(key) && node.name !== "exam:player" && node.parent) found = node;
     const list = (node as GameNode & { list?: GameNode[] }).list;
     if (list) for (const child of list) visit(child);
   };
@@ -116,12 +118,41 @@ function findActor(scene: PhoneContext["scene"]): GameNode | null {
   return found;
 }
 
+/** 从根到该节点一路乘下来的缩放 —— 父容器链上每一层都要算。 */
+function ancestorScale(node: GameNode): number {
+  let scale = 1;
+  let at: GameNode | null = node;
+  while (at) {
+    scale *= Math.abs(at.scaleX || 1) || 1;
+    at = at.parent;
+  }
+  return scale;
+}
+
+/**
+ * 该图层所属图集帧的源画布高度（脚点就在这张画布的底边）。
+ * 读不到就返回 null，由调用方退回 512。
+ */
+function sheetSourceHeight(node: GameNode): number | null {
+  const key = (node as GameNode & { texture?: string }).texture ?? "";
+  const frame = (node as GameNode & { frame?: string }).frame ?? "";
+  const scene = node.scene as { textures?: { get: (key: string) => { data: unknown; missing: boolean } } } | null;
+  const entry = key && scene?.textures ? scene.textures.get(key) : null;
+  const placed = entry && !entry.missing ? framePlacementOf(entry.data, frame) : null;
+  return placed && placed.sourceH > 0 ? placed.sourceH : null;
+}
+
 function placeHero(ctx: PhoneContext, footX: number, footY: number, desired: number): PhoneHero | null {
-  const heroNode = findActor(ctx.scene);
-  if (!heroNode) return null;
-  const at = worldPoint(heroNode);
-  const parentScale = Math.abs(heroNode.scaleX || 0.5) || 0.5;
-  const scale = desired / (512 * parentScale);
+  const sheet = findActorSheet(ctx.scene);
+  if (!sheet || !sheet.parent) return null;
+  const at = worldPoint(sheet);
+  // 原来：只读 heroNode.scaleX（内层容器是 1，真正的 0.425 在再上一层），
+  //       并且把源画布高度写死成 512。俯视角色图的源画布是 256×320，
+  //       两处合起来让村子主角只有 desired 的 1/4.3 —— 真机上就是一个小点。
+  // 现在：缩放沿整条父链累乘，源画布高度从图集帧里读，读不到才退回 512。
+  const chain = ancestorScale(sheet);
+  const sourceH = sheetSourceHeight(sheet) ?? 512;
+  const scale = desired / (sourceH * chain);
   return { scale, ox: footX - scale * at.x, oy: footY - scale * at.y };
 }
 
@@ -1003,7 +1034,252 @@ function layoutLearnAnswer(ctx: PhoneContext, chrome: PhoneChrome[], answerOptio
   return { hero: null, skipMasks: true, chrome, captions, marks };
 }
 
+interface AcademyScroll {
+  __academyChapterScroll?: number;
+  __academyChapterScrollMax?: number;
+  __academyChapterClip?: { x: number; y: number; w: number; h: number };
+  __academyChapterPitch?: number;
+  __academyChapterKey?: string;
+}
+
+function clearAcademyScroll(scene: PhoneContext["scene"]): void {
+  (scene as AcademyScroll).__academyChapterClip = undefined;
+}
+
+function sliceFrameName(unit: PhoneUnit): string {
+  const list = (unit.node as GameNode & { list?: GameNode[] }).list ?? [];
+  for (const child of list) {
+    if (child.type !== "nineslice" || child.visible === false) continue;
+    const frame = String((child as GameNode & { frame?: string }).frame ?? "");
+    if (frame) return frame;
+  }
+  return "";
+}
+
+function buttonLines(unit: PhoneUnit): string[] {
+  const list = (unit.node as GameNode & { list?: GameNode[] }).list ?? [];
+  return list
+    .filter((child) => child.type === "text" && child.visible !== false)
+    .map((child) => String((child as GameNode & { text?: string }).text ?? "").trim())
+    .filter((bit) => bit.length > 0);
+}
+
+/** Name plus the caption the scene already computed. The caption is learned/total, not a sample fraction. */
+function chapterParts(unit: PhoneUnit): { name: string; progress: string } {
+  const lines = buttonLines(unit);
+  if (lines.length >= 2) return { name: lines[0] ?? unit.text.trim(), progress: lines.slice(1).join(" ") };
+  const text = (lines[0] ?? unit.text).trim();
+  const split = text.match(/^(.*\S)\s+(\d+\/\d+|已学完)$/);
+  if (split) return { name: split[1] ?? text, progress: split[2] ?? "" };
+  return { name: text, progress: "" };
+}
+
+function academyPickerOpen(ctx: PhoneContext): boolean {
+  return ctx.units.some((unit) => unit.interactive && (sliceFrameName(unit).startsWith("chip_") || /年级$/.test(unit.text.trim())));
+}
+
+/**
+ * 原来：选章把年级芯片和章节按钮收成同一条换行芯片流，两层看起来是同一种按钮。
+ * 现在：上排只放年级筛选，选中的是整颗实心深青；下面一块木框列表，行里是章名和运行时进度。
+ * 为什么：v0.10 把年级和章节拆开。深青不再叠半透明奶油。进度沿用场景按钮上已经算好的字幕。
+ */
+function layoutAcademyPicker(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
+  const s = scaler(ctx.view);
+  const sx = s.sx;
+  const sy = s.sy;
+  const gap = Math.max(8, 8 * Math.min(sx, sy));
+  const hit = Math.max(44, 44 * sy);
+  const left = 56 * sx;
+  const right = ctx.view.w - 56 * sx;
+  const width = Math.max(hit, right - left);
+  const marks: PhoneMark[] = [];
+  const captions: PhoneCaption[] = [];
+  const placed = new Set<PhoneUnit>();
+  const hold = (unit: PhoneUnit | undefined): unit is PhoneUnit => {
+    if (!unit) return false;
+    placed.add(unit);
+    return true;
+  };
+
+  const back = ctx.units.find((unit) => unit.interactive && (unit.text.startsWith("返回") || unit.text.startsWith("回村子")) && !unit.text.includes("换一章"));
+  const confirm = ctx.units.find((unit) => unit.interactive && unit.text.trim() === "确认");
+  const cancel = ctx.units.find((unit) => unit.interactive && unit.text.trim() === "取消");
+  const grades = ctx.units
+    .filter((unit) => unit.interactive && (sliceFrameName(unit).startsWith("chip_") || /年级$/.test(chapterParts(unit).name)))
+    .sort((a, b) => a.designX - b.designX);
+  const pagers = ctx.units
+    .filter((unit) => unit.interactive && (unit.text.trim() === "上一页" || unit.text.trim() === "下一页"))
+    .sort((a, b) => a.text.localeCompare(b.text, "zh"));
+  const reserved = new Set<PhoneUnit>([back, confirm, cancel, ...grades, ...pagers].filter((unit): unit is PhoneUnit => Boolean(unit)));
+  const chapters = ctx.units
+    .filter((unit) => unit.interactive && !reserved.has(unit) && unit.text.trim().length > 0 && !unit.text.includes("换一章"))
+    .sort((a, b) => a.designY - b.designY || a.designX - b.designX);
+  const empty = ctx.units.find((unit) => !unit.interactive && unit.text.includes("还没有可学的章"));
+  const heading = ctx.units.find((unit) => !unit.interactive && unit.text.startsWith("学堂"));
+
+  let y = 16 * sy;
+  if (hold(back)) {
+    const box = { x: left, y, w: Math.max(96 * sx, 88), h: hit };
+    face(back, FONT_TITLE, INK, "");
+    place(back, box, Math.max(14, Math.round(16 * sy)), true);
+    back.label = "center";
+    chrome.push({ frame: "btn_secondary_normal", box });
+  }
+  const plaqueW = Math.max(148 * sx, 132);
+  const plaque = { x: left + (back ? Math.max(96 * sx, 88) + gap : 0), y, w: plaqueW, h: hit };
+  pushSheet(chrome, plaque, 4 * sx, 4 * sy);
+  marks.push({
+    kind: "dot",
+    x: plaque.x + 18 * sx,
+    y: plaque.y + plaque.h / 2,
+    w: 12 * Math.min(sx, sy),
+    h: 12 * Math.min(sx, sy),
+    fill: "#4C7A32",
+  });
+  if (hold(heading)) {
+    const font = Math.max(14, Math.round(18 * sy));
+    castLine(heading, "学堂", FONT_TITLE, font, "", INK);
+    const textW = ctx.measure ? ctx.measure("学堂", font, "", FONT_TITLE) : textWidth(ctx, "学堂", font);
+    place(heading, { x: plaque.x + 32 * sx, y: plaque.y + (plaque.h - font) / 2, w: Math.max(font, textW + 2), h: font }, font);
+  } else {
+    const font = Math.max(14, Math.round(18 * sy));
+    const title = captionLine(ctx, "学堂", plaque.x + 32 * sx, plaque.y + plaque.h / 2, font, INK, FONT_TITLE, "");
+    captions.push(title);
+  }
+
+  y += hit + gap;
+  const chipGap = gap;
+  const chipW = grades.length > 0 ? Math.max(hit, (width - chipGap * Math.max(0, grades.length - 1)) / grades.length) : hit;
+  grades.forEach((chip, index) => {
+    hold(chip);
+    const box = { x: left + index * (chipW + chipGap), y, w: chipW, h: hit };
+    const selected = sliceFrameName(chip).startsWith("chip_on");
+    const radius = hit / 2;
+    marks.push({
+      kind: "well",
+      x: box.x,
+      y: box.y,
+      w: box.w,
+      h: box.h,
+      radius,
+      fill: selected ? TEAL : "#FFF9EC",
+      stroke: selected ? TEAL : WOOD,
+      strokeWidth: Math.max(2, 2 * Math.min(sx, sy)),
+    });
+    const label = chapterParts(chip).name || chip.text.trim();
+    chip.text = label;
+    face(chip, FONT_TITLE, selected ? CREAM : INK, "");
+    place(chip, box, Math.max(14, Math.round(16 * sy)), true);
+    chip.label = "center";
+  });
+
+  y += hit + gap;
+  const rowH = Math.max(44, 48 * sy);
+  const rowGap = gap;
+  const pitch = rowH + rowGap;
+  const visibleRows = 3;
+  const padX = Math.max(12, 14 * sx);
+  const padY = Math.max(10, 12 * sy);
+  const board = { x: left, y, w: width, h: padY * 2 + visibleRows * rowH + (visibleRows - 1) * rowGap };
+  pushSheet(chrome, board, padX, padY);
+  const rowX = board.x + padX + 4 * sx;
+  const rowW = Math.max(hit, board.w - padX * 2 - 8 * sx);
+  const rowTop = board.y + padY;
+  const clip = { x: rowX, y: rowTop, w: rowW, h: visibleRows * rowH + (visibleRows - 1) * rowGap };
+  const host = ctx.scene as AcademyScroll;
+  const pageKey = chapters.map((unit) => chapterParts(unit).name).join("|");
+  if (host.__academyChapterKey !== pageKey) {
+    if (host.__academyChapterKey !== undefined) host.__academyChapterScroll = 0;
+    host.__academyChapterKey = pageKey;
+  }
+  const maxOffset = Math.max(0, chapters.length - visibleRows);
+  const requested = typeof host.__academyChapterScroll === "number" && Number.isFinite(host.__academyChapterScroll) ? Math.round(host.__academyChapterScroll) : 0;
+  const offset = Math.max(0, Math.min(maxOffset, requested));
+  host.__academyChapterScroll = offset;
+  host.__academyChapterScrollMax = maxOffset;
+  host.__academyChapterPitch = pitch;
+  host.__academyChapterClip = maxOffset > 0 ? clip : undefined;
+
+  const rowFont = Math.max(14, Math.round(16 * sy));
+  chapters.forEach((unit, index) => {
+    hold(unit);
+    const parts = chapterParts(unit);
+    unit.text = parts.name;
+    if (index < offset || index >= offset + visibleRows) {
+      hide(unit);
+      return;
+    }
+    const box = { x: rowX, y: rowTop + (index - offset) * pitch, w: rowW, h: rowH };
+    const selected = sliceFrameName(unit).startsWith("btn_primary");
+    marks.push({
+      kind: "well",
+      x: box.x,
+      y: box.y,
+      w: box.w,
+      h: box.h,
+      radius: 12 * Math.min(sx, sy),
+      fill: selected ? "#D6ECE4" : "#FFF7E6",
+      stroke: selected ? "#D6ECE4" : "#E7D7B8",
+      strokeWidth: Math.max(1, Math.min(sx, sy)),
+    });
+    face(unit, FONT_TITLE, INK, "");
+    place(unit, box, rowFont, true);
+    unit.label = "center";
+    unit.fontPx = 0;
+    unit.lines = [];
+    const name = captionLine(ctx, parts.name, box.x + 16 * sx, box.y + box.h / 2, rowFont, INK, FONT_TITLE, "");
+    const progress = parts.progress ? captionLine(ctx, parts.progress, 0, box.y + box.h / 2, rowFont, INK, FONT_BODY, "") : null;
+    if (progress) progress.x = box.x + box.w - 16 * sx - progress.w;
+    const nameLimit = progress ? progress.x - 12 * sx - name.x : box.w - 32 * sx;
+    if (name.w > nameLimit && nameLimit > rowFont) {
+      name.w = nameLimit;
+    }
+    captions.push(name);
+    if (progress && progress.x > name.x + 8) captions.push(progress);
+  });
+
+  if (hold(empty)) {
+    if (chapters.length === 0) {
+      face(empty, FONT_BODY, MUTED, "");
+      place(empty, { x: rowX + 12 * sx, y: rowTop + 12 * sy, w: rowW - 24 * sx, h: Math.max(16 * sy, 18) }, Math.max(14, Math.round(16 * sy)), true);
+    } else hide(empty);
+  }
+
+  y = board.y + board.h + gap;
+  const buttonH = hit;
+  const placeBar = (unit: PhoneUnit, box: { x: number; y: number; w: number; h: number }, frame: string, ink: string, enabled: boolean) => {
+    hold(unit);
+    face(unit, FONT_TITLE, ink, "");
+    place(unit, box, Math.max(14, Math.round(16 * sy)), true);
+    unit.label = "center";
+    unit.interactive = enabled;
+    chrome.push({ frame, box });
+  };
+  if (cancel) {
+    const enabled = cancel.node.inputEnabled && !sliceFrameName(cancel).endsWith("_disabled");
+    placeBar(cancel, { x: left, y, w: Math.max(112 * sx, 100), h: buttonH }, enabled ? "btn_secondary_normal" : "btn_secondary_disabled", enabled ? INK : "#6D5D51", enabled);
+  }
+  if (confirm) {
+    const enabled = confirm.node.inputEnabled && !sliceFrameName(confirm).endsWith("_disabled");
+    const box = { x: left + Math.max(112 * sx, 100) + gap, y, w: Math.max(156 * sx, 140), h: buttonH };
+    placeBar(confirm, box, enabled ? "btn_primary_normal" : "btn_primary_disabled", enabled ? INK : "#6D5D51", enabled);
+  }
+  pagers.forEach((unit, index) => {
+    const enabled = unit.node.inputEnabled && !sliceFrameName(unit).endsWith("_disabled");
+    const pagerW = Math.max(96 * sx, 88);
+    const box = { x: right - pagers.length * pagerW - (pagers.length - 1) * gap + index * (pagerW + gap), y, w: pagerW, h: buttonH };
+    const state = sliceFrameName(unit).endsWith("_pressed") ? "pressed" : enabled ? "normal" : "disabled";
+    placeBar(unit, box, `btn_secondary_${state}`, enabled ? INK : "#6D5D51", enabled);
+  });
+
+  for (const unit of ctx.units) {
+    if (!placed.has(unit)) hide(unit);
+  }
+  return { hero: null, skipMasks: true, chrome, captions, marks };
+}
+
 function layoutLearn(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
+  clearAcademyScroll(ctx.scene);
   const s = scaler(ctx.view);
   const back = ctx.units.find((unit) => unit.interactive && (unit.text.startsWith("返回") || unit.text.startsWith("回村子")) && !unit.text.includes("换一章"));
   const confirm = ctx.units.find((unit) => unit.interactive && unit.text === "确认");
@@ -1017,6 +1293,8 @@ function layoutLearn(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const skipLabels = ["返回", "换一章", "确认", "取消", "求助", "上一个", "下一个", "再听一次", "再读一次"];
   const answerOptions = ctx.units.filter((unit) => unit.interactive && unit.text.trim() && !skipLabels.some((label) => unit.text.includes(label)));
   if ((learnPhase === "listen" || learnPhase === "quiz") && answerOptions.length > 0) return layoutLearnAnswer(ctx, chrome, answerOptions);
+  // 选章页才换这套层级。上课、听一听、选意思仍走下面原来的书页。
+  if (!studying && academyPickerOpen(ctx)) return layoutAcademyPicker(ctx, chrome);
   if (back) {
     if (studying) {
       const box = s.box(68, 24, 100, 48);

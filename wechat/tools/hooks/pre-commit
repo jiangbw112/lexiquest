@@ -97,5 +97,12 @@ if ! node wechat/tools/check-learn-picker.cjs; then
   exit 1
 fi
 
+echo "[phone-gate] check-hero-background"
+if ! node wechat/tools/check-hero-background.cjs; then
+  echo "[phone-gate] 失败：村庄主角的大小不对，或关卡/战斗场景没有底图。"
+  echo "[phone-gate] 主角：phone-v02.ts 的 placeHero（源画布高度 + 父链缩放）。底图：compress-packed.py 的 must-ship。"
+  exit 1
+fi
+
 echo "[phone-gate] OK"
 exit 0

@@ -1,9 +1,9 @@
 {
   "what": "计划内、但映射到 .webp 因而上传不到手机的图的数量上限。超过就判红。",
-  "why": "微信上传白名单没有 .webp，开发者工具 cli preview 会把它整包丢掉。stages / battle / exam-battle 仍有大量 .webp，这是美术总量决定的已知缺口：public 305 张图 30.3MB，276 张带真实透明通道，全转 PNG 是 41MB，超过个人主体 30MB 上限。",
+  "why": "微信上传白名单没有 .webp，开发者工具 cli preview 会把它整包丢掉。启动集、角色图和场景底图已全部转成 png/jpg；剩下的缺口在 stages / battle / exam-battle 的道具和特效上，是美术总量决定的：public 305 张图 30.3MB，276 张带真实透明通道，全转 PNG 是 41MB，超过个人主体 30MB 上限。",
   "measuredAt": "2026-12-08",
-  "maxUnshippablePlanUrls": 209,
-  "unshippableBytes": 11870208,
+  "maxUnshippablePlanUrls": 186,
+  "unshippableBytes": 9398504,
   "howToLowerIt": "把某批图转成 png/jpg 进包之后，把这里的数字改小。改动必须是真实转码，不是把地址从 art-index 里删掉。",
   "howToRaiseIt": "只有在接受缺口变大的前提下才改。优先先问：能不能转码，而不是放宽这个数。"
 }
