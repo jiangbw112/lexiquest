@@ -11,6 +11,8 @@
 # 跑什么：
 #   1. check-phone-globals：零浏览器全局的 vm 沙箱里 boot 必须走到 profiles
 #   2. check-phone-glyph  ：wx + 会吞掉离屏 canvas 的 drawImage 时，场景文字必须真的落到主画布
+#   4. check-phone-decode ：createImage 的 src 指向包内路径却既不 onload 也不 onerror 时，
+#                          必须改走 data URI 把图解码出来（真机上 img=0 的那个坑）
 #   3. lib 是否落后于源码：改了 src/engine/platform 却没重建 lib，上面两个门禁测的就是旧产物
 #
 # 用法：装好之后 git commit 自动跑。临时跳过：SKIP_PHONE_GATE=1 git commit ...
@@ -49,6 +51,12 @@ fi
 echo "[phone-gate] check-phone-glyph"
 if ! node wechat/tools/check-phone-glyph.cjs; then
   echo "[phone-gate] 失败：真机上场景文字没画到主画布。检查 engine/glyph.ts 的 makeCanvas 是否在有 wx 时返回 null。"
+  exit 1
+fi
+
+echo "[phone-gate] check-phone-decode"
+if ! node wechat/tools/check-phone-decode.cjs; then
+  echo "[phone-gate] 失败：包内路径读不到时没有改走 data URI。真机表现就是位图表空着、画面只剩文字，且没有任何红字。"
   exit 1
 fi
 
