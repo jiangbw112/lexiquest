@@ -2,6 +2,7 @@ module.exports = [
   "art-ui",
   "art-world",
   "fonts",
+  "art-json",
   "art-extra-01",
   "art-extra-02",
   "art-extra-03",
@@ -17,6 +18,5 @@ module.exports = [
   "art-extra-13",
   "art-extra-14",
   "art-extra-15",
-  "art-extra-16",
-  "art-json"
+  "art-extra-16"
 ];

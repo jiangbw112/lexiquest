@@ -25,7 +25,6 @@ module.exports = {
   "assets/chapter/forest/v0.1/atlas/char_cos_forestLeafCape_e@2x.json": "packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_forestLeafCape_e@2x.json.png",
   "assets/chapter/forest/v0.1/atlas/char_cos_forestWreath_e@2x.json": "packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_forestWreath_e@2x.json.png",
   "assets/chapter/forest/v0.1/atlas/char_cos_acornPin_e@2x.json": "packages/art-json/assets__chapter__forest__v0.1__atlas__char_cos_acornPin_e@2x.json.png",
-  "assets/chapter/forest/v0.1/manifest.json": "packages/art-json/assets__chapter__forest__v0.1__manifest.json.png",
   "assets/chapter/scenes/minions/atlas_monsters_scenes.json": "packages/art-json/assets__chapter__scenes__minions__atlas_monsters_scenes.json.png",
   "assets/classes/v1.0/portrait/cls_portraits@2x.json": "packages/art-json/assets__classes__v1.0__portrait__cls_portraits@2x.json.png",
   "assets/chapter/bosses/family_album/boss_family_album_w_defeat@2x.json": "packages/art-json/assets__chapter__bosses__family_album__boss_family_album_w_defeat@2x.json.png",

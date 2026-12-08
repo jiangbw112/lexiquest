@@ -1023,15 +1023,19 @@ function layoutLearn(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
       face(back, FONT_TITLE, INK, "");
       place(back, box, 16, true);
       chrome.push({ frame: "btn_secondary_normal", box, layer: "over" });
-    } else place(back, s.box(56, 16, Math.max(100, textWidth(ctx, back.text, 16) + 36), 48), 16);
+    } else place(back, s.box(56, 12, Math.max(100, textWidth(ctx, back.text, 16) + 36), 48), 16);
   }
   const heading = ctx.units.find((unit) => !unit.interactive && (unit.text.startsWith("学堂") || unit.text === "请选章"));
   if (!studying) {
+    // 原来：返回按钮的中心在 y=40，木框的中心在 y=36，并排的两个东西差 4px；
+    //       木框还写死 x=164，返回文字一变长就会顶到木框上。
+    // 现在：返回按木框的中线摆（y=12 + 48/2 = 36），木框从返回的右边缘再留 12px 开始。
+    const bannerX = Math.max(164 * s.sx, (back ? back.x + back.w : 0) + 12 * s.sx);
     if (heading) {
       ink(heading);
-      place(heading, s.box(176, 20, 280, 32), 20);
+      place(heading, { x: bannerX + 12 * s.sx, y: 20 * s.sy, w: 280 * s.sx, h: 32 * s.sy }, 20);
     }
-    chrome.push({ frame: "panel_wood", box: s.box(164, 14, 320, 44) });
+    chrome.push({ frame: "panel_wood", box: { x: bannerX, y: 14 * s.sy, w: 320 * s.sx, h: 44 * s.sy } });
   }
   if (studying) {
     // One study book. Title, status, modes, the word, and the actions share this face.
@@ -1369,8 +1373,11 @@ function layoutLearn(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     for (const unit of ctx.units) if (!unit.onPaper) hide(unit);
     return { hero: null, skipMasks: true, chrome, captions, marks };
   }
-  if (confirm) place(confirm, s.box(604, 300, 180, 46), 18);
-  if (cancel) place(cancel, s.box(480, 308, 112, 48), 16);
+  // 原来：取消 y=308/h=48/16px，确认 y=300/h=46/18px。真机截图里两个按钮的上沿差 8px、
+  //       高度差 2px、字号差 2px，是这一页最显眼的错位。
+  // 现在：同一条基线、同一个高度、同一个字号。
+  if (confirm) place(confirm, s.box(604, 300, 180, 46), 17);
+  if (cancel) place(cancel, s.box(480, 300, 112, 46), 17);
   const region = s.box(56, 72, 732, 220);
   const backBottom = back ? back.y + back.h : 0;
   let x = region.x;
@@ -1389,8 +1396,14 @@ function layoutLearn(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   }
   let noteY = y + buttonH + 8;
   for (const unit of ctx.units.filter((item) => !item.onPaper && !item.interactive && item.text.trim())) {
-    ink(unit);
-    noteY = write(ctx, unit, region.x, noteY, region.w, 14) + Math.max(8, 8 * s.sy);
+    // 原来：ink(unit) 用默认深棕 #3B2A20，直接压在村子草地的深绿上，真机上几乎看不清。
+    // 现在：和 layoutGrades 一样垫一块奶油色纸片，字改成 INK。
+    // 为什么：草地是会变色的底图，不能靠运气选颜色，只能给字一个固定的底。
+    ink(unit, INK);
+    const bottom = write(ctx, unit, region.x, noteY, region.w, 14);
+    const padX = 14 * s.sx;
+    chrome.push({ frame: "panel_parchment", box: { x: unit.x - padX, y: unit.y - 6 * s.sy, w: unit.w + padX * 2, h: unit.h + 12 * s.sy } });
+    noteY = bottom + Math.max(8, 8 * s.sy);
   }
   return { hero: null, skipMasks: true, chrome };
 }

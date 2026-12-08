@@ -53,6 +53,7 @@ module.exports = {
       "assets/classes/v1.0/wreath/cls_wreath@2x.png",
       "assets/exam/ui/atlas_exam_ui.png",
       "assets/warm/atlas/atlas_battle.png",
+      "assets/warm/atlas/atlas_equip_icons.png",
       "assets/warm/atlas/atlas_fx_projectiles.png",
       "assets/warm/atlas/atlas_map.png",
       "assets/warm/atlas/atlas_map_results.png",
@@ -647,16 +648,13 @@ module.exports = {
   "packages": {
     "art-ui": [
       "assets/warm/atlas/atlas_battle.png",
-      "assets/warm/atlas/atlas_equip_icons.png",
       "assets/warm/atlas/atlas_fx_projectiles.png",
       "assets/warm/atlas/atlas_map.png",
       "assets/warm/atlas/atlas_monsters.png",
       "assets/warm/atlas/atlas_skills.png",
       "assets/warm/atlas/atlas_ui_core.png",
-      "assets/warm/atlas/atlas_ui_pages.png",
       "assets/warm/atlas/atlas_village.png",
-      "assets/warm/atlas/atlas_wardrobe.png",
-      "assets/warm/backgrounds/bg_ending_2x.webp",
+      "assets/warm/backgrounds/bg_room_2x.webp",
       "assets/warm/backgrounds/bg_village_2x.webp",
       "assets/warm/logo/logo_lexiquest_v02.png",
       "assets/warm/results/ico_heart.png",
@@ -666,13 +664,20 @@ module.exports = {
       "assets/warm/results/ico_xp.png"
     ],
     "art-world": [
+      "assets/warm/atlas/atlas_equip_icons.png",
       "assets/warm/atlas/atlas_map_results.png",
       "assets/warm/atlas/atlas_parent.png",
       "assets/warm/atlas/atlas_results.png",
+      "assets/warm/atlas/atlas_ui_pages.png",
+      "assets/warm/atlas/atlas_wardrobe.png",
+      "assets/warm/atlas/equip_acorn_pin.png",
+      "assets/warm/atlas/equip_star-sash.png",
+      "assets/warm/atlas/equip_traveler.png",
+      "assets/warm/atlas/study_leaf_card.png",
+      "assets/warm/backgrounds/bg_ending_2x.webp",
       "assets/warm/backgrounds/bg_home_2x.webp",
       "assets/warm/backgrounds/bg_learn_blur_2x.webp",
       "assets/warm/backgrounds/bg_parent_paper_2x.webp",
-      "assets/warm/backgrounds/bg_room_2x.webp",
       "assets/warm/logo/logo_title_2x.webp"
     ],
     "art-extra-01": [
@@ -1002,6 +1007,10 @@ module.exports = {
     "assets/classes/v1.0/wreath/cls_wreath@1x.png",
     "assets/map/village.png",
     "assets/warm/atlas/atlas_monsters.png",
+    "assets/warm/atlas/equip_acorn_pin.png",
+    "assets/warm/atlas/equip_star-sash.png",
+    "assets/warm/atlas/equip_traveler.png",
+    "assets/warm/atlas/study_leaf_card.png",
     "assets/warm/results/ico_stamp.png",
     "assets/warm/results/ico_xp.png"
   ],

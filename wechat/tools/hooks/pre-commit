@@ -14,6 +14,8 @@
 #   4. check-phone-decode ：createImage 的 src 指向包内路径却既不 onload 也不 onerror 时，
 #                          必须改走 data URI 把图解码出来（真机上 img=0 的那个坑）
 #   3. lib 是否落后于源码：改了 src/engine/platform 却没重建 lib，上面两个门禁测的就是旧产物
+#   4. check-shippable ：启动集和角色图必须映射到能上传到手机的后缀（png/jpg），
+#                       不可上传的图不许变多。.webp 不在上传白名单里，开发者工具会整包丢掉。
 #
 # 用法：装好之后 git commit 自动跑。临时跳过：SKIP_PHONE_GATE=1 git commit ...
 set -u
@@ -75,6 +77,23 @@ echo "[phone-gate] check-phone-scene-start"
 if ! node wechat/tools/check-phone-scene-start.cjs; then
   echo "[phone-gate] 失败：没建完的场景被画上屏了。真机表现就是点完「继续学习」只剩一块木框羊皮纸、dr=18 req=0 e=-。"
   echo "[phone-gate] 检查 engine/scene.ts 的 begin()/ready()，以及 pages/game/port.js 的 liveScene()。"
+  exit 1
+fi
+
+# 静态门禁，但拦的正是真机上最贵的那类问题：图在 Node 上「存在」，在手机上根本不在包里。
+# 村庄主角看不见就是这么来的 —— cls_*_top@2x.png 全被打成 .webp，上传白名单没有这个后缀。
+echo "[phone-gate] check-shippable"
+if ! node wechat/tools/check-shippable.cjs; then
+  echo "[phone-gate] 失败：启动集或角色图映射到了上传不到手机的后缀（.webp / .ttf），或不可上传的图变多了。"
+  echo "[phone-gate] 检查 wechat/tools/compress-packed.py 的 must-ship 集合，以及 evidence/shippable-baseline.json。"
+  exit 1
+fi
+
+# 选章页的对齐和可读性。真机上「取消比确认低 8px」「左下角说明文字看不清」都是这一页。
+echo "[phone-gate] check-learn-picker"
+if ! node wechat/tools/check-learn-picker.cjs; then
+  echo "[phone-gate] 失败：选章页的取消/确认没对齐，或返回与标题不在一条中线，或说明文字背后没有底板。"
+  echo "[phone-gate] 检查 engine/phone-v02.ts 的 layoutLearn 选章分支。"
   exit 1
 fi
 

@@ -25,6 +25,13 @@
       ]
     },
     {
+      "root": "packages/art-json",
+      "name": "art-json",
+      "pages": [
+        "pages/hold/index"
+      ]
+    },
+    {
       "root": "packages/art-extra-01",
       "name": "art-extra-01",
       "pages": [
@@ -132,13 +139,6 @@
     {
       "root": "packages/art-extra-16",
       "name": "art-extra-16",
-      "pages": [
-        "pages/hold/index"
-      ]
-    },
-    {
-      "root": "packages/art-json",
-      "name": "art-json",
       "pages": [
         "pages/hold/index"
       ]

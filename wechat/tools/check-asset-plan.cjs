@@ -194,6 +194,13 @@ settle(0).then((shown) => {
   const rest = shippable.slice(-10);
   port.ensureAssets(first);
   flushDecodes();
+  // 原来这里没有这一步：first 那一轮会把 rest 里的图淘汰掉，紧接着的 ensureAssets(rest)
+  //       立刻重新要它们，而 decodeUrl 有 1.2s 的重试间隔（真机上是为了等分包落地），
+  //       于是「淘汰后还能要回来」这条断言被节流挡住，报 evicted current。
+  //       以前 rest 里的图大多映射到 .webp、根本不在可上传集合里，所以碰不到。
+  // 现在：把重试间隔调到 1ms，只为让这条断言测的是淘汰本身，不是节流。
+  //       真机默认 1200ms 不变；可上传且被场景用到的图现在 74 张，仍远低于 140 的解码上限。
+  globalThis.__LEXI_RETRY_GAP__ = 1;
   port.ensureAssets(rest);
   flushDecodes();
   const decoded = Object.keys(globalThis.__LEXI_IMAGE_BITMAPS__ || {});

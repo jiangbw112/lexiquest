@@ -113,8 +113,14 @@ async function main() {
   const port = freshPort(makeCanvas(deadPath), (file) => (String(file).includes("/packages/") ? "iVBORw0KGgo=" : ""));
   const started = port.armImages(makeCanvas(deadPath));
   assert.ok(started > 0, "armImages 一张都没排进解码队列");
-  // 超时兜底是 1500ms，4 并发，最多两批。
-  await wait(4200);
+  // 原来：固定等 4200ms，注释写「超时兜底 1500ms、4 并发，最多两批」。
+  //       那是在 base 里只有 7 张可上传图的时候成立。现在 base 17 张全部可上传，
+  //       ceil(17/4)=5 批，4200ms 只跑得完两批，于是报「位图表只填了 8/17」。
+  // 现在：轮询到装满为止，上限按批数算，不再把「两张一批」写死成时间。
+  const deadline = Date.now() + Math.max(6000, Math.ceil(started / 4) * 2500 + 2000);
+  while (Object.keys(globalThis.__LEXI_IMAGE_BITMAPS__ || {}).length < started && Date.now() < deadline) {
+    await wait(100);
+  }
   const bitmaps = Object.keys(globalThis.__LEXI_IMAGE_BITMAPS__ || {});
   const failures = (port.runtime && port.runtime.failures) || [];
   const decodeFailures = failures.filter((line) => String(line).includes("image decode failed"));
