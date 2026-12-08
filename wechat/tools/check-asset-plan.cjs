@@ -107,6 +107,10 @@ console.log(`asset plan base ${plan.base.length} union ${union.size} art-index $
 console.log("source: Node filesystem. Not WeChat DevTools, not a phone.");
 if (missing) process.exit(1);
 
+// 原来：淘汰用「前 150 张 + 后 10 张」验证，而那 160 张里绝大多数映射到 art-extra 的 .webp ——
+//       真机上这些文件根本读不到，等于用一批永远不会出现的位图去证明淘汰逻辑。
+// 现在：只取可上传后缀（png/jpg）的地址，并把解码上限调到 40，让淘汰在真会发生的集合上跑。
+globalThis.__LEXI_MAX_DECODED__ = 40;
 const { attach } = require(path.join(root, "pages/game/port.js"));
 let inflight = 0;
 let maxInflight = 0;
@@ -184,16 +188,21 @@ function settle(pass) {
 }
 settle(0).then((shown) => {
   assert.ok(shown && !shown.texts.some((item) => item.text === "载入中"), `scene paints after decode key ${port.runtime.active() && port.runtime.active().key}`);
-  const urls = Object.keys(packed);
-  const first = urls.slice(0, 150);
-  const rest = urls.slice(150, 160);
+  const shippable = Object.keys(packed).filter((url) => /\.(png|jpe?g|gif|svg)$/i.test(String(packed[url] || "")));
+  assert.ok(shippable.length > 20, `可上传的美术只有 ${shippable.length} 张，淘汰测不起来`);
+  const first = shippable.slice(0, shippable.length - 10);
+  const rest = shippable.slice(-10);
   port.ensureAssets(first);
   flushDecodes();
   port.ensureAssets(rest);
   flushDecodes();
   const decoded = Object.keys(globalThis.__LEXI_IMAGE_BITMAPS__ || {});
-  assert.ok(decoded.length <= 140, `decoded ${decoded.length}`);
+  assert.ok(decoded.length <= 40, `decoded ${decoded.length}`);
   for (const url of rest) assert.ok(decoded.includes(url), `evicted current ${url}`);
+  // 反向：映射到 .webp / .ttf 的地址不该出现在位图表里 —— 那些文件不在上传包里。
+  for (const url of decoded) {
+    assert.ok(/\.(png|jpe?g|gif|svg)$/i.test(String(packed[url] || "")), `decoded an unshippable file ${url}`);
+  }
   console.log(`lazy armImages ${started} concurrency ${maxInflight} decoded ${decoded.length}`);
   console.log("check-asset-plan: plan files exist, base is within 30, lazy decode evicts");
   process.exit(0);

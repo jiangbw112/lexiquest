@@ -9,8 +9,20 @@ const game = require("../../lib/game.cjs.js");
 const { readAsset } = require("../../platform/read-asset.js");
 const packedImages = require("../../packages/art-index.js");
 const assetPlan = require("../../packages/asset-plan.js");
-const MAX_DECODED = 140;
+// 解码位图上限。门禁会把 __LEXI_MAX_DECODED__ 调小，用来验证淘汰真的会发生
+// （真机上可上传的美术只有几十张，默认上限 140 平时碰不到）。
+const MAX_DECODED = (() => {
+  const override = globalThis.__LEXI_MAX_DECODED__;
+  return typeof override === "number" && override > 0 ? override : 140;
+})();
 const DECODE_LIMIT = 4;
+// 真机上 image.src 指向包内路径时，可能既不 onload 也不 onerror（分包没下载、运行时禁止读包内文件）。
+// 队列会一直占着 4 个并发位，位图表永远是空的（真机诊断行 img=0），而且一条红字都没有。
+// 对策：超时就判定这条路走不通，改成读文件字节 + data URI 再试一次。
+const DECODE_TIMEOUT = 1500;
+const MAX_DATA_URI = 2000000;
+// 微信上传白名单以外的后缀（webp / ttf）不会进包，解它只是占并发位、刷红字。
+const SHIPPABLE_IMAGE = /\.(png|jpe?g|gif|svg)$/i;
 // 这三个场景要读 art-json 里的图集文本（章节守护者、期中期末节点）。别的场景只用主包紧凑帧表。
 const ATLAS_TEXT_SCENES = new Set(["stages", "battle", "exam-battle"]);
 
@@ -103,8 +115,48 @@ function attach(canvas, view) {
     return Boolean(decodeCanvas && typeof decodeCanvas.createImage === "function");
   }
 
+  // 原来：只要映射里有这个地址就排进解码队列。
+  // 现在：映射到 webp/ttf 的地址直接判死，不占并发位。
+  // 为什么：这两种后缀进不了上传包，真机上永远读不到，排队只会把真正的图挤到后面。
+  function shippableImage(url) {
+    const rel = packedImages[url];
+    return Boolean(rel && SHIPPABLE_IMAGE.test(rel));
+  }
+
+  // 真机调试用：第一条图片错误原文。状态带的红字会被前三条挤掉，这个数直接画在调试行上。
+  function noteImageError(url, why) {
+    if (globalThis.__LEXI_IMAGE_ERROR__) return;
+    globalThis.__LEXI_IMAGE_ERROR__ = `${url} :: ${why}`.slice(0, 140);
+  }
+
+  function syncDecodeStat() {
+    globalThis.__LEXI_DECODE__ = { live: decoding, queued: decodeQueue.length };
+  }
+
+  // 包内文件按字节读出来转 base64。子包下载完之后，这条路不受 createImage 路径解析影响。
+  function fileBase64(rel) {
+    try {
+      const host = typeof wx !== "undefined" && wx ? wx : globalThis.wx;
+      const fs = host && typeof host.getFileSystemManager === "function" ? host.getFileSystemManager() : null;
+      if (!fs || typeof fs.readFileSync !== "function") return "";
+      const out = fs.readFileSync(`/${rel}`, "base64");
+      return typeof out === "string" ? out : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function imageMime(rel) {
+    const ext = String(rel).toLowerCase().split(".").pop();
+    if (ext === "jpg" || ext === "jpeg") return "image/jpeg";
+    if (ext === "gif") return "image/gif";
+    if (ext === "svg") return "image/svg+xml";
+    return "image/png";
+  }
+
   function pumpDecode() {
     while (decoding < DECODE_LIMIT && decodeQueue.length) decodeQueue.shift()();
+    syncDecodeStat();
   }
 
   function evict(keep) {
@@ -124,23 +176,35 @@ function attach(canvas, view) {
     const images = bitmapTable();
     if (images[url]) return Promise.resolve(true);
     if (decodeFailed.has(url)) return Promise.resolve(false);
+    if (!shippableImage(url)) {
+      decodeFailed.add(url);
+      return Promise.resolve(false);
+    }
     if (inflight.has(url)) return inflight.get(url);
     const task = new Promise((resolve) => {
       decodeQueue.push(() => {
         decoding += 1;
+        syncDecodeStat();
+        const rel = packedImages[url] || url;
         const image = decodeCanvas.createImage();
-        const finish = (ok) => {
+        let attempt = 0;
+        let settled = false;
+        let timer = 0;
+        const arm = () => {
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => retry("no load event"), DECODE_TIMEOUT);
+        };
+        const done = (ok) => {
+          if (settled) return;
+          settled = true;
+          if (timer) clearTimeout(timer);
           decoding -= 1;
           inflight.delete(url);
+          syncDecodeStat();
           pumpDecode();
           resolve(ok);
         };
-        image.onload = () => {
-          images[url] = image;
-          evict(keep);
-          finish(true);
-        };
-        image.onerror = () => {
+        const failed = (why) => {
           const pack = packagesFor([url])[0] || "";
           const ensure = globalThis.__LEXI_ENSURE_PACKS__;
           // 原来：分包还没挂上就解码失败，这个地址再也不试，场景照样开画。
@@ -148,17 +212,45 @@ function attach(canvas, view) {
           // 为什么：loadSubpackage 的 success 在有的真机上不会让 createImage 读到分包里的图。
           if (gateActive() && pack && ensure && typeof ensure.reenter === "function" && ensure.via(pack) !== "page" && !pageRetried.has(url)) {
             pageRetried.add(url);
+            settled = true;
+            if (timer) clearTimeout(timer);
             decoding -= 1;
             inflight.delete(url);
+            syncDecodeStat();
             pumpDecode();
             Promise.resolve(ensure.reenter([pack])).then(() => decodeUrl(url, keep).then((ok) => resolve(ok)));
             return;
           }
+          noteImageError(url, why);
           decodeFailed.add(url);
           runtime.failures.push(`image decode failed: ${url}`);
-          finish(false);
+          done(false);
         };
-        image.src = `/${packedImages[url] || url}`;
+        const retry = (why) => {
+          if (settled) return;
+          // 原来：onerror 只记一条失败。真机上「路径读不到」和「根本没有回调」是同一个结果：没有位图。
+          // 现在：先试读文件字节，用 data URI 再装一次；两条路都不行才判死，并把第一条错误原文留下来。
+          if (attempt === 0) {
+            attempt = 1;
+            const b64 = fileBase64(rel);
+            if (b64 && b64.length <= MAX_DATA_URI) {
+              noteImageError(url, `${why} -> data uri`);
+              image.src = `data:${imageMime(rel)};base64,${b64}`;
+              arm();
+              return;
+            }
+          }
+          failed(why);
+        };
+        image.onload = () => {
+          if (settled) return;
+          images[url] = image;
+          evict(keep);
+          done(true);
+        };
+        image.onerror = () => retry(image.errMsg || "onerror");
+        arm();
+        image.src = `/${rel}`;
       });
       pumpDecode();
     });
@@ -169,7 +261,7 @@ function attach(canvas, view) {
   function ensureAssets(urls) {
     const list = [];
     for (const url of urls || []) {
-      if (url && packedImages[url] && !list.includes(url)) list.push(url);
+      if (url && shippableImage(url) && !list.includes(url)) list.push(url);
     }
     if (!canDecode()) {
       if (!decodeNotice) {
@@ -240,7 +332,7 @@ function attach(canvas, view) {
     const urls = Array.isArray(bag) ? bag.splice(0, bag.length) : [];
     const list = [];
     for (const url of urls) {
-      if (!url || !packedImages[url] || decodeFailed.has(url) || bitmapTable()[url] || list.includes(url)) continue;
+      if (!url || !shippableImage(url) || decodeFailed.has(url) || bitmapTable()[url] || list.includes(url)) continue;
       list.push(url);
     }
     return list;

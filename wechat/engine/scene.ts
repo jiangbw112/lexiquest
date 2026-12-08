@@ -142,15 +142,21 @@ class Loader extends Emitter {
       if (file.kind === "atlas" || file.kind === "json") {
         const text = reader ? reader(file.urls[file.kind === "atlas" ? 1 : 0]) : null;
         const imageUrl = file.urls[0] ?? "";
-        if (!text) scene.game.failures.push(`asset text missing: ${file.urls.join(" ")}`);
-        else {
+        const packed = imageUrl ? packedPath(imageUrl) : "";
+        // 原来：只要文本读不到就push一条 `asset text missing`。
+        // 现在：图本身就不在包里的（art-extra-*、webp）降级成备注，不占红字位。
+        // 为什么：这些资源在真机上永远读不到，一行行红字只会把真正的 image decode failed 挤下去。
+        if (!text) {
+          if (file.kind === "atlas" && imageUrl && !packed) noteUnshipped(`asset text missing: ${file.urls.join(" ")}`);
+          else scene.game.failures.push(`asset text missing: ${file.urls.join(" ")}`);
+        } else {
           try {
-            scene.textures.add(file.key, JSON.parse(text), imageUrl, packedPath(imageUrl));
+            scene.textures.add(file.key, JSON.parse(text), imageUrl, packed);
           } catch (error) {
             scene.game.failures.push(`asset json failed: ${file.key} ${error instanceof Error ? error.message : ""}`);
           }
         }
-        if (file.kind === "atlas" && imageUrl && !packedPath(imageUrl)) scene.game.failures.push(`atlas pixels not in package: ${imageUrl}`);
+        if (file.kind === "atlas" && imageUrl && !packed) scene.game.failures.push(`atlas pixels not in package: ${imageUrl}`);
       } else {
         const imageUrl = file.urls[0] ?? "";
         const packed = packedPath(imageUrl);
@@ -175,6 +181,13 @@ function packedPath(url: string): string {
   const reader = (globalThis as { __LEXI_PACKED_IMAGE__?: (url: string) => string | null }).__LEXI_PACKED_IMAGE__;
   if (!url || typeof reader !== "function") return "";
   return reader(url) || "";
+}
+
+/** 已知到不了手机的资源的备注（不画红字，只留在全局里给诊断看）。 */
+function noteUnshipped(line: string): void {
+  const host = globalThis as { __LEXI_PACK_NOTE__?: string[] };
+  const bag = host.__LEXI_PACK_NOTE__ ?? (host.__LEXI_PACK_NOTE__ = []);
+  if (!bag.includes(line)) bag.push(line);
 }
 
 export interface FrameRect {

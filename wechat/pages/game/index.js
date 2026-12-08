@@ -76,6 +76,9 @@ Page({
     this._pointer = createPointerState();
     this._pointSource = "";
     this._failures = { atlas: "", audio: "" };
+    // 状态带翻页：完整的失败列表和当前页（三条一页）。
+    this._failureAll = [];
+    this._failurePage = 0;
     this._canvasRect = { left: 0, top: 0, known: false };
     this._background = { hadAudio: false, playing: false, replay: false, pressTarget: null };
     this._playedOnce = false;
@@ -534,6 +537,17 @@ Page({
     if (this._port) {
       const point = this.portPoint(type, event);
       this.noteSubpackage();
+      // 原来：状态带只画前三条，其余只能看到一个 (+37)。
+      // 现在：点状态带翻页，三条一页，把被挡住的行读出来；这一下不再交给场景。
+      // 为什么：真机红字是唯一能拿到的证据，看不到的那几十行往往就是真正的原因。
+      if (point && !this._subLine && pointInStatusBand(this.gameView(), this._safeUsed, point.x, point.y) && this._failureAll && this._failureAll.length > 3) {
+        if (type === "end") {
+          const pages = Math.ceil(this._failureAll.length / 3);
+          this._failurePage = (this._failurePage + 1) % pages;
+          this.draw();
+        }
+        return;
+      }
       if (point && this._subLine && pointInStatusBand(this.gameView(), this._safeUsed, point.x, point.y)) {
         if (type === "end") this.retryStatusBand(point);
         this.noteSubpackage();
@@ -753,16 +767,22 @@ Page({
       if (failures && failures.length) {
         const audio = failures.find((item) => String(item).includes("word audio"));
         // 原来：只 paint 第一条非音频失败，后面的全被挡住。
-        // 现在：非音频失败按顺序取前三条拼成多行；字体失败（真机 ttf 进不了包，永远成立）只在没有别的失败时才显示。
-        // 为什么：诊断缺图时真正的 `image decode failed: …` 常排在 `font: …` 后面，只看第一条等于看不见它。
+        // 现在：非音频失败整张表留在 _failureAll，状态带每次画三条，点状态带翻页；字体失败只在没别的失败时才占位。
+        // 为什么：诊断缺图时真正的 `image decode failed: …` 常排在后面，只看前三条等于看不见它。
         const others = failures.filter((item) => !String(item).includes("word audio"));
         const real = others.filter((item) => !String(item).startsWith("font:"));
-        const shown = (real.length ? real : others).slice(0, 3);
+        const list = (real.length ? real : others).map((item) => String(item));
         if (audio) this._failures.audio = String(audio);
-        if (shown.length) {
-          const rest = (real.length ? real : others).length - shown.length;
-          this._failures.atlas = shown.join("\n") + (rest > 0 ? `\n(+${rest})` : "");
-        }
+        this._failureAll = list;
+        const per = 3;
+        const pages = Math.max(1, Math.ceil(list.length / per));
+        if (!(this._failurePage >= 0 && this._failurePage < pages)) this._failurePage = 0;
+        const shown = list.slice(this._failurePage * per, this._failurePage * per + per);
+        const rest = list.length - (this._failurePage * per + shown.length);
+        let text = shown.join("\n");
+        if (pages > 1) text += `\n(${this._failurePage + 1}/${pages}) 点状态带翻页`;
+        else if (rest > 0) text += `\n(+${rest})`;
+        this._failures.atlas = text;
       }
       this.paintStatus(ctx, dpr);
       this.syncSpellField();
@@ -864,13 +884,17 @@ Page({
     ctx.font = `${band.debug.font}px sans-serif`;
     ctx.fillText(line, band.debug.x, y);
     // 真机美术的诊断行。放在调试行下面，因为 fillText 在真机上是通的（红字状态带已经证明）。
-    // img=已解码位图/本帧请求数，draw=本帧真正画出的图数，fail=drawImage 抛错次数，loadSub=wx.loadSubpackage 的类型。
+    // img=已解码位图/本帧请求数，d=解码中/排队数（一直停在这里就是 onload/onerror 都没回调），
+    // draw=本帧真正画出的图数，ink=非底色像素/采样，fail=drawImage 抛错次数，
+    // ls=wx.loadSubpackage 的类型（f=有/u=没有），e=第一条绘制错误，ie=第一条图片错误。
     const bitmaps = globalThis.__LEXI_IMAGE_BITMAPS__ || {};
     const requests = globalThis.__LEXI_IMAGE_REQUESTS__ || [];
     const stats = globalThis.__LEXI_PAINT_STATS__ || null;
+    const decode = globalThis.__LEXI_DECODE__ || null;
     const loadSub = typeof wx !== "undefined" && wx ? typeof wx.loadSubpackage : "no-wx";
-    const paintErr = stats && stats.error ? String(stats.error).slice(0, 64) : "-";
-    const art = `img=${Object.keys(bitmaps).length}/${requests.length} draw=${stats ? stats.drawn : "-"} ink=${this._inkNote || "-"} fail=${stats ? stats.failed : "-"} loadSub=${loadSub} paintErr=${paintErr}`;
+    const paintErr = stats && stats.error ? String(stats.error).slice(0, 32) : "-";
+    const imgErr = globalThis.__LEXI_IMAGE_ERROR__ ? String(globalThis.__LEXI_IMAGE_ERROR__).slice(0, 44) : "-";
+    const art = `img=${Object.keys(bitmaps).length}/${requests.length} d=${decode ? decode.live : "-"}/${decode ? decode.queued : "-"} draw=${stats ? stats.drawn : "-"} ink=${this._inkNote || "-"} fail=${stats ? stats.failed : "-"} ls=${loadSub === "function" ? "f" : loadSub === "undefined" ? "u" : String(loadSub)} e=${paintErr} ie=${imgErr}`;
     ctx.fillStyle = "#9fd9b8";
     ctx.font = `${band.debug.font}px sans-serif`;
     ctx.fillText(art, band.debug.x, y + band.debug.h);
