@@ -58,6 +58,8 @@ export default defineConfig({
     // 另外：WECHAT_MINIFY=false 时保留可读堆栈，只用于小程序运行时排错，产物不提交。
     // 关键：host-prelude 用 var 遮蔽浏览器全局，压缩器一旦把这些名字改成 e / t，遮蔽就失效，
     //       页面在 appservice 里立刻白屏（document 变回 undefined）。所以这些名字必须 reserve。
+    //       performance / TextEncoder / TextDecoder 同理：真机上没有这三个全局，名字被改掉就等于没补，
+    //       BootScene 会在 start("profiles") 之前抛 ReferenceError，永远进不了「先选角色」。
     minify: false,
     target: "es2019",
     assetsInlineLimit: 100_000_000,
@@ -71,7 +73,7 @@ export default defineConfig({
               mangle: process.env.WECHAT_MANGLE === "false"
                 ? false
                 : {
-                    reserved: ["document", "window", "location", "navigator", "localStorage", "sessionStorage", "crypto"],
+                    reserved: ["document", "window", "location", "navigator", "localStorage", "sessionStorage", "crypto", "performance", "TextEncoder", "TextDecoder", "wx"],
                   },
               codegen: true,
             },

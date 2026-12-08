@@ -7,6 +7,11 @@
 export const GLYPH_EDGE = 2048;
 export const GLYPH_LIMIT = 256;
 
+// 和 platform/wx-host.ts 一样用裸标识符读 wx。
+// 为什么不用 globalThis.wx：appservice 里裸 wx 可用，globalThis.wx 却是 undefined，
+// 裸标识符解析到的全局对象不是 globalThis。Node 检查里没有 wx，走空分支，行为不变。
+declare const wx: unknown;
+
 export interface GlyphSpec {
   text: string;
   fontFamily: string;
@@ -73,6 +78,15 @@ function fontOf(spec: GlyphSpec): string {
 }
 
 function makeCanvas(width: number, height: number): { getContext?: (kind: string) => GlyphDraw | null; width?: number; height?: number } | null {
+  // 原来：只要 globalThis.OffscreenCanvas 是函数就直接 new。
+  // 现在：真机上一律不用离屏 canvas，返回 null，让 paintGlyph 走 ctx.fillText。
+  // 为什么：真机 appservice 里 globalThis.OffscreenCanvas 确实是个构造函数，getContext("2d") 也返回对象，
+  //       所以旧代码以为纹理可用；但主画布的 drawImage 不接受 OffscreenCanvas 参数，
+  //       实机直接不支持（微信开放社区 2026 年仍有多例「drawImage 报错，不支持该类型的参数」）。
+  //       后果不是抛错，是静默画不出来：场景里的字全没了，只剩顶部那行直接 fillText 的失败提示。
+  //       这就是「进村庄只有绿底和左上一个框」——框是状态带，字走的是离屏纹理那条路。
+  //       这里不依赖能否探测到「drawImage 会不会失败」，因为失败是静默的，探测不到。
+  if (typeof wx !== "undefined") return null;
   const offscreen = (globalThis as { OffscreenCanvas?: new (w: number, h: number) => { getContext?: (kind: string) => GlyphDraw | null; width: number; height: number } }).OffscreenCanvas;
   if (typeof offscreen === "function") return new offscreen(width, height);
   // 原来：读 (globalThis as …).document。现在：读裸 document（host-prelude 指向 __LEXI_HOST__ 槽位）。

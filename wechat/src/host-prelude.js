@@ -34,6 +34,98 @@ var navigator = __lexiHost.navigator || (__lexiHost.navigator = {
   onLine: true,
 });
 
+/**
+ * 原来：没有这三行。lib 里 BootScene.create() 直接写 `Math.round(performance.now())`，
+ *       storage.ts 写 `new TextEncoder().encode(value).length`，install-host 写 `new TextDecoder().decode(...)`。
+ * 现在：用 var 把 performance / TextEncoder / TextDecoder 遮蔽成这里的对象。
+ * 为什么：这三样在开发者工具和 Node 里都有，在真机 appservice 里一个都没有，裸标识符直接抛
+ *       `ReferenceError: performance is not defined`（微信开放社区已有多例，模拟器一律测不出来）。
+ *       BootScene 那一行正好在 `this.scene.start("profiles")` 前面，抛错就等于永远进不了「先选角色」：
+ *       画面停在启动页，没有红字（unhandledRejection 不会画到 canvas 上），所以看起来像「卡住」。
+ *       TextEncoder 缺了会让 utf8Size 抛错，存档写入和 pbkdf2 一起废掉。
+ * 为什么用 var 而不是挂 __LEXI_HOST__ 等桥：document / window 那一组是不可配置的惰性 getter，
+ *       globalThis 上写不进去，只有模块作用域的 var 能遮蔽；performance 在真机上同样是这种 getter。
+ * 压缩注意：这三个名字必须同时进 vite.lib.config.mjs 的 mangle.reserved。
+ *       prelude 是压缩之后才拼上去的 banner，名字一旦被压缩器改掉就遮蔽不到 lib 正文里的同名引用。
+ */
+var performance = __lexiHost.performance || (function () {
+  try {
+    var real = globalThis.performance;
+    if (real && typeof real.now === "function") return real;
+  } catch (err) {
+    /* 真机上是取到就抛的惰性 getter，当成没有 */
+  }
+  return { now: function () { return Date.now(); } };
+})();
+
+var TextEncoder = __lexiHost.TextEncoder || (function () {
+  try {
+    var real = globalThis.TextEncoder;
+    if (typeof real === "function") return real;
+  } catch (err) {
+    /* 同上 */
+  }
+  // 真 UTF-8 编码：storage 的 1MB/10MB 额度靠它的字节数，估算长度会把存档写坏。
+  function HostTextEncoder() {}
+  HostTextEncoder.prototype.encode = function (input) {
+    var text = String(input);
+    var out = [];
+    for (var index = 0; index < text.length; index += 1) {
+      var code = text.charCodeAt(index);
+      if (code >= 0xd800 && code <= 0xdbff && index + 1 < text.length) {
+        var next = text.charCodeAt(index + 1);
+        if (next >= 0xdc00 && next <= 0xdfff) {
+          code = 0x10000 + ((code - 0xd800) << 10) + (next - 0xdc00);
+          index += 1;
+        }
+      }
+      if (code < 0x80) out.push(code);
+      else if (code < 0x800) out.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+      else if (code < 0x10000) out.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+      else out.push(0xf0 | (code >> 18), 0x80 | ((code >> 12) & 0x3f), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+    }
+    return new Uint8Array(out);
+  };
+  return HostTextEncoder;
+})();
+
+var TextDecoder = __lexiHost.TextDecoder || (function () {
+  try {
+    var real = globalThis.TextDecoder;
+    if (typeof real === "function") return real;
+  } catch (err) {
+    /* 同上 */
+  }
+  // install-host 用它把 importKey 存回来的字节还原成 PIN 字符串。
+  function HostTextDecoder() {}
+  HostTextDecoder.prototype.decode = function (input) {
+    var bytes = input instanceof Uint8Array ? input : new Uint8Array(input || []);
+    var out = "";
+    var index = 0;
+    while (index < bytes.length) {
+      var byte = bytes[index];
+      var code;
+      var extra;
+      if (byte < 0x80) { code = byte; extra = 0; }
+      else if (byte < 0xe0) { code = byte & 0x1f; extra = 1; }
+      else if (byte < 0xf0) { code = byte & 0x0f; extra = 2; }
+      else { code = byte & 0x07; extra = 3; }
+      index += 1;
+      for (var step = 0; step < extra && index < bytes.length; step += 1, index += 1) {
+        code = (code << 6) | (bytes[index] & 0x3f);
+      }
+      if (code > 0xffff) {
+        code -= 0x10000;
+        out += String.fromCharCode(0xd800 + (code >> 10), 0xdc00 + (code & 0x3ff));
+      } else {
+        out += String.fromCharCode(code);
+      }
+    }
+    return out;
+  };
+  return HostTextDecoder;
+})();
+
 var window = __lexiHost.window || (__lexiHost.window = {
   devicePixelRatio: 1,
   innerWidth: 0,
@@ -58,7 +150,7 @@ var window = __lexiHost.window || (__lexiHost.window = {
   cancelAnimationFrame: function (id) {
     return globalThis.clearTimeout(id);
   },
-  performance: globalThis.performance || { now: function () { return Date.now(); } },
+  performance: performance,
 });
 
 window.location = location;
