@@ -19,15 +19,33 @@ function packsOf(urls) {
   return names;
 }
 
+// 原来：这里写死 art-extra-15 / 01 / 02 / 04 / 09 这些**包号**。
+//       包号只是分桶顺序，pack-public 重新分桶就会整体漂移 —— 把 warm 图集挪出 preload 包之后，
+//       overworld 要的包从 15/01/02/04/09 变成了 10/03/04/01/16，门禁立刻红，但功能没坏。
+// 现在：断言「这些图在哪个包里」，包号从 art-index 推出来。断的是内容，不是编号。
+const packOf = (url) => {
+  const rel = packed[url];
+  return rel ? String(rel).split("/")[1] || "" : "";
+};
 const overworld = packsOf(plan.byScene.overworld);
-for (const name of ["art-extra-15", "art-extra-01", "art-extra-02", "art-extra-04", "art-extra-09"]) {
-  assert.ok(overworld.includes(name), `overworld missing ${name}`);
+// 村庄主角和牌子：两张俯视角色图 + 花环 + 村子图集。
+const overworldMust = [
+  "assets/classes/v1.0/top/cls_warrior_top@2x.png",
+  "assets/classes/v1.0/top/cls_shared_top@2x.png",
+  "assets/classes/v1.0/wreath/cls_wreath@2x.png",
+];
+for (const url of overworldMust) {
+  const name = packOf(url);
+  assert.ok(name, `${url} 不在 art-index 里`);
+  assert.ok(overworld.includes(name), `overworld 没有用到 ${url} 所在的 ${name}`);
 }
-assert.ok(packsOf(plan.byScene.boot).includes("art-extra-15"), "boot missing art-extra-15");
+const bootPacks = packsOf(plan.byScene.boot);
 assert.strictEqual(plan.base[0], "assets/atlases/actors.png");
-assert.ok(String(packed["assets/atlases/actors.png"]).includes("art-extra-15"));
+const actorsPack = packOf("assets/atlases/actors.png");
+assert.ok(actorsPack, "actors.png 不在 art-index 里");
+assert.ok(bootPacks.includes(actorsPack), `boot 没有用到 actors.png 所在的 ${actorsPack}`);
 
-const closed = new Set(["art-extra-01", "art-extra-02", "art-extra-04", "art-extra-15"]);
+const closed = new Set(overworldMust.map(packOf).filter(Boolean));
 const pendingNav = [];
 const opened = [];
 const host = {
@@ -145,13 +163,13 @@ async function main() {
   const port = attach(canvas, { w: 844, h: 390 });
   const armed = port.armImages(canvas);
   assert.ok(armed > 0, "packs that are already readable still decode");
-  assert.ok(!srcs.some((src) => src.includes("art-extra-15")), `decoded a closed pack ${srcs.join(",")}`);
+  assert.ok(!srcs.some((src) => src.includes(actorsPack)), `decoded a closed pack ${srcs.join(",")}`);
   const blocked = port.paint(ctx, { w: 844, h: 390 });
   onlyLoading(blocked);
-  assert.strictEqual(port.runtime.active(), null, "boot does not start while art-extra-15 is closed");
+  assert.strictEqual(port.runtime.active(), null, `boot does not start while ${actorsPack} is closed`);
   assert.deepStrictEqual(port.press(120, 80, { w: 844, h: 390 }), []);
   await drain(12);
-  assert.ok(pendingNav.some((url) => url.includes("art-extra-15")), `nav ${pendingNav.join(",")}`);
+  assert.ok(pendingNav.some((url) => url.includes(actorsPack)), `nav ${pendingNav.join(",")}`);
   const still = port.paint(ctx, { w: 844, h: 390 });
   onlyLoading(still);
   assert.ok(drawn.every((text) => text === "载入中"), `drew ${drawn.join("|")}`);
@@ -188,7 +206,8 @@ async function main() {
   assert.ok(revealed, "scene never left 载入中");
   assert.ok(!shown.texts.some((item) => item.text === "载入中"), "scene still covered after packs opened");
   assert.ok(shown.texts.length > 0, "scene drew no text");
-  for (const name of ["art-extra-15", "art-extra-01", "art-extra-02", "art-extra-04"]) {
+  // 画出来之前必须先把这些包打开。包号从 art-index 推，不写死。
+  for (const name of closed) {
     assert.ok(revealed.includes(name), `drew before opening ${name}; opened ${revealed.join(",")}`);
   }
   assert.ok(!port.runtime.failures.some((item) => String(item).includes("image decode failed")), port.runtime.failures.join(" | "));

@@ -9,97 +9,103 @@
     },
     {
       "name": "art-extra-02",
-      "bytes": 1983238,
-      "files": 6,
+      "bytes": 1722008,
+      "files": 5,
       "oversize": false
     },
     {
       "name": "art-extra-03",
-      "bytes": 1729802,
+      "bytes": 1751070,
       "files": 6,
       "oversize": false
     },
     {
       "name": "art-extra-04",
-      "bytes": 1808076,
+      "bytes": 1899290,
       "files": 7,
       "oversize": false
     },
     {
       "name": "art-extra-05",
-      "bytes": 1925654,
-      "files": 9,
+      "bytes": 1828654,
+      "files": 8,
       "oversize": false
     },
     {
       "name": "art-extra-06",
-      "bytes": 1950434,
-      "files": 11,
+      "bytes": 1917583,
+      "files": 10,
       "oversize": false
     },
     {
       "name": "art-extra-07",
-      "bytes": 1976980,
-      "files": 12,
+      "bytes": 1880169,
+      "files": 11,
       "oversize": false
     },
     {
       "name": "art-extra-08",
-      "bytes": 1920048,
-      "files": 13,
+      "bytes": 1926759,
+      "files": 12,
       "oversize": false
     },
     {
       "name": "art-extra-09",
-      "bytes": 1952754,
-      "files": 15,
+      "bytes": 1877859,
+      "files": 13,
       "oversize": false
     },
     {
       "name": "art-extra-10",
-      "bytes": 1975769,
-      "files": 17,
+      "bytes": 1900746,
+      "files": 15,
       "oversize": false
     },
     {
       "name": "art-extra-11",
-      "bytes": 1907769,
-      "files": 18,
+      "bytes": 1935226,
+      "files": 17,
       "oversize": false
     },
     {
       "name": "art-extra-12",
-      "bytes": 1971153,
-      "files": 20,
+      "bytes": 1892202,
+      "files": 18,
       "oversize": false
     },
     {
       "name": "art-extra-13",
-      "bytes": 1916659,
-      "files": 22,
+      "bytes": 1947717,
+      "files": 20,
       "oversize": false
     },
     {
       "name": "art-extra-14",
-      "bytes": 1941319,
-      "files": 28,
+      "bytes": 1966790,
+      "files": 23,
       "oversize": false
     },
     {
       "name": "art-extra-15",
-      "bytes": 1983133,
-      "files": 49,
+      "bytes": 1979635,
+      "files": 29,
       "oversize": false
     },
     {
       "name": "art-extra-16",
-      "bytes": 440576,
-      "files": 39,
+      "bytes": 1987852,
+      "files": 51,
+      "oversize": false
+    },
+    {
+      "name": "art-extra-17",
+      "bytes": 565340,
+      "files": 49,
       "oversize": false
     }
   ],
-  "addedImages": 276,
-  "addedBytes": 29145129,
+  "addedImages": 298,
+  "addedBytes": 30740665,
   "classImages": 25,
   "classBytes": 5667914,
   "chapterImages": 148,

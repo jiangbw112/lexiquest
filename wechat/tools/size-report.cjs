@@ -132,6 +132,41 @@ console.log("IDE upload size is 未验证. A git archive is not this package.");
 const failures = [];
 if (sum(main) > mainLimit) failures.push(`main ${sum(main)} exceeds ${mainLimit}`);
 for (const sub of subRoots) if (sum(subs[sub]) > mainLimit) failures.push(`${sub} ${sum(subs[sub])} exceeds ${mainLimit}`);
+// preloadRule 的**合计**也有 2MB 硬上限，和单包 2MB 不是一回事。
+// 真机证据：art-ui + art-world + fonts 涨到 2321KB 时 cli preview 直接报
+// "preloadRule [pages/game/index] source size 2321KB exceed max limit 2MB"，包传不上去，
+// 而当时每个单包都在 2MB 以内，所以这个门禁一直是绿的。
+//
+// 这里必须只数**上传得到的**字节：.ttf 和 .webp 会被 cli preview 整包丢掉。
+// 实测证据（_tmp-preview/info-hero.json）：fonts 在盘上 1000113 字节，上传后只有 288。
+// 按盘上数字算会把上限算错一倍。
+const UPLOADABLE = new Set([".png", ".jpg", ".jpeg", ".gif", ".svg", ".json", ".wxs", ".js", ".wxml", ".wxss"]);
+const uploadableSum = (list) =>
+  list
+    .filter((item) => UPLOADABLE.has(path.extname(item.file).toLowerCase()))
+    .reduce((total, item) => total + item.bytes, 0);
+const appPath = path.join(root, "app.json");
+let preloadTotal = 0;
+const preloadNames = [];
+try {
+  const app = JSON.parse(fs.readFileSync(appPath, "utf8"));
+  const rules = app.preloadRule || {};
+  for (const [page, rule] of Object.entries(rules)) {
+    for (const name of (rule && rule.packages) || []) {
+      const sub = `packages/${name}`;
+      if (!subs[sub]) continue;
+      const bytes = uploadableSum(subs[sub]);
+      preloadTotal += bytes;
+      preloadNames.push(`${page}->${name} ${bytes}`);
+    }
+  }
+} catch (error) {
+  failures.push(`读不到 app.json 的 preloadRule：${error.message}`);
+}
+console.log(`preloadRule aggregate (uploadable only) ${preloadTotal} (${preloadNames.join(", ")}) limit ${mainLimit}`);
+if (preloadTotal > mainLimit) {
+  failures.push(`preloadRule 合计 ${preloadTotal} 超过 ${mainLimit} —— cli preview 会拒绝上传（单包都在 2MB 内也没用）`);
+}
 if (sum(kept) > vendorLimit) console.log(`WARN importable ${sum(kept)} is over the 20MB 服务商代开发 line ${vendorLimit}`);
 if (sum(kept) > personalLimit) failures.push(`importable ${sum(kept)} exceeds personal 30MB ${personalLimit}`);
 if (packedAudio.length !== 0) failures.push("word mp3 appeared without a source");

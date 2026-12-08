@@ -22,7 +22,18 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-const images = walk(warm).filter((file) => file.endsWith(".png") || file.endsWith(".webp"));
+// 原来：public/assets/warm 全部塞进 art-ui / art-world，而这两个包在 app.json 的 preloadRule 里，
+//       微信对 preloadRule 的**合计**有 2MB 硬上限（不是单包 2MB）。加上后来转成 jpg 的场景底图，
+//       art-ui + art-world + fonts 涨到 2321KB，cli preview 直接报
+//       "preloadRule [pages/game/index] source size 2321KB exceed max limit 2MB"，包根本传不上去。
+// 现在：这两个包只装启动集（asset-plan.base 里的 warm 图），其余 warm 图留给 pack-public 进 art-extra，
+//       由占位页按需下载 —— preloadRule 本来就该只背启动要的东西。
+const planPath = path.join(wechat, "packages/asset-plan.js");
+const bootUrls = new Set(fs.existsSync(planPath) ? require(planPath).base || [] : []);
+const allImages = walk(warm).filter((file) => file.endsWith(".png") || file.endsWith(".webp"));
+const urlOf = (file) => path.relative(publicRoot, file).split(path.sep).join("/");
+const images = allImages.filter((file) => bootUrls.has(urlOf(file)));
+const deferred = allImages.length - images.length;
 const buckets = [
   { root: "packages/art-ui", bytes: 0, files: [] },
   { root: "packages/art-world", bytes: 0, files: [] },
@@ -47,8 +58,12 @@ for (const file of images.sort((a, b) => fs.statSync(b).size - fs.statSync(a).si
   index[path.relative(publicRoot, file).split(path.sep).join("/")] = `${bucket.root}/${destName}`;
 }
 let preserved = 0;
+// 这一轮被有意推迟到 art-extra 的 warm 图，不能再被「保留」逻辑捞回来：
+// 它们在 public 里有源，只是这轮不进 preload 包。捞回来就等于没改。
+const deferredUrls = new Set(allImages.filter((file) => !images.includes(file)).map(urlOf));
 for (const [url, rel] of Object.entries(previous)) {
   if (Object.prototype.hasOwnProperty.call(index, url)) continue;
+  if (deferredUrls.has(url)) continue;
   if (!fs.existsSync(path.join(wechat, rel))) continue;
   index[url] = rel;
   preserved += 1;
@@ -75,4 +90,4 @@ for (const bucket of buckets) {
   }
 }
 for (const bucket of buckets) console.log(`${bucket.root} files ${bucket.files.length} bytes ${bucket.bytes}`);
-console.log(`mapped ${Object.keys(index).length} (preserved ${preserved} hand-placed, swept ${swept} stale)`);
+console.log(`mapped ${Object.keys(index).length} (boot-only ${images.length}, deferred to art-extra ${deferred}, preserved ${preserved} hand-placed, swept ${swept} stale)`);

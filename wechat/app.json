@@ -142,6 +142,13 @@
       "pages": [
         "pages/hold/index"
       ]
+    },
+    {
+      "root": "packages/art-extra-17",
+      "name": "art-extra-17",
+      "pages": [
+        "pages/hold/index"
+      ]
     }
   ],
   "preloadRule": {

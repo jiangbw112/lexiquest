@@ -29,28 +29,28 @@
   ],
   "forest": [
     {
-      "rel": "packages/art-extra-09/assets__chapter__forest__v0.1__atlas__char_cos_forestLeafCape_e@2x.png",
+      "rel": "packages/art-extra-10/assets__chapter__forest__v0.1__atlas__char_cos_forestLeafCape_e@2x.png",
       "bytes": 123134,
       "imageUrl": "assets/chapter/forest/v0.1/atlas/char_cos_forestLeafCape_e@2x.png",
       "unmapped": false,
       "jsonUsed": false
     },
     {
-      "rel": "packages/art-extra-14/assets__chapter__forest__v0.1__atlas__char_cos_forestWreath_e@2x.png",
+      "rel": "packages/art-extra-15/assets__chapter__forest__v0.1__atlas__char_cos_forestWreath_e@2x.png",
       "bytes": 64460,
       "imageUrl": "assets/chapter/forest/v0.1/atlas/char_cos_forestWreath_e@2x.png",
       "unmapped": false,
       "jsonUsed": false
     },
     {
-      "rel": "packages/art-extra-16/assets__chapter__forest__v0.1__atlas__char_cos_acornPin_e@2x.png",
+      "rel": "packages/art-extra-17/assets__chapter__forest__v0.1__atlas__char_cos_acornPin_e@2x.png",
       "bytes": 11253,
       "imageUrl": "assets/chapter/forest/v0.1/atlas/char_cos_acornPin_e@2x.png",
       "unmapped": false,
       "jsonUsed": false
     },
     {
-      "rel": "packages/art-extra-16/assets__chapter__forest__v0.1__atlas__ui_title_forest@2x.png",
+      "rel": "packages/art-extra-17/assets__chapter__forest__v0.1__atlas__ui_title_forest@2x.png",
       "bytes": 4483,
       "imageUrl": "assets/chapter/forest/v0.1/atlas/ui_title_forest@2x.png",
       "unmapped": false,

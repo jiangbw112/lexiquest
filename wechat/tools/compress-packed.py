@@ -116,6 +116,10 @@ def main():
     for urls in (plan.get("byScene") or {}).values():
         used |= set(urls)
     must_ship |= {url for url in used if "bg_" in url or "background" in url}
+    # warm 图集同理。它们原来在 art-ui / art-world 里走 lossless 分支，转不成 WebP 就留 PNG；
+    # 挪进 art-extra 之后默认走 q35 分支，9 张图集直接变成 .webp —— 真机上就是整块透明。
+    # 有真实 alpha 出 .png，否则出 .jpg。
+    must_ship |= {url for url in used if url.startswith("assets/warm/")}
 
     ship_jobs = []
     webp_jobs = []
