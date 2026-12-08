@@ -1,7 +1,7 @@
 /**
  * 原来：src/domain/host-copy.ts 只有浏览器和桌面两支，shellCopy(false) 会写出「浏览器」。
  * 现在：微信构建把那个模块指到这里。desktop 仍走桌面原文。false 走微信宿主词，句子结构沿用网页那一支。
- * 为什么：不能改 src。宿主词只替换「浏览器 / 站点数据 / 这台电脑」，不改规则，不加新玩法。
+ * 为什么：不能改 src。档案页家长密码说明用审定的「小程序数据」；其余宿主词仍只替换「浏览器 / 站点数据 / 这台电脑」。
  */
 
 export interface ShellCopy {
@@ -18,7 +18,7 @@ const WECHAT_COPY: ShellCopy = {
   gradeGateNote: "改年级和改每日目标前要先输入家长密码。这是为了避免孩子不小心改掉。清掉小程序数据后要重新设置。这不是安全登录。",
   dailyGoalNote:
     "每天的学习目标按这台设备的当地日期换一天。完成目标只加一枚外观代币，不改战斗数值。改档和改年级共用一个家长密码，只为避免孩子不小心修改。清掉小程序数据后要重新设置。这不是安全登录。忘记密码时答一道算术题即可重设，学习记录不会被清掉。",
-  pinNote: "用来避免孩子不小心改掉年级和每日目标。清掉微信的数据后要重新设置。这不是安全登录。",
+  pinNote: "用来避免孩子不小心改掉年级和每日目标。清掉小程序数据后要重新设置。这不是安全登录。",
 };
 
 const DESKTOP_COPY: ShellCopy = {
@@ -31,7 +31,7 @@ const DESKTOP_COPY: ShellCopy = {
 };
 
 export function pinKeepWord(desktop: boolean): string {
-  return desktop ? "这台电脑" : "微信";
+  return desktop ? "这台电脑" : "小程序";
 }
 
 export function pinNoteParts(desktop: boolean): { before: string; word: string; after: string } {

@@ -52,6 +52,7 @@ Page({
     showNativeInput: false,
     spellValue: "",
     spellFocus: false,
+    nativeKind: "",
     canvasNodeMissing: false,
     canvasNodeMissingText: "",
     canvasContextMissing: false,
@@ -59,6 +60,15 @@ Page({
   },
 
   onLoad(options) {
+    const page = this;
+    globalThis.__LEXI_NATIVE_INPUT__ = (id) => {
+      if (!page._alive || !page._port || !page._port.field) return;
+      page._nativeTarget = id;
+      const field = page._port.field(id);
+      const value = field && typeof field.value === "string" ? field.value : "";
+      const kind = String(id || "").indexOf("pin-") === 0 ? "pin" : "text";
+      page.setData({ showNativeInput: true, spellFocus: true, spellValue: value, nativeKind: kind });
+    };
     this._devFail = "";
     this.captureDevFail(options);
     this._alive = true;
@@ -451,7 +461,8 @@ Page({
 
   onSpellInput(event) {
     const value = event && event.detail && typeof event.detail.value === "string" ? event.detail.value : "";
-    const field = this._port && this._port.field ? this._port.field("spell-input") : null;
+    const id = this.data.nativeKind === "pin" ? (this._nativeTarget || "pin-input") : "spell-input";
+    const field = this._port && this._port.field ? this._port.field(id) : null;
     if (field) field.value = value;
     if (value !== this.data.spellValue) this.setData({ spellValue: value });
     this.draw();
@@ -466,6 +477,10 @@ Page({
   // 为什么：ExamBattleScene 的 submitSpelling 只听这个 submit。场景自己不会通知页面，不重画的话槽位和下一步都停在旧画面。
   onSpellConfirm() {
     if (!this._port) return;
+    if (this.data.nativeKind === "pin") {
+      this.draw();
+      return;
+    }
     const field = this._port.field ? this._port.field("spell-input") : null;
     const form = this._port.field ? this._port.field("spell-form") : null;
     // 取字段里的值：bindinput 先写字段再 setData，字段永远不比 data 旧。
@@ -490,6 +505,16 @@ Page({
     // 为什么：draw() 每帧都会进这里。每次都 setData({ spellFocus: true }) 会跟键盘抢焦点。别的场景仍然不开输入。
     const examSpell = !!(scene && scene.key === "exam-battle" && scene.state && scene.state.phase === "question" && question && question.kind === "spelling");
     const spell = learnSpell || examSpell;
+    const form = this._port.field ? this._port.field("pin-form") : null;
+    const pinOpen = !!(scene && scene.key === "profiles" && form && form.classList && form.classList.contains("open"));
+    if (pinOpen && this.data.nativeKind === "pin" && this._nativeTarget) {
+      const pinField = this._port.field(this._nativeTarget);
+      const pinValue = pinField && typeof pinField.value === "string" ? pinField.value : "";
+      if (this.data.showNativeInput === true && this.data.spellValue === pinValue) return;
+      this.setData({ showNativeInput: true, spellValue: pinValue, nativeKind: "pin" });
+      return;
+    }
+    if (!pinOpen && this.data.nativeKind === "pin") this._nativeTarget = "";
     const field = this._port.field ? this._port.field("spell-input") : null;
     const value = field && typeof field.value === "string" ? field.value : "";
     const nextKey = examSpell ? String(question.wordId || "") : (learnSpell ? "learn" : "");
@@ -500,8 +525,8 @@ Page({
       this._spellKey = "";
     }
     this._wasSpell = spell;
-    if (this.data.showNativeInput === spell && this.data.spellValue === value) return;
-    this.setData({ showNativeInput: spell, spellValue: value });
+    if (this.data.showNativeInput === spell && this.data.spellValue === value && this.data.nativeKind !== "pin") return;
+    this.setData({ showNativeInput: spell, spellValue: value, nativeKind: spell ? "spell" : "" });
   },
 
   onPointer(type, event) {

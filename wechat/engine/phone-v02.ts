@@ -3301,6 +3301,416 @@ function layoutDuel(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   return { hero: null, skipMasks: true, chrome };
 }
 
+const PROFILE_NOTICE = new Set([
+  "先输入家长密码。",
+  "再按一次，删除这个角色",
+  "已经有 6 个角色，没有写入。",
+  "已加入一个新角色。",
+  "已删掉读不了的角色。",
+  "没有删掉，这个角色还在。",
+  "这个存档读不了，没有改动已有角色。",
+  "这个存档和已有角色重复，没有写入。",
+  "没有存进去，已有角色保持原样。",
+  "角色名单读不了，没有改动存档。",
+  "原来的存档读不了，文件还在，没有新建角色。",
+  "没有找到这个角色，没有改动已有角色。",
+]);
+
+const PROFILE_AVATAR = ["#7FA36A", "#D4655A", "#C4A574", "#3E8E84", "#E0B15A", "#A67C52"];
+const PROFILE_LEAF = "#4C7A32";
+const PROFILE_TERRA = "#A9432B";
+const PROFILE_DIS = "#3F2E25";
+
+interface ProfileScroll {
+  __profilesScroll?: number;
+  __profilesScrollMax?: number;
+  __profilesClip?: { x: number; y: number; w: number; h: number };
+  __profilesRowPitch?: number;
+}
+
+interface ProfileRow {
+  index: number;
+  name: PhoneUnit;
+  detail?: PhoneUnit;
+  button?: PhoneUnit;
+}
+
+function profileFieldValue(id: string): string {
+  const doc = typeof document === "undefined" ? undefined : (document as unknown as { getElementById?: (name: string) => { value?: string } | null });
+  const node = doc?.getElementById?.(id);
+  return typeof node?.value === "string" ? node.value : "";
+}
+
+function profileSliceState(unit: PhoneUnit): "normal" | "pressed" | "disabled" {
+  const list = (unit.node as GameNode & { list?: GameNode[] }).list ?? [];
+  let state: "normal" | "pressed" | "disabled" = unit.node.inputEnabled ? "normal" : "disabled";
+  for (const child of list) {
+    if (child.type !== "nineslice" || child.visible === false) continue;
+    const frame = String((child as GameNode & { frame?: string }).frame ?? "");
+    if (frame.endsWith("_pressed")) return "pressed";
+    if (frame.endsWith("_disabled")) state = "disabled";
+  }
+  return state;
+}
+
+function profileButtonFrame(label: string, state: "normal" | "pressed" | "disabled"): string {
+  const face = state === "pressed" ? "pressed" : state === "disabled" ? "disabled" : "normal";
+  if (label === "选这个") return `btn_action_teal_${face === "disabled" ? "disabled" : face}`;
+  if (label === "请家长删" || label === "再按一次") return `btn_action_coral_${face === "disabled" ? "normal" : face}`;
+  if (label === "读入存档" || label === "忘记密码") return `btn_secondary_${face}`;
+  return `btn_primary_${face}`;
+}
+
+function profileButtonInk(label: string, state: "normal" | "pressed" | "disabled"): string {
+  if (state === "disabled") return PROFILE_DIS;
+  if (label === "选这个" || label === "请家长删" || label === "再按一次" || label === "确认") return CREAM;
+  return INK;
+}
+
+function takeClosest(items: PhoneUnit[], origin: PhoneUnit, used: Set<PhoneUnit>): PhoneUnit | undefined {
+  const ox = origin.design.x + origin.design.w / 2;
+  const oy = origin.design.y + origin.design.h / 2;
+  let best: PhoneUnit | undefined;
+  let score = 280;
+  for (const item of items) {
+    if (used.has(item)) continue;
+    const dx = item.design.x + item.design.w / 2 - ox;
+    const dy = item.design.y + item.design.h / 2 - oy;
+    const dist = Math.hypot(dx, dy);
+    if (dist < score) {
+      score = dist;
+      best = item;
+    }
+  }
+  if (best) used.add(best);
+  return best;
+}
+
+/**
+ * 原来：先选角色落到通用羊皮纸，六张桌面卡一次铺开，副文被改成「这台设备」。
+ * 现在：横屏一块名单，窗口里大约两行再露出第三行一截；满 6 个时新建和读入不可按。
+ * 为什么：这是审定的 v0.8 先选角色。头像仍是姓氏加叶子的占位，不是定妆。
+ */
+function layoutProfiles(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
+  const s = scaler(ctx.view);
+  const captions: PhoneCaption[] = [];
+  const marks: PhoneMark[] = [];
+  const pinned = new Set(ctx.units.filter((unit) => String(unit.node.name || "").startsWith("pin:")));
+  const title = ctx.units.find((unit) => unit.text === "先选角色");
+  const subtitle = ctx.units.find((unit) => unit.text.includes("每次打开都先到这里"));
+  const empty = ctx.units.find((unit) => unit.text === "还没有角色。");
+  const create = ctx.units.find((unit) => unit.text === "新建角色");
+  const load = ctx.units.find((unit) => unit.text === "读入存档");
+  const notice = ctx.units.find((unit) => {
+    if (pinned.has(unit) || unit.interactive || !unit.text.trim()) return false;
+    if (PROFILE_NOTICE.has(unit.text)) return true;
+    return unit.design.y + unit.design.h / 2 > 560;
+  });
+  for (const unit of ctx.units) {
+    if (unit.text.startsWith("每日目标")) hide(unit);
+  }
+  const names = ctx.units.filter((unit) => !pinned.has(unit) && !unit.interactive && /^\d+\s+\S/.test(unit.text));
+  names.sort((a, b) => Number(/^(\d+)/.exec(a.text)?.[1] ?? 0) - Number(/^(\d+)/.exec(b.text)?.[1] ?? 0));
+  const details = ctx.units.filter((unit) => !pinned.has(unit) && !unit.interactive && (unit.text.includes("已学") || unit.text.includes("这个角色读不了")));
+  const buttons = ctx.units.filter((unit) => unit.interactive && (unit.text === "选这个" || unit.text === "请家长删" || unit.text === "再按一次"));
+  const used = new Set<PhoneUnit>();
+  const rows: ProfileRow[] = names.map((name) => {
+    const index = Number(/^(\d+)/.exec(name.text)?.[1] ?? 1) - 1;
+    return {
+      index,
+      name,
+      detail: takeClosest(details, name, used),
+      button: takeClosest(buttons, name, used),
+    };
+  });
+
+  const plaque = s.box(56, 16, 168, 44);
+  pushSheet(chrome, plaque, 4 * s.sx, 4 * s.sy);
+  marks.push({
+    kind: "dot",
+    x: plaque.x + 16 * s.sx,
+    y: plaque.y + plaque.h / 2,
+    w: 12 * s.sx,
+    h: 12 * s.sy,
+    fill: PROFILE_LEAF,
+  });
+  if (title) {
+    face(title, FONT_TITLE, INK, "");
+    place(title, plaque, Math.round(20 * s.sy), true);
+  }
+  if (subtitle) {
+    face(subtitle, FONT_BODY, MUTED, "500");
+    place(subtitle, s.box(236, 26, 470, 24), Math.max(14, Math.round(14 * s.sy)));
+  }
+
+  const board = s.box(56, 96, 676, 204);
+  pushSheet(chrome, board, 8 * s.sx, 8 * s.sy);
+  const clip = s.box(68, 106, 640, 172);
+  const pitch = s.box(0, 0, 0, 64).h;
+  const rowH = s.box(0, 0, 0, 56).h;
+  const host = ctx.scene as ProfileScroll;
+  const maxOffset = Math.max(0, rows.length - 2);
+  const rawScroll = host.__profilesScroll;
+  const requested = typeof rawScroll === "number" && Number.isFinite(rawScroll) ? Math.round(rawScroll) : 0;
+  const offset = Math.max(0, Math.min(maxOffset, requested));
+  host.__profilesScroll = offset;
+  host.__profilesScrollMax = maxOffset;
+  host.__profilesRowPitch = pitch;
+  host.__profilesClip = maxOffset > 0 ? { x: clip.x, y: clip.y, w: clip.w, h: clip.h } : undefined;
+
+  const dialogOpen = ctx.units.some((unit) => unit.node.name === "pin:title");
+  const banner = notice && !dialogOpen ? s.box(148, 246, 492, 40) : null;
+  const rowClip = banner ? { x: clip.x, y: clip.y, w: clip.w, h: Math.max(pitch, banner.y - 8 * s.sy - clip.y) } : clip;
+  const dialogBox = dialogOpen ? s.box(142, 48, 560, 294) : null;
+  const paintClip = dialogBox
+    ? { x: rowClip.x, y: rowClip.y, w: Math.max(1, Math.min(rowClip.w, dialogBox.x - rowClip.x)), h: rowClip.h }
+    : rowClip;
+  const contentTop = s.box(0, 110, 0, 0).y;
+
+  rows.forEach((row, listIndex) => {
+    const nick = row.name.text.replace(/^\d+\s+/, "");
+    if (listIndex < offset) {
+      hide(row.name);
+      if (row.detail) hide(row.detail);
+      if (row.button) hide(row.button);
+      return;
+    }
+    const rowTop = contentTop + (listIndex - offset) * pitch;
+    if (rowTop >= rowClip.y + rowClip.h - 4) {
+      hide(row.name);
+      if (row.detail) hide(row.detail);
+      if (row.button) hide(row.button);
+      return;
+    }
+    const visibleBottom = Math.min(rowTop + rowH, rowClip.y + rowClip.h);
+    const unreadable = row.detail?.text.includes("这个角色读不了") === true;
+    const state = row.button ? profileSliceState(row.button) : "normal";
+    if (state === "pressed") {
+      marks.push({ kind: "well", x: clip.x + 4, y: rowTop, w: clip.w - 28 * s.sx, h: Math.min(rowH, visibleBottom - rowTop), radius: 12, fill: "#EAD9BC", stroke: WOOD, strokeWidth: 2 });
+    }
+    const avatar = s.box(0, 0, 44, 44);
+    avatar.x = s.box(84, 0, 0, 0).x;
+    avatar.y = rowTop + 6 * s.sy;
+    avatar.h = Math.max(8, Math.min(avatar.h, visibleBottom - avatar.y));
+    const fill = unreadable ? "#C4B4A4" : PROFILE_AVATAR[row.index % PROFILE_AVATAR.length] ?? PROFILE_AVATAR[0];
+    marks.push({ kind: "well", x: avatar.x, y: avatar.y, w: avatar.w, h: avatar.h, radius: avatar.w / 2, fill, stroke: INK, strokeWidth: 2 });
+    const letter = unreadable ? "?" : Array.from(nick)[0] ?? "";
+    if (letter && avatar.h >= 28 * s.sy) {
+      const cap = captionLine(ctx, letter, 0, avatar.y + Math.min(avatar.h, 44 * s.sy) / 2, Math.max(14, Math.round(16 * s.sy)), CREAM, FONT_TITLE, "");
+      cap.x = avatar.x + (avatar.w - cap.w) / 2;
+      captions.push(cap);
+      if (!unreadable && avatar.h >= 36 * s.sy) {
+        marks.push({
+          kind: "dot",
+          x: avatar.x + avatar.w - 4 * s.sx,
+          y: avatar.y + 6 * s.sy,
+          w: 10 * s.sx,
+          h: 10 * s.sy,
+          fill: PROFILE_LEAF,
+        });
+      }
+    }
+    face(row.name, FONT_TITLE, INK, "");
+    castLine(row.name, nick, FONT_TITLE, Math.max(14, Math.round(16 * s.sy)), "", INK);
+    place(row.name, { x: s.box(140, 0, 0, 0).x, y: rowTop + 4 * s.sy, w: s.box(0, 0, 200, 0).w, h: 18 * s.sy }, Math.max(14, Math.round(16 * s.sy)));
+    row.name.clip = paintClip;
+    if (row.detail) {
+      face(row.detail, FONT_BODY, unreadable ? PROFILE_TERRA : MUTED, "");
+      place(row.detail, { x: s.box(140, 0, 0, 0).x, y: rowTop + 30 * s.sy, w: s.box(0, 0, 400, 0).w, h: 16 * s.sy }, Math.max(14, Math.round(14 * s.sy)));
+      row.detail.clip = paintClip;
+    }
+    if (row.button) {
+      const buttonTop = rowTop + 6 * s.sy;
+      const buttonH = 44 * s.sy;
+      const seen = Math.min(buttonTop + buttonH, rowClip.y + rowClip.h) - buttonTop;
+      const box = { x: s.box(572, 0, 0, 0).x, y: buttonTop, w: s.box(0, 0, 120, 0).w, h: Math.max(8 * s.sy, seen) };
+      const ink = profileButtonInk(row.button.text, state);
+      face(row.button, FONT_TITLE, ink, "");
+      place(row.button, box, Math.max(14, Math.round(16 * s.sy)), true);
+      row.button.label = "center";
+      row.button.clip = paintClip;
+      row.button.labelDy = state === "pressed" ? 2 * s.sy : 0;
+      row.button.interactive = state !== "disabled" && seen >= 44 * s.sy - 0.5;
+      chrome.push({ frame: profileButtonFrame(row.button.text, state), box, ...(state === "pressed" ? { layer: "over" as const } : {}) });
+    }
+    if (visibleBottom >= rowTop + rowH - 1 && listIndex < rows.length - 1) {
+      marks.push({ kind: "rule", x: clip.x + 8, y: rowTop + rowH, w: clip.w - 36 * s.sx, h: Math.max(1, 2 * s.sy), fill: "#E2D2B4" });
+    }
+    if (dialogOpen) {
+      hide(row.name);
+      if (row.detail) hide(row.detail);
+      if (row.button) hide(row.button);
+    }
+  });
+
+  if (empty && rows.length === 0) {
+    face(empty, FONT_BODY, MUTED, "");
+    place(empty, s.box(180, 168, 428, 28), Math.max(14, Math.round(16 * s.sy)), true);
+  } else if (empty) hide(empty);
+
+  const placeAction = (unit: PhoneUnit | undefined, logical: Box) => {
+    if (!unit) return;
+    const state = profileSliceState(unit);
+    const box = s.box(logical.x, logical.y, logical.w, logical.h);
+    face(unit, FONT_TITLE, profileButtonInk(unit.text, state), "");
+    place(unit, box, Math.max(14, Math.round(16 * s.sy)), true);
+    unit.label = "center";
+    unit.labelDy = state === "pressed" ? 2 * s.sy : 0;
+    unit.interactive = state !== "disabled";
+    chrome.push({ frame: profileButtonFrame(unit.text, state), box });
+  };
+  if (dialogOpen) {
+    if (create) hide(create);
+    if (load) hide(load);
+  } else {
+    placeAction(create, { x: 56, y: 316, w: 168, h: 48 });
+    placeAction(load, { x: 236, y: 316, w: 168, h: 48 });
+  }
+
+  if (banner && notice) {
+    marks.push({ kind: "well", x: banner.x, y: banner.y, w: banner.w, h: banner.h, radius: 16, fill: CREAM, stroke: WOOD, strokeWidth: 2 });
+    face(notice, FONT_BODY, PROFILE_TERRA, "");
+    place(notice, banner, Math.max(14, Math.round(14 * s.sy)), true);
+  }
+
+  if (maxOffset > 0) {
+    const track = { x: clip.x + clip.w - 10 * s.sx, y: clip.y + 6, w: 4 * s.sx, h: clip.h - 12 };
+    marks.push({ kind: "well", x: track.x, y: track.y, w: track.w, h: track.h, radius: 2, fill: "#E6D7BC" });
+    const thumbH = Math.max(18 * s.sy, track.h * Math.min(1, 2 / rows.length));
+    const travel = Math.max(0, track.h - thumbH);
+    const thumbY = track.y + (maxOffset === 0 ? 0 : (offset / maxOffset) * travel);
+    marks.push({ kind: "well", x: track.x, y: thumbY, w: track.w, h: thumbH, radius: 2, fill: WOOD });
+  }
+
+  layoutProfilePin(ctx, chrome, marks, notice && dialogOpen ? notice : null);
+  if (notice && !notice.onPaper) hide(notice);
+
+  for (const unit of ctx.units) {
+    if (!unit.onPaper) hide(unit);
+  }
+  return { hero: null, skipMasks: true, chrome, captions, marks };
+}
+
+function layoutProfilePin(ctx: PhoneContext, chrome: PhoneChrome[], marks: PhoneMark[], prompt: PhoneUnit | null): void {
+  const title = ctx.units.find((unit) => unit.node.name === "pin:title");
+  if (!title) {
+    if (prompt) hide(prompt);
+    return;
+  }
+  const s = scaler(ctx.view);
+  const dialog = s.box(142, 48, 560, 294);
+  const headerH = 52 * s.sy;
+  marks.push({ kind: "rule", x: 0, y: 0, w: ctx.view.w, h: ctx.view.h, fill: "#3B2A20", alpha: 0.45 });
+  marks.push({
+    kind: "well",
+    x: dialog.x,
+    y: dialog.y,
+    w: dialog.w,
+    h: dialog.h,
+    radius: 16 * Math.min(s.sx, s.sy),
+    fill: "#3B2A20",
+    stroke: "#3B2A20",
+    strokeWidth: 2,
+  });
+  const rim = 3 * Math.min(s.sx, s.sy);
+  marks.push({
+    kind: "well",
+    x: dialog.x + rim,
+    y: dialog.y + headerH,
+    w: dialog.w - rim * 2,
+    h: Math.max(1, dialog.h - headerH - rim),
+    radius: 12 * Math.min(s.sx, s.sy),
+    fill: CREAM,
+    stroke: CREAM,
+    strokeWidth: 1,
+  });
+  marks.push({
+    kind: "rule",
+    x: dialog.x + rim,
+    y: dialog.y + headerH,
+    w: dialog.w - rim * 2,
+    h: 14 * s.sy,
+    fill: CREAM,
+  });
+  face(title, FONT_TITLE, "#FFFFFF", "");
+  place(title, { x: dialog.x + 96 * s.sx, y: dialog.y + 14 * s.sy, w: dialog.w - 192 * s.sx, h: 28 * s.sy }, Math.max(14, Math.round(18 * s.sy)), true);
+  const note = ctx.units.find((unit) => unit.node.name === "pin:note");
+  let cursor = dialog.y + headerH + 12 * s.sy;
+  if (note) {
+    face(note, FONT_BODY, INK, "");
+    note.fontPx = Math.max(14, Math.round(14 * s.sy));
+    cursor = write(ctx, note, dialog.x + 28 * s.sx, cursor, dialog.w - 56 * s.sx, note.fontPx) + 8 * s.sy;
+  }
+  if (prompt) {
+    face(prompt, FONT_BODY, PROFILE_TERRA, "");
+    prompt.fontPx = Math.max(14, Math.round(14 * s.sy));
+    cursor = write(ctx, prompt, dialog.x + 28 * s.sx, cursor, dialog.w - 56 * s.sx, prompt.fontPx) + 8 * s.sy;
+  }
+  const placeLine = (unit: PhoneUnit | undefined, secret: boolean) => {
+    if (!unit) return cursor;
+    const shown = secret ? profileSecret(unit.node.name === "pin:again" ? "pin-confirm" : "pin-input") : unit.text;
+    const placeholder = shown === "密码" || shown === "再输入一次";
+    const font = Math.max(14, Math.round(16 * s.sy));
+    face(unit, FONT_BODY, placeholder ? MUTED : INK, "");
+    castLine(unit, shown, FONT_BODY, font, "", placeholder ? MUTED : INK);
+    const box = { x: dialog.x + 28 * s.sx, y: cursor, w: dialog.w - 56 * s.sx, h: Math.max(44, 44 * s.sy) };
+    const pad = 14 * s.sx;
+    marks.push({
+      kind: "well",
+      x: box.x,
+      y: box.y,
+      w: box.w,
+      h: box.h,
+      radius: 8 * Math.min(s.sx, s.sy),
+      fill: "#FFFFFF",
+      stroke: "#3B2A20",
+      strokeWidth: Math.max(1, s.sy),
+    });
+    place(unit, { x: box.x + pad, y: box.y, w: box.w - pad * 2, h: box.h }, font, false);
+    unit.labelDy = Math.max(0, (box.h - font) / 2);
+    return cursor + box.h + 8 * s.sy;
+  };
+  const field = ctx.units.find((unit) => unit.node.name === "pin:field");
+  const again = ctx.units.find((unit) => unit.node.name === "pin:again");
+  const challenge = ctx.units.find((unit) => unit.node.name === "pin:challenge");
+  cursor = placeLine(field, true);
+  cursor = placeLine(again, true);
+  if (challenge && challenge.text.trim()) {
+    face(challenge, FONT_BODY, INK, "");
+    challenge.fontPx = Math.max(14, Math.round(14 * s.sy));
+    cursor = write(ctx, challenge, dialog.x + 28 * s.sx, cursor, dialog.w - 56 * s.sx, challenge.fontPx) + 8 * s.sy;
+  } else if (challenge) hide(challenge);
+  const error = ctx.units.find((unit) => unit.node.name === "pin:error");
+  if (error && error.text.trim()) {
+    face(error, FONT_BODY, PROFILE_TERRA, "");
+    error.fontPx = Math.max(14, Math.round(14 * s.sy));
+    cursor = write(ctx, error, dialog.x + 28 * s.sx, cursor, dialog.w - 56 * s.sx, error.fontPx) + 4 * s.sy;
+  } else if (error) hide(error);
+  const cooldown = ctx.units.find((unit) => unit.node.name === "pin:cooldown");
+  if (cooldown && cooldown.text.trim()) {
+    face(cooldown, FONT_BODY, MUTED, "");
+    cooldown.fontPx = Math.max(14, Math.round(14 * s.sy));
+    write(ctx, cooldown, dialog.x + 28 * s.sx, cursor, dialog.w - 56 * s.sx, cooldown.fontPx);
+  } else if (cooldown) hide(cooldown);
+  const buttonY = dialog.y + dialog.h - 64 * s.sy;
+  const placePinButton = (unit: PhoneUnit | undefined) => {
+    if (!unit) return;
+    const box = { x: unit.node.name === "pin:forgot" ? dialog.x + 212 * s.sx : dialog.x + 28 * s.sx, y: buttonY, w: 168 * s.sx, h: Math.max(44, 48 * s.sy) };
+    face(unit, FONT_TITLE, profileButtonInk(unit.text, "normal"), "");
+    place(unit, box, Math.max(14, Math.round(16 * s.sy)), true);
+    unit.label = "center";
+    chrome.push({ frame: profileButtonFrame(unit.text, "normal"), box, layer: "over" });
+  };
+  placePinButton(ctx.units.find((unit) => unit.node.name === "pin:ok"));
+  placePinButton(ctx.units.find((unit) => unit.node.name === "pin:forgot"));
+}
+
+function profileSecret(id: string): string {
+  const value = profileFieldValue(id);
+  if (!value) return id === "pin-confirm" ? "再输入一次" : "密码";
+  return "●".repeat(Math.min(6, value.length));
+}
+
 /** 还没单独排过的场景：把文字按设计稿顺序堆进一块羊皮纸，按钮排在纸下面。 */
 function layoutGeneric(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const s = scaler(ctx.view);
@@ -3378,6 +3788,7 @@ export function composeV2(ctx: PhoneContext): PhoneLayout {
   else if (ctx.key === "battle") layout = layoutBattle(ctx, chrome);
   else if (ctx.key === "battle-results") layout = layoutResults(ctx, chrome);
   else if (ctx.key === "exam-battle") layout = (ctx.scene as { __failShare?: boolean }).__failShare ? layoutResultsLoss(ctx, chrome) : layoutExam(ctx, chrome, intro);
+  else if (ctx.key === "profiles") layout = layoutProfiles(ctx, chrome);
   else layout = layoutGeneric(ctx, chrome);
   for (const unit of ctx.units) {
     if (!unit.onPaper && !unit.interactive) hide(unit);

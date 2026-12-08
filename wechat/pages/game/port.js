@@ -419,7 +419,9 @@ function attach(canvas, view) {
     },
     wordScroll(phase, x, y, dy) {
       const scene = runtime.active();
-      if (!scene || (scene.key !== "battle-results" && !scene.__failShare)) return false;
+      if (!scene) return false;
+      if (scene.key === "profiles") return scrollProfiles(scene, phase, x, y, dy);
+      if (scene.key !== "battle-results" && !scene.__failShare) return false;
       const columns = [
         ["__resultsWordDrag", "__resultsWordMoved", "__resultsWordScroll", "__resultsWordMax", "__resultsWordClip"],
         ["__resultsRewardDrag", "__resultsRewardMoved", "__resultsRewardScroll", "__resultsRewardMax", "__resultsRewardClip"],
@@ -462,6 +464,31 @@ function attach(canvas, view) {
       if (scene && typeof scene.shutdown === "function") scene.shutdown();
     },
   };
+}
+
+function scrollProfiles(scene, phase, x, y, dy) {
+  const max = scene.__profilesScrollMax || 0;
+  const clip = scene.__profilesClip;
+  const pitch = scene.__profilesRowPitch || 64;
+  const inside = Boolean(clip && max > 0 && x >= clip.x && x < clip.x + clip.w && y >= clip.y && y < clip.y + clip.h);
+  if (phase === "start") {
+    scene.__profilesDrag = inside;
+    scene.__profilesMoved = false;
+    return false;
+  }
+  if (phase === "move") {
+    if (!scene.__profilesDrag) return false;
+    const prev = scene.__profilesScroll || 0;
+    const next = Math.max(0, Math.min(max, Math.round((prev * pitch - dy) / pitch)));
+    if (next === prev) return scene.__profilesMoved === true;
+    scene.__profilesScroll = next;
+    scene.__profilesMoved = true;
+    return true;
+  }
+  const moved = scene.__profilesMoved === true;
+  scene.__profilesDrag = false;
+  scene.__profilesMoved = false;
+  return moved;
 }
 
 module.exports = { attach };

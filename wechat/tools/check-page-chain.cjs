@@ -65,7 +65,7 @@ const port = attach(canvas, view);
 assert.strictEqual(port.catalog, catalogExpect.count);
 assert.strictEqual(port.runtime.failures.some((item) => String(item).startsWith("catalog drift:")), false);
 assert.strictEqual(port.screenFontPx(18), 16);
-assert.ok(port.copy.includes("微信"));
+assert.strictEqual(port.copy, "用来避免孩子不小心改掉年级和每日目标。清掉小程序数据后要重新设置。这不是安全登录。");
 assert.ok(!port.copy.includes("浏览器"));
 
 for (const size of views) {
