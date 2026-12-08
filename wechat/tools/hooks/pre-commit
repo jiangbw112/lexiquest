@@ -71,5 +71,12 @@ if ! node wechat/tools/check-phone-nosubpackage.cjs; then
   exit 1
 fi
 
+echo "[phone-gate] check-phone-scene-start"
+if ! node wechat/tools/check-phone-scene-start.cjs; then
+  echo "[phone-gate] 失败：没建完的场景被画上屏了。真机表现就是点完「继续学习」只剩一块木框羊皮纸、dr=18 req=0 e=-。"
+  echo "[phone-gate] 检查 engine/scene.ts 的 begin()/ready()，以及 pages/game/port.js 的 liveScene()。"
+  exit 1
+fi
+
 echo "[phone-gate] OK"
 exit 0

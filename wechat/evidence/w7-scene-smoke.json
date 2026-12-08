@@ -39,35 +39,35 @@
     {
       "key": "overworld",
       "ok": true,
-      "nodes": 0,
+      "nodes": 6,
       "failures": 7,
       "payload": "none"
     },
     {
       "key": "learn",
       "ok": true,
-      "nodes": 5,
+      "nodes": 6,
       "failures": 8,
       "payload": "none"
     },
     {
       "key": "stages",
       "ok": true,
-      "nodes": 1,
+      "nodes": 6,
       "failures": 9,
       "payload": "none"
     },
     {
       "key": "battle",
       "ok": true,
-      "nodes": 0,
+      "nodes": 6,
       "failures": 11,
       "payload": "none"
     },
     {
       "key": "exam-battle",
       "ok": true,
-      "nodes": 0,
+      "nodes": 6,
       "failures": 11,
       "payload": "none"
     },
@@ -75,64 +75,64 @@
       "key": "battle-results",
       "ok": true,
       "nodes": 21,
-      "failures": 17,
+      "failures": 18,
       "payload": "node fixture, not a played battle",
       "withoutPayload": "Cannot read properties of undefined (reading 'won')"
     },
     {
       "key": "collection",
       "ok": true,
-      "nodes": 0,
-      "failures": 17,
+      "nodes": 6,
+      "failures": 18,
       "payload": "none"
     },
     {
       "key": "review",
       "ok": true,
-      "nodes": 0,
-      "failures": 17,
+      "nodes": 6,
+      "failures": 18,
       "payload": "none"
     },
     {
       "key": "skills",
       "ok": true,
-      "nodes": 0,
-      "failures": 17,
+      "nodes": 6,
+      "failures": 18,
       "payload": "none"
     },
     {
       "key": "wardrobe",
       "ok": true,
-      "nodes": 0,
-      "failures": 18,
+      "nodes": 6,
+      "failures": 19,
       "payload": "none"
     },
     {
       "key": "ending",
       "ok": true,
-      "nodes": 0,
-      "failures": 20,
+      "nodes": 6,
+      "failures": 21,
       "payload": "none"
     },
     {
       "key": "duel",
       "ok": true,
-      "nodes": 0,
-      "failures": 20,
+      "nodes": 6,
+      "failures": 21,
       "payload": "none"
     },
     {
       "key": "guide",
       "ok": true,
       "nodes": 5,
-      "failures": 21,
+      "failures": 22,
       "payload": "none"
     },
     {
       "key": "exam-battle/spelling",
       "ok": true,
       "nodes": 3,
-      "failures": 22,
+      "failures": 23,
       "payload": "exam save: pep_g3_01/02 cleared + exam_g3_s1_mid words",
       "checks": [
         "ok 题面画在纸心里 (y 232–260)",
@@ -152,7 +152,7 @@
       "key": "exam-battle/results",
       "ok": true,
       "nodes": 3,
-      "failures": 22,
+      "failures": 23,
       "payload": "exam save: pep_g3_01/02 cleared + exam_g3_s1_mid words",
       "checks": [
         "ok 经验行画出来",
@@ -173,7 +173,7 @@
       "key": "exam-battle/intermission",
       "ok": true,
       "nodes": 3,
-      "failures": 22,
+      "failures": 23,
       "payload": "exam save: pep_g3_01/02 cleared + exam_g3_s1_mid words",
       "checks": [
         "ok 休息一下画出来",
@@ -192,7 +192,7 @@
       "key": "exam-battle/notice",
       "ok": true,
       "nodes": 3,
-      "failures": 22,
+      "failures": 23,
       "payload": "exam save: pep_g3_01/02 cleared + exam_g3_s1_mid words",
       "checks": [
         "ok 提示画出来",

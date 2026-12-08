@@ -669,6 +669,9 @@ export class RuntimeScene {
   }
 }
 
+/** create() 里同步互相跳转的深度上限。正常链路是 title → overworld → grades 这种两三层。 */
+const MAX_REDIRECT_DEPTH = 8;
+
 export class RuntimeGame {
   readonly failures: string[] = [];
   readonly textures = new TextureStore();
@@ -686,7 +689,21 @@ export class RuntimeGame {
   };
   private readonly registry = new Map<string, new (config: string | { key?: string }, game: RuntimeGame) => RuntimeScene>();
   private current: RuntimeScene | null = null;
+  // create() 完整跑完之后才会写这里。没写就说明台上那个只是半成品。
+  private built: RuntimeScene | null = null;
+  // 嵌套 start 的深度。create() 里再 start 是正常写法（overworld → grades），
+  // 但两个场景互相把对方踢回去就会一直同步递归到栈溢出。
+  private depth = 0;
+  // 这条同步跳转链撞过深度上限。置上之后整条链都不许标 built。
+  private looped = false;
   private order = 0;
+
+  /**
+   * port.js 的 beginScene 在分包没到位时会把 scene.start 排队（等占位页把包下回来），
+   * 这时它原样返回 active()，台上留着的还是那个只建了一半的场景。
+   * 置 true 让外层 start() 知道自己这个场景没落地、不许算 ready。
+   */
+  deferred = false;
 
   constructor(config: {
     canvas?: RuntimeGame["canvas"];
@@ -704,6 +721,33 @@ export class RuntimeGame {
   }
 
   start(key: string, data?: unknown): RuntimeScene {
+    return this.begin(key, data);
+  }
+
+  /**
+   * 原来：create() 里发起的跳转（overworld → grades、grades → profiles）改的是 this.current，
+   *       外层 start() 却继续 presentWechat(半成品) 并把半成品 return 出去；跳转被 port.js
+   *       排队时更是原样返回 active()。三种情况都会让「只建了一半、children 为空」的场景
+   *       留在台上被画出来 —— 真机上就是点完「继续学习」只剩一块木框羊皮纸，没有文字没有按钮。
+   *       而且 create() 抛错时什么都不记：e= 还是 -，红字也只有字体那一行。
+   * 现在：
+   *   1. create() 抛错 → 记进 failures，并且这个半成品不算 ready（仍然往外抛，调用方自己决定接不接）。
+   *   2. create() 里跳转已经落到别的场景 → 外层不 present、不 return 半成品，返回真正落地的那个。
+   *   3. create() 里跳转被 port.js 排队（this.deferred）→ 半成品不算 ready，paint 走载入帧。
+   *   4. 跳转深度超限 → 记一条失败，而不是栈溢出。
+   */
+  private begin(key: string, data: unknown): RuntimeScene {
+    if (this.depth > MAX_REDIRECT_DEPTH) {
+      const message = `scene redirect loop: ${key} (depth ${this.depth})`;
+      this.note(message);
+      // 整条链都作废：外层每一帧 create() 其实都跑完了，但它们只是在互相踢，
+      // 落地的那个场景 children 是空的。不作废的话它会把自己标成 built，
+      // paint 又会画出一块空木框 —— 和真机那个症状一模一样。
+      this.looped = true;
+      if (this.current) return this.current;
+      throw new Error(message);
+    }
+    if (this.depth === 0) this.looped = false;
     if (this.current) this.current.shutdown();
     const Ctor = this.registry.get(key);
     if (!Ctor) throw new Error(`missing scene ${key}`);
@@ -712,19 +756,58 @@ export class RuntimeGame {
     scene.sys.game = this;
     scene.textures = this.textures;
     this.current = scene;
+    this.built = null;
+    this.deferred = false;
     const preload = (scene as unknown as { preload?: () => void }).preload;
     const init = (scene as unknown as { init?: (payload: unknown) => void }).init;
     const create = (scene as unknown as { create?: () => void }).create;
-    if (init) init.call(scene, data);
-    if (preload) preload.call(scene);
-    if (scene.load.totalToLoad > 0) scene.load.start();
-    if (create) create.call(scene);
+    this.depth += 1;
+    try {
+      if (init) init.call(scene, data);
+      if (preload) preload.call(scene);
+      if (scene.load.totalToLoad > 0) scene.load.start();
+      if (create) create.call(scene);
+    } catch (err) {
+      this.depth -= 1;
+      this.note(`scene ${key} failed to start: ${err instanceof Error ? err.message : String(err)}`);
+      // 跳转已经落到别的场景时，built 归那个场景所有，不能因为外层抛错就把它抹掉。
+      if (this.built === scene) this.built = null;
+      throw err;
+    }
+    this.depth -= 1;
+    // 这条链撞过深度上限：每一帧都不许 present、不许标 built。
+    if (this.looped) {
+      if (this.depth === 0) this.looped = false;
+      return this.current ?? scene;
+    }
+    // create() 里发起了跳转并且已经落地：台上换人了，外层这个场景作废。
+    if (this.current !== scene) {
+      const landed = this.built ?? this.current;
+      if (landed) return landed;
+    }
+    // 跳转被 port.js 排队了：台上还是这个半成品，等分包。built 保持 null。
+    if (this.deferred) return scene;
     presentWechat(scene);
+    this.built = scene;
     return scene;
   }
 
   active(): RuntimeScene | null {
     return this.current;
+  }
+
+  /**
+   * 台上、并且 create() 已经完整跑完的场景。半成品返回 null —— paint 不许画它，
+   * press 也不许把指针交给它，否则点到的热区全是不存在的节点。
+   */
+  ready(): RuntimeScene | null {
+    return this.built !== null && this.built === this.current ? this.built : null;
+  }
+
+  private note(message: string): void {
+    if (this.failures.length >= 40) return;
+    if (this.failures.includes(message)) return;
+    this.failures.push(message);
   }
 }
 

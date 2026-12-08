@@ -530,8 +530,26 @@ function attach(canvas, view) {
     return Boolean(stallSince) && Date.now() - stallSince > STALL_LIMIT;
   }
 
+  // 台上「create() 已经完整跑完」的场景。半成品返回 null。
+  // 原来全用 runtime.active()：create() 抛错、或者 create() 里的跳转被下面排队时，
+  // active() 交出来的就是一个 children 为空的半成品，照画不误。
+  function liveScene() {
+    if (typeof runtime.ready === "function") return runtime.ready();
+    return runtime.active();
+  }
+
+  // 场景启动失败原来是完全静默的：抛错从 press() 一路冒到页面的触摸回调，
+  // 诊断行 e= 只读 __LEXI_PAINT_STATS__，红字只读 asset 失败，所以什么线索都没有。
+  function noteFailure(line) {
+    const list = runtime.failures;
+    if (!list || list.length >= 40 || list.includes(line)) return;
+    list.push(line);
+  }
+
   function syncScene() {
-    const scene = runtime.active();
+    // 只认建完的场景。原来读 active()：台上是个 create() 抛错或跳转被排队留下的半成品时，
+    // 这里照样按它的 key 去排图，画的却是一块没有节点的空村子。
+    const scene = liveScene();
     const key = scene && scene.key ? scene.key : "";
     if (!key || key === sceneKey) return;
     sceneKey = key;
@@ -554,15 +572,30 @@ function attach(canvas, view) {
   }
 
   const rawStart = runtime.start.bind(runtime);
+  // 原来 rawStart 抛错谁都不记：直接路径上它从 press() 冒到页面回调，排队路径上它变成
+  // 一个没人接的 promise rejection。两种都是「点了没反应、屏幕停在一块空木框」，
+  // 而诊断行 e= 只读 paint 统计，所以看上去像什么都没发生。
+  function runStart(key, data) {
+    try {
+      return rawStart(key, data);
+    } catch (err) {
+      const text = err && err.message ? err.message : String(err);
+      noteFailure(`scene ${key} did not start: ${text}`);
+      return liveScene();
+    }
+  }
   function beginScene(key, data, attempt) {
     const tries = attempt || 0;
     if (!gateActive() || packsReady(scenePacks(key))) {
       packToken += 1;
       queuedStart = null;
-      return rawStart(key, data);
+      runtime.deferred = false;
+      return runStart(key, data);
     }
     const token = ++packToken;
     queuedStart = { key, data };
+    // 告诉 runtime：这次 start 被排队了，台上那个只是半成品，不许算 ready。
+    runtime.deferred = true;
     sceneReady = false;
     awaitPacks(scenePacks(key)).then(() => {
       if (token !== packToken) return;
@@ -577,7 +610,8 @@ function attach(canvas, view) {
       }
       if (blocked || !queuedStart || queuedStart.key !== key) return;
       queuedStart = null;
-      rawStart(key, data);
+      runtime.deferred = false;
+      runStart(key, data);
     });
     return runtime.active();
   }
@@ -629,7 +663,7 @@ function attach(canvas, view) {
       return runtime.start(key, data);
     },
     step(delta) {
-      const scene = runtime.active();
+      const scene = liveScene();
       if (scene && typeof scene.update === "function") scene.update(0, delta);
     },
     paint(ctx, next) {
@@ -643,21 +677,33 @@ function attach(canvas, view) {
         const nextScene = queuedStart;
         queuedStart = null;
         packToken += 1;
-        rawStart(nextScene.key, nextScene.data);
+        runtime.deferred = false;
+        runStart(nextScene.key, nextScene.data);
       }
       if (queuedStart) return loadingFrame(ctx, frame);
       syncScene();
+      // 台上是个没建完的半成品就绝不画它。
+      // 真机证据：点「继续学习」之后 dr=18 req=0 —— 18 次贴图正好是两块九宫格木框/羊皮纸
+      // 各 9 片，一个文字、一个按钮都没有。画的就是 layoutVillage 里那个无条件 pushSheet 的
+      // 村口木牌，而场景的 children 是空的。盖载入帧并把原因记进红字，下一张截图就能看出
+      // 是哪条分支（抛错 / 跳转被排队 / 跳转环路）。
+      const live = liveScene();
+      if (!live) {
+        const half = runtime.active();
+        noteFailure(`scene not ready: ${half && half.key ? half.key : "none"}`);
+        return loadingFrame(ctx, frame);
+      }
       // 缺图时先盖「载入中」，但最多 STALL_LIMIT 毫秒：图一直不来也要把文字画出来，
       // 不然真机上会卡在载入界面，连诊断行都看不见。
       if (canDecode() && !sceneReady && !stalledTooLong()) return loadingFrame(ctx, frame);
       lastMeasure = game.measureFromContext ? game.measureFromContext(ctx) : null;
-      const shown = game.paintFrame(runtime.active(), ctx, frame, lastMeasure || undefined);
+      const shown = game.paintFrame(live, ctx, frame, lastMeasure || undefined);
       // 原来：场景计划没列出的图，画的时候直接跳过。
       // 现在：这一帧真的要点的打包图，不在位图表里就补一次解码。分包还没好就盖上「载入中」，不留半张村子。
       // 为什么：更高年级的期中、期末和发明家图可能要到开画才知道地址。
       const needed = drawRequests();
       if (needed.length) {
-        const scene = runtime.active();
+        const scene = liveScene();
         const key = scene && scene.key ? scene.key : sceneKey;
         const planned = assetPlan.byScene && assetPlan.byScene[key] ? assetPlan.byScene[key] : [];
         const packs = packagesFor(needed);
@@ -683,18 +729,43 @@ function attach(canvas, view) {
     },
     press(x, y, next) {
       if (blocksInput()) return [];
-      return game.pressFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
+      // 半成品不许接指针：它的热区表是空的或者只建了一半，点了只会走到不存在的节点上。
+      const scene = liveScene();
+      if (!scene) return [];
+      // pressFrame 里的 emitPointer 没有 try/catch。原来按钮回调一抛（scene.start 失败就是
+      // 从这里发起的），异常直接冒到页面的触摸回调，这一帧什么都不画，也没有红字。
+      try {
+        return game.pressFrame(scene, box(next || view), x, y, lastMeasure || undefined);
+      } catch (err) {
+        const text = err && err.message ? err.message : String(err);
+        noteFailure(`press failed on ${scene.key}: ${text}`);
+        return [];
+      }
     },
     holdHelp(x, y, next) {
       if (blocksInput()) return false;
-      return game.holdFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
+      const scene = liveScene();
+      if (!scene) return false;
+      try {
+        return game.holdFrame(scene, box(next || view), x, y, lastMeasure || undefined);
+      } catch (err) {
+        noteFailure(`hold failed on ${scene.key}: ${err && err.message ? err.message : String(err)}`);
+        return false;
+      }
     },
     releaseHelp(x, y, next) {
       if (blocksInput()) return false;
-      return game.releaseFrame(runtime.active(), box(next || view), x, y, lastMeasure || undefined);
+      const scene = liveScene();
+      if (!scene) return false;
+      try {
+        return game.releaseFrame(scene, box(next || view), x, y, lastMeasure || undefined);
+      } catch (err) {
+        noteFailure(`release failed on ${scene.key}: ${err && err.message ? err.message : String(err)}`);
+        return false;
+      }
     },
     cancelHelp() {
-      const scene = runtime.active();
+      const scene = liveScene();
       if (scene) scene.spellHelpPressed = false;
     },
     wordScroll(phase, x, y, dy) {
