@@ -718,9 +718,17 @@ Page({
       const failures = this._port.runtime && this._port.runtime.failures;
       if (failures && failures.length) {
         const audio = failures.find((item) => String(item).includes("word audio"));
-        const other = failures.find((item) => !String(item).includes("word audio"));
+        // 原来：只 paint 第一条非音频失败，后面的全被挡住。
+        // 现在：非音频失败按顺序取前三条拼成多行；字体失败（真机 ttf 进不了包，永远成立）只在没有别的失败时才显示。
+        // 为什么：诊断缺图时真正的 `image decode failed: …` 常排在 `font: …` 后面，只看第一条等于看不见它。
+        const others = failures.filter((item) => !String(item).includes("word audio"));
+        const real = others.filter((item) => !String(item).startsWith("font:"));
+        const shown = (real.length ? real : others).slice(0, 3);
         if (audio) this._failures.audio = String(audio);
-        if (other) this._failures.atlas = String(other);
+        if (shown.length) {
+          const rest = (real.length ? real : others).length - shown.length;
+          this._failures.atlas = shown.join("\n") + (rest > 0 ? `\n(+${rest})` : "");
+        }
       }
       this.paintStatus(ctx, dpr);
       this.syncSpellField();
@@ -789,8 +797,12 @@ Page({
     if (failure) {
       ctx.fillStyle = "#ff5c5c";
       ctx.font = `${band.failure.font}px sans-serif`;
-      ctx.fillText(failure, band.failure.x, y);
-      y += band.failure.h;
+      // 失败行可能有多条（见 draw()）。每条占一行，供诊断时直接读出真正被挡住的那条。
+      const lines = String(failure).split("\n").filter((line) => line.length > 0);
+      for (let index = 0; index < lines.length; index += 1) {
+        ctx.fillText(lines[index], band.failure.x, y);
+        y += band.failure.h;
+      }
     }
     if (!debug) return;
     const names = paintedFrameNames(this._pointer && this._pointer.target);

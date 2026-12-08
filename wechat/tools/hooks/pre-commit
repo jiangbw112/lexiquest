@@ -1,0 +1,56 @@
+#!/bin/sh
+# 提交前真机门禁。
+#
+# 为什么要有这个钩子：
+#   reset --hard 到上游、或合并上游之后，wechat/src/host-prelude.js 里那三个 var 遮蔽
+#   （performance / TextEncoder / TextDecoder）最容易被整块丢掉。丢了以后真机上
+#   BootScene.create() 会在 `this.scene.start("profiles")` 之前抛 ReferenceError，
+#   画面停在启动页、连红字都没有 —— 模拟器、scene-smoke、check:wechat 的其它门禁全都看不出来。
+#   所以「提交前无条件跑一次」比「记得去跑」可靠。
+#
+# 跑什么：
+#   1. check-phone-globals：零浏览器全局的 vm 沙箱里 boot 必须走到 profiles
+#   2. check-phone-glyph  ：wx + 会吞掉离屏 canvas 的 drawImage 时，场景文字必须真的落到主画布
+#   3. lib 是否落后于源码：改了 src/engine/platform 却没重建 lib，上面两个门禁测的就是旧产物
+#
+# 用法：装好之后 git commit 自动跑。临时跳过：SKIP_PHONE_GATE=1 git commit ...
+set -u
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$ROOT" || exit 0
+
+if [ "${SKIP_PHONE_GATE:-}" = "1" ]; then
+  echo "[phone-gate] SKIP_PHONE_GATE=1，本次跳过真机门禁（不要这么提交上线版本）"
+  exit 0
+fi
+
+if [ ! -f wechat/lib/game.cjs.js ]; then
+  echo "[phone-gate] 找不到 wechat/lib/game.cjs.js，先跑 node wechat/tools/build-lib.mjs"
+  exit 1
+fi
+
+# 源码改了但 lib 没进本次提交 → 门禁测的是旧产物，等于没测。
+staged=$(git diff --cached --name-only)
+src_changed=$(printf '%s\n' "$staged" | grep -E '^wechat/(src|engine|platform)/' || true)
+lib_staged=$(printf '%s\n' "$staged" | grep -E '^wechat/lib/' || true)
+if [ -n "$src_changed" ] && [ -z "$lib_staged" ]; then
+  echo "[phone-gate] 改了小程序源码但 wechat/lib 没进这次提交："
+  printf '  %s\n' "$src_changed" | head -8
+  echo "[phone-gate] 先跑 node wechat/tools/build-lib.mjs && git add wechat/lib，再提交。"
+  exit 1
+fi
+
+echo "[phone-gate] check-phone-globals"
+if ! node wechat/tools/check-phone-globals.cjs; then
+  echo "[phone-gate] 失败：真机沙箱里 boot 没走到 profiles。多半是 host-prelude 少了 performance / TextEncoder / TextDecoder 的 var 遮蔽，或压缩器把名字改了。"
+  exit 1
+fi
+
+echo "[phone-gate] check-phone-glyph"
+if ! node wechat/tools/check-phone-glyph.cjs; then
+  echo "[phone-gate] 失败：真机上场景文字没画到主画布。检查 engine/glyph.ts 的 makeCanvas 是否在有 wx 时返回 null。"
+  exit 1
+fi
+
+echo "[phone-gate] OK"
+exit 0

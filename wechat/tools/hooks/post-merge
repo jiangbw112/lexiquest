@@ -1,0 +1,16 @@
+#!/bin/sh
+# merge / pull 之后跑一次真机门禁（只在有冲突或代码变动时提醒，不阻塞）。
+# 注意：git reset --hard 不会触发任何钩子，所以 reset 之后靠 pre-commit 兜底。
+set -u
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$ROOT" || exit 0
+if [ "${SKIP_PHONE_GATE:-}" = "1" ]; then exit 0; fi
+echo "[phone-gate] 合并完成，跑一次真机门禁"
+if node wechat/tools/check-phone-globals.cjs >/tmp/phone-gate-merge.log 2>&1; then
+  echo "[phone-gate] OK"
+else
+  echo "[phone-gate] 失败：上游很可能又把 performance / TextEncoder / TextDecoder 的掩盖丢掉了。"
+  tail -3 /tmp/phone-gate-merge.log
+  echo "[phone-gate] 从 backup/local-be10011 或历史提交移植 host-prelude 的这三段 var 遮蔽，再重建 lib。"
+fi
+exit 0

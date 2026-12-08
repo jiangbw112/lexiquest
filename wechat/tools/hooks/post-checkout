@@ -1,0 +1,16 @@
+#!/bin/sh
+# 切分支 / checkout 之后跑一次真机门禁（不阻塞，只提示）。
+# git reset --hard 不触发本钩子；那种情况由 pre-commit 保证。
+set -u
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$ROOT" || exit 0
+if [ "${SKIP_PHONE_GATE:-}" = "1" ]; then exit 0; fi
+[ "${3:-}" = "1" ] && exit 0   # 文件 checkout（git checkout -- file）不跑
+echo "[phone-gate] 切换分支后跑一次真机门禁"
+if node wechat/tools/check-phone-globals.cjs >/tmp/phone-gate-checkout.log 2>&1; then
+  echo "[phone-gate] OK"
+else
+  echo "[phone-gate] 失败，明细：/tmp/phone-gate-checkout.log"
+  tail -3 /tmp/phone-gate-checkout.log
+fi
+exit 0
