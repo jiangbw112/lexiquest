@@ -32,11 +32,15 @@ if [ ! -f wechat/lib/game.cjs.js ]; then
 fi
 
 # 源码改了但 lib 没进本次提交 → 门禁测的是旧产物，等于没测。
+# 只认真正会被打进 lib 的源码：wechat/src、wechat/engine，以及 wechat/platform 下的 .ts。
+# 为什么不是整个 platform/：platform/*.js（subpackages.js、hold-page.js、read-asset.js、
+# word-audio.js）是页面级代码，页面直接 require，根本不进 lib。改了它们 lib 不会变，
+# 按原来的规则会被无理由拦下（这次改 subpackages.js 就被拦了）。
 staged=$(git diff --cached --name-only)
-src_changed=$(printf '%s\n' "$staged" | grep -E '^wechat/(src|engine|platform)/' || true)
+src_changed=$(printf '%s\n' "$staged" | grep -E '^wechat/(src|engine)/|^wechat/platform/.*\.ts$' || true)
 lib_staged=$(printf '%s\n' "$staged" | grep -E '^wechat/lib/' || true)
 if [ -n "$src_changed" ] && [ -z "$lib_staged" ]; then
-  echo "[phone-gate] 改了小程序源码但 wechat/lib 没进这次提交："
+  echo "[phone-gate] 改了会打进 lib 的源码但 wechat/lib 没进这次提交："
   printf '  %s\n' "$src_changed" | head -8
   echo "[phone-gate] 先跑 node wechat/tools/build-lib.mjs && git add wechat/lib，再提交。"
   exit 1
@@ -57,6 +61,13 @@ fi
 echo "[phone-gate] check-phone-decode"
 if ! node wechat/tools/check-phone-decode.cjs; then
   echo "[phone-gate] 失败：包内路径读不到时没有改走 data URI。真机表现就是位图表空着、画面只剩文字，且没有任何红字。"
+  exit 1
+fi
+
+echo "[phone-gate] check-phone-nosubpackage"
+if ! node wechat/tools/check-phone-nosubpackage.cjs; then
+  echo "[phone-gate] 失败：真机 ls=u（wx.loadSubpackage 不是函数）时占位页这条路没通。真机表现就是 art-json 永远下不来、村庄页一直 asset text missing: places.json，且没有美术。"
+  echo "[phone-gate] 检查 pages/game/port.js 的 gateActive() 是否只认 loadSubpackage，以及 platform/subpackages.js 的 ensurePacks() 是否还直接返回 ok:false。"
   exit 1
 fi
 

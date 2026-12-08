@@ -113,8 +113,12 @@ function attach(canvas, view) {
   function gateActive() {
     const ensure = globalThis.__LEXI_ENSURE_PACKS__;
     const host = wxHost();
-    // Node 和没有 loadSubpackage 的自动化会话保持原样：没有下载能力，就别拦场景。
-    return typeof ensure === "function" && Boolean(host && typeof host.loadSubpackage === "function");
+    if (typeof ensure !== "function" || !host) return false;
+    // 真机诊断行 ls=u：这台手机上 wx.loadSubpackage 不是函数。
+    // 原来只认 loadSubpackage，于是 gateActive() 恒为 false —— 占位页那条唯一还能下载分包的
+    // 通道（navigateTo → packages/<name>/pages/hold）整条被关掉，art-json 永远下不来。
+    // 现在：能 loadSubpackage，或者能开占位页，都算「有下载能力」。
+    return typeof host.loadSubpackage === "function" || typeof host.navigateTo === "function";
   }
 
   // 原来：进页面就 ensure(["art-json"])，只挡住 port.start 的三个文本场景，图片分包不等。
@@ -172,6 +176,19 @@ function attach(canvas, view) {
     }
   }
 
+  // 原来 ie 只写一次、永不清空：图已经画出来了，屏幕上还挂着「文件不在设备上」。
+  // 现在：留着这条痕迹（门禁要靠它查「改走 data URI」），但标成已恢复，
+  // 真机上一眼能看出这条错误已经不成立了。
+  function clearImageError(url) {
+    const name = String(url).split("/").pop();
+    for (const key of ["__LEXI_IMAGE_ERROR__", "__LEXI_IMAGE_ERROR_EXTRA__"]) {
+      const cur = globalThis[key];
+      if (typeof cur !== "string" || !cur || !name) continue;
+      if (!cur.includes(`@ ${name}`) || cur.includes("(resolved)")) continue;
+      globalThis[key] = `${cur} (resolved)`.slice(0, 90);
+    }
+  }
+
   function syncDecodeStat() {
     globalThis.__LEXI_DECODE__ = { live: decoding, queued: decodeQueue.length };
   }
@@ -216,6 +233,33 @@ function attach(canvas, view) {
     const result = { ok, total: urls.length, missing: missing.slice(0, 3) };
     globalThis.__LEXI_FS__ = result;
     return result;
+  }
+
+  // 原来：probeBase 只在 armImages 里跑一次，__LEXI_FS__ 永远是启动那一刻的快照。
+  // 真机证据：截图里 fs=0/7 和 img=1/0 dr=1 同时出现 —— 明明已经解出一张图并画上去了，
+  // fs 却还报「一张都不在设备上」。这就是快照过期，诊断行会骗人。
+  // 现在：隔一阵重探一次，让 fs= 反映当下。
+  let lastProbeAt = 0;
+  function refreshProbe() {
+    const now = Date.now();
+    if (now - lastProbeAt < 1500) return;
+    lastProbeAt = now;
+    probeBase();
+  }
+
+  // 判死之后文件又落到设备上了（占位页返回、preloadRule 晚到）就复活。
+  // 原来 decodeFailed 永不清空：试满 6 次（约 7 秒）之后这张图就永久没有了，
+  // 哪怕分包在第 8 秒落地。真机上 art-ui 有 1.4MB，7 秒内下不完很常见。
+  function reviveIfReadable() {
+    if (!decodeFailed.size) return;
+    for (const url of Array.from(decodeFailed)) {
+      if (!shippableImage(url)) continue;
+      const rel = packedImages[url] || url;
+      if (fileReadable(rel) !== true) continue;
+      decodeFailed.delete(url);
+      decodeTries.delete(url);
+      decodeLastTry.delete(url);
+    }
   }
 
   // 包内文件按字节读出来转 base64。子包下载完之后，这条路不受 createImage 路径解析影响。
@@ -366,6 +410,10 @@ function attach(canvas, view) {
           if (settled) return;
           images[url] = image;
           evict(keep);
+          // 这张图真的解出来了：ie= 里那条「not on device yet」就该撤掉。
+          // 原来 ie 只写一次、永不清空，于是屏幕上一直挂着一条已经不成立的旧错误，
+          // 真机上看图已经画出来了、ie 还在说文件不在设备上。
+          clearImageError(url);
           done(true);
         };
         image.onerror = () => retry(image.errMsg || "onerror");
@@ -586,6 +634,10 @@ function attach(canvas, view) {
     },
     paint(ctx, next) {
       const frame = box(next || view);
+      // 分包晚到之后，先让判死的图复活、把 fs= 刷新成当下，再决定这一帧画什么。
+      // 原来这两件事都不做：fs 是启动快照，decodeFailed 永不清空。
+      reviveIfReadable();
+      refreshProbe();
       // 分包在开始之后才变为可读（占位页返回，或状态带重试）时，这一帧再进场景。
       if (queuedStart && packsReady(scenePacks(queuedStart.key))) {
         const nextScene = queuedStart;

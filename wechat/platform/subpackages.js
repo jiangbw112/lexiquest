@@ -209,6 +209,13 @@ function createEnsurePacks(host) {
     //        preloadRule 仍然会把启动要的三个分包装好，缺这个 API 不影响能读到图。
     if (!host || typeof host.loadSubpackage !== "function") {
       if (list.length) pushNote("subpackage preload unavailable: wx.loadSubpackage is missing");
+      // 真机复盘（诊断行 ls=u）：这台手机上 wx.loadSubpackage 不是函数，而 preloadRule 只装
+      // art-ui / art-world / fonts —— art-json 根本不在里面。
+      // 原来这里直接返回 ok:false，等于把占位页那条唯一还能下载分包的通道也关掉了：
+      // 只有 expose() 会开占位页，而 expose 只由 awaitPacks 调，awaitPacks 又只在 gateActive() 时走。
+      // 于是 art-json 永远下不来 → 村庄页一直 asset text missing: places.json，且没有美术。
+      // 现在：没有 loadSubpackage 但有 navigateTo 时，改走占位页。
+      if (host && typeof host.navigateTo === "function") return Promise.all(list.map((name) => openAndMark(name)));
       return Promise.all(list.map((name) => Promise.resolve({ name, ok: false, reason: "loadSubpackage missing" })));
     }
     return Promise.all(list.map(settleLoad));
