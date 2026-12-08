@@ -87,6 +87,8 @@ export interface PhoneMark {
   fill?: string;
   stroke?: string;
   strokeWidth?: number;
+  /** Multiplied into the canvas alpha. Omitted marks stay opaque. */
+  alpha?: number;
 }
 
 export interface PhonePlate {

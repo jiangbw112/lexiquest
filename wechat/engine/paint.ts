@@ -2461,6 +2461,13 @@ function paintPhoneMarks(scene: { children: { list: GameNode[] } }, ctx: PaintCo
   const marks = phoneLayoutOf(scene)?.marks;
   if (!marks?.length) return;
   for (const mark of marks) {
+    const alpha = mark.alpha;
+    const faded = typeof alpha === "number" && alpha < 1 && ctx.save && ctx.restore && "globalAlpha" in ctx;
+    if (faded) {
+      ctx.save?.();
+      const outer = typeof ctx.globalAlpha === "number" ? ctx.globalAlpha : 1;
+      ctx.globalAlpha = Math.max(0, Math.min(1, outer * alpha));
+    }
     if (mark.kind === "well") {
       const fill = mark.fill || "#F6E6C4";
       const stroke = mark.stroke || "#9A6B47";
@@ -2475,18 +2482,17 @@ function paintPhoneMarks(scene: { children: { list: GameNode[] } }, ctx: PaintCo
         ctx.fillStyle = fill;
         ctx.fillRect(mark.x, mark.y, mark.w, mark.h);
       }
-      continue;
-    }
-    if (mark.kind === "dot" && ctx.beginPath && ctx.arc && ctx.fill) {
+    } else if (mark.kind === "dot" && ctx.beginPath && ctx.arc && ctx.fill) {
       const radius = Math.max(1, Math.min(mark.w, mark.h) / 2);
       ctx.beginPath();
       ctx.arc(mark.x, mark.y, radius, 0, Math.PI * 2);
       ctx.fillStyle = mark.fill || "#9A6B47";
       ctx.fill();
-      continue;
+    } else {
+      ctx.fillStyle = mark.fill || "#9A6B47";
+      ctx.fillRect(mark.x, mark.y, Math.max(1, mark.w), Math.max(1, mark.h));
     }
-    ctx.fillStyle = mark.fill || "#9A6B47";
-    ctx.fillRect(mark.x, mark.y, Math.max(1, mark.w), Math.max(1, mark.h));
+    if (faded) ctx.restore?.();
   }
 }
 

@@ -3461,7 +3461,7 @@ function layoutProfiles(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const dialogOpen = ctx.units.some((unit) => unit.node.name === "pin:title");
   const banner = notice && !dialogOpen ? s.box(148, 246, 492, 40) : null;
   const rowClip = banner ? { x: clip.x, y: clip.y, w: clip.w, h: Math.max(pitch, banner.y - 8 * s.sy - clip.y) } : clip;
-  const dialogBox = dialogOpen ? s.box(142, 72, 560, 260) : null;
+  const dialogBox = dialogOpen ? s.box(142, 48, 560, 294) : null;
   const paintClip = dialogBox
     ? { x: rowClip.x, y: rowClip.y, w: Math.max(1, Math.min(rowClip.w, dialogBox.x - rowClip.x)), h: rowClip.h }
     : rowClip;
@@ -3559,11 +3559,12 @@ function layoutProfiles(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     unit.interactive = state !== "disabled";
     chrome.push({ frame: profileButtonFrame(unit.text, state), box });
   };
-  placeAction(create, { x: 56, y: 316, w: 168, h: 48 });
-  placeAction(load, { x: 236, y: 316, w: 168, h: 48 });
   if (dialogOpen) {
     if (create) hide(create);
     if (load) hide(load);
+  } else {
+    placeAction(create, { x: 56, y: 316, w: 168, h: 48 });
+    placeAction(load, { x: 236, y: 316, w: 168, h: 48 });
   }
 
   if (banner && notice) {
@@ -3581,7 +3582,7 @@ function layoutProfiles(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     marks.push({ kind: "well", x: track.x, y: thumbY, w: track.w, h: thumbH, radius: 2, fill: WOOD });
   }
 
-  layoutProfilePin(ctx, chrome, notice && dialogOpen ? notice : null);
+  layoutProfilePin(ctx, chrome, marks, notice && dialogOpen ? notice : null);
   if (notice && !notice.onPaper) hide(notice);
 
   for (const unit of ctx.units) {
@@ -3590,19 +3591,51 @@ function layoutProfiles(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   return { hero: null, skipMasks: true, chrome, captions, marks };
 }
 
-function layoutProfilePin(ctx: PhoneContext, chrome: PhoneChrome[], prompt: PhoneUnit | null): void {
+function layoutProfilePin(ctx: PhoneContext, chrome: PhoneChrome[], marks: PhoneMark[], prompt: PhoneUnit | null): void {
   const title = ctx.units.find((unit) => unit.node.name === "pin:title");
   if (!title) {
     if (prompt) hide(prompt);
     return;
   }
   const s = scaler(ctx.view);
-  const dialog = s.box(142, 72, 560, 260);
-  chrome.push({ frame: "dialog", box: dialog, sourceHalf: true, layer: "over" });
-  face(title, FONT_TITLE, CREAM, "");
-  place(title, { x: dialog.x, y: dialog.y + 6 * s.sy, w: dialog.w, h: 36 * s.sy }, Math.max(14, Math.round(18 * s.sy)), true);
+  const dialog = s.box(142, 48, 560, 294);
+  const headerH = 52 * s.sy;
+  marks.push({ kind: "rule", x: 0, y: 0, w: ctx.view.w, h: ctx.view.h, fill: "#3B2A20", alpha: 0.45 });
+  marks.push({
+    kind: "well",
+    x: dialog.x,
+    y: dialog.y,
+    w: dialog.w,
+    h: dialog.h,
+    radius: 16 * Math.min(s.sx, s.sy),
+    fill: "#3B2A20",
+    stroke: "#3B2A20",
+    strokeWidth: 2,
+  });
+  const rim = 3 * Math.min(s.sx, s.sy);
+  marks.push({
+    kind: "well",
+    x: dialog.x + rim,
+    y: dialog.y + headerH,
+    w: dialog.w - rim * 2,
+    h: Math.max(1, dialog.h - headerH - rim),
+    radius: 12 * Math.min(s.sx, s.sy),
+    fill: CREAM,
+    stroke: CREAM,
+    strokeWidth: 1,
+  });
+  marks.push({
+    kind: "rule",
+    x: dialog.x + rim,
+    y: dialog.y + headerH,
+    w: dialog.w - rim * 2,
+    h: 14 * s.sy,
+    fill: CREAM,
+  });
+  face(title, FONT_TITLE, "#FFFFFF", "");
+  place(title, { x: dialog.x + 96 * s.sx, y: dialog.y + 14 * s.sy, w: dialog.w - 192 * s.sx, h: 28 * s.sy }, Math.max(14, Math.round(18 * s.sy)), true);
   const note = ctx.units.find((unit) => unit.node.name === "pin:note");
-  let cursor = dialog.y + 56 * s.sy;
+  let cursor = dialog.y + headerH + 12 * s.sy;
   if (note) {
     face(note, FONT_BODY, INK, "");
     note.fontPx = Math.max(14, Math.round(14 * s.sy));
@@ -3616,11 +3649,25 @@ function layoutProfilePin(ctx: PhoneContext, chrome: PhoneChrome[], prompt: Phon
   const placeLine = (unit: PhoneUnit | undefined, secret: boolean) => {
     if (!unit) return cursor;
     const shown = secret ? profileSecret(unit.node.name === "pin:again" ? "pin-confirm" : "pin-input") : unit.text;
-    face(unit, FONT_BODY, shown === "密码" || shown === "再输入一次" ? MUTED : INK, "");
-    castLine(unit, shown, FONT_BODY, Math.max(14, Math.round(16 * s.sy)), "", shown === "密码" || shown === "再输入一次" ? MUTED : INK);
-    const box = { x: dialog.x + 28 * s.sx, y: cursor, w: dialog.w - 56 * s.sx, h: Math.max(44, 48 * s.sy) };
-    place(unit, box, Math.max(14, Math.round(16 * s.sy)), true);
-    chrome.push({ frame: "panel_parchment", box, layer: "over", sourceHalf: true });
+    const placeholder = shown === "密码" || shown === "再输入一次";
+    const font = Math.max(14, Math.round(16 * s.sy));
+    face(unit, FONT_BODY, placeholder ? MUTED : INK, "");
+    castLine(unit, shown, FONT_BODY, font, "", placeholder ? MUTED : INK);
+    const box = { x: dialog.x + 28 * s.sx, y: cursor, w: dialog.w - 56 * s.sx, h: Math.max(44, 44 * s.sy) };
+    const pad = 14 * s.sx;
+    marks.push({
+      kind: "well",
+      x: box.x,
+      y: box.y,
+      w: box.w,
+      h: box.h,
+      radius: 8 * Math.min(s.sx, s.sy),
+      fill: "#FFFFFF",
+      stroke: "#3B2A20",
+      strokeWidth: Math.max(1, s.sy),
+    });
+    place(unit, { x: box.x + pad, y: box.y, w: box.w - pad * 2, h: box.h }, font, false);
+    unit.labelDy = Math.max(0, (box.h - font) / 2);
     return cursor + box.h + 8 * s.sy;
   };
   const field = ctx.units.find((unit) => unit.node.name === "pin:field");

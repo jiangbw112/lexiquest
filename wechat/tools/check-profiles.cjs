@@ -194,6 +194,17 @@ async function main() {
   assert.ok(texts(plan).includes("密码"));
   assert.strictEqual(hits(plan, "确认").length, 1);
   assert.strictEqual(hits(plan, "忘记密码").length, 1);
+  assert.strictEqual(hits(plan, "新建角色").length, 0);
+  assert.strictEqual(hits(plan, "读入存档").length, 0);
+  assert.ok(!texts(plan).includes("新建角色") && !texts(plan).includes("读入存档"));
+  const scrim = plan.marks.find((mark) => mark.alpha === 0.45 && mark.w === VIEW.w && mark.h === VIEW.h);
+  const card = plan.marks.find((mark) => mark.fill === "#3B2A20" && mark.kind === "well");
+  const fieldMark = plan.marks.find((mark) => mark.fill === "#FFFFFF");
+  assert.ok(scrim, "pin scrim");
+  assert.ok(card && Math.round(card.x) === 142 && Math.round(card.y) === 48 && Math.round(card.w) === 560 && Math.round(card.h) === 294, JSON.stringify(card));
+  assert.ok(fieldMark, "thin password field");
+  const password = plan.items.find((item) => item.text === "密码");
+  assert.ok(password && password.align !== "center", "password placeholder stays left");
   assertPhone(plan, "pin");
   console.log("unreadable row asks for the parent pin on the canvas");
 
