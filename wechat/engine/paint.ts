@@ -2045,9 +2045,45 @@ function bitmapFor(url: string): { width?: number; height?: number } | null {
   return bitmap;
 }
 
+type PaintStats = { drawn: number; failed: number; error: string };
+
+function paintStats(): PaintStats {
+  const host = globalThis as { __LEXI_PAINT_STATS__?: PaintStats };
+  return host.__LEXI_PAINT_STATS__ ?? (host.__LEXI_PAINT_STATS__ = { drawn: 0, failed: 0, error: "" });
+}
+
+/**
+ * 原来：每处直接 ctx.drawImage(...)。真机上只要有一次抛错（安卓对越界源矩形、非正目标尺寸、
+ *      不认识的 image 类型都比 Chrome 严格），整帧 paintFrame 就在那里中断 —— 文字是更早画的所以还在，
+ *      美术一张都不剩，而且没有任何红字，看起来就是「只有文字没有素材」。
+ * 现在：每张图单独兜住，抛错就跳过这一张，把第一条错误记到 __LEXI_PAINT_STATS__，
+ *      页面把它画到状态带下面（fillText 这条路在真机上是好的）。
+ * 为什么不用 try/catch 包整个 paintFrame：那样第一张坏图还是会让后面所有图不画。
+ */
+function blit(ctx: PaintContext, bitmap: unknown, args: number[], url: string): boolean {
+  if (!ctx.drawImage) return false;
+  const stats = paintStats();
+  try {
+    (ctx.drawImage as (...rest: unknown[]) => void)(bitmap, ...args);
+    stats.drawn += 1;
+    return true;
+  } catch (err) {
+    stats.failed += 1;
+    if (!stats.error) {
+      const message = err && (err as Error).message ? (err as Error).message : "drawImage threw";
+      stats.error = `${message} @ ${url || "?"}`;
+    }
+    return false;
+  }
+}
+
 function paintImage(ctx: PaintContext, op: DrawImageOp): void {
   const bitmap = bitmapFor(op.url);
   if (!bitmap || !ctx.drawImage || !ctx.save || !ctx.restore || !ctx.translate) return;
+  // 目标宽高非正的绘制是空操作，但真机上不是「什么都不做」：安卓 canvas 会直接抛错，
+  // 一次抛错就会中断整帧（文字在图片之后画，所以看起来是「只有文字没有素材」）。
+  // 这类切片在 stages 里一帧能有 56 个，所以从源头就不发。
+  if (!(op.w > 0) || !(op.h > 0)) return;
   ctx.save();
   const clip = op.clip;
   if (clip && clip.w > 0 && clip.h > 0 && ctx.beginPath && ctx.moveTo && ctx.lineTo && ctx.closePath && ctx.clip) {
@@ -2067,8 +2103,8 @@ function paintImage(ctx: PaintContext, op: DrawImageOp): void {
   if (op.flipX && ctx.scale) ctx.scale(-1, 1);
   const sw = op.sw > 0 ? op.sw : bitmap.width ?? 0;
   const sh = op.sh > 0 ? op.sh : bitmap.height ?? 0;
-  if (sw > 0 && sh > 0) ctx.drawImage(bitmap, op.sx, op.sy, sw, sh, -op.w / 2, -op.h / 2, op.w, op.h);
-  else ctx.drawImage(bitmap, -op.w / 2, -op.h / 2, op.w, op.h);
+  if (sw > 0 && sh > 0) blit(ctx, bitmap, [op.sx, op.sy, sw, sh, -op.w / 2, -op.h / 2, op.w, op.h], op.url);
+  else blit(ctx, bitmap, [-op.w / 2, -op.h / 2, op.w, op.h], op.url);
   if (op.tint !== 0xffffff && ctx.globalCompositeOperation && sw > 0 && sh > 0 && op.w > 0 && op.h > 0) {
     // 原来：destination-in 会把整张画布的透明通道换成这张图，横幅一染色，板和背景就没了。
     // 现在：先把染色裁在这个精灵的矩形里。
@@ -2082,7 +2118,7 @@ function paintImage(ctx: PaintContext, op: DrawImageOp): void {
     ctx.fillStyle = hex(op.tint);
     ctx.fillRect(-op.w / 2, -op.h / 2, op.w, op.h);
     ctx.globalCompositeOperation = "destination-in";
-    ctx.drawImage(bitmap, op.sx, op.sy, sw, sh, -op.w / 2, -op.h / 2, op.w, op.h);
+    blit(ctx, bitmap, [op.sx, op.sy, sw, sh, -op.w / 2, -op.h / 2, op.w, op.h], op.url);
   }
   ctx.restore();
 }
@@ -2137,13 +2173,14 @@ function paintGlyph(ctx: PaintContext, node: GameNode, lines: string[], fontPx: 
     const fit = Math.min(1, boxW / Math.max(1, texture.w), boxH / Math.max(1, texture.h));
     const dw = Math.max(1, texture.w * fit);
     const dh = Math.max(1, texture.h * fit);
-    if (align === "center") {
-      ctx.drawImage(texture.canvas, x + (boxW - dw) / 2, y + (boxH - dh) / 2, dw, dh);
-      return;
-    }
-    if (texture.w <= boxW + 0.5 && texture.h <= boxH + 0.5) ctx.drawImage(texture.canvas, x, y);
-    else ctx.drawImage(texture.canvas, x + (boxW - dw) / 2, y + (boxH - dh) / 2, dw, dh);
-    return;
+    // 离屏纹理这条路在真机上可能整条不通（drawImage 不接受 OffscreenCanvas，且静默/抛错各机型不一）。
+    // 画不成就往下走 fillText，别让「文字也一起没了」再出现一次。
+    const drawn = align === "center"
+      ? blit(ctx, texture.canvas, [x + (boxW - dw) / 2, y + (boxH - dh) / 2, dw, dh], "glyph")
+      : texture.w <= boxW + 0.5 && texture.h <= boxH + 0.5
+        ? blit(ctx, texture.canvas, [x, y], "glyph")
+        : blit(ctx, texture.canvas, [x + (boxW - dw) / 2, y + (boxH - dh) / 2, dw, dh], "glyph");
+    if (drawn) return;
   }
   noteGlyphFallback();
   const style = styleOf(node);
@@ -2172,6 +2209,7 @@ function drawLocal(ctx: PaintContext, node: GameNode): void {
     const bitmap = texture ? bitmapFor(texture.image) : null;
     const frameName = (node as GameNode & { frame?: string }).frame ?? "";
     if (!texture || !bitmap || !ctx.drawImage) return;
+    if (!(node.width > 0) || !(node.height > 0)) return;
     // 原来：没调用 setDisplaySize 的角色层停在 1×1，镜子里看起来是空的。
     // 现在：按图集源画布和裁切偏移来画，父容器的缩放仍由矩阵承担。
     // 为什么：侧视层共用 512 的脚点。已经 setDisplaySize 的背景和木牌仍走原来的宽高。
@@ -2183,27 +2221,30 @@ function drawLocal(ctx: PaintContext, node: GameNode): void {
       if (placed) {
         const dx = -node.originX * placed.sourceW + placed.trimX;
         const dy = -node.originY * placed.sourceH + placed.trimY;
-        ctx.drawImage(bitmap, placed.cut.x, placed.cut.y, placed.cut.w, placed.cut.h, dx, dy, placed.trimW, placed.trimH);
+        blit(ctx, bitmap, [placed.cut.x, placed.cut.y, placed.cut.w, placed.cut.h, dx, dy, placed.trimW, placed.trimH], texture.image);
         return;
       }
     }
     const frame = texture.frameRect(frameName) ?? texture.frameRect("");
     const ox = node.originX * node.width;
     const oy = node.originY * node.height;
-    if (frame && frame.w > 0 && frame.h > 0) ctx.drawImage(bitmap, frame.x, frame.y, frame.w, frame.h, -ox, -oy, node.width, node.height);
-    else ctx.drawImage(bitmap, -ox, -oy, node.width, node.height);
+    if (frame && frame.w > 0 && frame.h > 0) blit(ctx, bitmap, [frame.x, frame.y, frame.w, frame.h, -ox, -oy, node.width, node.height], texture.image);
+    else blit(ctx, bitmap, [-ox, -oy, node.width, node.height], texture.image);
     return;
   }
   if (node.type === "nineslice") {
     const slice = node as GameNode & { frame?: string; insets?: { left: number; right: number; top: number; bottom: number } };
     const texture = textureOf(node);
-    const frame = texture?.frameRect(slice.frame ?? "") ?? null;
-    const bitmap = texture ? bitmapFor(texture.image) : null;
+    if (!texture) return;
+    const frame = texture.frameRect(slice.frame ?? "");
+    const bitmap = bitmapFor(texture.image);
     if (!frame || !slice.insets || !bitmap || !ctx.drawImage) return;
     const ox = node.originX * node.width;
     const oy = node.originY * node.height;
     for (const part of sliceDest(node.width, node.height, slice.insets, frame)) {
-      ctx.drawImage(bitmap, part.sx, part.sy, part.sw, part.sh, -ox + part.dx, -oy + part.dy, part.dw, part.dh);
+      // 同上：九宫格在窄尺寸下会切出 0 宽的边条，安卓上这类 drawImage 会被拒绝。
+      if (!(part.dw > 0) || !(part.dh > 0) || !(part.sw > 0) || !(part.sh > 0)) continue;
+      blit(ctx, bitmap, [part.sx, part.sy, part.sw, part.sh, -ox + part.dx, -oy + part.dy, part.dw, part.dh], texture.image);
     }
     return;
   }

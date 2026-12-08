@@ -700,6 +700,34 @@ Page({
     }
   },
 
+  // 取三条横带（大约在面板、列表、按钮的高度），数一数有多少像素不是页面底色 #143d2c。
+  // 这是唯一能证明「美术到底有没有落进画布」的直接证据；代价是每 30 帧三次 1 像素高的读回。
+  sampleInk(ctx) {
+    this._inkTick = (this._inkTick || 0) + 1;
+    if (this._inkTick % 30 !== 1 && this._inkLast) return this._inkLast;
+    if (typeof ctx.getImageData !== "function") return "no-read";
+    try {
+      const w = Math.max(1, Math.round(this._backingW || this._viewW));
+      const h = Math.max(1, Math.round(this._backingH || this._viewH));
+      const width = Math.min(w, 1024);
+      let total = 0;
+      let ink = 0;
+      for (const ratio of [0.3, 0.55, 0.8]) {
+        const y = Math.min(h - 1, Math.max(0, Math.round(h * ratio)));
+        const data = ctx.getImageData(0, y, width, 1).data;
+        for (let at = 0; at < data.length; at += 4) {
+          total += 1;
+          if (Math.abs(data[at] - 0x14) > 10 || Math.abs(data[at + 1] - 0x3d) > 10 || Math.abs(data[at + 2] - 0x2c) > 10) ink += 1;
+        }
+      }
+      this._inkLast = `${ink}/${total}`;
+      return this._inkLast;
+    } catch (err) {
+      this._inkLast = "read-fail";
+      return this._inkLast;
+    }
+  },
+
   draw() {
     if (!this._alive || !this._ctx || !(this._viewW > 0) || !(this._viewH > 0)) return;
     const ctx = this._ctx;
@@ -711,8 +739,14 @@ Page({
     ctx.fillRect(0, 0, this._viewW, this._viewH);
     if (this._port) {
       this.noteSubpackage();
+      // draw 每帧清零「本帧画了几张图」，failed / error 保持累计，抛错只记第一条。
+      const frameStats = globalThis.__LEXI_PAINT_STATS__;
+      if (frameStats) frameStats.drawn = 0;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const shown = this._port.paint(ctx, this.gameView());
+      // 每 30 帧量一次「画面里到底有没有非背景像素」。drawImage 在安卓上可能被静默忽略，
+      // 只有回到像素才能区分「没发绘制命令」和「发了但没落到画布上」。
+      this._inkNote = this.sampleInk(ctx);
       // 记下这一帧的热区，自动化验证和后面的触摸回归都用它，不用猜坐标。
       this._shown = shown || this._shown;
       const failures = this._port.runtime && this._port.runtime.failures;
@@ -829,5 +863,16 @@ Page({
     ctx.fillStyle = "#d7ecff";
     ctx.font = `${band.debug.font}px sans-serif`;
     ctx.fillText(line, band.debug.x, y);
+    // 真机美术的诊断行。放在调试行下面，因为 fillText 在真机上是通的（红字状态带已经证明）。
+    // img=已解码位图/本帧请求数，draw=本帧真正画出的图数，fail=drawImage 抛错次数，loadSub=wx.loadSubpackage 的类型。
+    const bitmaps = globalThis.__LEXI_IMAGE_BITMAPS__ || {};
+    const requests = globalThis.__LEXI_IMAGE_REQUESTS__ || [];
+    const stats = globalThis.__LEXI_PAINT_STATS__ || null;
+    const loadSub = typeof wx !== "undefined" && wx ? typeof wx.loadSubpackage : "no-wx";
+    const paintErr = stats && stats.error ? String(stats.error).slice(0, 64) : "-";
+    const art = `img=${Object.keys(bitmaps).length}/${requests.length} draw=${stats ? stats.drawn : "-"} ink=${this._inkNote || "-"} fail=${stats ? stats.failed : "-"} loadSub=${loadSub} paintErr=${paintErr}`;
+    ctx.fillStyle = "#9fd9b8";
+    ctx.font = `${band.debug.font}px sans-serif`;
+    ctx.fillText(art, band.debug.x, y + band.debug.h);
   },
 });

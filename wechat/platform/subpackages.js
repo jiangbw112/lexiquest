@@ -10,6 +10,14 @@ function pushFailure(reason) {
   if (!bag.includes(reason)) bag.push(reason);
 }
 
+// 环境能力说明，不是失败。真机截图已经证明：这台手机上 wx.loadSubpackage 不是函数，
+// app.json 的 preloadRule 仍然会把 art-ui / art-world / fonts 下载好，所以这不是用户的错，
+// 也不该长期占着状态带那行红字（它会把真正的 image decode failed 挤下去）。
+function pushNote(reason) {
+  const bag = globalThis.__LEXI_PACK_NOTE__ || (globalThis.__LEXI_PACK_NOTE__ = []);
+  if (!bag.includes(reason)) bag.push(reason);
+}
+
 function uniqueNames(names) {
   const list = [];
   for (const name of names || []) {
@@ -195,11 +203,12 @@ function createEnsurePacks(host) {
 
   function ensurePacks(names) {
     const list = uniqueNames(names);
-    // 原来：每个分包各记一条 "wx.loadSubpackage is not available"，页面上刷成一片红。
-    // 现在：API 本身缺失只记一条，说明"这台运行环境不能预下载分包"，不点名 20 个分包。
-    // 为什么：开发者工具的自动化会话没有这个 API，真机有；按分包报错会盖住真正要看的失败。
+    // 原来：API 缺失时往状态带推一条红字。
+    // 现在：只记一条能力说明（__LEXI_PACK_NOTE__），不再上红字。
+    // 为什么：真机红字实测就是这一条，而它把真正要看的 image decode failed 挡住了；
+    //        preloadRule 仍然会把启动要的三个分包装好，缺这个 API 不影响能读到图。
     if (!host || typeof host.loadSubpackage !== "function") {
-      if (list.length) pushFailure("subpackage preload unavailable: wx.loadSubpackage is missing");
+      if (list.length) pushNote("subpackage preload unavailable: wx.loadSubpackage is missing");
       return Promise.all(list.map((name) => Promise.resolve({ name, ok: false, reason: "loadSubpackage missing" })));
     }
     return Promise.all(list.map(settleLoad));
