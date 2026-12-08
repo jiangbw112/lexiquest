@@ -104,5 +104,14 @@ if ! node wechat/tools/check-hero-background.cjs; then
   exit 1
 fi
 
+# 战斗里的 boss。真机上「只剩底图和血条、敌人整只不见」就是这一条：
+# 图集被打成 .webp 上传不到手机，或者 phone-v02 的 layoutBattle 没摆它、被 dropUnplaced 清成 0。
+echo "[phone-gate] check-boss-art"
+if ! node wechat/tools/check-boss-art.cjs; then
+  echo "[phone-gate] 失败：战斗里的 boss 画不出来。"
+  echo "[phone-gate] 打包：compress-packed.py 的 battle 集合（256 色调色板 PNG）。排版：engine/phone-v02.ts 的 layoutBattle / bossBox。"
+  exit 1
+fi
+
 echo "[phone-gate] OK"
 exit 0

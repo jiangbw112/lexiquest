@@ -10,12 +10,16 @@
  * 红线（必须 100% 可上传）：
  *   1. asset-plan.js 的 base —— 启动集，真机上一张都不能少。
  *   2. assets/classes/ 全部 —— 村庄主角、选角色、对战小人。
+ *   3. 场景背景 —— 关卡地图和战斗底图。
+ *   4. 战斗美术 —— 章节 boss、期中期末 boss、小怪图集、考试 UI 图集。
+ *      真机上「战斗时 boss 看不见」就是这条：124 张章节 boss 图集全部被打成 .webp，
+ *      port.js 的 shippableImage() 直接判否，敌人整只消失。
  *
- * 已知缺口（只报数、不判红）：stages / battle / exam-battle 等场景还有大量 .webp。
- * 这些是美术总量决定的：public 里 305 张图 30.3MB，其中 276 张带真实透明通道，
- * 全部转 PNG 是 41MB，超过个人主体 30MB 上限。所以 must-ship 只能是显式集合，
- * 不能是「全部」。要补这个缺口只能做有损取舍（256 色调色板量化实测 17.4MB），
- * 那是产品决定，不在这个门禁里偷偷做。
+ * 已知缺口（只报数、不判红）：计划内已经没有任何 .webp 了。剩下的缺口在
+ * 「计划外」的图上（public 里 305 张图 30.3MB，其中 276 张带真实透明通道，
+ * 全部转 PNG 是 41MB，超过个人主体 30MB 上限）。所以 must-ship 只能是显式集合，
+ * 不能是「全部」。战斗美术走 256 色调色板量化（同一批实测 17.7MB -> 8.5MB，
+ * 合成后 PSNR 中位 45.9dB），这是产品决定，写在 compress-packed.py 里，不在这里偷偷做。
  *
  * 用法：node wechat/tools/check-shippable.cjs
  */
@@ -73,7 +77,23 @@ for (const url of backgroundUrls) {
   if (!shippable(url)) failures.push(`场景背景不可上传: ${url} -> ${packed[url] || "(不在 art-index)"}`);
 }
 
-// 4) 已知缺口只报数
+// 4) 战斗美术 —— boss / 小怪 / 考试 UI。缺一张就是战斗里敌人整只消失。
+//    和 compress-packed.py 的 is_battle_art 用同一套判据，改一处必须改两处。
+function isBattleArt(url) {
+  return (
+    url.includes("/bosses/") ||
+    url.startsWith("assets/boss/") ||
+    url.includes("/boss/") ||
+    url.includes("atlas_monsters_scenes") ||
+    url.includes("atlas_exam_ui")
+  );
+}
+const battleUrls = [...usedUrls].filter(isBattleArt).sort();
+for (const url of battleUrls) {
+  if (!shippable(url)) failures.push(`战斗美术不可上传: ${url} -> ${packed[url] || "(不在 art-index)"}`);
+}
+
+// 5) 已知缺口只报数
 const union = new Set(plan.base);
 for (const urls of Object.values(plan.byScene || {})) for (const url of urls) union.add(url);
 const planUrls = [...union].sort();
@@ -99,6 +119,7 @@ if (baseline) {
 console.log(`base ${plan.base.length}/${plan.base.length} 可上传`);
 console.log(`角色图 ${classUrls.length} 张，全部可上传=${classUrls.every(shippable)}`);
 console.log(`场景背景 ${backgroundUrls.length} 张，全部可上传=${backgroundUrls.every(shippable)}`);
+console.log(`战斗美术 ${battleUrls.length} 张，全部可上传=${battleUrls.every(shippable)}`);
 console.log(`计划内图 ${planUrls.length} 张，其中不可上传 ${unshippable.length} 张 ${(unshippableBytes / 1048576).toFixed(2)}MB`);
 const rows = [];
 for (const [key, urls] of Object.entries(plan.byScene || {})) {

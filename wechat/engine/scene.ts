@@ -351,6 +351,46 @@ export class ImageNode extends GameNode {
     this.frame = frame;
     return this;
   }
+  /**
+   * Phaser 的 Frame 带 realWidth / customPivot 这些字段，这里的 frame 只是帧名。
+   * 章节 boss 的 plant()（src/game/art/chapter-boss-sprite.ts）直接读 sprite.frame.*，
+   * 读不到就拿到 undefined，原点算成 NaN，整只 boss 在真机上画不出来。
+   * 这里按 Phaser 的同一套语义把数算出来：
+   *   x / y      = 裁切偏移（spriteSourceSize）
+   *   width      = 裁块宽（spriteSourceSize）
+   *   sourceW/H  = 源画布（sourceSize）
+   *   pivot      = 图集 JSON 里的 pivot / anchor
+   */
+  frameMetrics(): {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    sourceW: number;
+    sourceH: number;
+    customPivot: boolean;
+    pivotX: number;
+    pivotY: number;
+  } | null {
+    const scene = this.scene as { textures?: { get: (key: string) => { data: unknown; missing: boolean } } } | null;
+    const store = this.texture && scene?.textures ? scene.textures.get(this.texture) : null;
+    if (!store || store.missing) return null;
+    const placed = framePlacementOf(store.data, this.frame);
+    if (!placed) return null;
+    const frames = (store.data as { frames?: Record<string, { pivot?: { x?: number; y?: number }; anchor?: { x?: number; y?: number } }> } | null)?.frames;
+    const pivot = frames?.[this.frame]?.pivot ?? frames?.[this.frame]?.anchor ?? null;
+    return {
+      x: placed.trimX,
+      y: placed.trimY,
+      width: placed.trimW,
+      height: placed.trimH,
+      sourceW: placed.sourceW,
+      sourceH: placed.sourceH,
+      customPivot: Boolean(pivot),
+      pivotX: typeof pivot?.x === "number" ? pivot.x : 0.5,
+      pivotY: typeof pivot?.y === "number" ? pivot.y : 1,
+    };
+  }
   play(key: string): this {
     const def = (this.scene as RuntimeScene).anims.get(key);
     if (!def) {

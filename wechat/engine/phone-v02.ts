@@ -202,6 +202,23 @@ function placeImage(image: PhoneImage, box: Box): void {
   image.placed = true;
 }
 
+/**
+ * 章节 boss 在战斗里的落位。
+ * 原来：layoutBattle 只摆 /monster|enemy|pawn|spirit/ 这几类图，boss 的图集键是 boss_<章节>_<姿势>，
+ *       一个都没匹配上，dropUnplaced 就把它的宽高清成 0 —— 真机上敌人整只消失，只剩底图和血条。
+ * 现在：按裁块宽高比给一个高度，脚底压在敌方脚点上，水平居中；比例读不到时退回 1:1。
+ */
+function bossBox(image: PhoneImage, s: ReturnType<typeof scaler>, footY: number, centerX: number, height: number): Box {
+  const node = image.node as GameNode & { texture?: string; frame?: string; scene?: unknown };
+  const scene = node.scene as { textures?: { get: (key: string) => { data: unknown; missing: boolean } } } | null;
+  const entry = node.texture && scene?.textures ? scene.textures.get(node.texture) : null;
+  const placed = entry && !entry.missing ? framePlacementOf(entry.data, node.frame ?? "") : null;
+  const aspect = placed && placed.trimW > 0 && placed.trimH > 0 ? placed.trimW / placed.trimH : 1;
+  const h = Math.max(1, height * s.sy);
+  const w = Math.max(1, h * aspect);
+  return { x: centerX * s.sx - w / 2, y: footY * s.sy - h, w, h };
+}
+
 function blankFullScreen(ctx: PhoneContext, except: PhoneUnit | null): void {
   for (const unit of ctx.units) {
     if (unit === except || unit.onPaper) continue;
@@ -2351,6 +2368,10 @@ function layoutBattle(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   for (const image of ctx.images) {
     const key = `${textureOf(image)} ${frameOf(image)}`;
     if (/monster|enemy|pawn|spirit/i.test(key) && !/card_frame_|skill_/.test(key)) placeImage(image, s.box(640, 64, 140, 140));
+    // boss 的键是 boss_<章节>_<姿势>，和上面的正则一个都不沾边；不摆就被 dropUnplaced 清成 0。
+    else if (/^boss_/i.test(textureOf(image)) && !/glow|badge|fx|shadow|cloak|cover|crown|compass/i.test(key)) {
+      placeImage(image, bossBox(image, s, 204, 700, 160));
+    }
   }
   // 原来脚点 x=160 落在小屋门口。现在往右挪到草地上，不压住房门和招式卡。
   const foot = s.box(236, 202, 0, 0);
