@@ -20,7 +20,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
-    "check:wechat": "node wechat/tools/build-lib.mjs && git diff --exit-code -- wechat/lib && tsc -p wechat/tsconfig.wechat.json --noEmit && node wechat/tools/check-engine.cjs && node wechat/tools/check-catalog.cjs && node wechat/tools/check-save.cjs && node wechat/tools/check-uuid.cjs && node wechat/tools/check-asset-plan.cjs && node wechat/tools/check-subpackage-band.cjs && node wechat/tools/check-scene-packs.cjs && node wechat/tools/check-page-chain.cjs --check && node wechat/tools/size-report.cjs --check && node wechat/tools/scene-smoke.cjs --check && node wechat/tools/check-profiles.cjs",
+    "check:wechat": "node wechat/tools/build-lib.mjs && git diff --exit-code -- wechat/lib && tsc -p wechat/tsconfig.wechat.json --noEmit && node wechat/tools/check-engine.cjs && node wechat/tools/check-catalog.cjs && node wechat/tools/check-save.cjs && node wechat/tools/check-uuid.cjs && node wechat/tools/check-asset-plan.cjs && node wechat/tools/check-subpackage-band.cjs && node wechat/tools/check-scene-packs.cjs && node wechat/tools/check-page-chain.cjs --check && node wechat/tools/size-report.cjs --check && node wechat/tools/scene-smoke.cjs --check && node wechat/tools/check-profiles.cjs && node wechat/tools/check-academy-chapters.cjs",
     "diff:visual": "node wechat/tools/visual-diff.mjs"
   },
   "devDependencies": {

@@ -421,6 +421,7 @@ function attach(canvas, view) {
       const scene = runtime.active();
       if (!scene) return false;
       if (scene.key === "profiles") return scrollProfiles(scene, phase, x, y, dy);
+      if (scene.key === "learn") return scrollAcademy(scene, phase, x, y, dy);
       if (scene.key !== "battle-results" && !scene.__failShare) return false;
       const columns = [
         ["__resultsWordDrag", "__resultsWordMoved", "__resultsWordScroll", "__resultsWordMax", "__resultsWordClip"],
@@ -464,6 +465,31 @@ function attach(canvas, view) {
       if (scene && typeof scene.shutdown === "function") scene.shutdown();
     },
   };
+}
+
+function scrollAcademy(scene, phase, x, y, dy) {
+  const max = scene.__academyChapterScrollMax || 0;
+  const clip = scene.__academyChapterClip;
+  const pitch = scene.__academyChapterPitch || 56;
+  const inside = Boolean(clip && max > 0 && x >= clip.x && x < clip.x + clip.w && y >= clip.y && y < clip.y + clip.h);
+  if (phase === "start") {
+    scene.__academyChapterDrag = inside;
+    scene.__academyChapterMoved = false;
+    return false;
+  }
+  if (phase === "move") {
+    if (!scene.__academyChapterDrag) return false;
+    const prev = scene.__academyChapterScroll || 0;
+    const next = Math.max(0, Math.min(max, Math.round((prev * pitch - dy) / pitch)));
+    if (next === prev) return scene.__academyChapterMoved === true;
+    scene.__academyChapterScroll = next;
+    scene.__academyChapterMoved = true;
+    return true;
+  }
+  const moved = scene.__academyChapterMoved === true;
+  scene.__academyChapterDrag = false;
+  scene.__academyChapterMoved = false;
+  return moved;
 }
 
 function scrollProfiles(scene, phase, x, y, dy) {
