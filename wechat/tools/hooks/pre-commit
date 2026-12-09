@@ -133,5 +133,13 @@ if ! node wechat/tools/check-loading-anim.cjs; then
   exit 1
 fi
 
+# 占位页。真机反馈「载入时屏幕不停切换」：没有 loadSubpackage 的手机上每开一次占位页就是一次切屏。
+echo "[phone-gate] check-hold-page"
+if ! node wechat/tools/check-hold-page.cjs; then
+  echo "[phone-gate] 失败：已经在设备上的分包又开了一次占位页，或 armImages 抢跑，或占位页没画等待画面/没返回。"
+  echo "[phone-gate] 检查 platform/subpackages.js 的 packOnDevice、pages/game/port.js 的 armImages、platform/hold-page.js。"
+  exit 1
+fi
+
 echo "[phone-gate] OK"
 exit 0

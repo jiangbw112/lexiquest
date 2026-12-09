@@ -646,11 +646,11 @@ function attach(canvas, view) {
       probeBase();
       if (!gateActive()) return ensureAssets(urls).count;
       const readyUrls = urls.filter((url) => packsReady(packagesFor([url])));
-      const later = urls.filter((url) => readyUrls.indexOf(url) < 0);
-      if (later.length) {
-        const ensure = globalThis.__LEXI_ENSURE_PACKS__;
-        if (typeof ensure === "function") ensure(packagesFor(later));
-      }
+      // 原来：base 里还没就绪的图所属分包，在这里一次性 ensure 掉。
+      // 现在：不在这里开页，交给 syncScene 的 awaitPacks 按场景需要去开。
+      // 为什么：没有 loadSubpackage 的真机上，ensure 一个分包 = 开一次占位页 = 一次真实的页面切换。
+      //       base 覆盖 8 个分包，其中 3 个（art-extra-04 / 06 / 01）要等到标题页和村子才用得上，
+      //       冷启动却要为此多闪三次。等待画面本来就是在等分包，按场景等更合理。
       return ensureAssets(readyUrls).count;
     },
     ensureAssets(urls) {

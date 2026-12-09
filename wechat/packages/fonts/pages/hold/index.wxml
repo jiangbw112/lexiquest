@@ -1,1 +1,2 @@
 <view class="hold"></view>
+<canvas type="2d" id="hold-canvas" class="hold-canvas"></canvas>

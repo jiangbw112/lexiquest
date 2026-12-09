@@ -14,7 +14,7 @@ for hook in pre-commit post-merge post-checkout; do
   echo "installed $hook"
 done
 echo
-echo "钩子已装：提交前必跑 check-phone-globals + check-phone-glyph + check-phone-decode + check-phone-nosubpackage + check-phone-scene-start + check-shippable + check-learn-picker + check-hero-background + check-boss-art + check-battle-hud + check-map-nodes + check-loading-anim。"
+echo "钩子已装：提交前必跑 check-phone-globals + check-phone-glyph + check-phone-decode + check-phone-nosubpackage + check-phone-scene-start + check-shippable + check-learn-picker + check-hero-background + check-boss-art + check-battle-hud + check-map-nodes + check-loading-anim + check-hold-page。"
 echo "改了 wechat/tools/hooks/ 之后要重跑一次这个脚本 —— .git/hooks 里是副本，不是软链。"
 echo "临时跳过：SKIP_PHONE_GATE=1 git commit ..."
 echo "注意：git reset --hard 不触发任何钩子，reset 之后靠 pre-commit 兜底。"

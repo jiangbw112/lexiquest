@@ -67,6 +67,21 @@ function resourcesReady(host, name) {
   }
 }
 
+// 这个分包是不是已经在设备上了。
+// 探的是占位页自己的 wxml，不是样例图：样例图可能是上传白名单外的后缀（webp / ttf），
+// 包明明下载好了也读不到，会把「已经在设备上」误判成「还没下载」。
+// 读不到文件系统（没有 getFileSystemManager）时一律回答 false —— 宁可多开一次页，也不能假装包在。
+function packOnDevice(host, name) {
+  const fsm = fileSystem(host);
+  if (!fsm) return false;
+  try {
+    fsm.accessSync(`/packages/${name}/pages/hold/index.wxml`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function createEnsurePacks(host) {
   const done = new Set();
   const via = new Map();
@@ -130,6 +145,14 @@ function createEnsurePacks(host) {
 
   function openAndMark(name) {
     if (via.get(name) === "page" && done.has(name)) return Promise.resolve({ name, ok: true, cached: true, via: "page" });
+    // 原来：不管包在不在设备上都开一次占位页。
+    // 现在：包已经在设备上（preloadRule 装好的启动三包、上一轮已经下载过的）就直接记成完成。
+    // 为什么：没有 loadSubpackage 的真机上，开占位页是唯一的下载通道，也是**一次真实的页面切换**——
+    //       等待画面会跟着消失一下。启动三包被 preloadRule 装好了还要各跳一次，纯属白闪。
+    if (packOnDevice(host, name)) {
+      markDone(name, "file");
+      return Promise.resolve({ name, ok: true, via: "file", file: resourcesReady(host, name) });
+    }
     return openHoldPageQueued(name).then((opened) => {
       if (!opened) return pageFailure(name);
       // 页面已经打开并返回。这就是这台机器下载分包的方式。
@@ -186,7 +209,9 @@ function createEnsurePacks(host) {
   }
 
   function exposeOne(name) {
-    if (via.get(name) === "page" && done.has(name)) return Promise.resolve({ name, ok: true, cached: true, via: "page" });
+    // via 为 "file" 的包已经在设备上，再走一遍 loadSubpackage / 占位页只会白闪一次。
+    const how = via.get(name);
+    if ((how === "page" || how === "file") && done.has(name)) return Promise.resolve({ name, ok: true, cached: true, via: how });
     if (opening.has(name)) return opening.get(name);
     const task = settleLoad(name)
       .then(() => {
@@ -232,9 +257,10 @@ function createEnsurePacks(host) {
     }
     return Promise.all(list.map(exposeOne));
   };
-  // 解码失败时再进一次占位页。已经走过页面的分包不重复跳。
+  // 解码失败时再进一次占位页。已经走过页面的分包不重复跳；已经在设备上的（via "file"）也不跳 ——
+  // 再开一次页不会让读不到的图变得能读到，只会多闪一下。
   ensurePacks.reenter = (names) => {
-    const list = uniqueNames(names).filter((name) => via.get(name) !== "page");
+    const list = uniqueNames(names).filter((name) => via.get(name) !== "page" && via.get(name) !== "file");
     return list.reduce((chain, name) => chain.then((rows) => openAndMark(name).then((row) => rows.concat([row]))), Promise.resolve([]));
   };
   return ensurePacks;

@@ -308,6 +308,10 @@ const api = {
   textMark,
   leafDy,
   preloadGlyph,
+  // 占位页要用：它不知道字形图有没有到，所以需要知道当前状态，好在没到时补一次文字。
+  // 只读，不改任何画法。
+  glyphState: () => glyphState,
+  paintGlyphFallback,
   DESIGN_W,
   DESIGN_H,
   PERIOD,
