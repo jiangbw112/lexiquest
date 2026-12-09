@@ -56,6 +56,7 @@ globalThis.__LEXI_WORD_ID__ = (english) => {
   return word ? word.id : "";
 };
 const wordAudio = require("../../assets/audio/words/index.js");
+const loadingScreen = require("./loading-screen.js");
 globalThis.__LEXI_HAS_WORD_AUDIO__ = (id) => Object.prototype.hasOwnProperty.call(wordAudio, id);
 const NATIVE_FIELDS = ["name-form", "hero-name", "name-error", "spell-form", "spell-input", "spell-give-up", "spell-replay", "pin-form", "pin-input", "pin-confirm", "pin-answer", "pin-error", "pin-title", "pin-forgot-button", "pin-submit", "profile-import"];
 for (const id of NATIVE_FIELDS) game.bindField(id);
@@ -479,8 +480,13 @@ function attach(canvas, view) {
     return Promise.resolve(run);
   }
 
-  // 载入帧搬到模块层（见文件末尾的 loadingFrame）。它不读 attach 里的任何状态，
-  // 放外面之后门禁可以直接 require 到同一份代码，不用为了拿一帧去搭一套分包闸门。
+  // 原来：整屏 #143d2c，左上 (24, 48) 用 16px sans-serif 写「载入中」。
+  // 现在：暖色羊皮纸径向渐变、中央木牌、主包里的「载入中」字形，三片叶子 3 秒正弦、上下各 5 逻辑像素。
+  // 为什么：进场景前等分包时这一帧就是等待画面。深绿底和后面的羊皮纸接不上，左上角那行字也不再留。
+  function loadingFrame(ctx, frame) {
+    if (ctx && typeof ctx.fillRect === "function") loadingScreen.paint(ctx, frame, { canvas: decodeCanvas });
+    return { hits: [], texts: [loadingScreen.textMark(frame)], minFont: 34, minHit: 0, minGap: null };
+  }
 
   function blocksInput() {
     return Boolean(queuedStart) || (gateActive() && !sceneReady && !stalledTooLong());
@@ -859,108 +865,4 @@ function scrollProfiles(scene, phase, x, y, dy) {
   return moved;
 }
 
-// ───────────────────────── 载入帧（带动画） ─────────────────────────
-// 原来：一块 #143d2c 底 + 左上角一行「载入中」，画面是死的。真机等分包的那几秒看不出还在不在动，
-//       也看不出是卡住了还是在下载。
-// 现在：中间一圈转动的点 + 居中的「载入中」+ 一条来回扫的进度条，全部按时间算，不存状态。
-// 为什么只用 fillRect / fillText / measureText：
-//   九个门禁里的 ctx 桩能力并不一样（check-page-chain 的桩只有 fillRect 和 fillText，
-//   连 measureText、save 都没有）。载入帧多碰一个 API，就多一条真机上没被门禁覆盖的路径。
-//   所以圆点用横条拼，不走 arc / beginPath；亮度用颜色插值，不走 globalAlpha。
-// 时间源：__LEXI_LOADING_NOW__ 可以把时钟钉死，门禁靠它断言「两帧确实不一样」。
-
-const LOADING_TEXT = "载入中";
-const LOADING_BG = "#143d2c";
-const LOADING_INK = "#fff6e4";
-const LOADING_TRACK = "#1f5a41";
-const LOADING_INK_RGB = [255, 246, 228];
-const LOADING_DIM_RGB = [44, 110, 82];
-const LOADING_DOTS = 8;
-const LOADING_RING = 20;
-const LOADING_SPIN_MS = 1100;
-const LOADING_SWEEP_MS = 1400;
-const LOADING_BAR_W = 132;
-const LOADING_BAR_H = 4;
-
-function loadingNow() {
-  const fixed = globalThis.__LEXI_LOADING_NOW__;
-  return typeof fixed === "number" && isFinite(fixed) ? fixed : Date.now();
-}
-
-function loadingRgb(a, b, k) {
-  const t = k < 0 ? 0 : k > 1 ? 1 : k;
-  const ch = (i) => Math.round(a[i] + (b[i] - a[i]) * t);
-  return `rgb(${ch(0)}, ${ch(1)}, ${ch(2)})`;
-}
-
-// 用横条拼一个圆点。半径只有几像素，和 arc 看起来一样，但不碰路径 API。
-function loadingDot(ctx, cx, cy, r, color) {
-  const rows = Math.max(2, Math.round(r * 2));
-  const step = (2 * r) / rows;
-  ctx.fillStyle = color;
-  for (let i = 0; i < rows; i += 1) {
-    const dy = ((i + 0.5) / rows) * 2 - 1;
-    const half = Math.sqrt(Math.max(0, 1 - dy * dy)) * r;
-    // 每条多盖 0.5px，免得相邻两条之间漏出一条背景色的缝。
-    ctx.fillRect(cx - half, cy - r + i * step, half * 2, step + 0.5);
-  }
-}
-
-function loadingTextWidth(ctx, text, px) {
-  if (typeof ctx.measureText === "function") {
-    try {
-      const width = ctx.measureText(text).width;
-      if (width > 0) return width;
-    } catch (err) {
-      // 量不出来就退到估算，不因为一个桩没有 measureText 就把载入帧整个丢掉。
-    }
-  }
-  return String(text).length * px;
-}
-
-function loadingFrame(ctx, frame) {
-  const w = frame && frame.w > 0 ? frame.w : 844;
-  const h = frame && frame.h > 0 ? frame.h : 390;
-  const ms = loadingNow();
-  const cx = w / 2;
-  // 整块内容（环 + 文字 + 进度条）大约 92px 高，垂直居中；窗口很矮时至少离顶 8px。
-  const top = Math.max(8, (h - 92) / 2);
-  const ringCy = top + LOADING_RING;
-  const textY = Math.round(top + LOADING_RING * 2 + 16);
-  const barY = Math.round(textY + 32);
-  let textX = 24;
-  let textYOut = 48;
-  if (ctx && ctx.fillRect && ctx.fillText) {
-    ctx.fillStyle = LOADING_BG;
-    ctx.fillRect(0, 0, w, h);
-    // 一圈八个点，亮点沿环走：走完一圈 LOADING_SPIN_MS 毫秒。
-    for (let i = 0; i < LOADING_DOTS; i += 1) {
-      const angle = (i / LOADING_DOTS) * Math.PI * 2 - Math.PI / 2;
-      const wave = 0.5 + 0.5 * Math.cos((ms / LOADING_SPIN_MS - i / LOADING_DOTS) * Math.PI * 2);
-      const pulse = wave * wave;
-      const r = 2.2 + 2.8 * pulse;
-      loadingDot(ctx, cx + Math.cos(angle) * LOADING_RING, ringCy + Math.sin(angle) * LOADING_RING, r, loadingRgb(LOADING_DIM_RGB, LOADING_INK_RGB, pulse));
-    }
-    ctx.font = "16px sans-serif";
-    ctx.textBaseline = "top";
-    // 上一帧可能把 textAlign 留成 center，载入帧不跟着走。
-    ctx.textAlign = "left";
-    textX = Math.round(cx - loadingTextWidth(ctx, LOADING_TEXT, 16) / 2);
-    textYOut = textY;
-    ctx.fillStyle = LOADING_INK;
-    ctx.fillText(LOADING_TEXT, textX, textY);
-    // 进度条：没有真实的百分比可报，就让一段亮条来回扫，表示「还在动」。
-    const barX = cx - LOADING_BAR_W / 2;
-    ctx.fillStyle = LOADING_TRACK;
-    ctx.fillRect(barX, barY, LOADING_BAR_W, LOADING_BAR_H);
-    const p = (((ms % LOADING_SWEEP_MS) + LOADING_SWEEP_MS) % LOADING_SWEEP_MS) / LOADING_SWEEP_MS;
-    const tri = p < 0.5 ? p * 2 : 2 - p * 2;
-    const eased = tri * tri * (3 - 2 * tri);
-    const segW = LOADING_BAR_W * 0.34;
-    ctx.fillStyle = LOADING_INK;
-    ctx.fillRect(barX + (LOADING_BAR_W - segW) * eased, barY, segW, LOADING_BAR_H);
-  }
-  return { hits: [], texts: [{ text: LOADING_TEXT, x: textX, y: textYOut }], minFont: 16, minHit: 0, minGap: null };
-}
-
-module.exports = { attach, loadingFrame };
+module.exports = { attach };

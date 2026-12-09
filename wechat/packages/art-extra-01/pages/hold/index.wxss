@@ -1,1 +1,5 @@
-page, .hold { background: #143d2c; min-height: 100%; }
+page, .hold {
+  min-height: 100%;
+  background-color: #fff6e2;
+  background-image: radial-gradient(ellipse 61.61% 76.92% at 50% 50%, #fff6e2 0%, #fcf1db 25%, #f8ead0 50%, #f2e1c2 75%, #ecd6b2 100%);
+}
