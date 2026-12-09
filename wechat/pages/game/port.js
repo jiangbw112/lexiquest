@@ -23,6 +23,7 @@ globalThis.__LEXI_WORD_ID__ = (english) => {
   return word ? word.id : "";
 };
 const wordAudio = require("../../assets/audio/words/index.js");
+const loadingScreen = require("./loading-screen.js");
 globalThis.__LEXI_HAS_WORD_AUDIO__ = (id) => Object.prototype.hasOwnProperty.call(wordAudio, id);
 const NATIVE_FIELDS = ["name-form", "hero-name", "name-error", "spell-form", "spell-input", "spell-give-up", "spell-replay", "pin-form", "pin-input", "pin-confirm", "pin-answer", "pin-error", "pin-title", "pin-forgot-button", "pin-submit", "profile-import"];
 for (const id of NATIVE_FIELDS) game.bindField(id);
@@ -219,16 +220,12 @@ function attach(canvas, view) {
     return Promise.resolve(run);
   }
 
+  // 原来：整屏 #143d2c，左上 (24, 48) 用 16px sans-serif 写「载入中」。
+  // 现在：暖色羊皮纸径向渐变、中央木牌、主包里的「载入中」字形，三片叶子 3 秒正弦、上下各 5 逻辑像素。
+  // 为什么：进场景前等分包时这一帧就是等待画面。深绿底和后面的羊皮纸接不上，左上角那行字也不再留。
   function loadingFrame(ctx, frame) {
-    if (ctx && ctx.fillRect && ctx.fillText) {
-      ctx.fillStyle = "#143d2c";
-      ctx.fillRect(0, 0, frame.w, frame.h);
-      ctx.fillStyle = "#fff6e4";
-      ctx.font = "16px sans-serif";
-      ctx.textBaseline = "top";
-      ctx.fillText("载入中", 24, 48);
-    }
-    return { hits: [], texts: [{ text: "载入中", x: 24, y: 48 }], minFont: 16, minHit: 0, minGap: null };
+    if (ctx && typeof ctx.fillRect === "function") loadingScreen.paint(ctx, frame, { canvas: decodeCanvas });
+    return { hits: [], texts: [loadingScreen.textMark(frame)], minFont: 34, minHit: 0, minGap: null };
   }
 
   function blocksInput() {
