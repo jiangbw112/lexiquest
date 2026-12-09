@@ -2298,6 +2298,17 @@ function parkBar(bars: PhoneBar[], x: number, y: number, w: number, h: number, r
 
 function layoutBattle(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const s = scaler(ctx.view);
+  // 角色位置是「基准」，血条和名字都从它推导 —— 不能各写各的常量。
+  // 原来主角脚点在 160、血条左边缘 72 宽 168（中心 156），是对齐的；后来主角为了
+  // 避开房门挪到 236，血条没跟着走，真机上就成了「人物贴在血条右端，不在正中间」。
+  // 敌方同理：血条中心 675，boss 却摆在 700。现在两边都从同一个中心算。
+  // 主角用脚点（各姿势下稳定），boss / 小怪用裁块中心（bossBox 已按裁块居中）。
+  const HERO_X = 236;
+  const ENEMY_X = 700;
+  const PLAYER_BAR_W = 168;
+  const ENEMY_BAR_W = 110;
+  const playerBarX = HERO_X - PLAYER_BAR_W / 2;
+  const enemyBarX = ENEMY_X - ENEMY_BAR_W / 2;
   const actions = ["攻击", "格挡", "治疗"];
   const skillish = (text: string) => /★|基础招式|盾击|战吼|坚守|旋风斩/.test(text);
   const prompt = ctx.units.find((unit) => !unit.interactive && (unit.text.includes("意思") || unit.text.includes("？") || unit.text.includes("?") || unit.text.includes("怎么说")));
@@ -2346,16 +2357,16 @@ function layoutBattle(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
       continue;
     }
     ink(unit);
-    if (unit.designX > 700) rightY = write(ctx, unit, s.box(620, 0, 0, 0).x, rightY, s.box(0, 0, 110, 0).w, 14);
-    else leftY = write(ctx, unit, s.box(72, 0, 0, 0).x, leftY, s.box(0, 0, 220, 0).w, 14);
+    if (unit.designX > 700) rightY = write(ctx, unit, s.box(enemyBarX, 0, 0, 0).x, rightY, s.box(0, 0, 110, 0).w, 14);
+    else leftY = write(ctx, unit, s.box(playerBarX, 0, 0, 0).x, leftY, s.box(0, 0, 220, 0).w, 14);
   }
   // 原来：血条只在出题时画。现在：一直画。
   // 为什么：选招式的回合也有血量，看不到血条就不知道谁快没血了。
   const bars: PhoneBar[] = [];
   const barH = 16 * s.sy;
   const floorY = s.box(0, prompt ? 226 : 250, 0, 0).y;
-  parkBar(bars, s.box(72, 0, 0, 0).x, leftY + 4 * s.sy, 168 * s.sx, barH, life.player, "teal", floorY);
-  parkBar(bars, s.box(620, 0, 0, 0).x, rightY + 4 * s.sy, 110 * s.sx, barH, life.enemy, "coral", floorY);
+  parkBar(bars, s.box(playerBarX, 0, 0, 0).x, leftY + 4 * s.sy, PLAYER_BAR_W * s.sx, barH, life.player, "teal", floorY);
+  parkBar(bars, s.box(enemyBarX, 0, 0, 0).x, rightY + 4 * s.sy, ENEMY_BAR_W * s.sx, barH, life.enemy, "coral", floorY);
   // 原来：三张招式卡挤在 y=148 的 64 宽小格里，12px 字压在树上。现在：各有羊皮纸底、13px 字。
   const skills = ctx.units.filter((unit) => unit.interactive && !unit.onPaper && unit.text.trim());
   skills.slice(0, 3).forEach((unit, index) => {
@@ -2367,14 +2378,14 @@ function layoutBattle(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   for (const unit of skills.slice(3)) hide(unit);
   for (const image of ctx.images) {
     const key = `${textureOf(image)} ${frameOf(image)}`;
-    if (/monster|enemy|pawn|spirit/i.test(key) && !/card_frame_|skill_/.test(key)) placeImage(image, s.box(640, 64, 140, 140));
+    if (/monster|enemy|pawn|spirit/i.test(key) && !/card_frame_|skill_/.test(key)) placeImage(image, s.box(ENEMY_X - 70, 64, 140, 140));
     // boss 的键是 boss_<章节>_<姿势>，和上面的正则一个都不沾边；不摆就被 dropUnplaced 清成 0。
     else if (/^boss_/i.test(textureOf(image)) && !/glow|badge|fx|shadow|cloak|cover|crown|compass/i.test(key)) {
-      placeImage(image, bossBox(image, s, 204, 700, 160));
+      placeImage(image, bossBox(image, s, 204, ENEMY_X, 160));
     }
   }
   // 原来脚点 x=160 落在小屋门口。现在往右挪到草地上，不压住房门和招式卡。
-  const foot = s.box(236, 202, 0, 0);
+  const foot = s.box(HERO_X, 202, 0, 0);
   return { hero: placeHero(ctx, foot.x, foot.y, 138 * s.sy), skipMasks: true, chrome, bars };
 }
 

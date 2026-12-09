@@ -113,5 +113,11 @@ if ! node wechat/tools/check-boss-art.cjs; then
   exit 1
 fi
 
+echo "[phone-gate] check-battle-hud"
+if ! node wechat/tools/check-battle-hud.cjs; then
+  echo "check-battle-hud 失败：血条必须正对自己的角色，名字跟着血条走。" >&2
+  exit 1
+fi
+
 echo "[phone-gate] OK"
 exit 0
