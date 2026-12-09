@@ -125,5 +125,13 @@ if ! node wechat/tools/check-map-nodes.cjs; then
   exit 1
 fi
 
+# 载入帧的动画。真机上等分包的那几秒只有这一屏：动画是死的就看不出是卡住了还是在下载。
+echo "[phone-gate] check-loading-anim"
+if ! node wechat/tools/check-loading-anim.cjs; then
+  echo "[phone-gate] 失败：载入帧没在动，或者碰了门禁桩里没有的 canvas API。"
+  echo "[phone-gate] 检查 pages/game/port.js 的 loadingFrame —— 只许用 fillRect / fillText / measureText。"
+  exit 1
+fi
+
 echo "[phone-gate] OK"
 exit 0
