@@ -119,5 +119,11 @@ if ! node wechat/tools/check-battle-hud.cjs; then
   exit 1
 fi
 
+echo "[phone-gate] check-map-nodes"
+if ! node wechat/tools/check-map-nodes.cjs; then
+  echo "check-map-nodes 失败：关卡点必须落在路上，而且不能被界面压住。" >&2
+  exit 1
+fi
+
 echo "[phone-gate] OK"
 exit 0

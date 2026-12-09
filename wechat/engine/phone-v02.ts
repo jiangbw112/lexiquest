@@ -2025,14 +2025,28 @@ function layoutStages(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   return layoutStagesHud(ctx, chrome, banner);
 }
 
-/** Accepted crop slots for this 844 landscape map. Not a conversion of desktop NODE_AT. */
-const STAGE_NODE_SLOTS: Array<[number, number, number, number]> = [
-  [126, 226, 64, 64],
-  [204, 196, 64, 64],
-  [366, 86, 64, 64],
-  [458, 120, 64, 64],
-  [560, 148, 80, 80],
+/**
+ * 关卡点的中心，落在这一档 844×390 裁切里的路中心线上。
+ *
+ * 原来这五个点是手摆的「裁切槽位」，和地图上的路没有任何关系 —— 真机上五个点
+ * 全部飘在草地上。桌面端的 NODE_AT 是贴着路写的，但手机这一档的裁切和桌面不同
+ * （coverFocusFor("stages") = 0.45/0.55），直接换算过来会掉进底栏和左牌里。
+ *
+ * 现在按路算：把 home 那张图里的路抠出来，取中心线（art 坐标 38,798 → 682,393），
+ * 再用 coverBox 的同一套换算落到设计坐标，最后挑五个互不重叠、不压 HUD 的点。
+ * 九张章节地图共用同一条路的模板（已逐张比对过），所以一张表够用。
+ *
+ * 顺序和桌面一致：从路的左下端往右上端走，boss 在尽头。
+ */
+const STAGE_NODE_CENTERS: Array<[number, number]> = [
+  [249, 261],
+  [225, 182],
+  [211, 80],
+  [327, 57],
+  [442, 151],
 ];
+const STAGE_NODE_SIZE = 64;
+const STAGE_BOSS_NODE_SIZE = 80;
 
 function stageNodeFrame(frame: string): boolean {
   if (!frame.startsWith("map_node_") || frame.includes("exam")) return false;
@@ -2054,12 +2068,13 @@ function seatLine(ctx: PhoneContext, unit: PhoneUnit, x: number, originY: number
   unit.onPaper = true;
 }
 
-function placeStageNodes(ctx: PhoneContext, s: ReturnType<typeof scaler>, open: boolean): void {
+function placeStageNodes(ctx: PhoneContext, s: ReturnType<typeof scaler>): void {
   const images = ctx.images.filter((image) => stageNodeFrame(frameOf(image)));
   images.forEach((image, index) => {
-    const slot = STAGE_NODE_SLOTS[index];
-    if (!slot) return;
-    const box = s.box(slot[0], slot[1], slot[2], slot[3]);
+    const center = STAGE_NODE_CENTERS[index];
+    if (!center) return;
+    const size = frameOf(image).startsWith("map_node_boss") ? STAGE_BOSS_NODE_SIZE : STAGE_NODE_SIZE;
+    const box = s.box(center[0] - size / 2, center[1] - size / 2, size, size);
     placeImage(image, box);
     const unit = ctx.units.find((item) => item.node === image.node);
     if (!unit) return;
@@ -2070,8 +2085,6 @@ function placeStageNodes(ctx: PhoneContext, s: ReturnType<typeof scaler>, open: 
     unit.onPaper = true;
     unit.fontPx = 0;
     unit.lines = [];
-    // Expanded board covers nodes 3 and 4. Their hits stay quiet so the board can be read.
-    if (open && (index === 2 || index === 3)) unit.interactive = false;
   });
 }
 
@@ -2085,14 +2098,16 @@ function layoutStagesHud(ctx: PhoneContext, chrome: PhoneChrome[], banner: Phone
   const padX = 8 * s.sx;
   const padY = 8 * s.sy;
   const open = (ctx.scene as { __mapChapterDetail?: boolean }).__mapChapterDetail === true;
-  pushSheet(chrome, s.box(56, 16, 300, 170), padX, padY);
-  if (open) pushSheet(chrome, s.box(364, 16, 320, 176), padX, padY);
+  // 牌子原来在左上（56,16），正好压在路的上半段上 —— 关卡点要落在路上就只能被牌子盖住。
+  // 现在整列挪到右边：路只走到 x≈442，右边是空的。展开的「本章详情」排在它下面。
+  pushSheet(chrome, s.box(488, 16, 340, 170), padX, padY);
+  if (open) pushSheet(chrome, s.box(488, 186, 340, 110), padX, padY);
   chrome.push({ frame: "panel_wood", box: s.box(56, 300, 732, 64), sourceHalf: true });
   const back = ctx.units.find((unit) => unit.interactive && (unit.text.startsWith("回村子") || unit.text.startsWith("返回")));
-  if (back) place(back, s.box(72, 28, 120, 48), 16);
+  if (back) place(back, s.box(504, 28, 120, 48), 16);
   const detailButton = ctx.units.find((unit) => unit.interactive && unit.text === "本章详情");
   if (detailButton) {
-    const box = s.box(200, 28, 136, 48);
+    const box = s.box(632, 28, 136, 48);
     face(detailButton, HUD_TITLE, HUD_INK, "");
     place(detailButton, box, 16, true);
     chrome.push({ frame: open ? "btn_secondary_pressed" : "btn_secondary_normal", box });
@@ -2118,11 +2133,11 @@ function layoutStagesHud(ctx: PhoneContext, chrome: PhoneChrome[], banner: Phone
     if (unit.text.trim() === "?") hide(unit);
   }
   const captions: PhoneCaption[] = [];
-  const textX = s.box(80, 0, 0, 0).x;
-  const glanceMax = s.box(0, 0, 260, 0).w;
+  const textX = s.box(512, 0, 0, 0).x;
+  const glanceMax = s.box(0, 0, 300, 0).w;
   const parts = splitBanner(banner.text);
   castLine(banner, parts.unit, HUD_BODY, 15, "600", HUD_INK);
-  seatLine(ctx, banner, textX, s.box(0, 92, 0, 0).y, 15, glanceMax);
+  seatLine(ctx, banner, textX, s.box(0, 90, 0, 0).y, 15, glanceMax);
   const detail = texts.find((unit) => unit !== banner && !unit.onPaper && (unit.text.includes("熟练") || unit.text.includes("关通过") || unit.text.includes("没在学堂") || unit.text.includes("真棒")));
   const index = texts.find((unit) => !unit.onPaper && /第\s*\d+\s*\/\s*\d+\s*章/.test(unit.text));
   const stageName = texts.find((unit) => !unit.onPaper && unit !== duplicate && unit !== detail && unit !== index && unit.family.includes("ZCOOL") && unit.text.length <= 12);
@@ -2132,66 +2147,75 @@ function layoutStagesHud(ctx: PhoneContext, chrome: PhoneChrome[], banner: Phone
   const hint = texts.find((unit) => !unit.onPaper && unit !== wins && (unit.text.includes("可以去学堂") || unit.text.includes("没有要学的新词") || (unit.text.includes("赢") && unit.text.includes("小战斗"))));
   if (stageName && stageName !== banner) {
     castLine(stageName, stageName.text, HUD_TITLE, 18, "", HUD_INK);
-    seatLine(ctx, stageName, textX, s.box(0, 119, 0, 0).y, 18, glanceMax);
+    seatLine(ctx, stageName, textX, s.box(0, 114, 0, 0).y, 18, glanceMax);
     if (status) {
       const stageWidth = ctx.measure ? ctx.measure(stageName.text, 18, "", HUD_TITLE) : textWidth(ctx, stageName.text, 18);
       castLine(status, status.text, HUD_BODY, 14, "600", HUD_TEAL);
-      pinLine(ctx, status, textX + stageWidth + 12 * s.sx, s.box(0, 119, 0, 0).y, 14);
+      pinLine(ctx, status, textX + stageWidth + 12 * s.sx, s.box(0, 114, 0, 0).y, 14);
     }
   } else if (status) {
     castLine(status, status.text, HUD_BODY, 14, "600", HUD_TEAL);
-    pinLine(ctx, status, textX, s.box(0, 119, 0, 0).y, 14);
+    pinLine(ctx, status, textX, s.box(0, 114, 0, 0).y, 14);
   }
   if (learned) {
     castLine(learned, learned.text, HUD_BODY, 14, "600", HUD_TEAL);
-    seatLine(ctx, learned, textX, s.box(0, 145, 0, 0).y, 14, glanceMax);
+    seatLine(ctx, learned, textX, s.box(0, 138, 0, 0).y, 14, glanceMax);
   }
   if (hint) {
     castLine(hint, hint.text, HUD_BODY, 14, "500", HUD_MUTED);
-    seatLine(ctx, hint, textX, s.box(0, 169, 0, 0).y, 14, glanceMax);
+    seatLine(ctx, hint, textX, s.box(0, 162, 0, 0).y, 14, glanceMax);
   }
-  const detailX = s.box(388, 0, 0, 0).x;
-  const detailMax = s.box(0, 0, 280, 0).w;
+  // 展开牌排在主牌下面（488,186,300,110），行距压到 18 才放得下五句。
+  const detailX = s.box(512, 0, 0, 0).x;
+  const detailMax = s.box(0, 0, 300, 0).w;
   if (open) {
-    if (parts.learned) captions.push(captionLine(ctx, parts.learned, detailX, s.box(0, 44, 0, 0).y, 14, HUD_TEAL, HUD_BODY, "600"));
+    if (parts.learned) captions.push(captionLine(ctx, parts.learned, detailX, s.box(0, 219, 0, 0).y, 14, HUD_TEAL, HUD_BODY, "600"));
     if (detail) {
       const stats = statClauses(detail.text);
       if (stats.lead && stats.stats) {
         castLine(detail, stats.lead, HUD_BODY, 14, "500", HUD_INK);
-        seatLine(ctx, detail, detailX, s.box(0, 66, 0, 0).y, 14, detailMax);
-        captions.push(captionLine(ctx, stats.stats, detailX, s.box(0, 88, 0, 0).y, 14, HUD_MUTED, HUD_BODY, "500"));
+        seatLine(ctx, detail, detailX, s.box(0, 237, 0, 0).y, 14, detailMax);
+        captions.push(captionLine(ctx, stats.stats, detailX, s.box(0, 255, 0, 0).y, 14, HUD_MUTED, HUD_BODY, "500"));
       } else if (stats.lead) {
         castLine(detail, stats.lead, HUD_BODY, 14, "500", HUD_INK);
-        seatLine(ctx, detail, detailX, s.box(0, 66, 0, 0).y, 14, detailMax);
+        seatLine(ctx, detail, detailX, s.box(0, 237, 0, 0).y, 14, detailMax);
       } else if (stats.stats) {
         castLine(detail, stats.stats, HUD_BODY, 14, "500", HUD_MUTED);
-        seatLine(ctx, detail, detailX, s.box(0, 88, 0, 0).y, 14, detailMax);
+        seatLine(ctx, detail, detailX, s.box(0, 255, 0, 0).y, 14, detailMax);
       } else hide(detail);
     }
+    // 这块牌只有 110 高，放不下五句。「第 x/y 章」和战绩并成一行。
+    let tailX = detailX;
     if (index) {
       castLine(index, index.text, HUD_BODY, 14, "500", HUD_MUTED);
-      seatLine(ctx, index, detailX, s.box(0, 110, 0, 0).y, 14, detailMax);
+      seatLine(ctx, index, tailX, s.box(0, 273, 0, 0).y, 14, detailMax);
+      const indexWidth = ctx.measure ? ctx.measure(index.text, 14, "500", HUD_BODY) : textWidth(ctx, index.text, 14);
+      tailX += indexWidth + 12 * s.sx;
     }
     if (wins) {
       castLine(wins, wins.text, HUD_BODY, 14, "500", HUD_INK);
-      seatLine(ctx, wins, detailX, s.box(0, 132, 0, 0).y, 14, detailMax);
+      seatLine(ctx, wins, tailX, s.box(0, 273, 0, 0).y, 14, Math.max(14, detailX + detailMax - tailX));
     }
   } else {
     if (detail) hide(detail);
     if (wins) hide(wins);
     if (index) {
-      castLine(index, index.text, HUD_BODY, 14, "500", HUD_MUTED);
-      seatLine(ctx, index, detailX, s.box(0, 44, 0, 0).y, 14, detailMax);
+      // 没展开时这句原来浮在地图中上方（388,44），现在牌子搬走了，那儿是路。
+      // 挪到左上角并垫一小块羊皮纸：直接浮在树丛上根本看不清。
+      castLine(index, index.text, HUD_BODY, 14, "500", HUD_INK);
+      seatLine(ctx, index, s.box(62, 0, 0, 0).x, s.box(0, 26, 0, 0).y, 14, detailMax);
+      chrome.push({ frame: "panel_parchment", box: s.box(50, 10, 140, 32), sourceHalf: true });
     }
   }
   const exams = ctx.units.filter((unit) => unit.interactive && (unit.text === "期中挑战" || unit.text === "期末大挑战"));
   exams.forEach((unit, examIndex) => {
-    const box = s.box(560, 248 - examIndex * 56, 160, 48);
+    // 原来在 x=560，展开牌搬过来以后会压住它。挪到路右边的草地上（路在这一段最右只到 x≈280）。
+    const box = s.box(320, 248 - examIndex * 56, 148, 48);
     face(unit, HUD_TITLE, HUD_INK, "");
     place(unit, box, 16, true);
     chrome.push({ frame: "btn_primary_normal", box });
   });
-  placeStageNodes(ctx, s, open);
+  placeStageNodes(ctx, s);
   // 地图上的单词卡在遮罩子树里，手机版根本不画它；热区却还在，
   // 会压住关卡节点和底部木条（间距被算成 -17，点击也会抢走）。
   for (const unit of ctx.units) {
