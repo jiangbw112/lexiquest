@@ -840,6 +840,9 @@ Page({
   //       canvas node / context 缺失不走这里。需要复核，它不是 canvas 绘制。
   //       失败行和调试行从 safe.left+12、safe.top+8 起画，骨架标题在这条带下面。
   paintStatus(ctx, dpr) {
+    // 页面切换期间不画状态带：红字和调试行也是画在游戏页画布上的，会跟着整屏一起滑进来。
+    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+    if (ensure && typeof ensure.quiet === "function" && ensure.quiet()) return;
     const failure = this._subLine || joinFailureLine(this._failures && this._failures.atlas, this._failures && this._failures.audio);
     const debug = showsDebugLine(this.readEnvVersion());
     if (!failure && !debug) return;

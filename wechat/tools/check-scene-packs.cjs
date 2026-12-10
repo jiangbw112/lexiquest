@@ -70,6 +70,10 @@ const host = {
   },
 };
 
+// 开占位页前的静默延迟和返回后的尾巴按门禁关掉：这条门禁只 drain 微任务，不等定时器。
+// 延迟本身由 check-hold-page.cjs 钉。
+globalThis.__LEXI_QUIET_LEAD_MS__ = 0;
+globalThis.__LEXI_QUIET_TAIL_MS__ = 0;
 globalThis.wx = host;
 globalThis.__LEXI_ENSURE_PACKS__ = createEnsurePacks(host);
 globalThis.__LEXI_SUBPACKAGE__ = [];

@@ -488,7 +488,27 @@ function attach(canvas, view) {
     return { hits: [], texts: [loadingScreen.textMark(frame)], minFont: 34, minHit: 0, minGap: null };
   }
 
+  // 页面切换期间只铺一整块纯色，木牌、叶子、渐变一律不画。
+  // 为什么：开占位页是真实的页面切换，滑入滑出的动画关不掉。两边只要有一处不是同一块纯色，
+  //       整屏就会「切入」一次 —— 上一版让占位页也画木牌，结果木牌跟着整屏一起滑进来，更显眼。
+  // 纯色必须和占位页的底色、和窗口底色完全一致（#fff6e2），否则纯色滑过另一种颜色还是看得出来。
+  const QUIET_FILL = "#fff6e2";
+
+  function packQuiet() {
+    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+    return Boolean(ensure && typeof ensure.quiet === "function" && ensure.quiet());
+  }
+
+  function quietFrame(ctx, frame) {
+    if (ctx && typeof ctx.fillRect === "function") {
+      ctx.fillStyle = QUIET_FILL;
+      ctx.fillRect(0, 0, frame.w, frame.h);
+    }
+    return { hits: [], texts: [], minFont: 0, minHit: 0, minGap: null };
+  }
+
   function blocksInput() {
+    if (packQuiet()) return true;
     return Boolean(queuedStart) || (gateActive() && !sceneReady && !stalledTooLong());
   }
 
@@ -665,6 +685,9 @@ function attach(canvas, view) {
     },
     paint(ctx, next) {
       const frame = box(next || view);
+      // 页面切换期间整屏只铺纯色：这一帧不碰场景，也不碰等待画面。
+      // 放在最前面 —— 切换期间画什么都不对，画得越多，滑进来时越明显。
+      if (packQuiet()) return quietFrame(ctx, frame);
       // 分包晚到之后，先让判死的图复活、把 fs= 刷新成当下，再决定这一帧画什么。
       // 原来这两件事都不做：fs 是启动快照，decodeFailed 永不清空。
       reviveIfReadable();

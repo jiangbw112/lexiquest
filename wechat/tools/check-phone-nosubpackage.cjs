@@ -66,6 +66,9 @@ function freshPhone() {
     getStorageSync: () => undefined,
     setStorageSync: () => {},
   };
+  // 静默延迟和尾巴按门禁关掉：这条门禁只等 60ms，串行开页带延迟会超时。
+  globalThis.__LEXI_QUIET_LEAD_MS__ = 0;
+  globalThis.__LEXI_QUIET_TAIL_MS__ = 0;
   globalThis.wx = host;
   globalThis.__LEXI_SUBPACKAGE__ = [];
   globalThis.__LEXI_PACK_NOTE__ = [];

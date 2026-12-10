@@ -1,11 +1,14 @@
 /**
- * 占位页门禁：真机反馈「载入时屏幕不停切换」。
+ * 占位页门禁：真机反馈「载入时整个屏幕不停切入」。
  *
- * 没有 wx.loadSubpackage 的手机上，开一次占位页 = 一次真实的页面切换。冷启动原来要开十来个包，
- * 等待画面的木牌每开一次就消失一下。这条门禁钉三件事：
+ * 没有 wx.loadSubpackage 的手机上，开一次占位页 = 一次真实的页面切换，而滑入滑出的动画
+ * 没有 API 能关掉（wx.navigateTo / wx.navigateBack 的官方参数里都没有 animationType）。
+ * 所以两边必须同时是同一块纯色，切换才看不出来。这条门禁钉五件事：
  *   1. 已经在设备上的分包不许再开页（preloadRule 装好的启动三包必须一次都不跳）；
  *   2. armImages 不为后面场景才用的分包抢跑；
- *   3. 占位页自己画同一套等待画面，画完再返回；画不出来、查不到画布、查询不回调时都必须在 400ms 内返回。
+ *   3. 开页前必须先进入静默期，并且真的等了几帧才开页（否则游戏页还画着木牌就滑进来了）；
+ *   4. 静默期间游戏页只铺纯色 —— 不画等待画面、不画状态带、不出热区和文字；
+ *   5. 占位页自己只有一块纯色 #fff6e2，没有 canvas，onReady 立刻返回。
  *
  * 不是开发者工具，不是真机。
  */
@@ -17,6 +20,8 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const plan = require(path.join(root, "packages/asset-plan.js"));
 const packed = require(path.join(root, "packages/art-index.js"));
+
+const QUIET_FILL = "#fff6e2";
 
 function freshModules() {
   for (const rel of ["pages/game/port.js", "platform/subpackages.js", "platform/hold-page.js"]) {
@@ -36,15 +41,19 @@ function packsOf(urls) {
 }
 
 // 这台手机：没有 loadSubpackage，只有 navigateTo + 文件系统。readable 里的包已经在设备上。
-function fakePhone(readableNames) {
+function fakePhone(readableNames, options) {
   freshModules();
+  const opts = options || {};
   const opened = [];
+  const openedAt = [];
   const readable = new Set(readableNames || []);
   const host = {
-    navigateTo(options) {
-      const url = String(options.url || "");
+    navigateTo(navOptions) {
+      const url = String(navOptions.url || "");
       opened.push(url);
+      openedAt.push(Date.now());
       readable.add(url.split("/")[2] || "");
+      if (opts.holdOpen) return;
       setTimeout(() => {
         const back = globalThis.__LEXI_PACK_PAGE_BACK__;
         if (typeof back === "function") back(true);
@@ -57,8 +66,8 @@ function fakePhone(readableNames) {
           if (!readable.has(name)) throw new Error("accessSync:fail file not found");
         },
         readFileSync: () => "",
-        readFile(options) {
-          if (options && typeof options.fail === "function") options.fail({ errMsg: "readFile:fail" });
+        readFile(readOptions) {
+          if (readOptions && typeof readOptions.fail === "function") readOptions.fail({ errMsg: "readFile:fail" });
         },
       };
     },
@@ -75,10 +84,12 @@ function fakePhone(readableNames) {
   globalThis.__LEXI_RETRY_GAP__ = 20;
   globalThis.__LEXI_DECODE_TIMEOUT__ = 40;
   globalThis.__LEXI_MAX_TRIES__ = 2;
+  if (typeof opts.lead === "number") globalThis.__LEXI_QUIET_LEAD_MS__ = opts.lead;
+  if (typeof opts.tail === "number") globalThis.__LEXI_QUIET_TAIL_MS__ = opts.tail;
   const { createEnsurePacks, BOOT_PACKS } = require(path.join(root, "platform/subpackages.js"));
   const ensure = createEnsurePacks(host);
   globalThis.__LEXI_ENSURE_PACKS__ = ensure;
-  return { host, opened, ensure, BOOT_PACKS };
+  return { host, opened, openedAt, ensure, BOOT_PACKS };
 }
 
 function wait(ms) {
@@ -91,7 +102,7 @@ async function drain(steps) {
 
 // ── 1. 已经在设备上的包不许开页 ────────────────────────────────────────
 async function alreadyOnDevice() {
-  const phone = fakePhone(["art-ui", "art-world", "fonts"]);
+  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 0, tail: 0 });
   const rows = await phone.ensure(phone.BOOT_PACKS);
   assert.strictEqual(phone.opened.length, 0, `启动三包已经在设备上，却开了 ${phone.opened.length} 次占位页：${phone.opened.join(",")}`);
   for (const name of phone.BOOT_PACKS) {
@@ -118,7 +129,7 @@ async function alreadyOnDevice() {
 
 // ── 2. armImages 不为后面场景抢跑 ─────────────────────────────────────
 async function noEagerArm() {
-  const phone = fakePhone(["art-ui", "art-world", "fonts"]);
+  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 0, tail: 0 });
   const { attach } = require(path.join(root, "pages/game/port.js"));
   const canvas = {
     width: 844,
@@ -142,6 +153,7 @@ async function noEagerArm() {
   spy.via = real.via;
   spy.expose = real.expose;
   spy.reenter = real.reenter;
+  spy.quiet = real.quiet;
   globalThis.__LEXI_ENSURE_PACKS__ = spy;
   port.armImages(canvas);
   // 同一拍里断言：微任务还没跑，calls 里只可能有 armImages 自己发起的请求。
@@ -158,7 +170,51 @@ async function noEagerArm() {
   console.log(`cold start hold pages after the scene chain settles: ${phone.opened.length}`);
 }
 
-// ── 3. 占位页画同一套等待画面，画完再返回，绝不卡住 ───────────────────
+// ── 3. 开页前先静默，而且真的等了几帧 ─────────────────────────────────
+async function quietLeadsTheOpen() {
+  // 占位页一直不返回：这样静默期不会在开页前就结束。
+  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 60, tail: 0, holdOpen: true });
+  assert.strictEqual(phone.ensure.quiet(), false, "还没开页就不该静默");
+
+  const startedAt = Date.now();
+  const pending = phone.ensure(["art-json"]);
+  // 同一拍里：已经静默，但页还没开。
+  assert.strictEqual(phone.ensure.quiet(), true, "发起开页的同一拍就该进入静默期 —— 游戏页要时间把木牌换成纯色");
+  assert.strictEqual(phone.opened.length, 0, "静默期还没开始就开页了");
+  await wait(20);
+  assert.strictEqual(phone.opened.length, 0, "静默延迟还没走完就开页了 —— 游戏页来不及铺纯色");
+  await wait(80);
+  assert.strictEqual(phone.opened.length, 1, "静默延迟走完后应该开页");
+  const lead = phone.openedAt[0] - startedAt;
+  assert.ok(lead >= 55, `开页前只留了 ${lead}ms，不够游戏页铺纯色`);
+
+  // 占位页一直不返回时，静默期必须有兜底，不能让游戏页永远停在纯色上。
+  await wait(4200);
+  assert.strictEqual(phone.ensure.quiet(), false, "占位页一直不返回，静默期却没有兜底 —— 游戏页会永远停在纯色上");
+  // 收尾：让它返回，别把后面的用例挂在 pending 上。
+  const back = globalThis.__LEXI_PACK_PAGE_BACK__;
+  if (typeof back === "function") back(true);
+  await pending;
+}
+
+// ── 3b. 一批开完之后静默必须结束 ─────────────────────────────────────
+// 写这条是因为实现时真的漏过：openHoldPageQueued 和 openHoldPage 各 quietOn 了一次，
+// 每次开页 +2、只 -1，深度只增不减 —— 游戏页会永远停在纯色上，一个场景都出不来。
+async function quietEndsWhenOpensSettle() {
+  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 0, tail: 0 });
+  const names = ["art-json", "art-extra-16", "art-extra-17", "art-extra-10", "art-extra-15"];
+  const rows = await phone.ensure(names);
+  assert.ok(rows.every((row) => row.ok), `这一批没全下来：${JSON.stringify(rows)}`);
+  assert.strictEqual(phone.opened.length, names.length, `应该开 ${names.length} 次页，实际 ${phone.opened.length}`);
+  await drain(8);
+  assert.strictEqual(phone.ensure.quiet(), false, `${names.length} 个包都开完了，静默期却没结束 —— 深度只增不减，游戏页会永远停在纯色上`);
+  // 再请求一次已经就绪的包：不该重新进入静默（否则说明深度没回到 0）。
+  await phone.ensure(["art-json"]);
+  await drain(4);
+  assert.strictEqual(phone.ensure.quiet(), false, "重复请求已就绪的包又进入了静默期 —— 深度没回到 0");
+}
+
+// ── 4. 静默期间游戏页只铺纯色 ─────────────────────────────────────────
 function recordingCtx() {
   const ops = [];
   const noop = () => {};
@@ -171,10 +227,9 @@ function recordingCtx() {
     font: "",
     textAlign: "",
     textBaseline: "",
-    setTransform: noop,
-    fillRect(x, y, w, h) { ops.push({ op: "fillRect", x, y, w, h }); },
+    fillRect(x, y, w, h) { ops.push({ op: "fillRect", x, y, w, h, fill: this.fillStyle }); },
     fillText(text, x, y) { ops.push({ op: "fillText", text: String(text), x, y }); },
-    drawImage: noop,
+    drawImage() { ops.push({ op: "drawImage" }); },
     save: noop,
     restore: noop,
     scale: noop,
@@ -189,119 +244,125 @@ function recordingCtx() {
     fill: noop,
     stroke: noop,
     translate(x, y) { ops.push({ op: "translate", x, y }); },
-    createRadialGradient: () => ({ addColorStop: noop }),
+    createRadialGradient: () => { ops.push({ op: "gradient" }); return { addColorStop: noop }; },
   };
   return { ctx, ops };
 }
 
-function fakePage(options) {
-  const canvas = { width: 0, height: 0, getContext: () => options.ctx };
-  return {
-    createSelectorQuery() {
-      return {
-        select(id) {
-          assert.strictEqual(id, "#hold-canvas", `占位页查的是 ${id}`);
-          return this;
-        },
-        fields() { return this; },
-        exec(callback) {
-          if (options.neverCallsBack) return;
-          setTimeout(() => callback([{ node: canvas, width: 844, height: 390 }]), 0);
-        },
-      };
-    },
-    canvas,
+async function quietPaintsOnlyFlat() {
+  // 占位页不返回：整个期间都该是纯色。
+  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 0, tail: 0, holdOpen: true });
+  const { attach } = require(path.join(root, "pages/game/port.js"));
+  const canvas = {
+    width: 844,
+    height: 390,
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 844, height: 390 }),
+    addEventListener() {},
+    createImage: () => ({ set src(v) {}, onload: null, onerror: null }),
   };
+  const port = attach(canvas, { w: 844, h: 390 });
+  await drain(8);
+  const pending = phone.ensure(["art-json"]);
+  assert.strictEqual(phone.ensure.quiet(), true, "开页期间必须静默");
+
+  const bag = recordingCtx();
+  const shown = port.paint(bag.ctx, { w: 844, h: 390 });
+  const rects = bag.ops.filter((item) => item.op === "fillRect");
+  assert.strictEqual(bag.ops.length, rects.length, `静默期除了铺底色还画了别的：${bag.ops.map((item) => item.op).join(",")}`);
+  assert.strictEqual(rects.length, 1, `静默期应该只铺一层底色，实际 ${rects.length} 个矩形`);
+  assert.strictEqual(rects[0].fill, QUIET_FILL, `静默期底色是 ${rects[0].fill}，必须和占位页一致（${QUIET_FILL}）`);
+  assert.ok(rects[0].x === 0 && rects[0].y === 0 && rects[0].w === 844 && rects[0].h === 390, "静默期底色没有铺满");
+  // 契约：静默期没有热区、没有文字。
+  assert.deepStrictEqual(shown.hits, [], "静默期不该有热区");
+  assert.deepStrictEqual(shown.texts, [], "静默期不该有文字");
+  // 静默期不接指针：整屏正在滑，点了只会点到不存在的东西上。
+  assert.deepStrictEqual(port.press(400, 200, { w: 844, h: 390 }), [], "静默期不该响应触摸");
+
+  // 收尾。
+  const back = globalThis.__LEXI_PACK_PAGE_BACK__;
+  if (typeof back === "function") back(true);
+  await pending;
+  await drain(8);
 }
 
-async function holdPagePaintsThenReturns() {
+// ── 5. 占位页只有一块纯色，没有 canvas，onReady 立刻返回 ───────────────
+function holdPageIsPlain() {
   freshModules();
   const { createHoldPage } = require(path.join(root, "platform/hold-page.js"));
   const backs = [];
   let notified = 0;
   globalThis.wx = {
-    navigateBack(options) { backs.push(options.delta); },
-    getWindowInfo: () => ({ pixelRatio: 2 }),
+    navigateBack(backOptions) { backs.push(backOptions.delta); },
   };
   globalThis.getCurrentPages = () => [{ route: "pages/game/index" }, { route: "packages/art-ui/pages/hold/index" }];
   globalThis.__LEXI_PACK_PAGE_BACK__ = () => { notified += 1; };
 
-  const bag = recordingCtx();
-  const page = fakePage({ ctx: bag.ctx });
   const config = createHoldPage();
-  config.onReady.call(page);
-  assert.strictEqual(backs.length, 0, "占位页必须先画一帧再返回，同步返回等于什么都没画");
-  await wait(60);
-  assert.strictEqual(backs.length, 1, `画完一帧后应该返回一次，实际 ${backs.length} 次`);
-  // 画的就是等待画面：底色 + 叶子（平移）+ 文字兜底。
-  assert.ok(bag.ops.some((item) => item.op === "fillRect" && item.w === 844 && item.h === 390), "占位页没有铺满底色");
-  const leaves = bag.ops.filter((item) => item.op === "translate").slice(-3);
-  assert.strictEqual(leaves.length, 3, "占位页没有画三片叶子");
-  assert.ok(bag.ops.some((item) => item.op === "fillText" && item.text === "载入中"), "字形图没到时占位页没有补文字 —— 会是一块空木牌");
-  assert.strictEqual(page.canvas.width, 1688, "画布没有按 dpr 放大");
-  assert.strictEqual(page.canvas.height, 780, "画布没有按 dpr 放大");
+  config.onReady.call({});
+  assert.deepStrictEqual(backs, [1], "占位页 onReady 必须立刻返回 —— 这一页多停一帧，切换就多露一帧");
+  assert.strictEqual(notified, 0, "navigateBack 要等卸载后才通知等待方");
 
-  // 画布查不到：立刻返回。
-  const noNode = fakePage({ ctx: bag.ctx });
-  noNode.createSelectorQuery = () => ({
-    select() { return this; },
-    fields() { return this; },
-    exec(callback) { setTimeout(() => callback([null]), 0); },
-  });
-  const backsBefore = backs.length;
-  createHoldPage().onReady.call(noNode);
-  await wait(40);
-  assert.strictEqual(backs.length, backsBefore + 1, "查不到画布时没有返回 —— 会把分包卡在这一页");
+  // notifyBack 触发一次就把回调清空，所以每个用例都要重新挂一个。
+  const arm = () => { globalThis.__LEXI_PACK_PAGE_BACK__ = () => { notified += 1; }; };
 
-  // 查询一直不回调：400ms 兜底必须生效。
-  const silent = fakePage({ ctx: bag.ctx, neverCallsBack: true });
-  const backsBeforeSilent = backs.length;
-  createHoldPage().onReady.call(silent);
-  await wait(120);
-  assert.strictEqual(backs.length, backsBeforeSilent, "兜底不该这么早触发");
-  await wait(400);
-  assert.strictEqual(backs.length, backsBeforeSilent + 1, "查询不回调时 400ms 兜底没有返回 —— 真机上会永远卡在占位页");
-
-  // 没有 createSelectorQuery：立刻返回（check-subpackage-band 的桩就是这样）。
+  // 没有 navigateBack：直接通知，不能把分包卡在这一页。
   const bare = createHoldPage();
-  const backsBeforeBare = backs.length;
-  bare.onReady();
-  assert.strictEqual(backs.length, backsBeforeBare + 1, "没有查询接口时应该立刻返回");
+  const notifiedBefore = notified;
+  arm();
+  globalThis.wx = {};
+  bare.onReady.call({});
+  assert.strictEqual(notified, notifiedBefore + 1, "没有 navigateBack 时应该直接通知等待方");
 
   // 栈深为 1：不能 navigateBack（会退出小程序），直接通知。
+  globalThis.wx = { navigateBack(backOptions) { backs.push(backOptions.delta); } };
   globalThis.getCurrentPages = () => [{ route: "packages/art-ui/pages/hold/index" }];
-  const notifiedBefore = notified;
-  const backsBeforeRoot = backs.length;
-  createHoldPage().onReady.call(fakePage({ ctx: bag.ctx }));
-  await wait(60);
-  assert.strictEqual(backs.length, backsBeforeRoot, "栈深为 1 时不该 navigateBack");
-  assert.strictEqual(notified, notifiedBefore + 1, "栈深为 1 时应该直接通知等待方");
+  const notifiedRoot = notified;
+  const backsRoot = backs.length;
+  arm();
+  createHoldPage().onReady.call({});
+  assert.strictEqual(backs.length, backsRoot, "栈深为 1 时不该 navigateBack");
+  assert.strictEqual(notified, notifiedRoot + 1, "栈深为 1 时应该直接通知等待方");
+
+  // 读不到栈：仍试一次返回。
+  globalThis.getCurrentPages = () => [];
+  const backsBlind = backs.length;
+  arm();
+  createHoldPage().onReady.call({});
+  assert.strictEqual(backs.length, backsBlind + 1, "读不到页面栈时仍应该试一次返回");
+  assert.strictEqual(notified, notifiedRoot + 1, "navigateBack 成功时不该提前通知 —— 要等卸载");
 
   delete globalThis.wx;
   delete globalThis.getCurrentPages;
   delete globalThis.__LEXI_PACK_PAGE_BACK__;
 }
 
-// ── 4. 21 个包的占位页都要有那块 canvas ───────────────────────────────
-function everyPackHasCanvas() {
+// ── 6. 21 个包的占位页都是同一块纯色，没有 canvas ─────────────────────
+function everyPackIsPlain() {
   const dirs = fs.readdirSync(path.join(root, "packages")).map((name) => path.join(root, "packages", name, "pages/hold"));
   const holds = dirs.filter((dir) => fs.existsSync(path.join(dir, "index.wxml")));
   assert.ok(holds.length >= 20, `只找到 ${holds.length} 个占位页`);
+  const seen = new Set();
   for (const dir of holds) {
     const wxml = fs.readFileSync(path.join(dir, "index.wxml"), "utf8");
     const wxss = fs.readFileSync(path.join(dir, "index.wxss"), "utf8");
-    assert.ok(/<canvas[^>]*id="hold-canvas"/.test(wxml), `${dir} 的 wxml 没有 hold-canvas`);
-    assert.ok(wxss.includes(".hold-canvas"), `${dir} 的 wxss 没有 .hold-canvas 的样式`);
+    assert.ok(!/<canvas/.test(wxml), `${dir} 的 wxml 还有 canvas —— 画了东西，切换就看得出来`);
+    assert.ok(wxss.includes(QUIET_FILL), `${dir} 的 wxss 底色不是 ${QUIET_FILL}`);
+    assert.ok(!/gradient/.test(wxss), `${dir} 的 wxss 还有渐变 —— 渐变滑过纯色看得出来`);
+    seen.add(`${wxml} ${wxss}`);
   }
-  console.log(`hold pages with canvas: ${holds.length}`);
+  assert.strictEqual(seen.size, 1, `${holds.length} 个占位页不是同一份 wxml/wxss`);
+  console.log(`hold pages plain: ${holds.length}`);
 }
 
 (async () => {
   await alreadyOnDevice();
   await noEagerArm();
-  await holdPagePaintsThenReturns();
-  everyPackHasCanvas();
-  console.log("hold page gate: packs already on device never flip, armImages does not run ahead, and the hold page paints the waiting screen then returns");
+  await quietLeadsTheOpen();
+  await quietEndsWhenOpensSettle();
+  await quietPaintsOnlyFlat();
+  holdPageIsPlain();
+  everyPackIsPlain();
+  console.log("hold page gate: no flip for packs on device, quiet leads every open, the game page paints only the flat fill while a page slides, and the hold page is that same flat fill");
   console.log("source: Node fake wx without loadSubpackage. Not WeChat DevTools, not a phone.");
   // port.js 的解码重试定时器还在排队，显式退出，别让门禁挂着。
   process.exit(0);

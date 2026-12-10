@@ -5,6 +5,16 @@ const FONT_SAMPLE = "packages/fonts/NotoSansSC-Regular-core.ttf";
 // 真机截图上的原句。仓库里原先没有这句；加载失败时用它说明「必须打开分包页面」。
 const PAGE_ONLY = "mini programs download a pack only by opening a page inside it";
 
+// 开占位页是一次真实的页面切换，微信的滑入/滑出动画没有 API 能关掉
+// （wx.navigateTo / wx.navigateBack 的官方参数里都没有 animationType）。
+// 所以切换前后游戏页必须铺成一整块纯色、什么都不画：纯色滑过纯色才看不出来。
+//   QUIET_LEAD_MS  开页前留给游戏页铺纯色的帧数；
+//   QUIET_TAIL_MS  返回后盖住滑出动画的尾巴；
+//   QUIET_MAX_MS   兜底：万一占位页一直不返回，也不能让游戏页永远停在纯色上。
+const QUIET_LEAD_MS = 50;
+const QUIET_TAIL_MS = 350;
+const QUIET_MAX_MS = 4000;
+
 function pushFailure(reason) {
   const bag = globalThis.__LEXI_SUBPACKAGE__ || (globalThis.__LEXI_SUBPACKAGE__ = []);
   if (!bag.includes(reason)) bag.push(reason);
@@ -91,6 +101,42 @@ function createEnsurePacks(host) {
   const queue = [];
   let pageChain = Promise.resolve();
 
+  // 静默期：正在开占位页，或者刚返回、尾巴还没走完。
+  let quietDepth = 0;
+  let quietSince = 0;
+  let quietUntil = 0;
+
+  function quietLeadMs() {
+    const value = globalThis.__LEXI_QUIET_LEAD_MS__;
+    return typeof value === "number" && value >= 0 ? value : QUIET_LEAD_MS;
+  }
+
+  function quietTailMs() {
+    const value = globalThis.__LEXI_QUIET_TAIL_MS__;
+    return typeof value === "number" && value >= 0 ? value : QUIET_TAIL_MS;
+  }
+
+  function quietOn() {
+    if (quietDepth === 0) quietSince = Date.now();
+    quietDepth += 1;
+  }
+
+  // 每一次真正开页都刷新一次起点：QUIET_MAX_MS 限的是「单次开页卡住多久」，
+  // 不是「这一批总共多久」—— 一批十几个包串行开，本来就要好几秒。
+  function quietTouch() {
+    quietSince = Date.now();
+  }
+
+  function quietOff() {
+    quietDepth = Math.max(0, quietDepth - 1);
+    if (quietDepth === 0) quietUntil = Date.now() + quietTailMs();
+  }
+
+  function isQuiet() {
+    if (quietDepth > 0) return Date.now() - quietSince < QUIET_MAX_MS;
+    return Date.now() < quietUntil;
+  }
+
   function pump() {
     while (active < 3 && queue.length) queue.shift()();
   }
@@ -114,27 +160,48 @@ function createEnsurePacks(host) {
         resolve(ok);
       };
       const onBack = (ok) => finish(ok !== false);
+      // 静默由 openHoldPageQueued 在「请求」那一刻挂上，这里只刷新起点，不能再 quietOn ——
+      // 重复计数会让深度只增不减，游戏页永远停在纯色上。
       globalThis.__LEXI_PACK_PAGE_BACK__ = onBack;
-      try {
-        host.navigateTo({
-          url: `/packages/${name}/pages/hold/index`,
-          fail() {
-            finish(false);
-          },
-        });
-      } catch {
-        finish(false);
-      }
+      const go = () => {
+        if (settled) return;
+        quietTouch();
+        try {
+          host.navigateTo({
+            url: `/packages/${name}/pages/hold/index`,
+            fail() {
+              finish(false);
+            },
+          });
+        } catch {
+          finish(false);
+        }
+      };
+      const lead = quietLeadMs();
+      if (lead > 0) setTimeout(go, lead);
+      else go();
     });
   }
 
   function openHoldPageQueued(name) {
+    // 静默从「请求开页」那一刻算起，不是从真正开页那一刻：开页走的是 pageChain 微任务链，
+    // 而且一批往往要串行开好几个包 —— 任何一个缝隙里露出木牌，切换就看得出来。
+    quietOn();
     const run = pageChain.then(() => openHoldPage(name));
     pageChain = run.then(
       () => undefined,
       () => undefined,
     );
-    return run;
+    return run.then(
+      (value) => {
+        quietOff();
+        return value;
+      },
+      (error) => {
+        quietOff();
+        throw error;
+      },
+    );
   }
 
   function pageFailure(name) {
@@ -248,6 +315,8 @@ function createEnsurePacks(host) {
 
   // 原来：done 写在 return 后面，调用方永远拿不到。
   // 现在：挂在函数上。true 表示这个分包的资源已经可以读，或者已经打开过它的占位页。
+  // 游戏页问它：现在是不是页面切换期间？是就只铺纯色，木牌和叶子都不画。
+  ensurePacks.quiet = isQuiet;
   ensurePacks.done = (name) => done.has(name);
   ensurePacks.via = (name) => via.get(name) || "";
   ensurePacks.expose = (names) => {
