@@ -13,9 +13,12 @@ const PAGE_ONLY = "mini programs download a pack only by opening a page inside i
 //   QUIET_LEAD_MS  开页前留给游戏页铺纯色的帧数；
 //   QUIET_TAIL_MS  返回后盖住滑出动画的尾巴；
 //   QUIET_MAX_MS   兜底：万一占位页一直不返回，也不能让游戏页永远停在纯色上。
+//                   必须是「单次开页卡住多久」，不是「这一批总共多久」：一个 1.9MB 的包在慢网下
+//                   可能要十几秒。原来的 4000ms 在真机上会被正常下载超时掉，
+//                   于是木牌在下载中途回来一次 —— 这就是「黑框还是多次」的来源。
 const QUIET_LEAD_MS = 50;
 const QUIET_TAIL_MS = 350;
-const QUIET_MAX_MS = 4000;
+const QUIET_MAX_MS = 20000;
 
 function pushFailure(reason) {
   const bag = globalThis.__LEXI_SUBPACKAGE__ || (globalThis.__LEXI_SUBPACKAGE__ = []);
@@ -134,8 +137,13 @@ function createEnsurePacks(host) {
     if (quietDepth === 0) quietUntil = Date.now() + quietTailMs();
   }
 
+  function quietMaxMs() {
+    const value = globalThis.__LEXI_QUIET_MAX_MS__;
+    return typeof value === "number" && value >= 0 ? value : QUIET_MAX_MS;
+  }
+
   function isQuiet() {
-    if (quietDepth > 0) return Date.now() - quietSince < QUIET_MAX_MS;
+    if (quietDepth > 0) return Date.now() - quietSince < quietMaxMs();
     return Date.now() < quietUntil;
   }
 
@@ -159,6 +167,8 @@ function createEnsurePacks(host) {
         if (settled) return;
         settled = true;
         if (globalThis.__LEXI_PACK_PAGE_BACK__ === onBack) globalThis.__LEXI_PACK_PAGE_BACK__ = null;
+        // 返回也是一次进展：刷新起点，免得「这一批总共多久」被算进单次上限。
+        quietTouch();
         resolve(ok);
       };
       const onBack = (ok) => finish(ok !== false);
@@ -212,30 +222,138 @@ function createEnsurePacks(host) {
     return { name, ok: false, reason };
   }
 
-  // 同一个包正在开页时，后来的人拿同一张票 —— 再开一次页就是多切一次屏。
+  // 同一个包正在下载时，后来的人拿同一张票 —— 再开一次页就是多切一次屏。
   const pageInflight = new Map();
+
+  // ── 不用开页的下载通道 ────────────────────────────────────────────────
+  // 开占位页是唯一的下载通道时，每下一个包就是一次页面切换，而切换动画关不掉。
+  // 这两条通道都不切页，载入画面可以一直留在屏幕上：
+  //   wx.preloadSubpackage  基础库 2.27.3+；
+  //   require.async         分包异步化，基础库 2.11.2+，引 packages/<name>/warm.js。
+  // 两条都试过、文件仍读不到时才退回占位页。
+  const viaCount = Object.create(null);
+
+  function noteVia(how) {
+    viaCount[how] = (viaCount[how] || 0) + 1;
+  }
+
+  function preloadPack(name) {
+    return new Promise((resolve) => {
+      if (!host || typeof host.preloadSubpackage !== "function") {
+        resolve(false);
+        return;
+      }
+      try {
+        host.preloadSubpackage({
+          name,
+          success() {
+            resolve(true);
+          },
+          fail() {
+            resolve(false);
+          },
+        });
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  // 真机上用模块自己的 require.async；门禁里没有这个函数，用 __LEXI_REQUIRE_ASYNC__ 注入一个假的。
+  function asyncRequire() {
+    const req = typeof require === "function" ? require : null;
+    if (req && typeof req.async === "function") return (path) => req.async(path);
+    const injected = globalThis.__LEXI_REQUIRE_ASYNC__;
+    return typeof injected === "function" ? (path) => injected(path) : null;
+  }
+
+  function asyncRequirePack(name) {
+    return new Promise((resolve) => {
+      const load = asyncRequire();
+      if (!load) {
+        resolve(false);
+        return;
+      }
+      try {
+        const pending = load(`../packages/${name}/warm.js`);
+        if (!pending || typeof pending.then !== "function") {
+          resolve(false);
+          return;
+        }
+        pending.then(
+          () => resolve(true),
+          () => resolve(false),
+        );
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  // 返回 null 表示「这两条通道都没成，得开页」。
+  async function fetchWithoutPage(name) {
+    if (packOnDevice(host, name)) {
+      markDone(name, "file");
+      noteVia("file");
+      return { name, ok: true, via: "file", file: resourcesReady(host, name) };
+    }
+    if (await preloadPack(name)) {
+      if (packOnDevice(host, name)) {
+        markDone(name, "preload");
+        noteVia("preload");
+        return { name, ok: true, via: "preload", file: resourcesReady(host, name) };
+      }
+    }
+    if (await asyncRequirePack(name)) {
+      if (packOnDevice(host, name)) {
+        markDone(name, "async");
+        noteVia("async");
+        return { name, ok: true, via: "async", file: resourcesReady(host, name) };
+      }
+    }
+    return null;
+  }
+
+  // 这台设备上有没有「不切页就能下载」的通道。
+  function hasPageFreeChannel() {
+    return Boolean(host && typeof host.preloadSubpackage === "function") || Boolean(asyncRequire());
+  }
 
   function openAndMark(name) {
     if (via.get(name) === "page" && done.has(name)) return Promise.resolve({ name, ok: true, cached: true, via: "page" });
     if (pageInflight.has(name)) return pageInflight.get(name);
     // 原来：不管包在不在设备上都开一次占位页。
-    // 现在：包已经在设备上（preloadRule 装好的启动三包、上一轮已经下载过的）就直接记成完成。
-    // 为什么：没有 loadSubpackage 的真机上，开占位页是唯一的下载通道，也是**一次真实的页面切换**——
-    //       等待画面会跟着消失一下。启动三包被 preloadRule 装好了还要各跳一次，纯属白闪。
-    if (packOnDevice(host, name)) {
-      markDone(name, "file");
-      return Promise.resolve({ name, ok: true, via: "file", file: resourcesReady(host, name) });
-    }
-    const task = openHoldPageQueued(name).then((opened) => {
-      if (!opened) {
-        pageInflight.delete(name);
-        return pageFailure(name);
-      }
-      // 页面已经打开并返回。这就是这台机器下载分包的方式。
-      // 样例文件仍读不到时（预览包丢掉了 webp）也记成已进入，避免来回跳页。
-      markDone(name, "page");
+    // 现在：先走不用开页的通道（已在设备上 / preloadSubpackage / require.async），都不成才开占位页。
+    // 为什么：开占位页是**一次真实的页面切换**，滑入滑出的动画关不掉；
+    //       能不切页就把包下下来，载入画面就不用在下载期间让位给纯色。
+    //
+    // 静默必须从「请求」这一刻就挂上，而且要同步挂：只有这条路能开页时，
+    // 第一帧就该是纯色 —— 否则木牌会先露一脸再消失。
+    // 有不切页的通道时不在这里挂：那条路走通就根本不用静默，载入画面可以一直在。
+    const early = !hasPageFreeChannel() && !packOnDevice(host, name);
+    if (early) quietOn();
+    const settle = () => {
+      if (early) quietOff();
       pageInflight.delete(name);
-      return { name, ok: true, via: "page", file: resourcesReady(host, name) };
+    };
+    const task = fetchWithoutPage(name).then((row) => {
+      if (row) {
+        settle();
+        return row;
+      }
+      return openHoldPageQueued(name).then((opened) => {
+        if (!opened) {
+          settle();
+          return pageFailure(name);
+        }
+        // 页面已经打开并返回。这就是这台机器下载分包的方式。
+        // 样例文件仍读不到时（预览包丢掉了 webp）也记成已进入，避免来回跳页。
+        markDone(name, "page");
+        noteVia("page");
+        const out = { name, ok: true, via: "page", file: resourcesReady(host, name) };
+        settle();
+        return out;
+      });
     });
     pageInflight.set(name, task);
     return task;
@@ -329,10 +447,19 @@ function createEnsurePacks(host) {
   // 现在：挂在函数上。true 表示这个分包的资源已经可以读，或者已经打开过它的占位页。
   // 游戏页问它：现在是不是页面切换期间？是就只铺纯色，木牌和叶子都不画。
   ensurePacks.quiet = isQuiet;
+  ensurePacks.quietMaxMs = quietMaxMs;
   // 只能靠开占位页下载（没有 wx.loadSubpackage）。这种设备上每下一个包就是一次页面切换，
   // 切换动画又关不掉 —— 游戏页据此在冷启动一次性排完全部分包，而不是按场景分散着开。
   ensurePacks.pageOnly = !host || typeof host.loadSubpackage !== "function";
   ensurePacks.all = ALL_PACKS;
+  // 诊断用：每个包最后走了哪条通道，以及这台设备上有哪些通道。
+  ensurePacks.viaCount = () => Object.assign({}, viaCount);
+  ensurePacks.channels = () => ({
+    load: Boolean(host && typeof host.loadSubpackage === "function"),
+    preload: Boolean(host && typeof host.preloadSubpackage === "function"),
+    async: Boolean(asyncRequire()),
+    page: Boolean(host && typeof host.navigateTo === "function"),
+  });
   ensurePacks.done = (name) => done.has(name);
   ensurePacks.via = (name) => via.get(name) || "";
   ensurePacks.expose = (names) => {

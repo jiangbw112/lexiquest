@@ -1,6 +1,6 @@
 {
   "source": "Chrome canvas measureText via Playwright. Not WeChat DevTools, not a simulator, not a phone.",
-  "chrome": "/usr/bin/google-chrome",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "rows": [
     {
       "viewport": "844x390",
@@ -74,7 +74,7 @@
       "skeletonTitle": {
         "x": 8,
         "y": 114,
-        "w": 175.9375,
+        "w": 175.99998474121094,
         "h": 35.2
       }
     },

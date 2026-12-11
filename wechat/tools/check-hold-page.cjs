@@ -86,12 +86,14 @@ function fakePhone(readableNames, options) {
   globalThis.__LEXI_RETRY_GAP__ = 20;
   globalThis.__LEXI_DECODE_TIMEOUT__ = 40;
   globalThis.__LEXI_MAX_TRIES__ = 2;
+  delete globalThis.__LEXI_QUIET_MAX_MS__;
+  if (typeof opts.max === "number") globalThis.__LEXI_QUIET_MAX_MS__ = opts.max;
   if (typeof opts.lead === "number") globalThis.__LEXI_QUIET_LEAD_MS__ = opts.lead;
   if (typeof opts.tail === "number") globalThis.__LEXI_QUIET_TAIL_MS__ = opts.tail;
   const { createEnsurePacks, BOOT_PACKS } = require(path.join(root, "platform/subpackages.js"));
   const ensure = createEnsurePacks(host);
   globalThis.__LEXI_ENSURE_PACKS__ = ensure;
-  return { host, opened, openedAt, ensure, BOOT_PACKS };
+  return { host, opened, openedAt, readable, ensure, BOOT_PACKS };
 }
 
 function wait(ms) {
@@ -185,7 +187,8 @@ async function warmBurstIsOneQuietWindow() {
 // ── 3. 开页前先静默，而且真的等了几帧 ─────────────────────────────────
 async function quietLeadsTheOpen() {
   // 占位页一直不返回：这样静默期不会在开页前就结束。
-  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 60, tail: 0, holdOpen: true });
+  // 单次开页卡住的上限按门禁调小（真机是 20000ms），否则这条用例要等 20 秒。
+  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 60, tail: 0, max: 300, holdOpen: true });
   assert.strictEqual(phone.ensure.quiet(), false, "还没开页就不该静默");
 
   const startedAt = Date.now();
@@ -200,8 +203,9 @@ async function quietLeadsTheOpen() {
   const lead = phone.openedAt[0] - startedAt;
   assert.ok(lead >= 55, `开页前只留了 ${lead}ms，不够游戏页铺纯色`);
 
-  // 占位页一直不返回时，静默期必须有兜底，不能让游戏页永远停在纯色上。
-  await wait(4200);
+  // 兜底必须按「单次开页卡住多久」算，而且要比一次正常下载长：
+  // 原来写死 4000ms，真机上慢网下一个 1.9MB 的包就会把它超时掉，木牌在下载中途回来一次。
+  await wait(420);
   assert.strictEqual(phone.ensure.quiet(), false, "占位页一直不返回，静默期却没有兜底 —— 游戏页会永远停在纯色上");
   // 收尾：让它返回，别把后面的用例挂在 pending 上。
   const back = globalThis.__LEXI_PACK_PAGE_BACK__;
@@ -297,6 +301,67 @@ async function quietPaintsOnlyFlat() {
   await drain(8);
 }
 
+// ── 4b. 有不切页的通道时，一次页都不开，静默一次都不进 ────────────────
+// 真机反馈：下载期间屏幕是一块空白米黄色，希望木牌留在加载过程里。
+// 开页必然切屏、动画又关不掉，所以只有「不切页就能下载」的通道能两全：
+//   wx.preloadSubpackage（2.27.3+）和分包异步化 require.async（2.11.2+）。
+// 这两条通道走通时，一次占位页都不许开，静默期也不许进 —— 木牌和叶子可以一直在屏幕上。
+async function pageFreeChannelsNeverFlip() {
+  const onDevice = ["art-ui", "art-world", "fonts"];
+  const names = ["art-json", "art-extra-16"];
+
+  // wx.preloadSubpackage
+  const preloadPhone = fakePhone(onDevice, { lead: 0, tail: 0 });
+  preloadPhone.host.preloadSubpackage = (opts) => {
+    preloadPhone.readable.add(opts.name);
+    setTimeout(() => opts.success && opts.success(), 0);
+  };
+  assert.strictEqual(preloadPhone.ensure.channels().preload, true, "门禁桩没把 preloadSubpackage 报出来");
+  const preloadRows = await preloadPhone.ensure(names);
+  assert.ok(preloadRows.every((row) => row.ok && row.via === "preload"), `preloadSubpackage 应该走通：${JSON.stringify(preloadRows)}`);
+  assert.strictEqual(preloadPhone.opened.length, 0, `有 preloadSubpackage 却开了 ${preloadPhone.opened.length} 次页`);
+  assert.strictEqual(preloadPhone.ensure.quiet(), false, "全程没开页，静默期不该进 —— 木牌要一直留在屏幕上");
+
+  // 分包异步化 require.async
+  const asyncPhone = fakePhone(onDevice, { lead: 0, tail: 0 });
+  const seen = [];
+  globalThis.__LEXI_REQUIRE_ASYNC__ = (target) => {
+    seen.push(String(target));
+    asyncPhone.readable.add(String(target).split("/")[2] || "");
+    return Promise.resolve(true);
+  };
+  try {
+    assert.strictEqual(asyncPhone.ensure.channels().async, true, "门禁桩没把 require.async 报出来");
+    const rows = await asyncPhone.ensure(names);
+    assert.ok(rows.every((row) => row.ok && row.via === "async"), `require.async 应该走通：${JSON.stringify(rows)}`);
+    assert.strictEqual(asyncPhone.opened.length, 0, `有 require.async 却开了 ${asyncPhone.opened.length} 次页`);
+    assert.strictEqual(asyncPhone.ensure.quiet(), false, "全程没开页，静默期不该进");
+    for (const name of names) {
+      assert.ok(seen.some((item) => item.includes(`/packages/${name}/warm.js`)), `${name} 没有用 warm.js 作为异步入口：${seen.join(",")}`);
+    }
+  } finally {
+    delete globalThis.__LEXI_REQUIRE_ASYNC__;
+  }
+
+  // 通道存在但包仍读不到：必须退回占位页，而且照常静默。
+  const broken = fakePhone(onDevice, { lead: 0, tail: 0 });
+  broken.host.preloadSubpackage = (opts) => {
+    setTimeout(() => opts.success && opts.success(), 0);
+  };
+  const brokenRows = await broken.ensure(["art-json"]);
+  assert.strictEqual(brokenRows[0].via, "page", `通道没把包挂上时应该退回占位页，实际 ${brokenRows[0].via}`);
+  assert.strictEqual(broken.opened.length, 1, "退回占位页时应该开一次页");
+}
+
+// ── 4c. 静默兜底必须比一次正常下载长 ─────────────────────────────────
+// 写这条是因为真机上「黑框还是多次」：兜底原来写死 4000ms，慢网下一个 1.9MB 的包
+// 就能把它超时掉，木牌在下载中途回来一次。
+function quietCapOutlastsASlowDownload() {
+  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 0, tail: 0 });
+  const cap = phone.ensure.quietMaxMs();
+  assert.ok(cap >= 15000, `静默兜底只有 ${cap}ms：慢网下一个 1.9MB 的包会把它超时掉，木牌会在下载中途回来`);
+}
+
 // ── 5. 占位页只有一块纯色，没有 canvas，onReady 立刻返回 ───────────────
 function holdPageIsPlain() {
   freshModules();
@@ -371,10 +436,12 @@ function everyPackIsPlain() {
   await warmBurstIsOneQuietWindow();
   await quietLeadsTheOpen();
   await quietEndsWhenOpensSettle();
+  await pageFreeChannelsNeverFlip();
+  quietCapOutlastsASlowDownload();
   await quietPaintsOnlyFlat();
   holdPageIsPlain();
   everyPackIsPlain();
-  console.log("hold page gate: packs on device never flip, cold start opens every missing pack once inside a single quiet window, quiet leads every open and ends when the burst settles, the game page paints only the flat fill while a page slides, and the hold page is that same flat fill");
+  console.log("hold page gate: packs on device never flip, page-free channels never open a page, cold start opens every missing pack once inside a single quiet window, quiet leads every open and ends when the burst settles, the game page paints only the flat fill while a page slides, and the hold page is that same flat fill");
   console.log("source: Node fake wx without loadSubpackage. Not WeChat DevTools, not a phone.");
   // port.js 的解码重试定时器还在排队，显式退出，别让门禁挂着。
   process.exit(0);

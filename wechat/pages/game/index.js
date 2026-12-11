@@ -910,5 +910,17 @@ Page({
       ctx.fillStyle = "#ffd58a";
       ctx.fillText(`ie=${imgErr}${fsProbe && fsProbe.missing && fsProbe.missing.length ? ` miss=${fsProbe.missing.join(",")}` : ""}`, band.debug.x, y + band.debug.h * 2);
     }
+    // 第四条：分包下载走的是哪条通道。
+    // ch= 这台设备上有哪些通道（L loadSubpackage / P preloadSubpackage / A require.async / N 占位页），
+    // pc= 每个包最后走了哪条通道、几次。载入画面能不能一直留在屏幕上，取决于这里出不出现 page。
+    const ensurePacks = globalThis.__LEXI_ENSURE_PACKS__;
+    if (ensurePacks && typeof ensurePacks.channels === "function") {
+      const ch = ensurePacks.channels();
+      const vc = typeof ensurePacks.viaCount === "function" ? ensurePacks.viaCount() : {};
+      const marks = `${ch.load ? "L" : "-"}${ch.preload ? "P" : "-"}${ch.async ? "A" : "-"}${ch.page ? "N" : "-"}`;
+      const counts = Object.keys(vc).map((key) => `${key}:${vc[key]}`).join(",") || "-";
+      ctx.fillStyle = "#bfe6ff";
+      ctx.fillText(`ch=${marks} pc=${counts}`, band.debug.x, y + band.debug.h * 3);
+    }
   },
 });
