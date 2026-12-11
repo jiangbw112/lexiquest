@@ -1,6 +1,8 @@
 // 标题页、年级页和启动页会用到 art-world（bg_home、logo）。
 // preloadRule 原来只有 art-ui 和 fonts。启动列表保留 art-world，所以 app.json 的 preload 也加上它。
 const BOOT_PACKS = ["art-ui", "art-world", "fonts"];
+// 全部分包。冷启动一次性排队用（见 ensurePacks.pageOnly）。
+const ALL_PACKS = require("../packages/subpackage-names.js");
 const FONT_SAMPLE = "packages/fonts/NotoSansSC-Regular-core.ttf";
 // 真机截图上的原句。仓库里原先没有这句；加载失败时用它说明「必须打开分包页面」。
 const PAGE_ONLY = "mini programs download a pack only by opening a page inside it";
@@ -210,8 +212,12 @@ function createEnsurePacks(host) {
     return { name, ok: false, reason };
   }
 
+  // 同一个包正在开页时，后来的人拿同一张票 —— 再开一次页就是多切一次屏。
+  const pageInflight = new Map();
+
   function openAndMark(name) {
     if (via.get(name) === "page" && done.has(name)) return Promise.resolve({ name, ok: true, cached: true, via: "page" });
+    if (pageInflight.has(name)) return pageInflight.get(name);
     // 原来：不管包在不在设备上都开一次占位页。
     // 现在：包已经在设备上（preloadRule 装好的启动三包、上一轮已经下载过的）就直接记成完成。
     // 为什么：没有 loadSubpackage 的真机上，开占位页是唯一的下载通道，也是**一次真实的页面切换**——
@@ -220,13 +226,19 @@ function createEnsurePacks(host) {
       markDone(name, "file");
       return Promise.resolve({ name, ok: true, via: "file", file: resourcesReady(host, name) });
     }
-    return openHoldPageQueued(name).then((opened) => {
-      if (!opened) return pageFailure(name);
+    const task = openHoldPageQueued(name).then((opened) => {
+      if (!opened) {
+        pageInflight.delete(name);
+        return pageFailure(name);
+      }
       // 页面已经打开并返回。这就是这台机器下载分包的方式。
       // 样例文件仍读不到时（预览包丢掉了 webp）也记成已进入，避免来回跳页。
       markDone(name, "page");
+      pageInflight.delete(name);
       return { name, ok: true, via: "page", file: resourcesReady(host, name) };
     });
+    pageInflight.set(name, task);
+    return task;
   }
 
   function settleLoad(name) {
@@ -317,6 +329,10 @@ function createEnsurePacks(host) {
   // 现在：挂在函数上。true 表示这个分包的资源已经可以读，或者已经打开过它的占位页。
   // 游戏页问它：现在是不是页面切换期间？是就只铺纯色，木牌和叶子都不画。
   ensurePacks.quiet = isQuiet;
+  // 只能靠开占位页下载（没有 wx.loadSubpackage）。这种设备上每下一个包就是一次页面切换，
+  // 切换动画又关不掉 —— 游戏页据此在冷启动一次性排完全部分包，而不是按场景分散着开。
+  ensurePacks.pageOnly = !host || typeof host.loadSubpackage !== "function";
+  ensurePacks.all = ALL_PACKS;
   ensurePacks.done = (name) => done.has(name);
   ensurePacks.via = (name) => via.get(name) || "";
   ensurePacks.expose = (names) => {
@@ -335,4 +351,4 @@ function createEnsurePacks(host) {
   return ensurePacks;
 }
 
-module.exports = { BOOT_PACKS, createEnsurePacks, PAGE_ONLY };
+module.exports = { BOOT_PACKS, ALL_PACKS, createEnsurePacks, PAGE_ONLY };

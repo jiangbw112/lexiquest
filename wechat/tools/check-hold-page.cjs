@@ -3,12 +3,14 @@
  *
  * 没有 wx.loadSubpackage 的手机上，开一次占位页 = 一次真实的页面切换，而滑入滑出的动画
  * 没有 API 能关掉（wx.navigateTo / wx.navigateBack 的官方参数里都没有 animationType）。
- * 所以两边必须同时是同一块纯色，切换才看不出来。这条门禁钉五件事：
+ * 所以两边必须同时是同一块纯色，切换才看不出来。这条门禁钉六件事：
  *   1. 已经在设备上的分包不许再开页（preloadRule 装好的启动三包必须一次都不跳）；
- *   2. armImages 不为后面场景才用的分包抢跑；
+ *   2. 冷启动一次性排完全部分包：每个不在设备上的包恰好开一次页，而且整个下载期只进一次静默
+ *      —— 中间只要有一帧退出静默，木牌就回来一次（真机反馈：反复出现又消失）；
  *   3. 开页前必须先进入静默期，并且真的等了几帧才开页（否则游戏页还画着木牌就滑进来了）；
- *   4. 静默期间游戏页只铺纯色 —— 不画等待画面、不画状态带、不出热区和文字；
- *   5. 占位页自己只有一块纯色 #fff6e2，没有 canvas，onReady 立刻返回。
+ *   4. 一批开完之后静默必须结束（深度只增不减会让游戏页永远停在纯色上）；
+ *   5. 静默期间游戏页只铺纯色 —— 不画等待画面、不画状态带、不出热区和文字；
+ *   6. 占位页自己只有一块纯色 #fff6e2，没有 canvas，onReady 立刻返回。
  *
  * 不是开发者工具，不是真机。
  */
@@ -127,9 +129,13 @@ async function alreadyOnDevice() {
   assert.strictEqual(phone.opened.length, before + 1, "reenter 又开了一次页");
 }
 
-// ── 2. armImages 不为后面场景抢跑 ─────────────────────────────────────
-async function noEagerArm() {
-  const phone = fakePhone(["art-ui", "art-world", "fonts"], { lead: 0, tail: 0 });
+// ── 2. 冷启动一次排完，整个下载期只进一次静默 ─────────────────────────
+// 真机反馈：木牌反复出现又消失。原因不是动画，是下载被拆成很多批（boot 一批、profiles 一批……），
+// 每一批之间静默期结束、木牌回来一次。改成冷启动一次性排完全部分包后，
+// 这里钉住三件事：每个包恰好开一次页、下载期间一帧都不许退出静默、下完必须退出静默。
+async function warmBurstIsOneQuietWindow() {
+  const onDevice = ["art-ui", "art-world", "fonts"];
+  const phone = fakePhone(onDevice, { lead: 0, tail: 0 });
   const { attach } = require(path.join(root, "pages/game/port.js"));
   const canvas = {
     width: 844,
@@ -138,36 +144,42 @@ async function noEagerArm() {
     addEventListener() {},
     createImage: () => ({ set src(v) {}, onload: null, onerror: null }),
   };
-  const port = attach(canvas, { w: 844, h: 390 });
-  await drain(8);
+  attach(canvas, { w: 844, h: 390 });
 
-  // 盯住 armImages 这一调用本身。场景链（boot → 没有存档就转 profiles）自己会开页，
-  // 那是应该的；这里只关心 armImages 有没有替后面的场景抢跑。
-  const real = globalThis.__LEXI_ENSURE_PACKS__;
-  const calls = [];
-  const spy = (names) => {
-    calls.push(names);
-    return real(names);
-  };
-  spy.done = real.done;
-  spy.via = real.via;
-  spy.expose = real.expose;
-  spy.reenter = real.reenter;
-  spy.quiet = real.quiet;
-  globalThis.__LEXI_ENSURE_PACKS__ = spy;
-  port.armImages(canvas);
-  // 同一拍里断言：微任务还没跑，calls 里只可能有 armImages 自己发起的请求。
-  globalThis.__LEXI_ENSURE_PACKS__ = real;
-  assert.strictEqual(calls.length, 0, `armImages 抢跑了分包：${JSON.stringify(calls)}`);
+  const all = require(path.join(root, "packages/subpackage-names.js"));
+  const missing = all.filter((name) => !onDevice.includes(name));
+  assert.ok(missing.length >= 15, `不在设备上的包只有 ${missing.length} 个，用例没意义`);
 
-  // 懒加载这条链仍然要通：boot 场景要、且还不在设备上的分包必须真的被打开过。
-  await wait(120);
+  const samples = [];
+  let settled = false;
+  for (let i = 0; i < 8000 && !settled; i += 1) {
+    const allDone = missing.every((name) => phone.ensure.done(name));
+    samples.push({ quiet: phone.ensure.quiet(), allDone });
+    settled = allDone;
+    if (!settled) await wait(1);
+  }
+  assert.ok(settled, `冷启动没把全部分包下完，还差：${missing.filter((name) => !phone.ensure.done(name)).join(",")}`);
+
+  // 每个不在设备上的包恰好开一次页 —— 场景链再来要同一个包时不许重复开。
+  for (const name of missing) {
+    const times = phone.opened.filter((url) => url.includes(`/packages/${name}/`)).length;
+    assert.strictEqual(times, 1, `${name} 开了 ${times} 次页，应该恰好 1 次`);
+  }
+  for (const name of onDevice) {
+    assert.ok(!phone.opened.some((url) => url.includes(`/packages/${name}/`)), `${name} 已经在设备上，却开了占位页`);
+  }
+
+  // 第一帧就该静默：冷启动一开始就在下载，木牌不该先露一脸再消失。
+  assert.strictEqual(samples[0].quiet, true, "第一帧没有静默 —— 木牌会先出现一次再消失");
+  // 从第一次静默到全部下完，中间一帧都不许退出静默。
+  const gaps = samples.filter((item) => !item.allDone && !item.quiet);
+  assert.strictEqual(gaps.length, 0, `下载期间退出了 ${gaps.length} 次静默 —— 木牌每回来一次就是一次闪`);
+
+  // 下完之后静默必须结束，否则游戏页永远停在纯色上。
   await drain(8);
-  const onDevice = ["art-ui", "art-world", "fonts"];
-  const bootPacks = packsOf(plan.byScene.boot).filter((name) => !onDevice.includes(name));
-  const missing = bootPacks.filter((name) => !phone.opened.some((url) => url.includes(`/packages/${name}/`)));
-  assert.deepStrictEqual(missing, [], `boot 场景要的分包没有被打开：${missing.join(",")}`);
-  console.log(`cold start hold pages after the scene chain settles: ${phone.opened.length}`);
+  await wait(5);
+  assert.strictEqual(phone.ensure.quiet(), false, "全部分包都下完了，静默期却没结束 —— 游戏页会永远停在纯色上");
+  console.log(`cold start opens every missing pack exactly once: ${phone.opened.length}`);
 }
 
 // ── 3. 开页前先静默，而且真的等了几帧 ─────────────────────────────────
@@ -356,13 +368,13 @@ function everyPackIsPlain() {
 
 (async () => {
   await alreadyOnDevice();
-  await noEagerArm();
+  await warmBurstIsOneQuietWindow();
   await quietLeadsTheOpen();
   await quietEndsWhenOpensSettle();
   await quietPaintsOnlyFlat();
   holdPageIsPlain();
   everyPackIsPlain();
-  console.log("hold page gate: no flip for packs on device, quiet leads every open, the game page paints only the flat fill while a page slides, and the hold page is that same flat fill");
+  console.log("hold page gate: packs on device never flip, cold start opens every missing pack once inside a single quiet window, quiet leads every open and ends when the burst settles, the game page paints only the flat fill while a page slides, and the hold page is that same flat fill");
   console.log("source: Node fake wx without loadSubpackage. Not WeChat DevTools, not a phone.");
   // port.js 的解码重试定时器还在排队，显式退出，别让门禁挂着。
   process.exit(0);

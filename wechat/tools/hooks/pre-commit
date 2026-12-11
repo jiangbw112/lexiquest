@@ -136,8 +136,8 @@ fi
 # 占位页。真机反馈「载入时整个屏幕不停切入」：开占位页是真实的页面切换，滑入滑出的动画关不掉。
 echo "[phone-gate] check-hold-page"
 if ! node wechat/tools/check-hold-page.cjs; then
-  echo "[phone-gate] 失败：切换期间两边不是同一块纯色，或者开页前没留出铺纯色的时间。"
-  echo "[phone-gate] 检查 platform/subpackages.js 的 quiet、pages/game/port.js 的 quietFrame、platform/hold-page.js。"
+  echo "[phone-gate] 失败：切换期间两边不是同一块纯色、开页前没留出铺纯色的时间，或者下载被拆成了好几批。"
+  echo "[phone-gate] 检查 platform/subpackages.js 的 quiet / pageInflight、pages/game/port.js 的冷启动排包与 quietFrame。"
   exit 1
 fi
 

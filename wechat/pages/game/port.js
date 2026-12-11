@@ -124,7 +124,17 @@ function attach(canvas, view) {
 
   // 原来：进页面就 ensure(["art-json"])，只挡住 port.start 的三个文本场景，图片分包不等。
   // 现在：有下载能力时先把文本包排进队列。真正开画前由 beginScene 等这个场景要的全部分包。
-  if (gateActive()) globalThis.__LEXI_ENSURE_PACKS__(["art-json"]);
+  //
+  // 只能靠开占位页下载的设备（没有 wx.loadSubpackage）例外：冷启动一次性把全部分包排完。
+  // 为什么：那种设备上每下一个包就是一次真实的页面切换，而滑入滑出的动画没有 API 能关掉。
+  //       按场景分散着开，木牌就会在两批之间反复回来（真机反馈：反复出现又消失）。
+  //       一次排完 = 整个下载期只进一次静默（整屏纯色），木牌只在解码时出现一次，之后全程不再切屏。
+  // 有 loadSubpackage 的设备不会切屏，保持按场景懒加载：启动更快，也不必下用不到的包。
+  if (gateActive()) {
+    const ensure = globalThis.__LEXI_ENSURE_PACKS__;
+    if (ensure && ensure.pageOnly === true && Array.isArray(ensure.all) && ensure.all.length) ensure(ensure.all);
+    else ensure(["art-json"]);
+  }
   // 原来：press 不传量宽函数，命中框按估算宽度重排，和画出来的位置对不上（学堂章节卡点不中）。
   // 现在：paint 时留一份 ctx 量宽，press / hold / release 复用同一份。
   let lastMeasure = null;
