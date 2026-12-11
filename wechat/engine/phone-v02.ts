@@ -1953,10 +1953,14 @@ function layoutCreate(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     face(name, FONT_BODY, placeholder ? "#766758" : INK, "500");
     name.fontPx = 14;
     name.lines = [name.text];
+    // 原来：文字只占 16 高的一条，点输入框上下多半会点空，键盘根本弹不出来。
+    // 现在：热区铺满整块输入框，文字用 labelDy 挪回原来的位置。
+    // 为什么：名字框现在是点一下才出键盘的入口，热区必须是孩子看到的那一整块。
     name.x = field.x + 16 * s.sx;
-    name.y = field.y + (field.h - 16 * s.sy) / 2;
+    name.y = field.y;
     name.w = Math.max(14, field.w - 28 * s.sx);
-    name.h = 16 * s.sy;
+    name.h = field.h;
+    name.labelDy = Math.max(0, (field.h - 16 * s.sy) / 2);
     name.onPaper = true;
     name.label = undefined;
   }

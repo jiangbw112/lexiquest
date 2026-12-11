@@ -141,5 +141,13 @@ if ! node wechat/tools/check-hold-page.cjs; then
   exit 1
 fi
 
+# 建角色的名字框。真机反馈「新建角色一进去，输入法就跳出来了」：场景自动 focus 会让页面拉起原生输入。
+echo "[phone-gate] check-name-input"
+if ! node wechat/tools/check-name-input.cjs; then
+  echo "[phone-gate] 失败：进新建角色就弹了键盘，或者点名字框弹不出键盘 / 打不到 hero-name。"
+  echo "[phone-gate] 检查 src/game/scenes/CreateScene.ts 的自动 focus、engine/present.ts 的 name:field 热区、engine/phone-v02.ts 的 layoutCreate、pages/game/index.js 的名字输入分支。"
+  exit 1
+fi
+
 echo "[phone-gate] OK"
 exit 0

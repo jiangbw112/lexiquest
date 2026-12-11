@@ -555,6 +555,14 @@ function presentCreate(scene: PadScene): void {
       color: value ? "#3B2A20" : "#766758",
     });
     field.name = "name:field";
+    // 原来：名字只是一个文字节点，点不中；键盘只靠场景 create() 里的自动 focus 弹出来。
+    // 现在：点名字输入框才 focus，页面才会拉起原生输入和键盘。
+    // 为什么：真机反馈「新建角色一进去，输入法就跳出来了」。键盘必须由孩子自己点出来。
+    field.setInteractive();
+    field.on("pointerup", () => {
+      const input = pinNode("hero-name") as PinNode & { focus?: () => void };
+      input?.focus?.();
+    });
     const go = scene.add.container(0, 0);
     const face = scene.add.text(0, 0, "出发", { fontFamily: "WenQuanYi Micro Hei, sans-serif", fontSize: "18px", color: "#3B2A20" });
     go.add(face);

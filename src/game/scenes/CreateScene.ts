@@ -59,7 +59,12 @@ export class CreateScene extends Phaser.Scene {
     form?.classList.add("open");
     if (input instanceof HTMLInputElement) {
       input.value = "学习者";
-      window.setTimeout(() => input.focus(), 30);
+      // 原来：一进建角色就 setTimeout(() => input.focus(), 30)。
+      // 现在：只有网页宿主自动聚焦。小程序宿主装了 __LEXI_NATIVE_INPUT__，focus() 会让页面把原生输入框
+      //      拉起来并抢焦点，孩子刚进「新建角色」输入法就顶到脸上。
+      // 为什么：真机反馈「新建角色一进去，输入法就跳出来了」。名字默认值已经填好，点一下输入框再改。
+      const nativeInput = (globalThis as { __LEXI_NATIVE_INPUT__?: unknown }).__LEXI_NATIVE_INPUT__;
+      if (typeof nativeInput !== "function") window.setTimeout(() => input.focus(), 30);
     }
     if (error) error.textContent = "";
     const submit = (event: Event) => {

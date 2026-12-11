@@ -66,7 +66,7 @@ Page({
       page._nativeTarget = id;
       const field = page._port.field(id);
       const value = field && typeof field.value === "string" ? field.value : "";
-      const kind = String(id || "").indexOf("pin-") === 0 ? "pin" : "text";
+      const kind = String(id || "").indexOf("pin-") === 0 ? "pin" : (id === "hero-name" ? "name" : "spell");
       page.setData({ showNativeInput: true, spellFocus: true, spellValue: value, nativeKind: kind });
     };
     this._devFail = "";
@@ -464,7 +464,11 @@ Page({
 
   onSpellInput(event) {
     const value = event && event.detail && typeof event.detail.value === "string" ? event.detail.value : "";
-    const id = this.data.nativeKind === "pin" ? (this._nativeTarget || "pin-input") : "spell-input";
+    // 原来：只有 pin 走 _nativeTarget，别的都写进 spell-input。建角色的名字因此打不进 hero-name。
+    // 现在：pin 和 name 都按点中的那个字段写，spell 仍然固定是 spell-input。
+    // 为什么：syncSpellField 不经过这个回调就会抢焦点，spell 的目标不能靠 _nativeTarget 记。
+    const kind = this.data.nativeKind;
+    const id = kind === "pin" || kind === "name" ? (this._nativeTarget || (kind === "pin" ? "pin-input" : "hero-name")) : "spell-input";
     const field = this._port && this._port.field ? this._port.field(id) : null;
     if (field) field.value = value;
     if (value !== this.data.spellValue) this.setData({ spellValue: value });
@@ -481,6 +485,13 @@ Page({
   onSpellConfirm() {
     if (!this._port) return;
     if (this.data.nativeKind === "pin") {
+      this.draw();
+      return;
+    }
+    // 名字的「完成」只收键盘：名字要孩子自己点「出发」才提交，不能替他把角色建了。
+    if (this.data.nativeKind === "name") {
+      this._nativeTarget = "";
+      this.setData({ spellFocus: false, showNativeInput: false, nativeKind: "" });
       this.draw();
       return;
     }
@@ -510,6 +521,18 @@ Page({
     const spell = learnSpell || examSpell;
     const form = this._port.field ? this._port.field("pin-form") : null;
     const pinOpen = !!(scene && scene.key === "profiles" && form && form.classList && form.classList.contains("open"));
+    // 建角色的名字框：只有孩子点了才开键盘，表单在就留着，表单关了就收。
+    // 原来：这里只认 spell 和 pin。名字输入框一开，下一帧就被 showNativeInput: false 摘掉，键盘跟着闪。
+    const nameForm = this._port.field ? this._port.field("name-form") : null;
+    const nameOpen = !!(scene && scene.key === "create" && nameForm && nameForm.classList && nameForm.classList.contains("open"));
+    if (nameOpen && this.data.nativeKind === "name" && this._nativeTarget) {
+      const nameField = this._port.field(this._nativeTarget);
+      const nameValue = nameField && typeof nameField.value === "string" ? nameField.value : "";
+      if (this.data.showNativeInput === true && this.data.spellValue === nameValue) return;
+      this.setData({ showNativeInput: true, spellValue: nameValue, nativeKind: "name" });
+      return;
+    }
+    if (!nameOpen && this.data.nativeKind === "name") this._nativeTarget = "";
     if (pinOpen && this.data.nativeKind === "pin" && this._nativeTarget) {
       const pinField = this._port.field(this._nativeTarget);
       const pinValue = pinField && typeof pinField.value === "string" ? pinField.value : "";
