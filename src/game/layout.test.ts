@@ -9,7 +9,7 @@ import { CATALOG_WORDS, formatMeaning, wordById } from "../domain/catalog";
 import { reviewDeskLayout } from "./dev-mode";
 import { REVIEW_DESK_LIMIT } from "../domain/review";
 import { shellCopy } from "../domain/host-copy";
-import { COLLECTION_CARD, FITTED_LINE_GAP, GAME_H, GAME_W, LEARN_CHIP_ROW, LEARN_DAY_METER, LEARN_TITLE_PLANK, OPTION_BADGE_CENTER, PARENT_GATE_BACK, PARENT_GATE_SIDE_BY_SIDE_MIN, RESULTS_WORD_CHIP, REVIEW_DESK, REVIEW_ROW, SAFE, STUDY_CARD, STRUGGLE_LIST, WARDROBE_TITLE_Y, cjkTextWidth, cjkWrap, fitTextBox, fittedBlockHeight, fittedLineBoxes, gradeChipRow, learnGradeChipRow, learnTitleScale, mapHeaderFits, mapLockedBossButtons, meaningScale, optionTextBounds, parentGateLayout, parentProgressFits, pinFormPlacement, resultsGlossBox, reviewEnglishBox, reviewMeaningBox, reviewRowSlice, reviewRowTextY, reviewTextRight, rewardDialogChrome, spotInsidePanel, struggleButtonTop, struggleWindow, studyHintStackGap, studyNoticeGap, studyReviewHintGap, wrapCjkText, type FittedText, type ParentGateLayout, type TextBox } from "./layout";
+import { COLLECTION_CARD, FITTED_LINE_GAP, GAME_H, GAME_W, LEARN_CHAPTER_BUTTON, LEARN_CHIP_ROW, LEARN_DAY_METER, LEARN_DRAFT_LABEL, LEARN_GRADE_CHIP_HEIGHT, LEARN_PICK_LABEL, LEARN_TITLE_PLANK, OPTION_BADGE_CENTER, PARENT_GATE_BACK, PARENT_GATE_SIDE_BY_SIDE_MIN, RESULTS_WORD_CHIP, REVIEW_DESK, REVIEW_ROW, SAFE, STUDY_CARD, STRUGGLE_LIST, WARDROBE_TITLE_Y, cjkTextWidth, cjkWrap, fitTextBox, fittedBlockHeight, fittedLineBoxes, gradeChipRow, learnGradeChipRow, learnReadabilityPlate, learnTitleScale, mapHeaderFits, mapLockedBossButtons, meaningScale, optionTextBounds, parentGateLayout, parentProgressFits, pinFormPlacement, resultsGlossBox, reviewEnglishBox, reviewMeaningBox, reviewRowSlice, reviewRowTextY, reviewTextRight, rewardDialogChrome, spotInsidePanel, struggleButtonTop, struggleWindow, studyHintStackGap, studyNoticeGap, studyReviewHintGap, wrapCjkText, type FittedText, type ParentGateLayout, type TextBox } from "./layout";
 
 const START = new Date("2026-03-01T02:00:00Z");
 
@@ -650,6 +650,41 @@ describe("academy title and grade chips", () => {
     const picker = learn.slice(learn.indexOf("private drawPicker"), learn.indexOf("private meaningRow"));
     expect(picker).toContain("pageSize = 10");
     expect(picker).toContain("上一页");
+    expect(picker).toContain("paintCreamPlate");
+    expect(learn).toContain("learnReadabilityPlate");
+  });
+
+  it("pads 请选章 and the grade line on cream plates that stay off the buttons", () => {
+    const gradeTop = LEARN_CHIP_ROW.y - LEARN_GRADE_CHIP_HEIGHT / 2;
+    const gradeBottom = LEARN_CHIP_ROW.y + LEARN_GRADE_CHIP_HEIGHT / 2;
+    const chapterTop = LEARN_CHAPTER_BUTTON.y - LEARN_CHAPTER_BUTTON.height / 2;
+    const plankBottom = LEARN_TITLE_PLANK.y + 29;
+    const pick = learnReadabilityPlate(
+      LEARN_PICK_LABEL.x,
+      LEARN_PICK_LABEL.y,
+      cjkTextWidth("请选章", LEARN_PICK_LABEL.fontSize),
+      LEARN_PICK_LABEL.fontSize,
+    );
+    const draft = learnReadabilityPlate(
+      LEARN_DRAFT_LABEL.x,
+      LEARN_DRAFT_LABEL.y,
+      cjkTextWidth("三年级 · 请选章", LEARN_DRAFT_LABEL.fontSize),
+      LEARN_DRAFT_LABEL.fontSize,
+    );
+    const longDraft = learnReadabilityPlate(
+      LEARN_DRAFT_LABEL.x,
+      LEARN_DRAFT_LABEL.y,
+      cjkTextWidth("三年级、五年级、六年级 · 请选章", LEARN_DRAFT_LABEL.fontSize),
+      LEARN_DRAFT_LABEL.fontSize,
+    );
+    expect(pick.y).toBeGreaterThan(plankBottom);
+    expect(pick.y + pick.h).toBeLessThan(gradeTop);
+    expect(draft.y).toBeGreaterThan(gradeBottom);
+    expect(draft.y + draft.h).toBeLessThan(chapterTop);
+    expect(longDraft.y).toBeGreaterThan(gradeBottom);
+    expect(longDraft.y + longDraft.h).toBeLessThan(chapterTop);
+    expect(pick.w).toBeGreaterThan(cjkTextWidth("请选章", LEARN_PICK_LABEL.fontSize));
+    expect(draft.w).toBeGreaterThan(cjkTextWidth("三年级 · 请选章", LEARN_DRAFT_LABEL.fontSize));
   });
 
   it("keeps five grade chips inside the first-pick panel and clear of the parent save button", () => {
