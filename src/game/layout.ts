@@ -797,6 +797,32 @@ export function learnTitleScale(textWidth: number, plankWidth = LEARN_TITLE_PLAN
   return limit / textWidth;
 }
 
+/** Opaque cream plate behind a short academy label. pad keeps the glyphs off the wood stroke. */
+export const LEARN_CREAM_PLATE = { padX: 14, padY: 8, radius: 8 } as const;
+
+/** 「请选章」 while the chapter picker is open. The closed gate already sits on a parchment panel. */
+export const LEARN_PICK_LABEL = { x: 640, y: 150, fontSize: 22 } as const;
+
+/** Grade line under the chips, for example 「三年级 · 请选章」. */
+export const LEARN_DRAFT_LABEL = { x: 640, y: 270, fontSize: 20 } as const;
+
+/** warmChip is 56 tall and centered on LEARN_CHIP_ROW.y. */
+export const LEARN_GRADE_CHIP_HEIGHT = 56;
+
+/** First chapter row in the picker. Captioned buttons are 64 tall. */
+export const LEARN_CHAPTER_BUTTON = { y: 336, height: 64 } as const;
+
+export function learnReadabilityPlate(
+  centerX: number,
+  centerY: number,
+  textWidth: number,
+  textHeight: number,
+): { x: number; y: number; w: number; h: number } {
+  const w = Math.max(1, textWidth) + LEARN_CREAM_PLATE.padX * 2;
+  const h = Math.max(1, textHeight) + LEARN_CREAM_PLATE.padY * 2;
+  return { x: centerX - w / 2, y: centerY - h / 2, w, h };
+}
+
 export const LEARN_CHIP_ROW = {
   y: 210,
   centerX: 640,

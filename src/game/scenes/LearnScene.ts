@@ -55,7 +55,7 @@ import { hashSeed } from "../../domain/rng";
 import { browserSpeaker, speakWord } from "../../domain/speech";
 import { destroyDrawn } from "../destroy-drawn";
 import { redirectUngraded } from "../grade-route";
-import { LEARN_CHIP_ROW, LEARN_DAY_METER, LEARN_TITLE_PLANK, STUDY_CARD, cjkTextWidth, cjkWrap, learnGradeChipRow, meaningScale, studyNoticeGap, studyRowY } from "../layout";
+import { LEARN_CHIP_ROW, LEARN_CREAM_PLATE, LEARN_DAY_METER, LEARN_TITLE_PLANK, STUDY_CARD, cjkTextWidth, cjkWrap, learnGradeChipRow, learnReadabilityPlate, meaningScale, studyNoticeGap, studyRowY } from "../layout";
 import { recordPlayAnswer } from "../play-timer";
 import { probeEnter, probeNote, probeQuestion } from "../probe";
 import { showSpellingHint, spellingInstruction } from "../spelling-form";
@@ -730,7 +730,8 @@ export class LearnScene extends Phaser.Scene {
       warmButton(this, 640, 460, LEARN_PICK, () => this.openPicker(save), { width: 220 });
       return;
     }
-    this.add.text(640, 150, message, { fontFamily: FONT, fontSize: "22px", color: INK }).setOrigin(0.5);
+    const pickLabel = this.add.text(640, 150, message, { fontFamily: FONT, fontSize: "22px", color: INK }).setOrigin(0.5);
+    this.paintCreamPlate(pickLabel);
     this.drawPicker(save);
   }
 
@@ -759,6 +760,7 @@ export class LearnScene extends Phaser.Scene {
     const pair = learnDraftLine(this.draft.grade, save, picked ? picked.name : null);
     const pairText = this.add.text(640, 270, pair, { fontFamily: FONT, fontSize: "20px", color: INK }).setOrigin(0.5);
     if (pairText.width > 960) pairText.setScale(960 / pairText.width);
+    this.paintCreamPlate(pairText);
     if (chapters.length === 0) {
       this.add.text(640, 360, learnGradeEmptyLine(), {
         fontFamily: FONT,
@@ -810,6 +812,17 @@ export class LearnScene extends Phaser.Scene {
     const canConfirm = Boolean(picked);
     warmButton(this, 500, 730, "确认", () => this.confirmPick(save), { width: 200, disabled: !canConfirm });
     warmButton(this, 780, 730, "取消", () => this.cancelPick(save), { width: 200, tone: "secondary" });
+  }
+
+  /** Cream chip behind a picker label. Drawn under the glyphs and clear of the grade and chapter buttons. */
+  private paintCreamPlate(label: Phaser.GameObjects.Text): void {
+    const box = learnReadabilityPlate(label.x, label.y, label.displayWidth, label.displayHeight);
+    const plate = this.add.graphics();
+    plate.fillStyle(0xfff4dc, 1);
+    plate.lineStyle(2, 0x9a6b47, 1);
+    plate.fillRoundedRect(box.x, box.y, box.w, box.h, LEARN_CREAM_PLATE.radius);
+    plate.strokeRoundedRect(box.x, box.y, box.w, box.h, LEARN_CREAM_PLATE.radius);
+    label.setDepth(1);
   }
 
   private meaningRow(x: number, y: number, english: string, pos: string | undefined, chinese: string, englishSize: number): void {

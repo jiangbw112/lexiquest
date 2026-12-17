@@ -4,6 +4,7 @@
  * 为什么：这是 Bowen 2026-11-26 审过的横屏稿。坐标是建议，安全区不是实机测量。九宫格仍用仓库里的 @2x 切线，不改契约。
  */
 
+import { SKILLS } from "../../src/domain/skills";
 import type { GameNode } from "./node";
 import type { PhoneBar, PhoneCaption, PhoneChrome, PhoneContext, PhoneHero, PhoneImage, PhoneLayout, PhoneMark, PhonePortrait, PhoneUnit } from "./phone";
 import { framePlacementOf } from "./scene";
@@ -283,6 +284,21 @@ function pushSheet(chrome: PhoneChrome[], box: Box, padX: number, padY: number):
   });
 }
 
+/** Opaque cream chip. Marks paint after chrome, so the box must stay off plaques, borders, and buttons. */
+function creamWell(marks: PhoneMark[], box: Box, radius = 8): void {
+  marks.push({
+    kind: "well",
+    x: box.x,
+    y: box.y,
+    w: Math.max(1, box.w),
+    h: Math.max(1, box.h),
+    radius,
+    fill: CREAM,
+    stroke: WOOD,
+    strokeWidth: 2,
+  });
+}
+
 function castLine(unit: PhoneUnit, text: string, family: string, size: number, weight: string, color: string): void {
   unit.text = text;
   unit.lines = [text];
@@ -552,17 +568,34 @@ function layoutWardrobe(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     castLine(title, "衣柜", FONT_TITLE, 20, "", INK);
     place(title, s.box(158, 10, 150, 46), 20, true);
   }
-  // 三句说明并成两行放在标题右边：手机上一行放不下 33 个字，但也不能挤进列表。
+  // 三句说明并成两行，垫在标题右边的奶油纸上。纸片停在木牌和衣柜面板之间，字不贴描边。
   const notes = ctx.units.filter((unit) => !unit.interactive && /花环|村子只见|这身衣服/.test(unit.text));
+  const noteLine1 = "花环戴在帽外，战士只藏羽饰。";
+  const noteLine2 = notes[2] ? "村子只见花环；这身衣服先给战士换。" : "村子只见花环。";
+  const noteFont = 14;
+  const noteLeft = s.box(316, 0, 0, 0).x;
+  const noteRight = s.box(590, 0, 0, 0).x;
+  const noteWidest = Math.max(inkWidth(ctx, noteLine1, noteFont, "", FONT_BODY), inkWidth(ctx, noteLine2, noteFont, "", FONT_BODY));
+  let notePadX = 12 * s.sx;
+  if (noteWidest + notePadX * 2 > noteRight - noteLeft) notePadX = 8 * s.sx;
+  const notePadY = 8 * s.sy;
+  const noteLineH = 18 * s.sy;
+  const noteChip = {
+    x: noteLeft,
+    y: s.box(0, 4, 0, 0).y,
+    w: Math.min(noteRight - noteLeft, noteWidest + notePadX * 2),
+    h: notePadY * 2 + noteLineH * 2,
+  };
+  if (notes.length) creamWell(marks, noteChip, 8 * Math.min(s.sx, s.sy));
   const firstNote = notes[0];
   if (firstNote) {
-    castLine(firstNote, "花环戴在帽外，战士只藏羽饰。", FONT_BODY, 14, "", NOTE);
-    write(ctx, firstNote, s.box(326, 12, 0, 0).x, s.box(0, 12, 0, 0).y, s.box(0, 0, 470, 0).w, 14);
+    castLine(firstNote, noteLine1, FONT_BODY, noteFont, "", NOTE);
+    write(ctx, firstNote, noteChip.x + notePadX, noteChip.y + notePadY, Math.max(noteFont, noteChip.w - notePadX * 2), noteFont);
   }
   const secondNote = notes[1];
   if (secondNote) {
-    castLine(secondNote, notes[2] ? "村子只见花环；这身衣服先给战士换。" : "村子只见花环。", FONT_BODY, 14, "", NOTE);
-    write(ctx, secondNote, s.box(326, 34, 0, 0).x, s.box(0, 34, 0, 0).y, s.box(0, 0, 470, 0).w, 14);
+    castLine(secondNote, noteLine2, FONT_BODY, noteFont, "", NOTE);
+    write(ctx, secondNote, noteChip.x + notePadX, noteChip.y + notePadY + noteLineH, Math.max(noteFont, noteChip.w - notePadX * 2), noteFont);
   }
   for (const extra of notes.slice(2)) hide(extra);
 
@@ -570,8 +603,9 @@ function layoutWardrobe(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   pushSheet(chrome, sheet, 10, 8);
   const heading = ctx.units.find((unit) => !unit.interactive && unit.text.includes("已有装备"));
   if (heading) {
+    // 写在面板内边框下面、装备卡片上面的空白羊皮纸上，不再骑在上沿。
     castLine(heading, "已有装备", FONT_BODY, 16, "700", INK);
-    write(ctx, heading, s.box(66, 66, 0, 0).x, s.box(0, 66, 0, 0).y, s.box(0, 0, 200, 0).w, 16);
+    write(ctx, heading, s.box(76, 92, 0, 0).x, s.box(0, 92, 0, 0).y, s.box(0, 0, 200, 0).w, 16);
   }
 
   // 槽位本体是空文字的容器，名字和说明是它的兄弟节点，只能按世界坐标归到最近的一行。
@@ -611,12 +645,26 @@ function layoutWardrobe(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const emptyTitles = ctx.units.find((unit) => !unit.interactive && unit.text.includes("还没有称号"));
   const titleStrip = titleButtons.length > 0 || Boolean(emptyTitles);
   const cap = titleStrip ? 3 : 4;
-  const rowH = 56;
-  const stride = 64;
+  const shown = Math.min(rows.length, cap);
+  // 单张卡整张下移到内边框下方（顶 116、高 56）。多张卡再把行高压到称号按钮上方，仍留 8 的间距。
+  const cardTop = 116;
+  const cardGap = 8;
+  const cardLimit = titleStrip ? 282 - cardGap : 360;
+  let rowH = 56;
+  let stride = rowH + cardGap;
+  if (shown > 1) {
+    const room = cardLimit - cardTop;
+    const natural = (shown - 1) * stride + rowH;
+    if (natural > room) {
+      rowH = Math.max(44, Math.floor((room - cardGap * (shown - 1)) / shown));
+      stride = rowH + cardGap;
+    }
+  }
   rows.slice(0, cap).forEach((row, index) => {
-    const box = s.box(66, 90 + index * stride, 472, rowH);
+    const box = s.box(66, cardTop + index * stride, 472, rowH);
     marks.push({ kind: "well", x: box.x, y: box.y, w: box.w, h: box.h, radius: 12 * Math.min(s.sx, s.sy), fill: "#F7E8CB", stroke: WOOD, strokeWidth: Math.max(2, 2 * Math.min(s.sx, s.sy)) });
-    const chip = { x: box.x + 8 * s.sx, y: box.y + 8 * s.sy, w: 40 * s.sx, h: 40 * s.sy };
+    const iconSize = Math.min(40 * s.sy, Math.max(28 * s.sy, box.h - 8 * s.sy));
+    const chip = { x: box.x + 8 * s.sx, y: box.y + Math.max(4 * s.sy, (box.h - iconSize) / 2), w: iconSize, h: iconSize };
     marks.push({ kind: "well", x: chip.x, y: chip.y, w: chip.w, h: chip.h, radius: 10 * Math.min(s.sx, s.sy), fill: "#EAD8BD", stroke: WOOD, strokeWidth: Math.max(2, 1.5 * Math.min(s.sx, s.sy)) });
     const id = String(row.node.name || "").slice("wardrobe:".length);
     // Same frame string as equipIconFrame: equip_{id}, including hyphenated ids.
@@ -635,14 +683,15 @@ function layoutWardrobe(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     }
     if (row.note) {
       face(row.note, FONT_BODY, MUTED, "");
-      write(ctx, row.note, textX, box.y + 34 * s.sy, 268 * s.sx, 14);
+      write(ctx, row.note, textX, box.y + Math.min(34 * s.sy, box.h - 16 * s.sy), 268 * s.sx, 14);
     }
     if (row.lock) {
       face(row.lock, FONT_BODY, MUTED, "");
       const width = inkWidth(ctx, "只给战士", 14, "", FONT_BODY);
       place(row.lock, { x: box.x + box.w - 12 * s.sx - width, y: box.y + 18 * s.sy, w: width + 2, h: 20 * s.sy }, 14);
     } else if (row.equipped) {
-      const pill = { x: box.x + box.w - 88 * s.sx, y: box.y + 8 * s.sy, w: 78 * s.sx, h: 40 * s.sy };
+      const pillH = Math.min(40 * s.sy, Math.max(36 * s.sy, box.h - 8 * s.sy));
+      const pill = { x: box.x + box.w - 88 * s.sx, y: box.y + (box.h - pillH) / 2, w: 78 * s.sx, h: pillH };
       // 卡片的底色是 marks 画的，marks 在 chrome 之后落地；不标 over 的话这枚青绿药丸会被卡片盖住。
       chrome.push({ frame: "btn_action_teal_normal", box: pill, layer: "over" });
       const worn = row.worn;
@@ -787,8 +836,15 @@ function sceneImages(scene: PhoneContext["scene"], frame: string): GameNode[] {
   return out;
 }
 
+const SKILL_NAMES = new Set(SKILLS.map((skill) => skill.name));
+
+function skillIconImage(image: PhoneImage): boolean {
+  return frameOf(image).startsWith("skill_") || textureOf(image) === "atlas_skills";
+}
+
 function layoutSkills(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const s = scaler(ctx.view);
+  const marks: PhoneMark[] = [];
   const back = ctx.units.find((unit) => unit.interactive && unit.text.startsWith("返回"));
   const job = ctx.units.find((unit) => unit.interactive && unit.text === "换职业");
   const title = ctx.units.find((unit) => unit.text === "技能卡" || unit.text.startsWith("技能卡"));
@@ -799,20 +855,25 @@ function layoutSkills(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     ink(title);
     place(title, s.box(168, 18, 140, 36), 20);
   }
-  chrome.push({ frame: "panel_wood", box: s.box(160, 14, 150, 44) });
+  const titlePlaque = s.box(160, 14, 150, 44);
+  chrome.push({ frame: "panel_wood", box: titlePlaque });
   if (rule) {
-    // 桌面这句有 46 个字。手机上压成一句 14 号放在标题右边，字号不再掉到 12。
+    // 桌面这句有 46 个字。手机上压成一句 14 号，垫在标题木牌右边的奶油纸上，不压木牌和卡片。
     const short = "技能卡不绑定单词，最多带 3 张；答错时效果只有一半。";
     if (rule.text !== short) castLine(rule, short, FONT_BODY, 14, "", "#46363A");
     ink(rule, "#46363A");
     write(ctx, rule, s.box(330, 0, 0, 0).x, s.box(0, 22, 0, 0).y, s.box(0, 0, 448, 0).w, 14);
+    const padX = 12 * s.sx;
+    const padY = 8 * s.sy;
+    creamWell(marks, { x: rule.x - padX, y: rule.y - padY, w: rule.w + padX * 2, h: rule.h + padY * 2 }, 8 * Math.min(s.sx, s.sy));
   }
   const captions: PhoneCaption[] = [];
   const toggles = ctx.units.filter((unit) => unit.interactive && (unit.text === "卸下" || unit.text === "装备" || unit.text === "已装备" || unit.text === "未装备"));
   const usedToggles = new Set<PhoneUnit>();
   const texts = ctx.units.filter((unit) => !unit.interactive && unit.text.trim() && unit !== title && unit !== rule && unit !== hint).sort((a, b) => a.designY - b.designY || a.designX - b.designX);
   const used = new Set<PhoneUnit>();
-  const names = ["盾击", "战吼", "坚守", "旋风斩"].map((label) => texts.find((unit) => unit.text === label)).filter((unit): unit is PhoneUnit => Boolean(unit));
+  // 六个职业的技能名都在目录里。写死战士四张时，其他职业对不上名字，卡片、字和按钮会被藏掉。
+  const names = texts.filter((unit) => SKILL_NAMES.has(unit.text));
   names.forEach((name, index) => {
     used.add(name);
     const desc = texts.find((unit) => !used.has(unit) && !unit.text.startsWith("★") && unit.text.length > 4 && unit.designY >= name.designY - 8 && unit.designY <= name.designY + 90);
@@ -824,10 +885,10 @@ function layoutSkills(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     const card = s.box(56 + col * 310, 72 + line * 96, 300, 88);
     chrome.push({ frame: "panel_parchment", box: card });
     ink(name);
-    place(name, { x: card.x + 64 * s.sx, y: card.y + 10 * s.sy, w: 58 * s.sx, h: 20 * s.sy }, 16);
+    place(name, { x: card.x + 64 * s.sx, y: card.y + 10 * s.sy, w: Math.max(58 * s.sx, inkWidth(ctx, name.text, 16, "700", FONT_BODY) + 4), h: 20 * s.sy }, 16);
     if (star) {
       ink(star, "#61402D");
-      place(star, { x: name.x + 68 * s.sx, y: name.y, w: 48 * s.sx, h: 20 * s.sy }, 14);
+      place(star, { x: name.x + name.w + 8 * s.sx, y: name.y, w: 48 * s.sx, h: 20 * s.sy }, 14);
     }
     if (desc) {
       ink(desc, "#46363A");
@@ -847,7 +908,7 @@ function layoutSkills(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
       place(toggle, badge, 14, true);
       chrome.push({ frame: toggle.text === "未装备" ? "btn_secondary_normal" : "btn_action_teal_normal", box: badge });
     } else {
-      // 新存档里旋风斩还锁着，场景不给它卸下按钮。牌子仍按稿子标未装备，不解锁、不改装备张数。
+      // 还锁着的卡没有卸下按钮。牌子仍标未装备，不解锁、不改装备张数。
       captions.push({ text: "未装备", x: badge.x, y: badge.y, w: badge.w, h: badge.h, color: "#46363A", font: 14 });
       chrome.push({ frame: "btn_secondary_normal", box: badge });
     }
@@ -857,15 +918,32 @@ function layoutSkills(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   if (hint) {
     ink(hint, "#46363A");
     write(ctx, hint, s.box(68, 280, 0, 0).x, s.box(0, 276, 0, 0).y, s.box(0, 0, 400, 0).w, 14);
+    const padX = 10 * s.sx;
+    const padY = 8 * s.sy;
+    creamWell(marks, { x: hint.x - padX, y: hint.y - padY, w: hint.w + padX * 2, h: hint.h + padY * 2 }, 8 * Math.min(s.sx, s.sy));
   }
   if (job) place(job, s.box(628, 312, 140, 48), 17);
-  const icons = ctx.images.filter((image) => textureOf(image).includes("skill") || frameOf(image).includes("skill"));
-  icons.forEach((image, index) => {
+  // 图标要在羊皮纸之后画。只 placeImage 会落在 chrome 下面，牌面把图标盖住。
+  const skillIcons = ctx.images
+    .filter(skillIconImage)
+    .sort((a, b) => (a.node?.y ?? a.y) - (b.node?.y ?? b.y) || (a.node?.x ?? a.x) - (b.node?.x ?? b.x));
+  const icons: PhoneImage[] = [];
+  skillIcons.forEach((image, index) => {
     const col = index % 2;
     const line = Math.floor(index / 2);
-    placeImage(image, s.box(68 + col * 310, 86 + line * 96, 48, 48));
+    if (index >= names.length) {
+      image.w = 0;
+      image.h = 0;
+      image.placed = true;
+      return;
+    }
+    const box = s.box(68 + col * 310, 86 + line * 96, 48, 48);
+    icons.push({ ...image, x: box.x, y: box.y, w: box.w, h: box.h, placed: true });
+    image.w = 0;
+    image.h = 0;
+    image.placed = true;
   });
-  return { hero: null, skipMasks: true, chrome, captions };
+  return { hero: null, skipMasks: true, chrome, captions, marks, icons };
 }
 
 function chapterNameOf(title: string): string {
@@ -2099,6 +2177,7 @@ function placeStageNodes(ctx: PhoneContext, s: ReturnType<typeof scaler>): void 
  */
 function layoutStagesHud(ctx: PhoneContext, chrome: PhoneChrome[], banner: PhoneUnit): PhoneLayout {
   const s = scaler(ctx.view);
+  const marks: PhoneMark[] = [];
   const padX = 8 * s.sx;
   const padY = 8 * s.sy;
   const open = (ctx.scene as { __mapChapterDetail?: boolean }).__mapChapterDetail === true;
@@ -2204,11 +2283,17 @@ function layoutStagesHud(ctx: PhoneContext, chrome: PhoneChrome[], banner: Phone
     if (detail) hide(detail);
     if (wins) hide(wins);
     if (index) {
-      // 没展开时这句原来浮在地图中上方（388,44），现在牌子搬走了，那儿是路。
-      // 挪到左上角并垫一小块羊皮纸：直接浮在树丛上根本看不清。
+      // 没展开时这句原来浮在地图中上方，牌子后来挪到右边，那儿是路。
+      // 章号留在左上树丛上，改成贴着字的奶油木框，不再用厚九宫格把字压在边框上。
       castLine(index, index.text, HUD_BODY, 14, "500", HUD_INK);
       seatLine(ctx, index, s.box(62, 0, 0, 0).x, s.box(0, 26, 0, 0).y, 14, detailMax);
-      chrome.push({ frame: "panel_parchment", box: s.box(50, 10, 140, 32), sourceHalf: true });
+      const chipPadX = 10 * s.sx;
+      const chipPadY = 5 * s.sy;
+      creamWell(
+        marks,
+        { x: index.x - chipPadX, y: index.y - chipPadY, w: index.w + chipPadX * 2, h: index.h + chipPadY * 2 },
+        8 * Math.min(s.sx, s.sy),
+      );
     }
   }
   const exams = ctx.units.filter((unit) => unit.interactive && (unit.text === "期中挑战" || unit.text === "期末大挑战"));
@@ -2234,7 +2319,7 @@ function layoutStagesHud(ctx: PhoneContext, chrome: PhoneChrome[], banner: Phone
     if (!unit.interactive || unit.onPaper || !unit.text.trim()) continue;
     hide(unit);
   }
-  return { hero: null, skipMasks: true, chrome, captions };
+  return { hero: null, skipMasks: true, chrome, captions, marks };
 }
 
 function layoutStagesLoose(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
@@ -2378,6 +2463,7 @@ function layoutBattle(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   }
   let leftY = s.box(0, 20, 0, 0).y;
   let rightY = leftY;
+  const nameUnits: PhoneUnit[] = [];
   for (const unit of hud.sort((a, b) => a.designY - b.designY)) {
     const top = unit.designY < 160 && unit.text.length <= 22 && !/效果|基础|★|答对/.test(unit.text);
     if (!top) {
@@ -2387,14 +2473,27 @@ function layoutBattle(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     ink(unit);
     if (unit.designX > 700) rightY = write(ctx, unit, s.box(enemyBarX, 0, 0, 0).x, rightY, s.box(0, 0, 110, 0).w, 14);
     else leftY = write(ctx, unit, s.box(playerBarX, 0, 0, 0).x, leftY, s.box(0, 0, 220, 0).w, 14);
+    nameUnits.push(unit);
+  }
+  // 名字垫不透明奶油纸。纸片底边和血条顶留空隙，不骑在血条描边上。名字仍从血条左缘起笔。
+  const marks: PhoneMark[] = [];
+  const namePadX = 8 * s.sx;
+  const namePadY = 3 * s.sy;
+  for (const unit of nameUnits) {
+    creamWell(
+      marks,
+      { x: unit.x - namePadX, y: unit.y - namePadY, w: unit.w + namePadX * 2, h: unit.h + namePadY * 2 },
+      8 * Math.min(s.sx, s.sy),
+    );
   }
   // 原来：血条只在出题时画。现在：一直画。
   // 为什么：选招式的回合也有血量，看不到血条就不知道谁快没血了。
   const bars: PhoneBar[] = [];
   const barH = 16 * s.sy;
   const floorY = s.box(0, prompt ? 226 : 250, 0, 0).y;
-  parkBar(bars, s.box(playerBarX, 0, 0, 0).x, leftY + 4 * s.sy, PLAYER_BAR_W * s.sx, barH, life.player, "teal", floorY);
-  parkBar(bars, s.box(enemyBarX, 0, 0, 0).x, rightY + 4 * s.sy, ENEMY_BAR_W * s.sx, barH, life.enemy, "coral", floorY);
+  const barGap = namePadY + 6 * s.sy;
+  parkBar(bars, s.box(playerBarX, 0, 0, 0).x, leftY + barGap, PLAYER_BAR_W * s.sx, barH, life.player, "teal", floorY);
+  parkBar(bars, s.box(enemyBarX, 0, 0, 0).x, rightY + barGap, ENEMY_BAR_W * s.sx, barH, life.enemy, "coral", floorY);
   // 原来：三张招式卡挤在 y=148 的 64 宽小格里，12px 字压在树上。现在：各有羊皮纸底、13px 字。
   const skills = ctx.units.filter((unit) => unit.interactive && !unit.onPaper && unit.text.trim());
   skills.slice(0, 3).forEach((unit, index) => {
@@ -2414,7 +2513,7 @@ function layoutBattle(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   }
   // 原来脚点 x=160 落在小屋门口。现在往右挪到草地上，不压住房门和招式卡。
   const foot = s.box(HERO_X, 202, 0, 0);
-  return { hero: placeHero(ctx, foot.x, foot.y, 138 * s.sy), skipMasks: true, chrome, bars };
+  return { hero: placeHero(ctx, foot.x, foot.y, 138 * s.sy), skipMasks: true, chrome, bars, marks };
 }
 
 interface ResultsWord {
@@ -3358,15 +3457,16 @@ function layoutCollection(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout
   const title = ctx.units.find((unit) => !unit.interactive && unit.text.trim() === "词卡册");
   const count = ctx.units.find((unit) => !unit.interactive && unit.text.includes("已收集"));
   if (title) {
+    // 标题顶落到羊皮纸内侧细边框下面，外框和浅棕细线保持连续。
     castLine(title, "词卡册", FONT_TITLE, 20, "", INK);
-    pinLine(ctx, title, s.box(180, 0, 0, 0).x, s.box(0, 44, 0, 0).y, 20);
+    pinLine(ctx, title, s.box(180, 0, 0, 0).x, s.box(0, 52, 0, 0).y, 20);
   }
   // 卡片从 74 起：返回按钮下沿在 66，留 8 的间距。
   let top = s.box(0, 74, 0, 0).y;
   if (count) {
-    // 标题在左，计数在同一基线上往右排。两者都从 y=36 起，避免标题和计数上下压住。
+    // 标题在左，计数跟在同一行往右排，同样落在内侧细边框下面。
     ink(count, "#46363A");
-    const next = write(ctx, count, s.box(258, 0, 0, 0).x, s.box(0, 37, 0, 0).y, s.box(0, 0, 454, 0).w, 14);
+    const next = write(ctx, count, s.box(258, 0, 0, 0).x, s.box(0, 45, 0, 0).y, s.box(0, 0, 454, 0).w, 14);
     top = Math.max(top, next + 4 * s.sy);
   }
   // 桌面上每张卡都有一枚熟练度徽章，卡心在徽章心左边 51、下边 33 的位置。
@@ -3456,8 +3556,9 @@ function layoutReview(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   const extra = ctx.units.find((unit) => !unit.interactive && unit.text.includes("也到了复习时间"));
   const empty = ctx.units.find((unit) => !unit.interactive && (unit.text.includes("还没有词卡") || unit.text.includes("没有要复习的词") || unit.text.includes("没有到复习时间")));
   if (title) {
+    // 标题顶落到羊皮纸内侧细边框下面。
     castLine(title, "复习桌", FONT_TITLE, 20, "", INK);
-    pinLine(ctx, title, s.box(180, 0, 0, 0).x, s.box(0, 34, 0, 0).y, 20);
+    pinLine(ctx, title, s.box(180, 0, 0, 0).x, s.box(0, 50, 0, 0).y, 20);
   }
   // 行键：到期句和徽章文字在同一行的 statusY；英文和释义在 statusY 往上 50。
   const rows = new Map<number, { english?: PhoneUnit; meaning?: PhoneUnit; tone?: PhoneUnit; due?: PhoneUnit }>();
@@ -3480,10 +3581,10 @@ function layoutReview(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     }
   }
   const keys = [...rows.keys()].sort((a, b) => a - b).slice(0, 4);
-  // 每行 64 高、行间 8。四行刚好压在纸的下沿（355 / 356），不能再加行高。
-  const top = s.box(0, 76, 0, 0).y;
+  // 标题和说明下移以后，行从 88 起，行距收到 6，四行仍停在纸的下沿里面。
+  const top = s.box(0, 88, 0, 0).y;
   const rowH = s.box(0, 0, 0, 64).h;
-  const rowGap = 8 * s.sy;
+  const rowGap = 6 * s.sy;
   const left = s.box(84, 0, 0, 0).x;
   const textW = s.box(0, 0, 296, 0).w;
   const placedButtons = new Set<PhoneUnit>();
@@ -3549,13 +3650,13 @@ function layoutReview(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     const short = "两天都记住才点亮徽章；同一天多练不算。";
     if (subtitle.text !== short) castLine(subtitle, short, FONT_BODY, 14, "", "#46363A");
     ink(subtitle, "#46363A");
-    write(ctx, subtitle, s.box(180, 0, 0, 0).x, s.box(0, 54, 0, 0).y, s.box(0, 0, 340, 0).w, 14);
+    write(ctx, subtitle, s.box(180, 0, 0, 0).x, s.box(0, 68, 0, 0).y, s.box(0, 0, 340, 0).w, 14);
   }
   if (extra) {
     const short = extra.text.replace(/·.*$/, "").replace("也到了复习时间", "也到期").replace(/。.*$/, "");
     if (extra.text !== short) castLine(extra, short, FONT_BODY, 14, "", "#46363A");
     ink(extra, "#46363A");
-    write(ctx, extra, s.box(530, 0, 0, 0).x, s.box(0, 56, 0, 0).y, s.box(0, 0, 240, 0).w, 14);
+    write(ctx, extra, s.box(530, 0, 0, 0).x, s.box(0, 68, 0, 0).y, s.box(0, 0, 240, 0).w, 14);
   }
   if (hint) hide(hint);
   if (empty) {
@@ -3582,13 +3683,14 @@ function layoutDuel(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
   }
   const title = ctx.units.find((unit) => !unit.interactive && unit.text.trim() === "同机练习");
   if (title) {
+    // 标题顶落到羊皮纸内侧细边框下面，不再压上沿外框。
     castLine(title, "同机练习", FONT_TITLE, 20, "", INK);
-    pinLine(ctx, title, s.box(180, 0, 0, 0).x, s.box(0, 34, 0, 0).y, 20);
+    pinLine(ctx, title, s.box(180, 0, 0, 0).x, s.box(0, 47, 0, 0).y, 20);
   }
   const round = ctx.units.find((unit) => !unit.interactive && /^第 \d+ \/ \d+ 题$/.test(unit.text.trim()));
   if (round) {
     ink(round, "#46363A");
-    place(round, s.box(612, 32, 132, 20), 14);
+    place(round, s.box(612, 40, 132, 20), 14);
   }
   const rules = ctx.units.find((unit) => !unit.interactive && unit.text.includes("两个朋友轮流"));
   const seat = ctx.units.find((unit) => !unit.interactive && /请把(设备|电脑)交给/.test(unit.text));
@@ -3608,7 +3710,7 @@ function layoutDuel(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     if (playing) hide(rules);
     else {
       ink(rules, "#46363A");
-      write(ctx, rules, s.box(96, 0, 0, 0).x, s.box(0, 74, 0, 0).y, s.box(0, 0, 590, 0).w, 14);
+      write(ctx, rules, s.box(96, 0, 0, 0).x, s.box(0, 90, 0, 0).y, s.box(0, 0, 590, 0).w, 14);
     }
   }
   if (seat) {
@@ -3790,8 +3892,16 @@ function layoutProfiles(ctx: PhoneContext, chrome: PhoneChrome[]): PhoneLayout {
     place(title, plaque, Math.round(20 * s.sy), true);
   }
   if (subtitle) {
+    // 说明垫在天空上的奶油纸片里，左边让开标题木牌，下边不压角色面板。
+    const chip = s.box(230, 16, 472, 34);
+    creamWell(marks, chip, 8 * Math.min(s.sx, s.sy));
     face(subtitle, FONT_BODY, MUTED, "500");
-    place(subtitle, s.box(236, 26, 470, 24), Math.max(14, Math.round(14 * s.sy)));
+    place(subtitle, {
+      x: chip.x + 12 * s.sx,
+      y: chip.y + 8 * s.sy,
+      w: chip.w - 24 * s.sx,
+      h: Math.max(14, chip.h - 16 * s.sy),
+    }, Math.max(14, Math.round(14 * s.sy)));
   }
 
   const board = s.box(56, 96, 676, 204);
